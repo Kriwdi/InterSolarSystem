@@ -5,7 +5,18 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+
+import hu.kriwdi.intersolarsystem.client.hud.HudEditorScreen;
+import hu.kriwdi.intersolarsystem.client.hud.HudLayout;
+import hu.kriwdi.intersolarsystem.client.progress.ClientObjectives;
+import hu.kriwdi.intersolarsystem.client.progress.ObjectivesHud;
+import hu.kriwdi.intersolarsystem.client.progress.ObjectivesScreen;
 
 import hu.kriwdi.intersolarsystem.core.ModIds;
 import hu.kriwdi.intersolarsystem.ship.ShipStatusPayload;
@@ -84,11 +95,43 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			ZeroGravity.clear();
 			hu.kriwdi.intersolarsystem.client.sky.ShipView.clear();
 			hu.kriwdi.intersolarsystem.client.sky.ClientManeuver.clear();
+			ClientObjectives.clear();
 		});
-		HudElementRegistry.addLast(ModIds.id("ship_status"), new ShipHudElement());
+		// Every HUD piece goes through HudLayout, so the HUD editor (H) can move, scale or hide it.
+		HudLayout.add("ship_status", ModIds.id("ship_status"), new ShipHudElement(),
+				(w, h) -> new HudLayout.Box(4, 4, 150, 104), ShipHudElement::live);
 		HudElementRegistry.addLast(ModIds.id("helmet"), new HelmetHudElement());
-		HudElementRegistry.addLast(ModIds.id("radar"), new RadarHudElement());
-		HudElementRegistry.addLast(ModIds.id("tape"), new hu.kriwdi.intersolarsystem.client.lore.TapePlayer());
+		HudLayout.add("radar", ModIds.id("radar"), new RadarHudElement(),
+				(w, h) -> new HudLayout.Box(w - 104, 8, 96, 132),
+				hu.kriwdi.intersolarsystem.client.sky.ClientManeuver::active);
+		HudLayout.add("tape", ModIds.id("tape"), new hu.kriwdi.intersolarsystem.client.lore.TapePlayer(),
+				(w, h) -> new HudLayout.Box((w - Math.min(320, w - 20)) / 2 - 4, h - 106, Math.min(320, w - 20) + 8, 44),
+				hu.kriwdi.intersolarsystem.client.lore.TapePlayer::playing);
+		HudLayout.add("objectives", ModIds.id("objectives"), new ObjectivesHud.Card(), ObjectivesHud::cardBox,
+				ObjectivesHud::cardLive);
+		HudLayout.add("objective_banner", ModIds.id("objective_banner"), new ObjectivesHud.Banner(),
+				ObjectivesHud::bannerBox, () -> ClientObjectives.banner() != null);
+		HudLayout.registerVanilla();
+		HudLayout.load();
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.TYPE,
+				(payload, context) -> context.client().execute(() -> ClientObjectives.accept(payload)));
+		KeyMapping.Category category = KeyMapping.Category.register(ModIds.id("main"));
+		KeyMapping journal = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.objectives",
+				InputConstants.KEY_O, category));
+		KeyMapping editor = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.hud_editor",
+				InputConstants.KEY_H, category));
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			while (journal.consumeClick()) {
+				if (client.gui.screen() == null && client.player != null) {
+					client.setScreenAndShow(new ObjectivesScreen());
+				}
+			}
+			while (editor.consumeClick()) {
+				if (client.gui.screen() == null && client.player != null) {
+					client.setScreenAndShow(new HudEditorScreen(null));
+				}
+			}
+		});
 		hu.kriwdi.intersolarsystem.client.lore.LoreClient.register();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK
 				.register(client -> hu.kriwdi.intersolarsystem.client.lore.TapePlayer.tick());

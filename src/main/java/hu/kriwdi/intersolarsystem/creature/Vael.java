@@ -210,6 +210,9 @@ public class Vael extends AbstractVillager {
 
 	@Override
 	protected void rewardTradeXp(MerchantOffer offer) {
+		if (level() instanceof ServerLevel sl) {
+			hu.kriwdi.intersolarsystem.progress.Objectives.mark(sl.getServer(), "vael_trade");
+		}
 		if (offer.shouldRewardExp() && level() instanceof ServerLevel serverLevel) {
 			ExperienceOrb.award(serverLevel, position().add(0, 0.5, 0), 3 + random.nextInt(4));
 		}

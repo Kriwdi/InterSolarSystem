@@ -340,6 +340,12 @@ public final class SmokeTest {
 		}
 		checkProxima(server);
 		checkUmbra(server);
+		var objectiveProblems = hu.kriwdi.intersolarsystem.progress.Objectives.selfTest(server);
+		if (objectiveProblems.isEmpty()) {
+			LOGGER.info("[SMOKETEST] objectives OK: {}", hu.kriwdi.intersolarsystem.progress.ObjectiveList.ALL.size());
+		} else {
+			LOGGER.error("[SMOKETEST-FAIL] objectives: {}", objectiveProblems);
+		}
 		if (hu.kriwdi.intersolarsystem.space.PlanetHazards.zone("venus", 80, true, true, 0)
 				!= hu.kriwdi.intersolarsystem.space.PlanetHazards.Zone.VENUS_SURFACE) {
 			LOGGER.error("[SMOKETEST-FAIL] Venus surface hazard rule");

@@ -30,6 +30,13 @@ public class ShipHudElement implements HudElement {
 	/** Shown after the percentage of a subsystem with a known, unfixed hidden fault. */
 	private static final String FAULT_MARK = "\u26A0";
 
+	/** Whether the panel shows now (the local player is inside the ship and a status has arrived). */
+	public static boolean live() {
+		ClientLevel level = Minecraft.getInstance().level;
+		return level != null && level.dimension().equals(ShipDimensions.INTERIOR)
+				&& ClientShipStatus.snapshot(level).isPresent();
+	}
+
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft minecraft = Minecraft.getInstance();

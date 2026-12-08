@@ -106,6 +106,30 @@ A bal felső sarokban, csak a hajóban:
 - **aktív incidensek** a hátralévő idővel (az utolsó 15 másodpercben villognak);
 - **piros figyelmeztető jel** azoknál az alrendszereknél, amelyeknek ismert rejtett hibája van.
 
+### Célok és napló
+
+Hogy ne vessz el, a jobb felső sarokban mindig látszik a **célkártya**:
+
+- fent a **fejezet** (például *A halott Föld*) és hogy a fő történetből hány cél van kész (pl. 5/24);
+- alatta a **következő cél** címe és egy rövid leírás arról, **mit csinálj és hol**;
+- ha a célnak több lépése van (pl. a mindkét jégóriás, a négy modul), egy **folyamatjelző** is látszik;
+- egy vonal alatt a **mellékszálak** egy-egy sorban: *Az anyahajó* (sárga, az anyahajó indulása után nyílik meg) és *Umbra és a vaelek* (lila, a Proxima b után vagy ha rátalálsz az Umbrára).
+
+A célok **maguktól teljesülnek**, ahogy játszol: a játék figyeli, hol jártál, mi van nálad, mit építettél meg és melyik hajtómű van beszerelve. Teljesítéskor felül egy **„CÉL TELJESÍTVE”** sáv csúszik be egy hanggal, a chatbe is kiíródik, és a kártya a következő célra lép. A célok a világhoz tartoznak, a csapat együtt halad.
+
+**Napló (O gomb):** bal oldalt a fejezetek (kész/összes), jobb oldalt a kiválasztott fejezet összes célja leírással, pipával vagy folyamatjelzővel. A még meg nem nyílt fejezetek „???”-ként látszanak. Itt kapcsolhatod ki és be a célkártyát, és innen nyílik a HUD-szerkesztő is.
+
+### A HUD szerkesztése
+
+A **H gombbal** (vagy a naplóból) nyílik a **HUD-szerkesztő**. Minden HUD-elem körül keret látszik a nevével:
+
+- **húzd** az egérrel, hogy máshová tedd (a képernyő szélére rápattan);
+- **görgess** felette, hogy kisebb vagy nagyobb legyen (50–200%);
+- **jobb klikk** rá: elrejtés vagy újra megjelenítés (a rejtett elem piros kerettel látszik);
+- **Mind alaphelyzetbe**: minden vissza a helyére.
+
+Szerkeszthető: a hajóállapot, a radar, a szalagfeliratok, a célkártya, a célértesítő, és a vanilla elemek is: gyorssáv (a tapasztalattal együtt), életerő (a páncéllal), éhség és levegő, hatások, főellenség-sáv, pontszámtábla. Ha egy elem épp nem látszik (például a radar csak manővernél), a helyén egy szürke doboz mutatja, hová kerül. A beállítás a `config/intersolarsystem-hud.json` fájlba mentődik. Mindkét gomb átállítható a Beállítások → Irányítás menüben, az *InterSolarSystem* csoportban.
+
 ---
 
 ## 4. A halott Föld

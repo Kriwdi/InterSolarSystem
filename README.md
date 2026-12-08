@@ -202,6 +202,12 @@ Biome spawn lists: `tools/creatures/make_creature_data.py` (also writes loot tab
 
 Inside the ship a panel in the top-left corner shows the flight phase and countdown, the condition of the eight subsystems (green at 70% and above, amber 20-69%, red below 20%, with the percentage) and the active incidents with their time left (they blink in the last 15 seconds). The server sends the status once per second, immediately when something changes, and as soon as a player enters the ship; the client only draws it. The old action bar countdown is gone.
 
+## Objectives and the HUD editor
+
+- An objective card (top right) shows the current chapter, the next goal with a short "what and where", a progress bar for multi-step goals, and one line for each open side track (mothership, Umbra/Vael). Objectives complete by themselves from world state (places visited, items held, spaceport/mothership progress, drive tiers, discoveries) and are shared by the whole world; a banner and a sound celebrate each one.
+- **O** opens the journal: chapters on the left, every objective with its description and progress on the right; it can hide the card and opens the HUD editor.
+- **H** opens the HUD editor: drag to move, scroll to scale, right-click to hide. It covers the mod's HUD pieces and the vanilla hotbar, health, food/air, effects, boss bar and scoreboard. Saved to `config/intersolarsystem-hud.json`.
+
 ## Development notes
 
 - **Art standard:** every block, item, structure and mob is detailed and shaped where it can be: models built from elements instead of plain cubes, facing directions, random texture variants, animated textures, shading and outlines in the pixel art. Textures come from `tools/art/make_textures.py`, block models and blockstates from `tools/art/make_models.py`, and `tools/art/render_model.py <model> <out.png> [facing]` renders an isometric preview without the game. `AssetsTest` validates all models, blockstates, item definitions and textures.

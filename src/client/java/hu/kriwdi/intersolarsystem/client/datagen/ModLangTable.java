@@ -4634,6 +4634,414 @@ public final class ModLangTable {
 				"The station's tractor field caught you and set you down on the dock.",
 				"Das Traktorfeld der Station hat dich aufgefangen und am Dock abgesetzt.",
 				"Az állomás vonósugara elkapott, és letett a dokkon.");
+		add(rows, "objective.intersolarsystem.chapter.earth",
+				"The Dead Earth",
+				"Die tote Erde",
+				"A halott Föld");
+		add(rows, "objective.intersolarsystem.chapter.spaceport",
+				"The Kármán Spaceport",
+				"Der Kármán-Raumhafen",
+				"A Kármán-űrkikötő");
+		add(rows, "objective.intersolarsystem.chapter.inner",
+				"The Inner System",
+				"Das innere System",
+				"A belső Naprendszer");
+		add(rows, "objective.intersolarsystem.chapter.giants",
+				"The Giants",
+				"Die Riesen",
+				"Az óriásbolygók");
+		add(rows, "objective.intersolarsystem.chapter.edge",
+				"The Edge",
+				"Der Rand",
+				"A Naprendszer pereme");
+		add(rows, "objective.intersolarsystem.chapter.proxima",
+				"Proxima Centauri",
+				"Proxima Centauri",
+				"Proxima Centauri");
+		add(rows, "objective.intersolarsystem.chapter.ship",
+				"Side: The Mothership",
+				"Neben: Das Mutterschiff",
+				"Mellék: Az anyahajó");
+		add(rows, "objective.intersolarsystem.chapter.vael",
+				"Side: Umbra and the Vael",
+				"Neben: Umbra und die Vael",
+				"Mellék: Umbra és a vaelek");
+		add(rows, "objective.intersolarsystem.chapter.free",
+				"Free Roam",
+				"Freies Spiel",
+				"Szabad játék");
+		add(rows, "objective.intersolarsystem.chapter.locked",
+				"???",
+				"???",
+				"???");
+		add(rows, "objective.intersolarsystem.board_ship",
+				"Board your ship",
+				"Betritt dein Schiff",
+				"Szállj be a hajódba");
+		add(rows, "objective.intersolarsystem.board_ship.desc",
+				"Your half-buried ship stands east of the spawn point. Open the barrel beside it, then right-click the ship door.",
+				"Dein halb verschüttetes Schiff steht östlich des Startpunkts. Öffne das Fass daneben und klicke dann rechts auf die Schiffstür.",
+				"A félig betemetett hajód a kezdőponttól keletre áll. Nyisd ki a mellette lévő hordót, aztán jobb klikk a hajóajtóra.");
+		add(rows, "objective.intersolarsystem.aluminium",
+				"Smelt aluminium",
+				"Schmilz Aluminium",
+				"Olvassz alumíniumot");
+		add(rows, "objective.intersolarsystem.aluminium.desc",
+				"Mine bauxite (red-brown ore, a stone pickaxe is enough) and smelt it into an aluminium ingot.",
+				"Baue Bauxit ab (rotbraunes Erz, eine Steinspitzhacke reicht) und schmilz es zu einem Aluminiumbarren.",
+				"Bányássz bauxitot (vörösbarna érc, elég a kőcsákány), és olvaszd alumíniumrúddá.");
+		add(rows, "objective.intersolarsystem.titanium",
+				"Make a titanium plate",
+				"Stelle eine Titanplatte her",
+				"Készíts titánlemezt");
+		add(rows, "objective.intersolarsystem.titanium.desc",
+				"Titanium ore lies between -40 and 70 and needs an iron pickaxe. Smelt it into ingots and press them into plates.",
+				"Titanerz liegt zwischen -40 und 70 und braucht eine Eisenspitzhacke. Schmilz es zu Barren und presse daraus Platten.",
+				"A titánérc -40 és 70 között van, vascsákány kell hozzá. Olvaszd rúddá, abból készül a lemez.");
+		add(rows, "objective.intersolarsystem.ion_drive",
+				"Install the ion drive",
+				"Baue den Ionenantrieb ein",
+				"Szereld be az ionhajtóművet");
+		add(rows, "objective.intersolarsystem.ion_drive.desc",
+				"Craft the ion drive kit and right-click the navigation console with it while the ship is landed. Travel gets three times faster.",
+				"Stelle das Ionenantrieb-Set her und klicke damit bei gelandetem Schiff auf die Navigationskonsole. Reisen werden dreimal so schnell.",
+				"Készítsd el az ionhajtómű-készletet, és leszállt hajónál kattints vele a navigációs konzolra. Az utak háromszor gyorsabbak lesznek.");
+		add(rows, "objective.intersolarsystem.orbit",
+				"Reach Earth orbit",
+				"Erreiche die Erdumlaufbahn",
+				"Juss fel a Föld körüli pályára");
+		add(rows, "objective.intersolarsystem.orbit.desc",
+				"Pick Earth orbit on the navigation console, go through the launch checklist and lift off. The ISS waits up there.",
+				"Wähle an der Navigationskonsole die Erdumlaufbahn, gehe die Startcheckliste durch und starte. Oben wartet die ISS.",
+				"Válaszd a navigációs konzolon a Föld körüli pályát, menj végig az indulási ellenőrzőlistán, és szállj fel. Fent az ISS vár.");
+		add(rows, "objective.intersolarsystem.moon",
+				"Land on the Moon",
+				"Lande auf dem Mond",
+				"Szállj le a Holdra");
+		add(rows, "objective.intersolarsystem.moon.desc",
+				"Fly on to the Moon. Bring a spacesuit and oxygen: helium-3 regolith, ilmenite and mare basalt are waiting there.",
+				"Fliege weiter zum Mond. Nimm Raumanzug und Sauerstoff mit: dort warten Helium-3-Regolith, Ilmenit und Mare-Basalt.",
+				"Repülj tovább a Holdra. Űrruha és oxigén kell: ott van a hélium-3 regolit, az ilmenit és a mare bazalt.");
+		add(rows, "objective.intersolarsystem.fusion_drive",
+				"Install the fusion drive",
+				"Baue den Fusionsantrieb ein",
+				"Szereld be a fúziós hajtóművet");
+		add(rows, "objective.intersolarsystem.fusion_drive.desc",
+				"The fusion drive kit needs uranium from Earth and helium-3 from the Moon. Install it at the navigation console.",
+				"Das Fusionsantrieb-Set braucht Uran von der Erde und Helium-3 vom Mond. Baue es an der Navigationskonsole ein.",
+				"A fúziós hajtómű-készlethez urán kell a Földről és hélium-3 a Holdról. A navigációs konzolon szereled be.");
+		add(rows, "objective.intersolarsystem.spaceport",
+				"Find the Kármán Spaceport",
+				"Finde den Kármán-Raumhafen",
+				"Találd meg a Kármán-űrkikötőt");
+		add(rows, "objective.intersolarsystem.spaceport.desc",
+				"The starting barrel holds a map with a red X. Right-click any control cabinet there: it tells you what comes next and which way.",
+				"Im Startfass liegt eine Karte mit rotem X. Klicke dort rechts auf einen Schaltschrank: Er sagt dir, was als Nächstes kommt und wohin.",
+				"A kezdőhordóban van egy térkép piros X-szel. Ott jobb klikk bármelyik vezérlőszekrényre: megmondja, mi jön és merre.");
+		add(rows, "objective.intersolarsystem.facilities",
+				"Restore the spaceport",
+				"Stelle den Raumhafen wieder her",
+				"Állítsd helyre az űrkikötőt");
+		add(rows, "objective.intersolarsystem.facilities.desc",
+				"Clear the rubble, hand in the materials and calibrate: power plant, launch centre, fabrication hall, fuel depot, assembly crane.",
+				"Räume den Schutt weg, liefere das Material ab und kalibriere: Kraftwerk, Startzentrum, Fertigungshalle, Treibstofflager, Montagekran.",
+				"Takarítsd el a törmeléket, add le az anyagot és kalibrálj: erőmű, indítóközpont, gyártócsarnok, üzemanyagtelep, szerelődaru.");
+		add(rows, "objective.intersolarsystem.sections",
+				"Build the mothership",
+				"Baue das Mutterschiff",
+				"Építsd meg az anyahajót");
+		add(rows, "objective.intersolarsystem.sections.desc",
+				"Make the section kits at the fabricator and hand them to the crane console in order. The crane builds the wheel block by block.",
+				"Stelle die Sektionssätze am Fertiger her und gib sie der Reihe nach an die Kran-Konsole. Der Kran baut das Rad Block für Block.",
+				"A gyártógépen készülnek a szekciókészletek; sorban add őket a darukonzolnak. A daru blokkról blokkra építi fel a kereket.");
+		add(rows, "objective.intersolarsystem.launch",
+				"Launch the mothership",
+				"Starte das Mutterschiff",
+				"Indítsd el az anyahajót");
+		add(rows, "objective.intersolarsystem.launch.desc",
+				"With all ten sections done and 600 propellant in the depot, sneak + right-click the crane console with an empty hand.",
+				"Wenn alle zehn Sektionen fertig sind und 600 Treibstoff im Lager liegen: Schleichen + Rechtsklick mit leerer Hand auf die Kran-Konsole.",
+				"Ha mind a tíz szekció kész, és 600 hajtóanyag van a telepen: guggolás + jobb klikk üres kézzel a darukonzolra.");
+		add(rows, "objective.intersolarsystem.mars",
+				"Land on Mars",
+				"Lande auf dem Mars",
+				"Szállj le a Marsra");
+		add(rows, "objective.intersolarsystem.mars.desc",
+				"Fly the mothership to Mars orbit from the helm, then take the hangar lift down.",
+				"Fliege das Mutterschiff vom Steuer aus in die Marsumlaufbahn und nimm dann den Hangarlift nach unten.",
+				"Vidd az anyahajót a kormányállásról a Mars körüli pályára, aztán a hangárlifttel le.");
+		add(rows, "objective.intersolarsystem.belt",
+				"Visit the asteroid belt",
+				"Besuche den Asteroidengürtel",
+				"Látogass el a kisbolygóövbe");
+		add(rows, "objective.intersolarsystem.belt.desc",
+				"Iridium hides in the asteroid belt and on Ceres. You need it for the plasma drive.",
+				"Im Asteroidengürtel und auf Ceres steckt Iridium. Du brauchst es für den Plasmaantrieb.",
+				"A kisbolygóövben és a Ceresen irídium van. A plazmahajtóműhöz kell.");
+		add(rows, "objective.intersolarsystem.plasma_drive",
+				"Fit the plasma drive",
+				"Rüste den Plasmaantrieb nach",
+				"Szereld fel a plazmahajtóművet");
+		add(rows, "objective.intersolarsystem.plasma_drive.desc",
+				"Hold the plasma drive kit and right-click the mothership's helm. Tier 4 opens the Jupiter system.",
+				"Halte das Plasmaantrieb-Set und klicke rechts auf das Steuer des Mutterschiffs. Stufe 4 öffnet das Jupitersystem.",
+				"A plazmahajtómű-készletet kézben tartva kattints az anyahajó kormányára. A 4-es szint megnyitja a Jupiter rendszerét.");
+		add(rows, "objective.intersolarsystem.jupiter",
+				"Reach Jupiter",
+				"Erreiche Jupiter",
+				"Juss el a Jupiterhez");
+		add(rows, "objective.intersolarsystem.jupiter.desc",
+				"Take the mothership to Jupiter. Metallic hydrogen floats in its clouds; Io, Europa, Ganymede and Callisto circle it.",
+				"Bringe das Mutterschiff zum Jupiter. In seinen Wolken schwebt metallischer Wasserstoff; Io, Europa, Ganymed und Kallisto umkreisen ihn.",
+				"Vidd az anyahajót a Jupiterhez. A felhőiben fémes hidrogén lebeg; körülötte az Io, az Európa, a Ganümédész és a Kallisztó.");
+		add(rows, "objective.intersolarsystem.hydrogen_drive",
+				"Fit the metallic hydrogen drive",
+				"Rüste den Metallwasserstoff-Antrieb nach",
+				"Szereld fel a fémeshidrogén-hajtóművet");
+		add(rows, "objective.intersolarsystem.hydrogen_drive.desc",
+				"Build the kit around the plasma kit with metallic hydrogen from Jupiter and fit it at the helm. Tier 5 reaches Saturn.",
+				"Baue das Set um das Plasma-Set mit metallischem Wasserstoff vom Jupiter und rüste es am Steuer nach. Stufe 5 erreicht Saturn.",
+				"A készlet a plazmakészlet köré épül, fémes hidrogénnel a Jupiterről; a kormánynál szereled fel. Az 5-ös szint eléri a Szaturnuszt.");
+		add(rows, "objective.intersolarsystem.saturn",
+				"Reach Saturn",
+				"Erreiche Saturn",
+				"Juss el a Szaturnuszhoz");
+		add(rows, "objective.intersolarsystem.saturn.desc",
+				"The rings hold heavy-water ice, Titan holds tholin resin: both go into the deuterium torch.",
+				"Die Ringe enthalten Schwerwassereis, Titan enthält Tholinharz: beides kommt in die Deuteriumfackel.",
+				"A gyűrűkben nehézvíz-jég, a Titánon tolingyanta van: mindkettő a deutériumfáklyába kell.");
+		add(rows, "objective.intersolarsystem.deuterium_drive",
+				"Fit the deuterium torch",
+				"Rüste die Deuteriumfackel nach",
+				"Szereld fel a deutériumfáklyát");
+		add(rows, "objective.intersolarsystem.deuterium_drive.desc",
+				"Fit the deuterium torch kit at the helm. Tier 6 reaches Uranus, Neptune and Pluto.",
+				"Rüste das Deuteriumfackel-Set am Steuer nach. Stufe 6 erreicht Uranus, Neptun und Pluto.",
+				"Szereld fel a deutériumfáklya-készletet a kormánynál. A 6-os szint eléri az Uránuszt, a Neptunuszt és a Plútót.");
+		add(rows, "objective.intersolarsystem.ice_giants",
+				"Visit both ice giants",
+				"Besuche beide Eisriesen",
+				"Látogasd meg mindkét jégóriást");
+		add(rows, "objective.intersolarsystem.ice_giants.desc",
+				"Go to Uranus and to Neptune. A log at Triton's outpost names a moon no console knows about.",
+				"Fliege zu Uranus und zu Neptun. Ein Logbuch im Außenposten auf Triton nennt einen Mond, den keine Konsole kennt.",
+				"Menj el az Uránuszhoz és a Neptunuszhoz. A Triton bázisán egy napló olyan holdat nevez meg, amit egy konzol sem ismer.");
+		add(rows, "objective.intersolarsystem.pluto",
+				"Reach Pluto",
+				"Erreiche Pluto",
+				"Juss el a Plútóig");
+		add(rows, "objective.intersolarsystem.pluto.desc",
+				"Pluto, Charon and the Kuiper belt are at the edge of what tier 6 can reach. Pack for extreme cold.",
+				"Pluto, Charon und der Kuipergürtel liegen am Rand dessen, was Stufe 6 erreicht. Pack für extreme Kälte.",
+				"A Plútó, a Kharón és a Kuiper-öv a 6-os szint határán van. Készülj a szélsőséges hidegre.");
+		add(rows, "objective.intersolarsystem.turbo_drive",
+				"Fit the turbo drive",
+				"Rüste den Turboantrieb nach",
+				"Szereld fel a turbóhajtóművet");
+		add(rows, "objective.intersolarsystem.turbo_drive.desc",
+				"Silent crystals grow under the nameless moon's survey rig. With diamonds and deuterium ice they make the tier 7 kit.",
+				"Unter dem Vermessungsturm des namenlosen Mondes wachsen stumme Kristalle. Mit Diamanten und Deuteriumeis ergeben sie das Stufe-7-Set.",
+				"A névtelen hold felmérő állványa alatt néma kristályok nőnek. Gyémánttal és deutériumjéggel ezekből lesz a 7-es készlet.");
+		add(rows, "objective.intersolarsystem.oort",
+				"Reach the Oort cloud",
+				"Erreiche die Oortsche Wolke",
+				"Juss el az Oort-felhőig");
+		add(rows, "objective.intersolarsystem.oort.desc",
+				"The last stop of the Solar System. The Seeder beacon's terminal is somewhere out there.",
+				"Die letzte Station des Sonnensystems. Irgendwo dort draußen ist das Terminal des Säer-Leuchtfeuers.",
+				"A Naprendszer utolsó állomása. Valahol odakint van a Magvető jeladójának terminálja.");
+		add(rows, "objective.intersolarsystem.proxima_found",
+				"Find the way to Proxima",
+				"Finde den Weg nach Proxima",
+				"Találd meg az utat a Proximához");
+		add(rows, "objective.intersolarsystem.proxima_found.desc",
+				"Read the Seeder beacon's terminal in the Oort cloud (log 43). It puts the three Proxima worlds on the console.",
+				"Lies das Terminal des Säer-Leuchtfeuers in der Oortschen Wolke (Log 43). Es setzt die drei Proxima-Welten auf die Konsole.",
+				"Olvasd el a Magvető jeladójának terminálját az Oort-felhőben (43. napló). Ez felteszi a három Proxima-világot a konzolra.");
+		add(rows, "objective.intersolarsystem.proxima_b",
+				"Land on Proxima b",
+				"Lande auf Proxima b",
+				"Szállj le a Proxima b-re");
+		add(rows, "objective.intersolarsystem.proxima_b.desc",
+				"A living world, breathable air, and Redwell: the city of the Seeder's people. Trade with them, or settle down.",
+				"Eine lebende Welt, atembare Luft und Rotbrunn: die Stadt des Säer-Volkes. Handle mit ihnen oder lass dich nieder.",
+				"Élő világ, belélegezhető levegő, és Vöröskút: a Magvető népének városa. Kereskedj velük, vagy telepedj le.");
+		add(rows, "objective.intersolarsystem.proxima_cd",
+				"Explore Proxima c and d",
+				"Erkunde Proxima c und d",
+				"Fedezd fel a Proxima c-t és d-t");
+		add(rows, "objective.intersolarsystem.proxima_cd.desc",
+				"Something older than the Seeder left machines on both: a flare harvester on d, an antenna array on c.",
+				"Etwas Älteres als der Säer hat auf beiden Maschinen hinterlassen: einen Fackelsammler auf d, eine Antennenreihe auf c.",
+				"Valami, ami a Magvetőnél régebbi, gépeket hagyott mindkettőn: a d-n flerkollektort, a c-n antennasort.");
+		add(rows, "objective.intersolarsystem.research_ship",
+				"Assemble the research shuttle",
+				"Baue die Forschungsfähre",
+				"Szereld össze a kutatókompot");
+		add(rows, "objective.intersolarsystem.research_ship.desc",
+				"Make the shuttle kit at the fabricator and right-click the hangar control desk with it. The shuttle lands on moons too.",
+				"Stelle das Fähren-Set am Fertiger her und klicke damit auf das Hangar-Steuerpult. Die Fähre landet auch auf Monden.",
+				"Készítsd el a kompkészletet a gyártógépen, és kattints vele a hangár-vezérlőpultra. A komp a holdakra is leszáll.");
+		add(rows, "objective.intersolarsystem.modules",
+				"Close the wheel",
+				"Schließe das Rad",
+				"Zárd be a kereket");
+		add(rows, "objective.intersolarsystem.modules.desc",
+				"Build the four modules with the space crane console in the hangar. Each fills a gap in the ring; all four make it whole.",
+				"Baue die vier Module mit der Raumkran-Konsole im Hangar. Jedes füllt eine Lücke im Ring; alle vier schließen ihn.",
+				"Építsd meg a négy modult a hangár űrdaru-konzoljával. Mindegyik egy rést tölt ki a gyűrűben; a négy együtt bezárja.");
+		add(rows, "objective.intersolarsystem.umbra_found",
+				"Find what Proxima hides",
+				"Finde, was Proxima verbirgt",
+				"Fedezd fel, mit rejt a Proxima");
+		add(rows, "objective.intersolarsystem.umbra_found.desc",
+				"Read the flare harvester on Proxima d (log 48), then the antenna array's terminal on Proxima c (log 49).",
+				"Lies den Fackelsammler auf Proxima d (Log 48), dann das Terminal der Antennenreihe auf Proxima c (Log 49).",
+				"Olvasd el a Proxima d flerkollektorát (48. napló), aztán a Proxima c antennasorának terminálját (49. napló).");
+		add(rows, "objective.intersolarsystem.umbra_visit",
+				"Go to Umbra",
+				"Fliege zu Umbra",
+				"Repülj az Umbrához");
+		add(rows, "objective.intersolarsystem.umbra_visit.desc",
+				"Take the mothership to the black hole. The lift sets you down on the Halo station.",
+				"Bringe das Mutterschiff zum Schwarzen Loch. Der Lift setzt dich auf der Halo-Station ab.",
+				"Vidd az anyahajót a fekete lyukhoz. A lift a Halo-állomásra tesz le.");
+		add(rows, "objective.intersolarsystem.vael_trade",
+				"Trade with the Vael",
+				"Handle mit den Vael",
+				"Kereskedj a vaelekkel");
+		add(rows, "objective.intersolarsystem.vael_trade.desc",
+				"The archivist swaps emeralds for graviton tokens. The market sells what no other world has.",
+				"Der Archivar tauscht Smaragde gegen Gravitonmarken. Der Markt verkauft, was keine andere Welt hat.",
+				"Az archivárius smaragdot vált gravitonzsetonra. A piacon olyat kapsz, amit máshol sehol.");
+		add(rows, "objective.intersolarsystem.vael_home",
+				"Make a home on the Halo",
+				"Richte dich auf dem Halo ein",
+				"Költözz be a Halóra");
+		add(rows, "objective.intersolarsystem.vael_home.desc",
+				"Buy a suite key from the concierge and use it on a free suite's console. You will wake up there from now on.",
+				"Kaufe beim Portier einen Suitenschlüssel und benutze ihn an der Konsole einer freien Suite. Ab dann wachst du dort auf.",
+				"Vegyél lakosztálykulcsot a portástól, és használd egy szabad lakosztály konzolján. Ezentúl ott ébredsz.");
+		add(rows, "objective.intersolarsystem.all_done",
+				"Everything is done",
+				"Alles erledigt",
+				"Minden kész");
+		add(rows, "objective.intersolarsystem.all_done.desc",
+				"The story is told. Live in Redwell, on the Halo, or anywhere between.",
+				"Die Geschichte ist erzählt. Lebe in Rotbrunn, auf dem Halo oder irgendwo dazwischen.",
+				"A történet véget ért. Élj Vöröskútban, a Halón, vagy valahol a kettő között.");
+		add(rows, "objective.intersolarsystem.completed",
+				"Objective complete: %s",
+				"Ziel erreicht: %s",
+				"Cél teljesítve: %s");
+		add(rows, "objective.intersolarsystem.banner",
+				"OBJECTIVE COMPLETE",
+				"ZIEL ERREICHT",
+				"CÉL TELJESÍTVE");
+		add(rows, "objective.intersolarsystem.unknown",
+				"???",
+				"???",
+				"???");
+		add(rows, "objective.intersolarsystem.journal",
+				"Journal",
+				"Tagebuch",
+				"Napló");
+		add(rows, "objective.intersolarsystem.journal.total",
+				"Main story %s",
+				"Hauptgeschichte %s",
+				"Fő történet %s");
+		add(rows, "objective.intersolarsystem.journal.empty",
+				"Waiting for the server…",
+				"Warte auf den Server…",
+				"Várakozás a szerverre…");
+		add(rows, "objective.intersolarsystem.hud_editor",
+				"Edit HUD…",
+				"HUD bearbeiten…",
+				"HUD szerkesztése…");
+		add(rows, "objective.intersolarsystem.panel_on",
+				"Panel: shown",
+				"Panel: sichtbar",
+				"Panel: látszik");
+		add(rows, "objective.intersolarsystem.panel_off",
+				"Panel: hidden",
+				"Panel: verborgen",
+				"Panel: rejtve");
+		add(rows, "key.intersolarsystem.objectives",
+				"Objectives journal",
+				"Zieltagebuch",
+				"Célok naplója");
+		add(rows, "key.intersolarsystem.hud_editor",
+				"HUD editor",
+				"HUD-Editor",
+				"HUD-szerkesztő");
+		add(rows, "key.category.intersolarsystem.main",
+				"InterSolarSystem",
+				"InterSolarSystem",
+				"InterSolarSystem");
+		add(rows, "hud.intersolarsystem.editor",
+				"HUD editor",
+				"HUD-Editor",
+				"HUD-szerkesztő");
+		add(rows, "hud.intersolarsystem.reset",
+				"Reset all",
+				"Alles zurücksetzen",
+				"Mind alaphelyzetbe");
+		add(rows, "hud.intersolarsystem.help1",
+				"Drag to move · scroll to resize",
+				"Ziehen zum Verschieben · Scrollen zum Skalieren",
+				"Húzd a mozgatáshoz · görgess az átméretezéshez");
+		add(rows, "hud.intersolarsystem.help2",
+				"Right-click to hide or show",
+				"Rechtsklick zum Aus- oder Einblenden",
+				"Jobb klikk: elrejtés vagy megjelenítés");
+		add(rows, "hud.intersolarsystem.hidden",
+				"%s (hidden)",
+				"%s (verborgen)",
+				"%s (rejtve)");
+		add(rows, "hud.intersolarsystem.slot.ship_status",
+				"Ship status",
+				"Schiffsstatus",
+				"Hajóállapot");
+		add(rows, "hud.intersolarsystem.slot.radar",
+				"Radar",
+				"Radar",
+				"Radar");
+		add(rows, "hud.intersolarsystem.slot.tape",
+				"Tape captions",
+				"Band-Untertitel",
+				"Szalagfeliratok");
+		add(rows, "hud.intersolarsystem.slot.objectives",
+				"Objectives",
+				"Ziele",
+				"Célok");
+		add(rows, "hud.intersolarsystem.slot.objective_banner",
+				"Objective banner",
+				"Ziel-Banner",
+				"Célértesítő");
+		add(rows, "hud.intersolarsystem.slot.hotbar",
+				"Hotbar",
+				"Schnellleiste",
+				"Gyorssáv");
+		add(rows, "hud.intersolarsystem.slot.health",
+				"Health",
+				"Gesundheit",
+				"Életerő");
+		add(rows, "hud.intersolarsystem.slot.food",
+				"Food and air",
+				"Hunger und Luft",
+				"Éhség és levegő");
+		add(rows, "hud.intersolarsystem.slot.effects",
+				"Effects",
+				"Effekte",
+				"Hatások");
+		add(rows, "hud.intersolarsystem.slot.boss",
+				"Boss bar",
+				"Bossleiste",
+				"Főellenség-sáv");
+		add(rows, "hud.intersolarsystem.slot.scoreboard",
+				"Scoreboard",
+				"Anzeigetafel",
+				"Pontszámtábla");
 		check(rows);
 		return List.copyOf(rows);
 	}

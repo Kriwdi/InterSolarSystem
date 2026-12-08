@@ -46,6 +46,11 @@ public final class UmbraHomes extends SavedData {
 		setDirty();
 	}
 
+	/** How many suites are claimed (anyone's). */
+	public int total() {
+		return owners.size();
+	}
+
 	/** How many suites a player holds. */
 	public int count(UUID player) {
 		return (int) owners.values().stream().filter(o -> o.uuid().equals(player)).count();

@@ -52,6 +52,35 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("06_pressure");
 			context.setScreen(() -> null);
 
+			// The objectives: the card on the HUD, a completion banner, the journal, the HUD editor.
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 0 120 0 -60 10");
+			context.waitTicks(40);
+			context.takeScreenshot("06u_objectives_card");
+			context.runOnClient(client -> hu.kriwdi.intersolarsystem.client.progress.ClientObjectives.accept(
+					fakeProgress(java.util.Set.of("board_ship", "aluminium", "titanium", "ion_drive", "orbit"))));
+			context.waitTicks(10);
+			context.takeScreenshot("06v_objective_complete");
+			context.setScreen(() -> {
+				var screen = new hu.kriwdi.intersolarsystem.client.progress.ObjectivesScreen();
+				screen.select("earth");
+				return screen;
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("06w_objectives_journal");
+			context.runOnClient(client -> {
+				hu.kriwdi.intersolarsystem.client.hud.HudEditorScreen.place("objectives", -150, 60, 0.9F);
+				hu.kriwdi.intersolarsystem.client.hud.HudEditorScreen.place("hotbar", 0, -20, 1.2F);
+			});
+			context.setScreen(() -> new hu.kriwdi.intersolarsystem.client.hud.HudEditorScreen(null));
+			context.waitTicks(10);
+			context.takeScreenshot("06x_hud_editor");
+			context.setScreen(() -> null);
+			context.runOnClient(client -> {
+				for (var slot : hu.kriwdi.intersolarsystem.client.hud.HudLayout.slots()) {
+					slot.reset();
+				}
+			});
+
 			// The story: a note, a manual, a terminal, a data tape playing.
 			context.runOnClient(client -> hu.kriwdi.intersolarsystem.client.lore.LoreClient.open("notes", "bunker7"));
 			context.waitTicks(10);
@@ -633,6 +662,17 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("32_show_" + name + "_in");
 			game.getServer().runCommand("forceload remove " + x0 + " " + z0 + " " + (x0 + 110) + " " + (z0 + 85));
 		}
+	}
+
+	/** The objective list as the server would send it, with {@code done} finished (the last one just now). */
+	private static hu.kriwdi.intersolarsystem.progress.ObjectivesPayload fakeProgress(java.util.Set<String> done) {
+		var out = new java.util.ArrayList<hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.Entry>();
+		for (var e : hu.kriwdi.intersolarsystem.client.progress.ClientObjectives.all()) {
+			int state = done.contains(e.id()) ? 2 : e.track() == 0 ? 1 : 0;
+			out.add(new hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.Entry(e.id(), e.track(), e.chapter(), state,
+					state == 2 ? e.goal() : 0, e.goal()));
+		}
+		return new hu.kriwdi.intersolarsystem.progress.ObjectivesPayload(out, false);
 	}
 
 	/** Surface height of a Moon column. Level#getHeight does not load chunks (it returns the world bottom), so load first. */

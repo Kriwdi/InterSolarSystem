@@ -31,6 +31,11 @@ public final class TapePlayer implements HudElement {
 		sourceZ = deckZ;
 	}
 
+	/** Whether a tape is playing (its captions are on screen). */
+	public static boolean playing() {
+		return playing != null;
+	}
+
 	public static void stop() {
 		playing = null;
 	}
