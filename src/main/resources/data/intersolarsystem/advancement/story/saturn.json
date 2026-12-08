@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/hydrogen_drive",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:saturn_gold_cloud"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.saturn"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.saturn"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

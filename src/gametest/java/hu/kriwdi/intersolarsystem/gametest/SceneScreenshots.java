@@ -81,6 +81,25 @@ public class SceneScreenshots implements FabricClientGameTest {
 				}
 			});
 
+			// The advancements: the journey up to the launch, then both lives at Proxima.
+			game.getServer().runCommand("advancement grant @a until intersolarsystem:story/mars");
+			game.getServer().runCommand("advancement grant @a through intersolarsystem:redwell/root");
+			game.getServer().runCommand("advancement grant @a only intersolarsystem:redwell/trade");
+			game.getServer().runCommand("advancement grant @a through intersolarsystem:vael/root");
+			game.getServer().runCommand("advancement grant @a only intersolarsystem:vael/chips");
+			context.waitTicks(20);
+			for (String tab : new String[] {"story", "redwell", "vael"}) {
+				context.runOnClient(client -> client.getConnection().getAdvancements().setSelectedTab(
+						client.getConnection().getAdvancements().get(
+								hu.kriwdi.intersolarsystem.core.ModIds.id(tab + "/root")), false));
+				context.setScreen(() -> new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(
+						net.minecraft.client.Minecraft.getInstance().getConnection().getAdvancements()));
+				context.waitTicks(10);
+				context.takeScreenshot("06y_advancements_" + tab);
+			}
+			context.setScreen(() -> null);
+			game.getServer().runCommand("advancement revoke @a everything");
+
 			// The story: a note, a manual, a terminal, a data tape playing.
 			context.runOnClient(client -> hu.kriwdi.intersolarsystem.client.lore.LoreClient.open("notes", "bunker7"));
 			context.waitTicks(10);

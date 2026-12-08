@@ -1,0 +1,277 @@
+"""Writes the mod's advancements, and hides vanilla's (a dead Earth has no use for them).
+
+Three tabs:
+  story/   the journey; one advancement per main-story objective (granted by progress.Objectives when the world
+           finishes the objective), plus the two side tracks' first steps.
+  redwell/ "Earthly life" on Proxima b: hidden until the player sleeps in a bed there. Vanilla triggers, all limited
+           to Proxima b, plus logs read in the city (granted by code).
+  vael/    "Vael life" on the Halo: hidden until the player claims a suite. Mostly granted by code.
+Run: python3 tools/progress/make_advancements.py  (also writes rows.txt: lang rows for tools/add_lang_rows.py; feed
+them in once, then delete it)
+"""
+import json
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "src/main/resources/data/intersolarsystem/advancement"
+VANILLA_OUT = ROOT / "src/main/resources/data/minecraft/advancement"
+MC_JAR = Path.home() / ".gradle/caches/fabric-loom/26.3/minecraft-common.jar"
+NS = "intersolarsystem"
+
+IMPOSSIBLE = {"done": {"trigger": "minecraft:impossible"}}
+
+
+def where(dim):
+    return {"type": "minecraft:entity_properties", "entity": "this",
+            "predicate": {"minecraft:location": {"dimension": f"{NS}:{dim}"}}}
+
+
+VANILLA_ITEMS = {"bell", "bread", "wheat", "string", "fishing_rod", "red_bed", "wheat_seeds", "emerald", "oak_sapling",
+                 "filled_map", "compass", "lead", "ender_pearl", "spyglass"}
+
+
+def item(i):
+    if ":" in i:
+        return i
+    return f"minecraft:{i}" if i in VANILLA_ITEMS else f"{NS}:{i}"
+
+
+def write(path, parent, icon, criteria, frame="task", hidden=False, background=None, desc_key=None,
+          requirements=None, xp=0, toast=True):
+    display = {
+        "icon": {"id": item(icon)},
+        "title": {"translate": f"advancement.{NS}.{path.replace('/', '.')}"},
+        "description": {"translate": desc_key or f"advancement.{NS}.{path.replace('/', '.')}.desc"},
+        "frame": frame,
+        "show_toast": toast,
+        "announce_to_chat": toast,
+        "hidden": hidden,
+    }
+    if background:
+        display["background"] = background
+    a = {}
+    if parent:
+        a["parent"] = f"{NS}:{parent}"
+    a["criteria"] = criteria
+    a["display"] = display
+    a["requirements"] = requirements or [[k] for k in criteria]
+    if xp:
+        a["rewards"] = {"experience": xp}
+    f = OUT / f"{path}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(a, indent=2) + "\n", encoding="utf-8")
+
+
+ROWS = []
+
+
+def lang(path, en, de, hu, den=None, dde=None, dhu=None):
+    key = f"advancement.{NS}.{path.replace('/', '.')}"
+    ROWS.append(f"{key}|{en}|{de}|{hu}")
+    if den:
+        ROWS.append(f"{key}.desc|{den}|{dde}|{dhu}")
+
+
+# ------------------------------------------------------------------------------------------------ story
+# (objective id, parent objective, icon, frame, en, de, hu)
+STORY = [
+    ("board_ship", "root", "ship_hatch", "task", "All Aboard", "Alle an Bord", "Fedélzeten"),
+    ("aluminium", "board_ship", "aluminium_ingot", "task", "Light Metal", "Leichtmetall", "Könnyűfém"),
+    ("titanium", "aluminium", "titanium_plate", "task", "Hard Shell", "Harte Schale", "Kemény héj"),
+    ("ion_drive", "titanium", "ion_drive_kit", "goal", "Ion Wind", "Ionenwind", "Ionszél"),
+    ("orbit", "board_ship", "station_hull", "task", "Above the Ash", "Über der Asche", "A hamu fölött"),
+    ("moon", "orbit", "lunar_flag", "goal", "Second Footprints", "Zweite Fußspuren", "Második lábnyomok"),
+    ("fusion_drive", "moon", "fusion_drive_kit", "goal", "A Small Sun", "Eine kleine Sonne", "Egy kis nap"),
+    ("spaceport", "board_ship", "filled_map", "task", "X Marks the Spot", "X markiert die Stelle",
+     "Ahol az X van"),
+    ("facilities", "spaceport", "control_cabinet", "goal", "Lights On", "Licht an", "Felkapcsolt fények"),
+    ("sections", "facilities", "crane_hook", "goal", "The Wheel Takes Shape", "Das Rad nimmt Gestalt an",
+     "Formát ölt a kerék"),
+    ("launch", "sections", "mothership_helm", "challenge", "Exodus", "Exodus", "Kivonulás"),
+    ("mars", "launch", "mars_regolith", "task", "Red Dust", "Roter Staub", "Vörös por"),
+    ("belt", "mars", "iridium_ore", "task", "Rubble Field", "Trümmerfeld", "Törmelékmező"),
+    ("plasma_drive", "belt", "plasma_drive_kit", "goal", "Plasma", "Plasma", "Plazma"),
+    ("jupiter", "plasma_drive", "jupiter_orange_cloud", "task", "King of Planets", "König der Planeten",
+     "A bolygók királya"),
+    ("hydrogen_drive", "jupiter", "metallic_hydrogen_drive_kit", "goal", "Metal from Gas", "Metall aus Gas",
+     "Fém a gázból"),
+    ("saturn", "hydrogen_drive", "saturn_gold_cloud", "task", "Lord of the Rings", "Herr der Ringe",
+     "A gyűrűk ura"),
+    ("deuterium_drive", "saturn", "deuterium_drive_kit", "goal", "Heavy Water", "Schweres Wasser", "Nehézvíz"),
+    ("ice_giants", "deuterium_drive", "neptune_methane_cloud", "task", "Blue and Bluer", "Blau und blauer",
+     "Kék és még kékebb"),
+    ("pluto", "deuterium_drive", "pluto_water_ice", "task", "Not a Planet", "Kein Planet", "Nem bolygó"),
+    ("turbo_drive", "pluto", "turbo_drive_kit", "goal", "Silence Speaks", "Die Stille spricht",
+     "Megszólal a csend"),
+    ("oort", "turbo_drive", "primordial_ice", "task", "The Last Shore", "Das letzte Ufer", "Az utolsó part"),
+    ("proxima_found", "oort", "data_terminal", "goal", "The Seeder's Trail", "Die Spur des Säers",
+     "A Magvető nyomában"),
+    ("proxima_b", "proxima_found", "oak_sapling", "challenge", "A Living World", "Eine lebende Welt",
+     "Élő világ"),
+    ("proxima_cd", "proxima_b", "flare_crystal", "task", "Older Than the Seeder", "Älter als der Säer",
+     "A Magvetőnél is régebbi"),
+    ("umbra_found", "proxima_cd", "graviton_chip", "goal", "Darkness Has a Name", "Die Dunkelheit hat einen Namen",
+     "A sötétnek neve van"),
+    ("umbra_visit", "umbra_found", "vael_light", "challenge", "Event Horizon", "Ereignishorizont",
+     "Eseményhorizont"),
+    ("research_ship", "launch", "shuttle_helm", "goal", "Little Sister", "Kleine Schwester", "A kishúg"),
+    ("modules", "research_ship", "observatory_telescope", "challenge", "Full Circle", "Der Kreis schließt sich",
+     "Bezárul a kör"),
+]
+
+
+def story():
+    write("story/root", None, "space_helmet", {"tick": {"trigger": "minecraft:tick"}},
+          background=f"{NS}:block/ash", toast=False)
+    lang("story/root", "InterSolarSystem", "InterSolarSystem", "InterSolarSystem",
+         "The Earth is dead. The way out is up.", "Die Erde ist tot. Der Ausweg führt nach oben.",
+         "A Föld halott. A kiút felfelé vezet.")
+    for oid, parent, icon, frame, en, de, hu in STORY:
+        xp = {"goal": 20, "challenge": 60}.get(frame, 0)
+        write(f"story/{oid}", f"story/{parent}", icon, dict(IMPOSSIBLE), frame=frame, xp=xp,
+              desc_key=f"objective.{NS}.{oid}")
+        lang(f"story/{oid}", en, de, hu)
+    # Both lives at once: a bed in Redwell and a suite on the Halo (the second criterion granted by code).
+    write("story/two_worlds", "story/proxima_b", "compass",
+          {"redwell": {"trigger": "minecraft:slept_in_bed", "conditions": {"player": where("proxima_b")}},
+           "halo": {"trigger": "minecraft:impossible"}},
+          frame="challenge", hidden=True, xp=100)
+    lang("story/two_worlds", "Citizen of Two Worlds", "Bürger zweier Welten", "Két világ polgára",
+         "Sleep in a bed on Proxima b and claim a suite on the Halo",
+         "Schlafe in einem Bett auf Proxima b und beziehe eine Suite auf dem Halo",
+         "Aludj ágyban a Proxima b-n, és foglalj lakosztályt a Halón")
+
+
+# ------------------------------------------------------------------------------------------------ redwell
+def redwell():
+    here = where("proxima_b")
+    write("redwell/root", None, "red_bed",
+          {"slept": {"trigger": "minecraft:slept_in_bed", "conditions": {"player": here}}},
+          hidden=True, background="minecraft:block/stripped_spruce_log", frame="goal")
+    lang("redwell/root", "Earthly Life", "Irdisches Leben", "Földi lét",
+         "Sleep in a bed on Proxima b: Redwell is your home now",
+         "Schlafe in einem Bett auf Proxima b: Rotbrunn ist jetzt dein Zuhause",
+         "Aludj ágyban a Proxima b-n: mostantól Vöröskút az otthonod")
+    rows = [
+        ("trade", "emerald", {"traded": {"trigger": "minecraft:villager_trade", "conditions": {"player": here}}},
+         "Market Day", "Markttag", "Vásárnap",
+         "Trade with a Redwell local", "Handle mit einem Einwohner von Rotbrunn", "Kereskedj egy vöröskúti lakossal"),
+        ("sow", "wheat_seeds", {"wheat": {"trigger": "minecraft:placed_block", "conditions": {
+            "player": here, "location": {"type": "minecraft:match_block", "blocks": "minecraft:wheat"}}}},
+         "First Sowing", "Erste Aussaat", "Első vetés",
+         "Sow wheat in the soil of Proxima b", "Säe Weizen in den Boden von Proxima b",
+         "Vess búzát a Proxima b földjébe"),
+        ("breed", "wheat", {"bred": {"trigger": "minecraft:bred_animals", "conditions": {"player": here}}},
+         "Farmstead", "Hof", "Tanya",
+         "Breed two animals on Proxima b", "Züchte zwei Tiere auf Proxima b", "Szaporíts két állatot a Proxima b-n"),
+        ("cat", "string", {"tamed": {"trigger": "minecraft:tame_animal", "conditions": {
+            "player": here, "entity": {"type": "minecraft:entity_properties", "entity": "this",
+                                    "predicate": {"minecraft:entity_type": "minecraft:cat"}}}}},
+         "House Cat", "Hauskatze", "Házi macska",
+         "Tame one of Redwell's cats", "Zähme eine der Katzen von Rotbrunn", "Szelídíts meg egy vöröskúti macskát"),
+        ("fish", "fishing_rod", {"hooked": {"trigger": "minecraft:fishing_rod_hooked", "conditions": {"player": here}}},
+         "Quiet Water", "Stilles Wasser", "Csendes víz",
+         "Catch something on Proxima b", "Fange etwas auf Proxima b", "Fogj ki valamit a Proxima b-n"),
+        ("bread", "bread", {"ate": {"trigger": "minecraft:consume_item", "conditions": {
+            "player": here, "item": {"items": "minecraft:bread"}}}},
+         "Daily Bread", "Täglich Brot", "Mindennapi kenyér",
+         "Eat bread under the red sun", "Iss Brot unter der roten Sonne", "Egyél kenyeret a vörös nap alatt"),
+        ("bell_tower", "bell", dict(IMPOSSIBLE),
+         "The Captain's Log", "Das Logbuch des Kapitäns", "A kapitány naplója",
+         "Climb the bell tower and read the captain's log", "Erklimme den Glockenturm und lies das Logbuch des Kapitäns",
+         "Mássz fel a harangtoronyba, és olvasd el a kapitány naplóját"),
+        ("seeder", "data_terminal", dict(IMPOSSIBLE),
+         "The Founders' Archive", "Das Archiv der Gründer", "Az alapítók archívuma",
+         "Read the archive in the wreck of the Seeder", "Lies das Archiv im Wrack des Säers",
+         "Olvasd el az archívumot a Magvető roncsában"),
+    ]
+    for name, icon, crit, en, de, hu, den, dde, dhu in rows:
+        write(f"redwell/{name}", "redwell/root", icon, crit)
+        lang(f"redwell/{name}", en, de, hu, den, dde, dhu)
+    # Everything a citizen does, in one go.
+    citizen = {}
+    for name, icon, crit, *_ in rows[:6]:
+        for k, v in crit.items():
+            citizen[name] = v
+    write("redwell/citizen", "redwell/trade", "bell", citizen, frame="challenge", xp=100)
+    lang("redwell/citizen", "Citizen of Redwell", "Bürger von Rotbrunn", "Vöröskút polgára",
+         "Trade, sow, breed, tame a cat, fish and eat bread on Proxima b",
+         "Handle, säe, züchte, zähme eine Katze, angle und iss Brot auf Proxima b",
+         "Kereskedj, vess, tenyéssz, szelídíts macskát, horgássz és egyél kenyeret a Proxima b-n")
+
+
+# ------------------------------------------------------------------------------------------------ vael
+def vael():
+    write("vael/root", None, "habitat_key", dict(IMPOSSIBLE), hidden=True, frame="goal",
+          background=f"{NS}:block/vael_panel")
+    lang("vael/root", "Vael Life", "Vael-Leben", "Vael lét",
+         "Claim a suite on the Halo station: you wake up above the black hole now",
+         "Beziehe eine Suite auf der Halo-Station: Du wachst jetzt über dem Schwarzen Loch auf",
+         "Foglalj lakosztályt a Halo-állomáson: mostantól a fekete lyuk fölött ébredsz")
+    rows = [
+        ("chips", "graviton_chip", {"chip": {"trigger": "minecraft:inventory_changed", "conditions": {
+            "items": [{"items": f"{NS}:graviton_chip"}]}}},
+         "Hard Currency", "Harte Währung", "Kemény valuta",
+         "Get a graviton token", "Besorge dir eine Gravitonmarke", "Szerezz egy gravitonzsetont"),
+        ("trade", "flare_shard", dict(IMPOSSIBLE),
+         "Between the Stars", "Zwischen den Sternen", "A csillagok között",
+         "Trade with a Vael", "Handle mit einem Vael", "Kereskedj egy vaellel"),
+        ("fruit", "lumen_fruit", {"ate": {"trigger": "minecraft:consume_item", "conditions": {
+            "item": {"items": f"{NS}:lumen_fruit"}}}},
+         "Glowing Supper", "Leuchtendes Abendbrot", "Világító vacsora",
+         "Eat a lumen fruit", "Iss eine Lumenfrucht", "Egyél egy lumengyümölcsöt"),
+        ("garden", "glow_frond", {"planted": {"trigger": "minecraft:placed_block", "conditions": {
+            "location": {"type": "minecraft:match_block", "blocks": f"{NS}:glow_frond"}}}},
+         "Light Garden", "Lichtgarten", "Fénykert",
+         "Plant a glow frond", "Pflanze einen Leuchtfarn", "Ültess el egy fénypáfrányt"),
+        ("builder", "vael_hull", {"hull": {"trigger": "minecraft:inventory_changed", "conditions": {
+            "items": [{"items": f"{NS}:vael_hull"}]}}},
+         "Borrowed Architecture", "Geliehene Architektur", "Kölcsönvett építészet",
+         "Get some Vael hull plating from a builder", "Besorge dir Vael-Rumpfplatten bei einem Bauer",
+         "Szerezz vael hajótestburkolatot egy építőtől"),
+        ("lens", "singularity_lens", {"lens": {"trigger": "minecraft:inventory_changed", "conditions": {
+            "items": [{"items": f"{NS}:singularity_lens"}]}}},
+         "Folded Space", "Gefalteter Raum", "Hajtogatott tér",
+         "Buy a singularity lens from a master", "Kaufe bei einem Meister eine Singularitätslinse",
+         "Vegyél szingularitáslencsét egy mestertől"),
+        ("jump", "ender_pearl", dict(IMPOSSIBLE),
+         "Ten Blocks at Once", "Zehn Blöcke auf einmal", "Tíz blokk egyszerre",
+         "Jump with the singularity lens", "Springe mit der Singularitätslinse", "Ugorj a szingularitáslencsével"),
+        ("observatory", "spyglass", dict(IMPOSSIBLE),
+         "The Ring of Light", "Der Lichtring", "A fénygyűrű",
+         "Read the log in the Halo's observatory", "Lies das Logbuch in der Sternwarte des Halo",
+         "Olvasd el a naplót a Halo obszervatóriumában"),
+        ("caught", "lead", dict(IMPOSSIBLE),
+         "Caught", "Aufgefangen", "Elkapva",
+         "Fall off the Halo and get caught by its tractor field",
+         "Falle vom Halo und lass dich von seinem Traktorfeld auffangen",
+         "Ess le a Halóról, és hagyd, hogy a vonósugár elkapjon"),
+    ]
+    parents = {"lens": "vael/chips", "jump": "vael/lens", "trade": "vael/chips", "builder": "vael/trade"}
+    for name, icon, crit, en, de, hu, den, dde, dhu in rows:
+        frame = "challenge" if name == "caught" else "task"
+        write(f"vael/{name}", parents.get(name, "vael/root"), icon, crit, frame=frame, hidden=name == "caught",
+              xp=40 if name == "caught" else 0)
+        lang(f"vael/{name}", en, de, hu, den, dde, dhu)
+
+
+def hide_vanilla():
+    """Vanilla's tabs go: every displayed advancement becomes an impossible one with no display (recipes stay)."""
+    with zipfile.ZipFile(MC_JAR) as jar:
+        names = [n for n in jar.namelist() if n.startswith("data/minecraft/advancement/") and n.endswith(".json")
+                 and "/recipes/" not in n]
+    for n in names:
+        f = VANILLA_OUT / n[len("data/minecraft/advancement/"):]
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"criteria": {"never": {"trigger": "minecraft:impossible"}}}) + "\n")
+    return len(names)
+
+
+if __name__ == "__main__":
+    story()
+    redwell()
+    vael()
+    n = hide_vanilla()
+    (Path(__file__).parent / "rows.txt").write_text("\n".join(ROWS) + "\n", encoding="utf-8")
+    print(f"advancements written; {n} vanilla hidden; {len(ROWS)} lang rows in rows.txt")

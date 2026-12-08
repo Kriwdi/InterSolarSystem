@@ -55,6 +55,9 @@ public class SingularityLensItem extends Item {
 		level.playSound(null, BlockPos.containing(target), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 0.6F,
 				1.5F);
 		player.getCooldowns().addCooldown(stack, COOLDOWN);
+		if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+			hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(sp, "vael/jump");
+		}
 		stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
 		return InteractionResult.SUCCESS_SERVER;
 	}

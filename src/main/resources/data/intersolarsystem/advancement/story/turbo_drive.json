@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/pluto",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:turbo_drive_kit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.turbo_drive"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.turbo_drive"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

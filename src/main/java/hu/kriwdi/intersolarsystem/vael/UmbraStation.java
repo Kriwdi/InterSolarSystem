@@ -105,6 +105,7 @@ public final class UmbraStation {
 						net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.4F);
 				player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(
 						"message.intersolarsystem.umbra.caught"));
+				hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(player, "vael/caught");
 			}
 		}
 	}

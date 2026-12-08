@@ -1,0 +1,39 @@
+{
+  "parent": "intersolarsystem:redwell/root",
+  "criteria": {
+    "hooked": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.redwell.fish"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.redwell.fish.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "hooked"
+    ]
+  ]
+}

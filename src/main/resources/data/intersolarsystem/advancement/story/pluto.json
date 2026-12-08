@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/deuterium_drive",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:pluto_water_ice"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.pluto"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.pluto"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

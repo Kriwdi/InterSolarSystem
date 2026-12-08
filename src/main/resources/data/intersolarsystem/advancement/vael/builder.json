@@ -1,0 +1,35 @@
+{
+  "parent": "intersolarsystem:vael/trade",
+  "criteria": {
+    "hull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "intersolarsystem:vael_hull"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:vael_hull"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.builder"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.builder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "hull"
+    ]
+  ]
+}

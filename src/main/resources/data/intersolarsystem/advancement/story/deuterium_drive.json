@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/saturn",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:deuterium_drive_kit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.deuterium_drive"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.deuterium_drive"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

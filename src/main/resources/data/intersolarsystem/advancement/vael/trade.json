@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:vael/chips",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:flare_shard"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.trade"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.trade.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

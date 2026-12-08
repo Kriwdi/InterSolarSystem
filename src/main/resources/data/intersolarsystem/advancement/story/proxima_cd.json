@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/proxima_b",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:flare_crystal"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.proxima_cd"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.proxima_cd"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/board_ship",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:station_hull"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.orbit"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.orbit"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

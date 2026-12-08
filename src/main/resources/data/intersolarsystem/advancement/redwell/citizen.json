@@ -1,0 +1,141 @@
+{
+  "parent": "intersolarsystem:redwell/trade",
+  "criteria": {
+    "trade": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        }
+      }
+    },
+    "sow": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        },
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:wheat"
+        }
+      }
+    },
+    "breed": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        }
+      }
+    },
+    "cat": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:cat"
+          }
+        }
+      }
+    },
+    "fish": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        }
+      }
+    },
+    "bread": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        },
+        "item": {
+          "items": "minecraft:bread"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.redwell.citizen"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.redwell.citizen.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "trade"
+    ],
+    [
+      "sow"
+    ],
+    [
+      "breed"
+    ],
+    [
+      "cat"
+    ],
+    [
+      "fish"
+    ],
+    [
+      "bread"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

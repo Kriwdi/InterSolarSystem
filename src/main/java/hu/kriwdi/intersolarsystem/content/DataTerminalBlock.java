@@ -59,6 +59,7 @@ public class DataTerminalBlock extends ShipFacingBlock {
 			BlockHitResult hit) {
 		if (player instanceof ServerPlayer serverPlayer) {
 			int log = state.getValue(LOG);
+			hu.kriwdi.intersolarsystem.progress.ModAdvancements.readLog(serverPlayer, log);
 			level.playSound(null, pos, net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.BLOCKS,
 					0.4F, 1.6F);
 			if (log == 26 && level instanceof net.minecraft.server.level.ServerLevel sl

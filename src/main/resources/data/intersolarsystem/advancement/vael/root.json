@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:habitat_key"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.root"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.root.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true,
+    "background": "intersolarsystem:block/vael_panel"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/mars",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:iridium_ore"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.belt"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.belt"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

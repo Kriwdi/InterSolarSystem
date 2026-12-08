@@ -1,0 +1,35 @@
+{
+  "parent": "intersolarsystem:vael/chips",
+  "criteria": {
+    "lens": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "intersolarsystem:singularity_lens"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:singularity_lens"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.lens"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.lens.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "lens"
+    ]
+  ]
+}

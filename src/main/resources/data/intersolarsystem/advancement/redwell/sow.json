@@ -1,0 +1,43 @@
+{
+  "parent": "intersolarsystem:redwell/root",
+  "criteria": {
+    "wheat": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        },
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:wheat"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat_seeds"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.redwell.sow"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.redwell.sow.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "wheat"
+    ]
+  ]
+}

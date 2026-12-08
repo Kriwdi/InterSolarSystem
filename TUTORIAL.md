@@ -130,6 +130,16 @@ A **H gombbal** (vagy a naplóból) nyílik a **HUD-szerkesztő**. Minden HUD-el
 
 Szerkeszthető: a hajóállapot, a radar, a szalagfeliratok, a célkártya, a célértesítő, és a vanilla elemek is: gyorssáv (a tapasztalattal együtt), életerő (a páncéllal), éhség és levegő, hatások, főellenség-sáv, pontszámtábla. Ha egy elem épp nem látszik (például a radar csak manővernél), a helyén egy szürke doboz mutatja, hová kerül. A beállítás a `config/intersolarsystem-hud.json` fájlba mentődik. Mindkét gomb átállítható a Beállítások → Irányítás menüben, az *InterSolarSystem* csoportban.
 
+### Előrelépések (advancementek)
+
+A vanilla előrelépések ki vannak kapcsolva (egy halott Földön úgysem lehetne őket megszerezni, és nincs is közük a modhoz). Helyettük három fül van:
+
+- **InterSolarSystem:** az egész út a hajótól az Umbráig, elágazva: a hajó és a hajtóművek, a Hold, az űrkikötő és az anyahajó, a bolygók sorban, a Proxima, oldalt a kutatókomp és a kerék bezárása. Ezek a célokkal együtt teljesülnek, és a világ minden játékosa megkapja őket (aki később csatlakozik, belépéskor). A fontosabbak tapasztalatot is adnak.
+- **Földi lét** *(rejtett fül)*: akkor nyílik meg, ha **ágyban alszol a Proxima b-n**, vagyis Vöröskutat választod otthonnak. Benne: kereskedés egy lakossal, búzavetés, állattenyésztés, macska szelídítése, horgászat, kenyér a vörös nap alatt, a kapitány naplója a harangtoronyban, az alapítók archívuma a Magvetőben, és a kihívás: **Vöröskút polgára** (az első hat egyszerre).
+- **Vael lét** *(rejtett fül)*: akkor nyílik meg, ha **lakosztályt foglalsz a Halón**. Benne: gravitonzseton, kereskedés egy vaellel, vael építőanyag, szingularitáslencse és az első ugrás vele, lumengyümölcs, fénypáfrány ültetése, az obszervatórium naplója, és egy rejtett kihívás (mi történik, ha leesel a peremről?).
+
+**Mindkettő is lehet:** aki ingázik a két hely között, mindkét fület megnyithatja, és jár neki a rejtett **Két világ polgára** kihívás is (ágy a Proxima b-n + lakosztály a Halón).
+
 ---
 
 ## 4. A halott Föld

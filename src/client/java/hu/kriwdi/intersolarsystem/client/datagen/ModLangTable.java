@@ -5042,6 +5042,298 @@ public final class ModLangTable {
 				"Scoreboard",
 				"Anzeigetafel",
 				"Pontszámtábla");
+		add(rows, "advancement.intersolarsystem.story.root",
+				"InterSolarSystem",
+				"InterSolarSystem",
+				"InterSolarSystem");
+		add(rows, "advancement.intersolarsystem.story.root.desc",
+				"The Earth is dead. The way out is up.",
+				"Die Erde ist tot. Der Ausweg führt nach oben.",
+				"A Föld halott. A kiút felfelé vezet.");
+		add(rows, "advancement.intersolarsystem.story.board_ship",
+				"All Aboard",
+				"Alle an Bord",
+				"Fedélzeten");
+		add(rows, "advancement.intersolarsystem.story.aluminium",
+				"Light Metal",
+				"Leichtmetall",
+				"Könnyűfém");
+		add(rows, "advancement.intersolarsystem.story.titanium",
+				"Hard Shell",
+				"Harte Schale",
+				"Kemény héj");
+		add(rows, "advancement.intersolarsystem.story.ion_drive",
+				"Ion Wind",
+				"Ionenwind",
+				"Ionszél");
+		add(rows, "advancement.intersolarsystem.story.orbit",
+				"Above the Ash",
+				"Über der Asche",
+				"A hamu fölött");
+		add(rows, "advancement.intersolarsystem.story.moon",
+				"Second Footprints",
+				"Zweite Fußspuren",
+				"Második lábnyomok");
+		add(rows, "advancement.intersolarsystem.story.fusion_drive",
+				"A Small Sun",
+				"Eine kleine Sonne",
+				"Egy kis nap");
+		add(rows, "advancement.intersolarsystem.story.spaceport",
+				"X Marks the Spot",
+				"X markiert die Stelle",
+				"Ahol az X van");
+		add(rows, "advancement.intersolarsystem.story.facilities",
+				"Lights On",
+				"Licht an",
+				"Felkapcsolt fények");
+		add(rows, "advancement.intersolarsystem.story.sections",
+				"The Wheel Takes Shape",
+				"Das Rad nimmt Gestalt an",
+				"Formát ölt a kerék");
+		add(rows, "advancement.intersolarsystem.story.launch",
+				"Exodus",
+				"Exodus",
+				"Kivonulás");
+		add(rows, "advancement.intersolarsystem.story.mars",
+				"Red Dust",
+				"Roter Staub",
+				"Vörös por");
+		add(rows, "advancement.intersolarsystem.story.belt",
+				"Rubble Field",
+				"Trümmerfeld",
+				"Törmelékmező");
+		add(rows, "advancement.intersolarsystem.story.plasma_drive",
+				"Plasma",
+				"Plasma",
+				"Plazma");
+		add(rows, "advancement.intersolarsystem.story.jupiter",
+				"King of Planets",
+				"König der Planeten",
+				"A bolygók királya");
+		add(rows, "advancement.intersolarsystem.story.hydrogen_drive",
+				"Metal from Gas",
+				"Metall aus Gas",
+				"Fém a gázból");
+		add(rows, "advancement.intersolarsystem.story.saturn",
+				"Lord of the Rings",
+				"Herr der Ringe",
+				"A gyűrűk ura");
+		add(rows, "advancement.intersolarsystem.story.deuterium_drive",
+				"Heavy Water",
+				"Schweres Wasser",
+				"Nehézvíz");
+		add(rows, "advancement.intersolarsystem.story.ice_giants",
+				"Blue and Bluer",
+				"Blau und blauer",
+				"Kék és még kékebb");
+		add(rows, "advancement.intersolarsystem.story.pluto",
+				"Not a Planet",
+				"Kein Planet",
+				"Nem bolygó");
+		add(rows, "advancement.intersolarsystem.story.turbo_drive",
+				"Silence Speaks",
+				"Die Stille spricht",
+				"Megszólal a csend");
+		add(rows, "advancement.intersolarsystem.story.oort",
+				"The Last Shore",
+				"Das letzte Ufer",
+				"Az utolsó part");
+		add(rows, "advancement.intersolarsystem.story.proxima_found",
+				"The Seeder's Trail",
+				"Die Spur des Säers",
+				"A Magvető nyomában");
+		add(rows, "advancement.intersolarsystem.story.proxima_b",
+				"A Living World",
+				"Eine lebende Welt",
+				"Élő világ");
+		add(rows, "advancement.intersolarsystem.story.proxima_cd",
+				"Older Than the Seeder",
+				"Älter als der Säer",
+				"A Magvetőnél is régebbi");
+		add(rows, "advancement.intersolarsystem.story.umbra_found",
+				"Darkness Has a Name",
+				"Die Dunkelheit hat einen Namen",
+				"A sötétnek neve van");
+		add(rows, "advancement.intersolarsystem.story.umbra_visit",
+				"Event Horizon",
+				"Ereignishorizont",
+				"Eseményhorizont");
+		add(rows, "advancement.intersolarsystem.story.research_ship",
+				"Little Sister",
+				"Kleine Schwester",
+				"A kishúg");
+		add(rows, "advancement.intersolarsystem.story.modules",
+				"Full Circle",
+				"Der Kreis schließt sich",
+				"Bezárul a kör");
+		add(rows, "advancement.intersolarsystem.story.two_worlds",
+				"Citizen of Two Worlds",
+				"Bürger zweier Welten",
+				"Két világ polgára");
+		add(rows, "advancement.intersolarsystem.story.two_worlds.desc",
+				"Sleep in a bed on Proxima b and claim a suite on the Halo",
+				"Schlafe in einem Bett auf Proxima b und beziehe eine Suite auf dem Halo",
+				"Aludj ágyban a Proxima b-n, és foglalj lakosztályt a Halón");
+		add(rows, "advancement.intersolarsystem.redwell.root",
+				"Earthly Life",
+				"Irdisches Leben",
+				"Földi lét");
+		add(rows, "advancement.intersolarsystem.redwell.root.desc",
+				"Sleep in a bed on Proxima b: Redwell is your home now",
+				"Schlafe in einem Bett auf Proxima b: Rotbrunn ist jetzt dein Zuhause",
+				"Aludj ágyban a Proxima b-n: mostantól Vöröskút az otthonod");
+		add(rows, "advancement.intersolarsystem.redwell.trade",
+				"Market Day",
+				"Markttag",
+				"Vásárnap");
+		add(rows, "advancement.intersolarsystem.redwell.trade.desc",
+				"Trade with a Redwell local",
+				"Handle mit einem Einwohner von Rotbrunn",
+				"Kereskedj egy vöröskúti lakossal");
+		add(rows, "advancement.intersolarsystem.redwell.sow",
+				"First Sowing",
+				"Erste Aussaat",
+				"Első vetés");
+		add(rows, "advancement.intersolarsystem.redwell.sow.desc",
+				"Sow wheat in the soil of Proxima b",
+				"Säe Weizen in den Boden von Proxima b",
+				"Vess búzát a Proxima b földjébe");
+		add(rows, "advancement.intersolarsystem.redwell.breed",
+				"Farmstead",
+				"Hof",
+				"Tanya");
+		add(rows, "advancement.intersolarsystem.redwell.breed.desc",
+				"Breed two animals on Proxima b",
+				"Züchte zwei Tiere auf Proxima b",
+				"Szaporíts két állatot a Proxima b-n");
+		add(rows, "advancement.intersolarsystem.redwell.cat",
+				"House Cat",
+				"Hauskatze",
+				"Házi macska");
+		add(rows, "advancement.intersolarsystem.redwell.cat.desc",
+				"Tame one of Redwell's cats",
+				"Zähme eine der Katzen von Rotbrunn",
+				"Szelídíts meg egy vöröskúti macskát");
+		add(rows, "advancement.intersolarsystem.redwell.fish",
+				"Quiet Water",
+				"Stilles Wasser",
+				"Csendes víz");
+		add(rows, "advancement.intersolarsystem.redwell.fish.desc",
+				"Catch something on Proxima b",
+				"Fange etwas auf Proxima b",
+				"Fogj ki valamit a Proxima b-n");
+		add(rows, "advancement.intersolarsystem.redwell.bread",
+				"Daily Bread",
+				"Täglich Brot",
+				"Mindennapi kenyér");
+		add(rows, "advancement.intersolarsystem.redwell.bread.desc",
+				"Eat bread under the red sun",
+				"Iss Brot unter der roten Sonne",
+				"Egyél kenyeret a vörös nap alatt");
+		add(rows, "advancement.intersolarsystem.redwell.bell_tower",
+				"The Captain's Log",
+				"Das Logbuch des Kapitäns",
+				"A kapitány naplója");
+		add(rows, "advancement.intersolarsystem.redwell.bell_tower.desc",
+				"Climb the bell tower and read the captain's log",
+				"Erklimme den Glockenturm und lies das Logbuch des Kapitäns",
+				"Mássz fel a harangtoronyba, és olvasd el a kapitány naplóját");
+		add(rows, "advancement.intersolarsystem.redwell.seeder",
+				"The Founders' Archive",
+				"Das Archiv der Gründer",
+				"Az alapítók archívuma");
+		add(rows, "advancement.intersolarsystem.redwell.seeder.desc",
+				"Read the archive in the wreck of the Seeder",
+				"Lies das Archiv im Wrack des Säers",
+				"Olvasd el az archívumot a Magvető roncsában");
+		add(rows, "advancement.intersolarsystem.redwell.citizen",
+				"Citizen of Redwell",
+				"Bürger von Rotbrunn",
+				"Vöröskút polgára");
+		add(rows, "advancement.intersolarsystem.redwell.citizen.desc",
+				"Trade, sow, breed, tame a cat, fish and eat bread on Proxima b",
+				"Handle, säe, züchte, zähme eine Katze, angle und iss Brot auf Proxima b",
+				"Kereskedj, vess, tenyéssz, szelídíts macskát, horgássz és egyél kenyeret a Proxima b-n");
+		add(rows, "advancement.intersolarsystem.vael.root",
+				"Vael Life",
+				"Vael-Leben",
+				"Vael lét");
+		add(rows, "advancement.intersolarsystem.vael.root.desc",
+				"Claim a suite on the Halo station: you wake up above the black hole now",
+				"Beziehe eine Suite auf der Halo-Station: Du wachst jetzt über dem Schwarzen Loch auf",
+				"Foglalj lakosztályt a Halo-állomáson: mostantól a fekete lyuk fölött ébredsz");
+		add(rows, "advancement.intersolarsystem.vael.chips",
+				"Hard Currency",
+				"Harte Währung",
+				"Kemény valuta");
+		add(rows, "advancement.intersolarsystem.vael.chips.desc",
+				"Get a graviton token",
+				"Besorge dir eine Gravitonmarke",
+				"Szerezz egy gravitonzsetont");
+		add(rows, "advancement.intersolarsystem.vael.trade",
+				"Between the Stars",
+				"Zwischen den Sternen",
+				"A csillagok között");
+		add(rows, "advancement.intersolarsystem.vael.trade.desc",
+				"Trade with a Vael",
+				"Handle mit einem Vael",
+				"Kereskedj egy vaellel");
+		add(rows, "advancement.intersolarsystem.vael.fruit",
+				"Glowing Supper",
+				"Leuchtendes Abendbrot",
+				"Világító vacsora");
+		add(rows, "advancement.intersolarsystem.vael.fruit.desc",
+				"Eat a lumen fruit",
+				"Iss eine Lumenfrucht",
+				"Egyél egy lumengyümölcsöt");
+		add(rows, "advancement.intersolarsystem.vael.garden",
+				"Light Garden",
+				"Lichtgarten",
+				"Fénykert");
+		add(rows, "advancement.intersolarsystem.vael.garden.desc",
+				"Plant a glow frond",
+				"Pflanze einen Leuchtfarn",
+				"Ültess el egy fénypáfrányt");
+		add(rows, "advancement.intersolarsystem.vael.builder",
+				"Borrowed Architecture",
+				"Geliehene Architektur",
+				"Kölcsönvett építészet");
+		add(rows, "advancement.intersolarsystem.vael.builder.desc",
+				"Get some Vael hull plating from a builder",
+				"Besorge dir Vael-Rumpfplatten bei einem Bauer",
+				"Szerezz vael hajótestburkolatot egy építőtől");
+		add(rows, "advancement.intersolarsystem.vael.lens",
+				"Folded Space",
+				"Gefalteter Raum",
+				"Hajtogatott tér");
+		add(rows, "advancement.intersolarsystem.vael.lens.desc",
+				"Buy a singularity lens from a master",
+				"Kaufe bei einem Meister eine Singularitätslinse",
+				"Vegyél szingularitáslencsét egy mestertől");
+		add(rows, "advancement.intersolarsystem.vael.jump",
+				"Ten Blocks at Once",
+				"Zehn Blöcke auf einmal",
+				"Tíz blokk egyszerre");
+		add(rows, "advancement.intersolarsystem.vael.jump.desc",
+				"Jump with the singularity lens",
+				"Springe mit der Singularitätslinse",
+				"Ugorj a szingularitáslencsével");
+		add(rows, "advancement.intersolarsystem.vael.observatory",
+				"The Ring of Light",
+				"Der Lichtring",
+				"A fénygyűrű");
+		add(rows, "advancement.intersolarsystem.vael.observatory.desc",
+				"Read the log in the Halo's observatory",
+				"Lies das Logbuch in der Sternwarte des Halo",
+				"Olvasd el a naplót a Halo obszervatóriumában");
+		add(rows, "advancement.intersolarsystem.vael.caught",
+				"Caught",
+				"Aufgefangen",
+				"Elkapva");
+		add(rows, "advancement.intersolarsystem.vael.caught.desc",
+				"Fall off the Halo and get caught by its tractor field",
+				"Falle vom Halo und lass dich von seinem Traktorfeld auffangen",
+				"Ess le a Halóról, és hagyd, hogy a vonósugár elkapjon");
 		check(rows);
 		return List.copyOf(rows);
 	}

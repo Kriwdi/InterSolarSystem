@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/jupiter",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:metallic_hydrogen_drive_kit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.hydrogen_drive"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.hydrogen_drive"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

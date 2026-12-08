@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/aluminium",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:titanium_plate"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.titanium"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.titanium"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

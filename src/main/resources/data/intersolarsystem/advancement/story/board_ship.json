@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:ship_hatch"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.board_ship"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.board_ship"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

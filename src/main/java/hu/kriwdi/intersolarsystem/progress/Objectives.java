@@ -49,6 +49,7 @@ public final class Objectives extends SavedData {
 	/** False until the first check: an old save then catches up silently instead of announcing everything at once. */
 	private boolean seeded;
 	private transient List<ObjectivesPayload.Entry> last = List.of();
+	private transient boolean seededGrant;
 
 	/** What the objectives read. */
 	public record Context(MinecraftServer server, Objectives data) {
@@ -83,6 +84,7 @@ public final class Objectives extends SavedData {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> server.execute(() -> {
 			Objectives o = get(server);
 			o.update(server);
+			o.grant(handler.player);
 			ServerPlayNetworking.send(handler.player, new ObjectivesPayload(o.entries(server), true));
 		}));
 	}
@@ -150,6 +152,12 @@ public final class Objectives extends SavedData {
 			server.getPlayerList().broadcastSystemMessage(Component.translatable("objective.intersolarsystem.completed",
 					Component.translatable("objective.intersolarsystem." + id)).withStyle(ChatFormatting.GOLD), false);
 		}
+		if (!finished.isEmpty() || !seededGrant) {
+			seededGrant = true;
+			for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+				grant(p);
+			}
+		}
 		List<ObjectivesPayload.Entry> now = entries(server);
 		if (!now.equals(last)) {
 			last = now;
@@ -157,6 +165,13 @@ public final class Objectives extends SavedData {
 			for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 				ServerPlayNetworking.send(p, payload);
 			}
+		}
+	}
+
+	/** The story advancement of every finished main or side objective (the world's progress is everyone's). */
+	void grant(ServerPlayer player) {
+		for (String id : done) {
+			ModAdvancements.award(player, "story/" + id);
 		}
 	}
 

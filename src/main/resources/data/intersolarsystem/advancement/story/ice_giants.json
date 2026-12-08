@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/deuterium_drive",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:neptune_methane_cloud"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.ice_giants"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.ice_giants"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/sections",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:mothership_helm"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.launch"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.launch"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

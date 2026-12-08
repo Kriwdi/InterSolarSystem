@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:story/launch",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:mars_regolith"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.mars"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.mars"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

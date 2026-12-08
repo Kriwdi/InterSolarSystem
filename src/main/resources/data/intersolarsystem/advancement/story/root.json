@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:space_helmet"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.root"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.story.root.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "intersolarsystem:block/ash"
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "intersolarsystem:redwell/root",
+  "criteria": {
+    "traded": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.redwell.trade"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.redwell.trade.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "traded"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "intersolarsystem:vael/root",
+  "criteria": {
+    "chip": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "intersolarsystem:graviton_chip"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:graviton_chip"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.chips"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.chips.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "chip"
+    ]
+  ]
+}

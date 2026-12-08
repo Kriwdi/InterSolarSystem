@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/proxima_cd",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:graviton_chip"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.umbra_found"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.umbra_found"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

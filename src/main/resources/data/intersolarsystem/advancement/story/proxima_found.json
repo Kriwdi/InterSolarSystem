@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/oort",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:data_terminal"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.proxima_found"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.proxima_found"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -340,6 +340,21 @@ public final class SmokeTest {
 		}
 		checkProxima(server);
 		checkUmbra(server);
+		int modAdvancements = 0;
+		int vanillaShown = 0;
+		for (var holder : server.getAdvancements().getAllAdvancements()) {
+			if (holder.id().getNamespace().equals(ModIds.MOD_ID)) {
+				modAdvancements++;
+			} else if (holder.value().display().isPresent() && holder.id().getNamespace().equals("minecraft")) {
+				vanillaShown++;
+			}
+		}
+		if (modAdvancements != 51 || vanillaShown != 0) {
+			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 51), {} vanilla still shown", modAdvancements,
+					vanillaShown);
+		} else {
+			LOGGER.info("[SMOKETEST] advancements OK: {}", modAdvancements);
+		}
 		var objectiveProblems = hu.kriwdi.intersolarsystem.progress.Objectives.selfTest(server);
 		if (objectiveProblems.isEmpty()) {
 			LOGGER.info("[SMOKETEST] objectives OK: {}", hu.kriwdi.intersolarsystem.progress.ObjectiveList.ALL.size());

@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/umbra_found",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:vael_light"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.umbra_visit"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.umbra_visit"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

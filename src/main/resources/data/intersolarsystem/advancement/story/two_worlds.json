@@ -1,0 +1,48 @@
+{
+  "parent": "intersolarsystem:story/proxima_b",
+  "criteria": {
+    "redwell": {
+      "trigger": "minecraft:slept_in_bed",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "intersolarsystem:proxima_b"
+            }
+          }
+        }
+      }
+    },
+    "halo": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.two_worlds"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.story.two_worlds.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "redwell"
+    ],
+    [
+      "halo"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

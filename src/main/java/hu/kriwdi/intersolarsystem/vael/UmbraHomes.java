@@ -44,6 +44,7 @@ public final class UmbraHomes extends SavedData {
 	public void claim(ServerLevel level, BlockPos pos, ServerPlayer player) {
 		owners.put(key(level, pos), new Owner(player.getUUID(), player.getGameProfile().name()));
 		setDirty();
+		hu.kriwdi.intersolarsystem.progress.ModAdvancements.claimedSuite(player);
 	}
 
 	/** How many suites are claimed (anyone's). */

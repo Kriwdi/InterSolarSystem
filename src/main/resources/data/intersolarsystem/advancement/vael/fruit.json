@@ -1,0 +1,33 @@
+{
+  "parent": "intersolarsystem:vael/root",
+  "criteria": {
+    "ate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "intersolarsystem:lumen_fruit"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:lumen_fruit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.fruit"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.fruit.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "ate"
+    ]
+  ]
+}

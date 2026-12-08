@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/research_ship",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:observatory_telescope"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.modules"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.modules"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

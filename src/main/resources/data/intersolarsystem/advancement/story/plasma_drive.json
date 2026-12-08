@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/belt",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:plasma_drive_kit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.plasma_drive"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.plasma_drive"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

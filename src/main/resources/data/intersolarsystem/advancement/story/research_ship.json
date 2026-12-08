@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:story/launch",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:shuttle_helm"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.story.research_ship"
+    },
+    "description": {
+      "translate": "objective.intersolarsystem.research_ship"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

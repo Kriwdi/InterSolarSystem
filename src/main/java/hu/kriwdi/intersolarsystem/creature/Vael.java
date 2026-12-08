@@ -212,6 +212,9 @@ public class Vael extends AbstractVillager {
 	protected void rewardTradeXp(MerchantOffer offer) {
 		if (level() instanceof ServerLevel sl) {
 			hu.kriwdi.intersolarsystem.progress.Objectives.mark(sl.getServer(), "vael_trade");
+			if (getTradingPlayer() instanceof net.minecraft.server.level.ServerPlayer sp) {
+				hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(sp, "vael/trade");
+			}
 		}
 		if (offer.shouldRewardExp() && level() instanceof ServerLevel serverLevel) {
 			ExperienceOrb.award(serverLevel, position().add(0, 0.5, 0), 3 + random.nextInt(4));

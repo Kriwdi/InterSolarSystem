@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:vael/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.caught"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.caught.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}
