@@ -58,6 +58,11 @@ public final class Creatures {
 			EntityType.Builder.of(DustMoth::new, MobCategory.AMBIENT).sized(0.5F, 0.4F).eyeHeight(0.2F)
 					.clientTrackingRange(5));
 
+	/** The Vael of Umbra's station (tall: the renderer draws them a fifth taller than a player). */
+	public static final EntityType<Vael> VAEL = register("vael",
+			EntityType.Builder.of(Vael::new, MobCategory.MISC).sized(0.6F, 2.3F).eyeHeight(2.05F)
+					.clientTrackingRange(10));
+
 	private Creatures() {
 	}
 
@@ -68,6 +73,8 @@ public final class Creatures {
 
 	public static void initialize() {
 		CreatureItems.initialize();
+		hu.kriwdi.intersolarsystem.vael.VaelItems.initialize();
+		FabricDefaultAttributeRegistry.register(VAEL, Vael.createAttributes());
 		FabricDefaultAttributeRegistry.register(RUSTBACK_BOAR, RustbackBoar.createAttributes());
 		FabricDefaultAttributeRegistry.register(ASH_RAM, AshRam.createAttributes());
 		FabricDefaultAttributeRegistry.register(ACID_TOAD, AcidToad.createAttributes());

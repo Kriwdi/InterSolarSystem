@@ -258,6 +258,7 @@ public final class SmokeTest {
 			}
 		}
 		checkProxima(server);
+		checkUmbra(server);
 		if (hu.kriwdi.intersolarsystem.space.PlanetHazards.zone("venus", 80, true, true, 0)
 				!= hu.kriwdi.intersolarsystem.space.PlanetHazards.Zone.VENUS_SURFACE) {
 			LOGGER.error("[SMOKETEST-FAIL] Venus surface hazard rule");
@@ -304,6 +305,52 @@ public final class SmokeTest {
 		LOGGER.info("[SMOKETEST] Redwell biome {}", biome.unwrapKey().map(k -> k.identifier().toString()).orElse("?"));
 		if (!hu.kriwdi.intersolarsystem.space.Worlds.breathable(w)) {
 			LOGGER.error("[SMOKETEST-FAIL] Proxima b is not breathable");
+		}
+	}
+
+	/** The Vael: their people on the Halo station, its suites' consoles, the outposts' keepers and terminals. */
+	private static void checkUmbra(MinecraftServer server) {
+		var vaelClass = hu.kriwdi.intersolarsystem.creature.Vael.class;
+		String[][] outposts = {{"proxima_d", hu.kriwdi.intersolarsystem.vael.UmbraStation.HARVESTER, "48"},
+				{"proxima_c", hu.kriwdi.intersolarsystem.vael.UmbraStation.ARRAY, "49"},
+				{"umbra", hu.kriwdi.intersolarsystem.vael.UmbraStation.STATION, "50"}};
+		for (String[] o : outposts) {
+			var w = hu.kriwdi.intersolarsystem.space.Worlds.byBody(o[0]).orElseThrow();
+			ServerLevel level = server.getLevel(w.dimension());
+			net.minecraft.core.BlockPos at = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(o[1]);
+			if (level == null || at == null) {
+				LOGGER.error("[SMOKETEST-FAIL] {} was not placed", o[1]);
+				continue;
+			}
+			var box = new net.minecraft.world.phys.AABB(at).inflate(80, 30, 80);
+			int vael = level.getEntitiesOfClass(vaelClass, box).size();
+			int consoles = 0;
+			boolean terminal = false;
+			for (int dx = -75; dx <= 75; dx++) {
+				for (int dz = -75; dz <= 75; dz++) {
+					for (int dy = 0; dy <= 8; dy++) {
+						var st = level.getBlockState(at.offset(dx, dy, dz));
+						if (st.is(hu.kriwdi.intersolarsystem.content.VaelBlocks.HABITAT_CONSOLE)) {
+							consoles++;
+						} else if (st.is(hu.kriwdi.intersolarsystem.content.ModBlocks.DATA_TERMINAL)
+								&& st.getValue(hu.kriwdi.intersolarsystem.content.DataTerminalBlock.LOG)
+										== Integer.parseInt(o[2])) {
+							terminal = true;
+						}
+					}
+				}
+			}
+			LOGGER.info("[SMOKETEST] {} at {}: {} vael, {} habitat consoles, terminal {}", o[1], at, vael, consoles,
+					terminal);
+			if (!terminal) {
+				LOGGER.error("[SMOKETEST-FAIL] log {} is missing at {}", o[2], o[1]);
+			}
+			if (vael < (o[0].equals("umbra") ? 25 : 1)) {
+				LOGGER.error("[SMOKETEST-FAIL] {} has only {} vael", o[1], vael);
+			}
+			if (o[0].equals("umbra") && (consoles < 12 || !hu.kriwdi.intersolarsystem.space.Worlds.breathable(w))) {
+				LOGGER.error("[SMOKETEST-FAIL] the Halo station has {} habitat consoles", consoles);
+			}
 		}
 	}
 

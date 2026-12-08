@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:umbra",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "intersolarsystem:umbra_surface"
+    },
+    "settings": "intersolarsystem:umbra"
+  }
+}

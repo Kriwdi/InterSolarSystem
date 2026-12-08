@@ -30,5 +30,7 @@ public final class CreatureClient {
 		EntityRendererRegistry.register(Creatures.SCRAP_CRAWLER, CreatureRenderers.Crawler::new);
 		EntityRendererRegistry.register(Creatures.DUST_MOTH, CreatureRenderers.Moth::new);
 		EntityRendererRegistry.register(Creatures.ACID_GLOB, ThrownItemRenderer::new);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.VAEL, CreatureRenderers::vaelLayer);
+		EntityRendererRegistry.register(Creatures.VAEL, CreatureRenderers.VaelRenderer::new);
 	}
 }

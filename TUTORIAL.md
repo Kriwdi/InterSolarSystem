@@ -881,10 +881,42 @@ A Plútó, a Kharón és a Kuiper-öv **6-os**, az Oort-felhő **7-es (turbó) a
 - A városon kívül, nyugatra (kb. 360 blokkra) a réten fekszik maga a **Magvető**, a lezuhant bárka benőtt törzse. Belül polcok, magtrezorok és az alapítók archívuma (45. napló). Keletre az **első kapszula** áll virággyűrű közepén (46. napló).
 
 **Proxima d** (4000 blokk, gyenge gravitáció, nincs levegő): közel kering a csillaghoz. Perzselt rozsdaregolit, vörös bazalt, hasadékok, vas-oxid dűnék, és **flerüveg**, ahol a csillagkitörések megolvasztották a talajt. Sugárzás: **sugárvédelem** kell.
+- Szétszórva **flerkristály** nő a talajból: csákánnyal 2-4 **flerszilánkot** ad (selyemérintéssel maga a kristály jön).
+- A leszállóhely mellett a **vael flerkollektor** áll: 40 blokk magas torony, a tetején a csillag felé nyitott üvegszirmokkal, kristálytárolók, és egy üvegpavilon a 48. naplóval meg egy ládával. Egy vael mester őrzi.
 
 **Proxima c** (9000 blokk, **nehéz**, erős gravitáció): fagyott szuperföld egy alkonyi ég alatt. Rozsdás permafroszt, okkerdűnék, egy hosszú, magas peremlejtő, és gleccserhegyek szén-dioxid-dérrel. **Szélsőséges hideg**: hőpajzs kell.
+- A jégben **kriogyöngy-jég** csillog: csákánnyal 1-2 **kriogyöngyöt** ad.
+- A leszállóhelyen a **vael lehallgató antennasor**: három óriási tányér a rendszeren kívülre fordítva, és egy reléház (49. napló). **Ennek a naplónak az elolvasása felfedi az Umbrát a konzolon.**
 
-A c-n és a d-n soha nem járt ember: ott nincs semmilyen épület, csak a táj.
+## 13p. Mellékküldetés: Umbra, a fekete lyuk és a vaelek
+
+A Proxima-rendszer szélén egy **fekete lyuk** kering, amit a Földről sosem láttak, mert nem ad fényt: az **Umbra**. Körülötte él a **vael** nép, egy a Magvetőnél jóval régebbi, fejlett civilizáció, amely a fekete lyuk forgásából nyeri az energiáját.
+
+**Hogyan jutsz el oda:** a Proxima d flerkollektora (48. napló) a hideg világra küld; a Proxima c antennasorának terminálja (49. napló) felfedi az **Umbrát**. Az anyahajóval (7-es hajtómű) repülsz oda, a lift a **Halo-állomás** dokkjára visz le.
+
+**A Halo-állomás** (150 blokk átmérőjű korong a semmi fölött, rendes gravitáció, **belélegezhető levegő**):
+- középen a **dokk** a leszállópaddal és négy fényoszloppal, körülötte a **sétány** padokkal és fénypáfrányokkal;
+- keletre a **piac**: tíz kioszk, mindegyikben egy vael kereskedő;
+- északon és délen **16 lakosztály** (ágy, láda, hordó, munkapad, virágláda, fény, ablak a feketeségre);
+- nyugaton az **üvegkupolás kert**: lumenföld, lumenmoha, fénypáfrány, tavacska, öntözött parcellák búzával, répával, krumplival;
+- az északi peremen az **obszervatórium**, ahonnan az Umbra fénygyűrűjét látod (50. napló, egy távcső és egy láda).
+- Ha leesel a peremről, az állomás **vonósugara** elkap, és visszatesz a dokkra.
+
+**A vaelek** magas, vékony, palástos alakok világító jelekkel. Öt szerep van, a nevük felett látszik:
+
+| Szerep | Mit ad | Mit vesz |
+|---|---|---|
+| **Ellátó** | lumengyümölcs (6 éhség), fénypáfrány, lumenföld és -moha, lazac | kenyér, alma, méz, biominták (1 minta = 3 zseton) |
+| **Mester** | **szingularitáslencse** (16 zseton) | flerszilánk (4 = 1 zseton), kriogyöngy (2 = 1), deutériumjég, gyémántjég, irídium |
+| **Archivárius** | 1 zseton = 4 smaragd | 6 smaragd = 1 zseton |
+| **Építő** | vael blokkok: hajótestburkolat, panel, fényvarrat, fénylap, hatszögpadló, színezett üveg, oszlop | |
+| **Portás** | **lakosztálykulcs** (20 zseton), világoskék ágy, láda, lakosztálykonzol | |
+
+A pénz a **gravitonzseton**. Smaragdból az archiváriusnál, vagy flerszilánkból és kriogyöngyből a mesternél lesz.
+
+**Ott élni:** vegyél egy **lakosztálykulcsot** a portástól, és jobb klikkelj vele egy szabad lakosztály ajtaja melletti **lakosztálykonzolra**. A lakosztály a tiéd lesz, és **ott fogsz újraéledni**. Üres kézzel a konzol kinyitja és bezárja az ajtót (csak a tulajdonosnak). Belülről az ajtó melletti gombbal mész ki. Más konzolja megmutatja, kié a szoba. Ágyban aludni is lehet az Umbrán. Így választhatod a **„földi” életet** Vöröskútban, vagy a **vael életet** a Halón, és ingázhatsz is a kettő között.
+
+**Szingularitáslencse:** jobb klikkre 10 blokkot ugrasz a nézésed irányába (2 mp töltés, 96 használat).
 
 ## 13h. Űrruha-modulok
 
@@ -1030,6 +1062,7 @@ A helyszínek pontos helye, ahogy a játék lerakja őket (a füstteszt naplój�
 | Proxima b | 16000 blokk | 1.00 g | 576, -1536 |
 | Proxima c | 9000 blokk | 1.60 g | 0, 0 |
 | Proxima d | 4000 blokk | 0.40 g | 0, 0 |
+| umbra | 2000 blokk | 1.00 g | 0, 0 |
 
 | Világ | Helyszín | Koordináta (X, Y, Z) | Irány | Távolság |
 |---|---|---|---|---|
@@ -1076,8 +1109,11 @@ A helyszínek pontos helye, ahogy a játék lerakja őket (a füstteszt naplój�
 | Kharón | Kharón átjátszó | 200, 78, 300 | – | 0 |
 | Kuiper-öv | Arrokoth őrhely | 0, 120, 0 | – | 0 |
 | Oort-felhő | Magvető jeladó | 0, 120, 0 | – | 0 |
-| Proxima b | Az első kapszula | 716, 67, -1484 | K | 149 |
-| Proxima b | Magvetővár | 576, 63, -1536 | – | 0 |
+| Proxima b | Az első kapszula | 776, 76, -1466 | K | 212 |
+| Proxima b | Vöröskút | 576, 63, -1536 | – | 0 |
+| Proxima b | A Magvető | 246, 93, -1396 | DNy | 358 |
+| Proxima c | Vael lehallgató antennasor | 0, 60, 0 | – | 0 |
+| Proxima d | Vael flerkollektor | 0, 59, 0 | – | 0 |
 | Hold | Bárka–1 kolónia | 0, 69, 1363 | D | 1363 |
 | Hold | Csandrajána–3 | 494, 69, 1060 | DK | 1169 |
 | Hold | Csang-o 3 | -298, 71, -674 | ÉNy | 737 |
@@ -1095,8 +1131,9 @@ A helyszínek pontos helye, ahogy a játék lerakja őket (a füstteszt naplój�
 | Mars | Mars Pathfinder | -978, 71, -563 | ÉNy | 1128 |
 | Mars | Perseverance | 2350, 88, -503 | K | 2403 |
 | Mars | Spirit | 5167, 103, 429 | K | 5185 |
-| Mars | Viking–1 | -1412, 41, -656 | ÉNy | 1557 |
+| Mars | Viking–1 | -1412, 15, -656 | ÉNy | 1557 |
 | Mars | Viking–2 | -3954, 93, -1403 | Ny | 4196 |
 | Mars | Csu-zsung | 3237, 97, -738 | K | 3320 |
+| umbra | Halo-állomás | 0, 100, 0 | – | 0 |
 
 <!-- site-map:end -->

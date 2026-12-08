@@ -45,6 +45,7 @@ public final class CreatureRenderers {
 	public static final ModelLayerLocation HOUND = layer("rot_hound");
 	public static final ModelLayerLocation CRAWLER = layer("scrap_crawler");
 	public static final ModelLayerLocation MOTH = layer("dust_moth");
+	public static final ModelLayerLocation VAEL = layer("vael");
 
 	private CreatureRenderers() {
 	}
@@ -63,6 +64,49 @@ public final class CreatureRenderers {
 		mesh.getRoot().getChild("body").addOrReplaceChild("pack", CubeListBuilder.create().texOffs(16, 32)
 				.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, new CubeDeformation(0.3F)), PartPose.ZERO);
 		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	/** A Vael: the humanoid with a mantle over the shoulders (the jacket layer of the texture). */
+	public static LayerDefinition vaelLayer() {
+		MeshDefinition mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F);
+		mesh.getRoot().getChild("body").addOrReplaceChild("mantle", CubeListBuilder.create().texOffs(16, 32)
+				.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, new CubeDeformation(0.25F)), PartPose.ZERO);
+		return LayerDefinition.create(mesh, 64, 64);
+	}
+
+	public static class VaelState extends HumanoidRenderState {
+		int role;
+	}
+
+	/** The Vael: tall and slender (a fifth taller than a player, narrower), the robe in the role's colour. */
+	public static class VaelRenderer
+			extends HumanoidMobRenderer<hu.kriwdi.intersolarsystem.creature.Vael, VaelState, HumanoidModel<VaelState>> {
+		public VaelRenderer(EntityRendererProvider.Context context) {
+			super(context, new HumanoidModel<>(context.bakeLayer(VAEL)), 0.45F);
+			addLayer(new GlowLayer<>(this, "vael_glow", s -> true));
+		}
+
+		@Override
+		public VaelState createRenderState() {
+			return new VaelState();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.Vael entity, VaelState state,
+				float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.role = entity.role();
+		}
+
+		@Override
+		protected void scale(VaelState state, PoseStack poseStack) {
+			poseStack.scale(0.88F, 1.18F, 0.88F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(VaelState state) {
+			return texture("vael_" + hu.kriwdi.intersolarsystem.creature.Vael.ROLES[state.role]);
+		}
 	}
 
 	/** An emissive overlay (eyes, lenses, sensors) drawn only while the predicate holds. */

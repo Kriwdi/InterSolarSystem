@@ -738,6 +738,33 @@
     "> beyond\nThe other worlds of this star are dead. Proxima d, close in, is scorched rust and glass; the flares strip it bare. Proxima c, far out, is a frozen desert under a dusky sky. We surveyed both from orbit and set no foot on either. Leave them to the wind.",
     "> last\nI am old. If you have come from the Solar System, tell them the library lived. Tell them it grew. And ring the bell when you leave: the children like it."
    ]
+  },
+  "terminal_48": {
+   "title": "FLARE HARVESTER",
+   "subtitle": "Vael relay, translated by the ship's computer",
+   "pages": [
+    "> relay\n[TRANSLATION: low confidence]\nThis spire drinks the star's anger. When the red one flares, the petals open and the light becomes crystal. Take the shards from the racks; we grow more than we use.",
+    "> relay\nYour ship speaks a language we last heard from the falling ark, two hundred of your years ago. We watched it come down. We did not interfere; the children of the ark are not ours to raise.",
+    "> relay\nIf you want to meet us, listen where it is cold. The array on the frozen world knows the way home."
+   ]
+  },
+  "terminal_49": {
+   "title": "LISTENING ARRAY",
+   "subtitle": "Vael relay, translated by the ship's computer",
+   "pages": [
+    "> relay\nThe dishes listen outward, past the last ice, to the place your astronomers never found because it gives no light. We call it Umbra. It is a star that fell into itself, and it is our home.",
+    "> relay\nWe live on the Halo, a station that rides its spin. The black hole turns; we borrow a little of the turning. That is all our power, and it is enough for a hundred generations.",
+    "> relay\nCOURSE TRANSMITTED. Your navigator now knows the way to Umbra. Bring your mothership: the road is long and the dark is deep. Come as guests. We trade in graviton chips; we keep rooms for those who want to stay."
+   ]
+  },
+  "terminal_50": {
+   "title": "THE OBSERVATORY",
+   "subtitle": "Halo station, archivist's welcome",
+   "pages": [
+    "> archive\nYou are looking at Umbra. The ring of light round the dark is starlight bent all the way round it; the dark in the middle is a door that opens only one way.",
+    "> archive\nWe were like the children of the ark once, on a world of our own, long gone. We learned to live without a world. You may learn it too: the concierge on the promenade gives keys to the suites. A key makes a room yours, and the bed in it your place of waking.",
+    "> archive\nTrade with the provisioner for food, with the artificer for tools, with the builder for our panels and lights. The archivist changes your green stones for chips. Bring us flare shards and cryo pearls, and samples of living worlds; we never tire of them. Welcome to the Halo."
+   ]
   }
  },
  "manuals": {

@@ -105,8 +105,13 @@ public final class Worlds {
 	public static final World PROXIMA_B = new World("proxima_b", dim("proxima_b"), 16_000, 0.0, false, 0, 0, 0, List.of(
 			new Site("proxima_b/redwell", 0, 0, -1), new Site("proxima_b/sower_hull", -330, 140, -1),
 			new Site("proxima_b/first_pod", 200, 70, -1)));
-	public static final World PROXIMA_C = new World("proxima_c", dim("proxima_c"), 9_000, 0.6, false, 0, 0, 0, List.of());
-	public static final World PROXIMA_D = new World("proxima_d", dim("proxima_d"), 4_000, -0.6, false, 0, 0, 0, List.of());
+	public static final World PROXIMA_C = new World("proxima_c", dim("proxima_c"), 9_000, 0.6, false, 0, 0, 0, List.of(
+			new Site("proxima_c/vael_array", 0, 0, -1)));
+	public static final World PROXIMA_D = new World("proxima_d", dim("proxima_d"), 4_000, -0.6, false, 0, 0, 0, List.of(
+			new Site("proxima_d/vael_harvester", 0, 0, -1)));
+	/** Umbra, the black hole at the edge of the system, and the Vael's Halo station round it (vael_sites.py). */
+	public static final World UMBRA = new World("umbra", dim("umbra"), 2_000, 0.0, false, 0, 0, hu.kriwdi.intersolarsystem.vael.UmbraStation.DECK_Y,
+			List.of(new Site(hu.kriwdi.intersolarsystem.vael.UmbraStation.STATION, 0, 0, hu.kriwdi.intersolarsystem.vael.UmbraStation.DECK_Y)));
 	/** Gas giants: decks at the same heights as Jupiter's ({@link CloudDeckFeature}). */
 	public static final List<World> GAS_GIANTS = List.of(JUPITER, SATURN, URANUS, NEPTUNE);
 
@@ -116,7 +121,7 @@ public final class Worlds {
 
 	public static final List<World> ALL = List.of(VENUS, MERCURY, CERES, BELT, JUPITER, IO, EUROPA, GANYMEDE, CALLISTO,
 			SATURN, RINGS, TITAN, ENCELADUS, URANUS, MIRANDA, TITANIA, NEPTUNE, TRITON, NAMELESS,
-			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D);
+			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D, UMBRA);
 	private static final Map<String, World> BY_BODY = ALL.stream()
 			.collect(java.util.stream.Collectors.toUnmodifiableMap(World::body, w -> w));
 
@@ -173,9 +178,9 @@ public final class Worlds {
 				&& !GAS_GIANTS.contains(w)).orElse(false);
 	}
 
-	/** Worlds with air to breathe: only Proxima b, where the Seed Sower's library took root. */
+	/** Worlds with air to breathe: Proxima b, where the Seed Sower's library took root, and the Vael's Halo station. */
 	public static boolean breathable(World w) {
-		return w == PROXIMA_B;
+		return w == PROXIMA_B || w == UMBRA;
 	}
 
 	/**

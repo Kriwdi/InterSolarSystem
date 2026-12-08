@@ -1,0 +1,21 @@
+block.intersolarsystem.vael_hull|Vael Hull Plating|Vael-Rumpfpanzerung|Vael hajótestburkolat
+block.intersolarsystem.vael_panel|Vael Panel|Vael-Paneel|Vael panel
+block.intersolarsystem.vael_trim|Vael Glow Seam|Vael-Leuchtnaht|Vael fényvarrat
+block.intersolarsystem.vael_light|Vael Light Tile|Vael-Leuchtfliese|Vael fénylap
+block.intersolarsystem.vael_floor|Vael Hex Floor|Vael-Sechseckboden|Vael hatszögpadló
+block.intersolarsystem.vael_glass|Vael Tinted Glass|Vael-Tönungsglas|Vael színezett üveg
+block.intersolarsystem.vael_pillar|Vael Pillar|Vael-Säule|Vael oszlop
+block.intersolarsystem.lumen_soil|Lumen Soil|Lumenerde|Lumenföld
+block.intersolarsystem.lumen_moss|Lumen Moss|Lumenmoos|Lumenmoha
+block.intersolarsystem.flare_crystal|Flare Crystal|Flare-Kristall|Flerkristály
+block.intersolarsystem.cryo_pearl_ice|Cryo Pearl Ice|Kryoperlen-Eis|Kriogyöngyös jég
+block.intersolarsystem.glow_frond|Glow Frond|Leuchtwedel|Fénypáfrány
+block.intersolarsystem.habitat_console|Habitat Console|Habitatkonsole|Lakosztálykonzol
+item.intersolarsystem.graviton_chip|Graviton Chip|Gravitonchip|Gravitonzseton
+item.intersolarsystem.flare_shard|Flare Shard|Flare-Splitter|Flerszilánk
+item.intersolarsystem.cryo_pearl|Cryo Pearl|Kryoperle|Kriogyöngy
+item.intersolarsystem.habitat_key|Habitat Key|Habitatschlüssel|Lakosztálykulcs
+item.intersolarsystem.lumen_fruit|Lumen Fruit|Lumenfrucht|Lumengyümölcs
+item.intersolarsystem.singularity_lens|Singularity Lens|Singularitätslinse|Szingularitáslencse
+item.intersolarsystem.vael_spawn_egg|Vael Spawn Egg|Vael-Spawn-Ei|Vael idézőtojás
+entity.intersolarsystem.vael|Vael|Vael|Vael

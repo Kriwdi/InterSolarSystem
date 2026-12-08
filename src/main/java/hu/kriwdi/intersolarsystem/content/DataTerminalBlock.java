@@ -18,11 +18,13 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class DataTerminalBlock extends ShipFacingBlock {
 	/** Logs 0..3 are the Moon base's (told in chat); 4 and up are Earth logs, shown on the terminal's screen. */
-	public static final int LOGS = 48;
+	public static final int LOGS = 51;
 	/** Triton's outpost: reading it gives the orbit of the moon nobody names (see travel.Discoveries). */
 	public static final int HIDDEN_MOON_LOG = 35;
 	/** The Seed Sower's beacon in the Oort cloud: reading it gives the course to Proxima Centauri. */
 	public static final int PROXIMA_LOG = 43;
+	/** The Vael's listening array on Proxima c: reading it gives the course to Umbra, the black hole. */
+	public static final int UMBRA_LOG = 49;
 	public static final int MOON_LOGS = 4;
 	public static final IntegerProperty LOG = IntegerProperty.create("log", 0, LOGS - 1);
 
@@ -70,6 +72,9 @@ public class DataTerminalBlock extends ShipFacingBlock {
 				for (String body : new String[] {"proxima_b", "proxima_c", "proxima_d"}) {
 					hu.kriwdi.intersolarsystem.travel.Discoveries.discover(sl.getServer(), body);
 				}
+			}
+			if (log == UMBRA_LOG && level instanceof net.minecraft.server.level.ServerLevel sl) {
+				hu.kriwdi.intersolarsystem.travel.Discoveries.discover(sl.getServer(), "umbra");
 			}
 			if (log >= MOON_LOGS) {
 				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(serverPlayer,

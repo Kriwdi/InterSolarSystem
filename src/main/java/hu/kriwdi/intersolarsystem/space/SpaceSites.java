@@ -155,6 +155,7 @@ public final class SpaceSites extends SavedData {
 			if (ProximaCity.CITY.equals(s.template())) {
 				ProximaCity.populate(level, at);
 			}
+			hu.kriwdi.intersolarsystem.vael.UmbraStation.populate(level, s.template(), at);
 		}
 		state.placed.add(w.body());
 		state.setDirty();

@@ -487,6 +487,45 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.takeScreenshot("19y_proxima_sunrise");
 				game.getServer().runCommand("time set 6000");
 			}
+			// The Vael: the flare harvester on Proxima d, the listening array on Proxima c, and the Halo station round
+			// Umbra (from above, the market, a suite, the garden dome, and the black hole from the observatory).
+			String[][] vael = {{"proxima_d", hu.kriwdi.intersolarsystem.vael.UmbraStation.HARVESTER, "19v_vael_harvester"},
+					{"proxima_c", hu.kriwdi.intersolarsystem.vael.UmbraStation.ARRAY, "19v_vael_array"}};
+			for (String[] v : vael) {
+				BlockPos at = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(v[1]);
+				if (at != null) {
+					game.getServer().runCommand("execute in intersolarsystem:" + v[0] + " run tp @a " + (at.getX() + 10)
+							+ " " + (at.getY() + 14) + " " + (at.getZ() + 40) + " facing " + at.getX() + " "
+							+ (at.getY() + 12) + " " + (at.getZ() - 10));
+					context.waitTicks(160);
+					context.takeScreenshot(v[2]);
+				}
+			}
+			BlockPos halo = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(
+					hu.kriwdi.intersolarsystem.vael.UmbraStation.STATION);
+			if (halo != null) {
+				String um = "execute in intersolarsystem:umbra run tp @a ";
+				int hx = halo.getX(), hy = halo.getY(), hz = halo.getZ();
+				game.getServer().runCommand(um + hx + " " + (hy + 55) + " " + (hz + 110) + " facing " + hx + " " + hy + " "
+						+ (hz - 10));
+				context.waitTicks(200);
+				context.takeScreenshot("19v_halo_aerial");
+				game.getServer().runCommand(um + (hx + 22) + " " + (hy + 2) + " " + hz + " facing " + (hx + 60) + " "
+						+ (hy + 2) + " " + hz);
+				context.waitTicks(60);
+				context.takeScreenshot("19v_halo_market");
+				game.getServer().runCommand(um + (hx - 27) + " " + (hy + 2) + " " + (hz + 47) + " facing " + (hx - 27) + " "
+						+ (hy + 2) + " " + (hz + 55));
+				context.waitTicks(40);
+				context.takeScreenshot("19v_halo_suite");
+				game.getServer().runCommand(um + (hx - 34) + " " + (hy + 3) + " " + hz + " facing " + (hx - 50) + " "
+						+ (hy + 2) + " " + hz);
+				context.waitTicks(40);
+				context.takeScreenshot("19v_halo_garden");
+				game.getServer().runCommand(um + hx + " " + (hy + 2) + " " + (hz - 58) + " 180 -25");
+				context.waitTicks(40);
+				context.takeScreenshot("19v_umbra_black_hole");
+			}
 			BlockPos foot = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("venus/venera13");
 			if (foot != null) {
 				game.getServer().runCommand("execute in intersolarsystem:venus run tp @a " + (foot.getX() + 7) + " "

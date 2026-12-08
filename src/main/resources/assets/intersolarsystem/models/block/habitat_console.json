@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "intersolarsystem:block/vael_panel",
+    "front": "intersolarsystem:block/habitat_console_front",
+    "side": "intersolarsystem:block/vael_panel"
+  }
+}

@@ -738,6 +738,33 @@
     "> tul\nA csillag többi világa halott. A közeli Proxima d perzselt rozsda és üveg; a flerek csupaszra tépik. A távoli Proxima c fagyott sivatag egy alkonyi ég alatt. Mindkettőt pályáról mértük fel, és egyikre sem tettük a lábunkat. Hagyjuk őket a szélnek.",
     "> utolso\nÖreg vagyok. Ha a Naprendszerből jöttél, mondd meg nekik, hogy a könyvtár élt. Mondd meg, hogy kinőtt. És húzd meg a harangot, mielőtt elmész: a gyerekek szeretik."
    ]
+  },
+  "terminal_48": {
+   "title": "FLERKOLLEKTOR",
+   "subtitle": "vael relé, a hajó számítógépének fordítása",
+   "pages": [
+    "> rele\n[FORDÍTÁS: alacsony megbízhatóság]\nEz a torony a csillag haragját issza. Amikor a vörös fler tör ki, a szirmok kinyílnak, és a fény kristállyá lesz. Vedd el a szilánkokat az állványokról; többet termesztünk, mint amennyit használunk.",
+    "> rele\nA hajód olyan nyelven beszél, amit utoljára a zuhanó bárkától hallottunk, kétszáz évetekkel ezelőtt. Néztük, ahogy lejön. Nem avatkoztunk be; a bárka gyermekeit nem nekünk kell felnevelni.",
+    "> rele\nHa találkozni akarsz velünk, ott hallgatózz, ahol hideg van. A fagyott világ antennasora tudja az utat hazafelé."
+   ]
+  },
+  "terminal_49": {
+   "title": "LEHALLGATÓ ANTENNASOR",
+   "subtitle": "vael relé, a hajó számítógépének fordítása",
+   "pages": [
+    "> rele\nA tányérok kifelé hallgatóznak, az utolsó jégen túlra, oda, amit a csillagászaitok sosem találtak meg, mert nem ad fényt. Umbrának hívjuk. Egy csillag, amely önmagába zuhant, és ez az otthonunk.",
+    "> rele\nA Halón élünk, egy állomáson, amely a forgásán lovagol. A fekete lyuk forog; mi kölcsönveszünk egy keveset a forgásból. Ez minden energiánk, és száz nemzedéknek is elég.",
+    "> rele\nIRÁNY ELKÜLDVE. A navigátorod most már ismeri az utat az Umbrához. Hozd az anyahajódat: az út hosszú, és a sötét mély. Vendégként gyertek. Gravitonzsetonokkal kereskedünk; szobákat tartunk fenn azoknak, akik maradni akarnak."
+   ]
+  },
+  "terminal_50": {
+   "title": "AZ OBSZERVATÓRIUM",
+   "subtitle": "Halo-állomás, az archivárius üdvözlete",
+   "pages": [
+    "> archivum\nAz Umbrát nézed. A sötétség körüli fénygyűrű csillagfény, amelyet a fekete lyuk egészen körbehajlít; a közepén a sötét egy ajtó, ami csak egy irányba nyílik.",
+    "> archivum\nMi is olyanok voltunk egykor, mint a bárka gyermekei, egy saját, rég elveszett világon. Megtanultunk világ nélkül élni. Te is megtanulhatod: a sétány portása kulcsot ad a lakosztályokhoz. A kulcs a tiéddé teszi a szobát, a benne lévő ágyat pedig az ébredésed helyévé.",
+    "> archivum\nKereskedj az ellátóval ételért, a mesterrel eszközökért, az építővel a paneljeinkért és fényeinkért. Az archivárius gravitonzsetonra váltja a zöld köveidet. Hozz nekünk flerszilánkot, kriogyöngyöt és élő világok mintáit; sosem unjuk meg őket. Isten hozott a Halón."
+   ]
   }
  },
  "manuals": {

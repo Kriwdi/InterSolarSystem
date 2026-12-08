@@ -105,7 +105,8 @@ public abstract class SkyRendererMixin {
 	@Unique
 	private static boolean intersolarsystem$atProxima() {
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-		return mc.level != null && mc.level.dimension().identifier().getPath().startsWith("proxima_");
+		return mc.level != null && (mc.level.dimension().identifier().getPath().startsWith("proxima_")
+				|| mc.level.dimension().identifier().getPath().equals("umbra"));
 	}
 
 	@Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)
@@ -308,6 +309,13 @@ public abstract class SkyRendererMixin {
 				if (!"proxima_b".equals(body)) {
 					intersolarsystem$fixed(renderPass, poseStack, "far/proxima_b", 2.5F, -44.0F, 18.0F, 1.0F);
 				}
+			}
+			// Umbra: the black hole fills a third of the northern sky, its ring of bent light round the dark; the red
+			// dwarf is a far ember and Alpha Centauri's pair still shines.
+			case "umbra" -> {
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 70.0F, -38.0F, 0.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/red_dwarf_far", 5.0F, 62.0F, 30.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 5.0F, 48.0F, -40.0F, 1.0F);
 			}
 			case "kuiper_belt" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 1.5F, -60.0F, 30.0F, 0.6F);
 			default -> {

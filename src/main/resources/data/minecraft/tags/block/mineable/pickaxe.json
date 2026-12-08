@@ -80,6 +80,16 @@
     "intersolarsystem:venus_tessera",
     "intersolarsystem:io_red_sulfur",
     "intersolarsystem:europa_chaos_ice",
-    "intersolarsystem:enceladus_blue_ice"
+    "intersolarsystem:enceladus_blue_ice",
+    "intersolarsystem:vael_hull",
+    "intersolarsystem:vael_panel",
+    "intersolarsystem:vael_trim",
+    "intersolarsystem:vael_light",
+    "intersolarsystem:vael_floor",
+    "intersolarsystem:vael_glass",
+    "intersolarsystem:vael_pillar",
+    "intersolarsystem:flare_crystal",
+    "intersolarsystem:cryo_pearl_ice",
+    "intersolarsystem:habitat_console"
   ]
 }

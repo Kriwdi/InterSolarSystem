@@ -7,5 +7,8 @@
   "under": "intersolarsystem:scorched_regolith",
   "depth": 3,
   "ore": "intersolarsystem:nickel_iron_ore",
-  "ore_chance": 70
+  "ore_chance": 70,
+  "patch": "intersolarsystem:flare_crystal",
+  "patch_scale": 20,
+  "patch_cut": 0.86
 }

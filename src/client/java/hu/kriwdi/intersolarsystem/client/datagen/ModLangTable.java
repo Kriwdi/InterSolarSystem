@@ -4486,6 +4486,154 @@ public final class ModLangTable {
 				"Pink Nitrogen Frost",
 				"Rosa Stickstoffreif",
 				"Rózsaszín nitrogéndér");
+		add(rows, "block.intersolarsystem.vael_hull",
+				"Vael Hull Plating",
+				"Vael-Rumpfpanzerung",
+				"Vael hajótestburkolat");
+		add(rows, "block.intersolarsystem.vael_panel",
+				"Vael Panel",
+				"Vael-Paneel",
+				"Vael panel");
+		add(rows, "block.intersolarsystem.vael_trim",
+				"Vael Glow Seam",
+				"Vael-Leuchtnaht",
+				"Vael fényvarrat");
+		add(rows, "block.intersolarsystem.vael_light",
+				"Vael Light Tile",
+				"Vael-Leuchtfliese",
+				"Vael fénylap");
+		add(rows, "block.intersolarsystem.vael_floor",
+				"Vael Hex Floor",
+				"Vael-Sechseckboden",
+				"Vael hatszögpadló");
+		add(rows, "block.intersolarsystem.vael_glass",
+				"Vael Tinted Glass",
+				"Vael-Tönungsglas",
+				"Vael színezett üveg");
+		add(rows, "block.intersolarsystem.vael_pillar",
+				"Vael Pillar",
+				"Vael-Säule",
+				"Vael oszlop");
+		add(rows, "block.intersolarsystem.lumen_soil",
+				"Lumen Soil",
+				"Lumenerde",
+				"Lumenföld");
+		add(rows, "block.intersolarsystem.lumen_moss",
+				"Lumen Moss",
+				"Lumenmoos",
+				"Lumenmoha");
+		add(rows, "block.intersolarsystem.flare_crystal",
+				"Flare Crystal",
+				"Flare-Kristall",
+				"Flerkristály");
+		add(rows, "block.intersolarsystem.cryo_pearl_ice",
+				"Cryo Pearl Ice",
+				"Kryoperlen-Eis",
+				"Kriogyöngyös jég");
+		add(rows, "block.intersolarsystem.glow_frond",
+				"Glow Frond",
+				"Leuchtwedel",
+				"Fénypáfrány");
+		add(rows, "block.intersolarsystem.habitat_console",
+				"Habitat Console",
+				"Habitatkonsole",
+				"Lakosztálykonzol");
+		add(rows, "item.intersolarsystem.graviton_chip",
+				"Graviton Chip",
+				"Gravitonchip",
+				"Gravitonzseton");
+		add(rows, "item.intersolarsystem.flare_shard",
+				"Flare Shard",
+				"Flare-Splitter",
+				"Flerszilánk");
+		add(rows, "item.intersolarsystem.cryo_pearl",
+				"Cryo Pearl",
+				"Kryoperle",
+				"Kriogyöngy");
+		add(rows, "item.intersolarsystem.habitat_key",
+				"Habitat Key",
+				"Habitatschlüssel",
+				"Lakosztálykulcs");
+		add(rows, "item.intersolarsystem.lumen_fruit",
+				"Lumen Fruit",
+				"Lumenfrucht",
+				"Lumengyümölcs");
+		add(rows, "item.intersolarsystem.singularity_lens",
+				"Singularity Lens",
+				"Singularitätslinse",
+				"Szingularitáslencse");
+		add(rows, "item.intersolarsystem.vael_spawn_egg",
+				"Vael Spawn Egg",
+				"Vael-Spawn-Ei",
+				"Vael idézőtojás");
+		add(rows, "entity.intersolarsystem.vael",
+				"Vael",
+				"Vael",
+				"Vael");
+		add(rows, "entity.intersolarsystem.vael.provisioner",
+				"Vael Provisioner",
+				"Vael-Versorger",
+				"Vael ellátó");
+		add(rows, "entity.intersolarsystem.vael.artificer",
+				"Vael Artificer",
+				"Vael-Kunstschmied",
+				"Vael mester");
+		add(rows, "entity.intersolarsystem.vael.archivist",
+				"Vael Archivist",
+				"Vael-Archivar",
+				"Vael archivárius");
+		add(rows, "entity.intersolarsystem.vael.builder",
+				"Vael Builder",
+				"Vael-Baumeister",
+				"Vael építő");
+		add(rows, "entity.intersolarsystem.vael.concierge",
+				"Vael Concierge",
+				"Vael-Concierge",
+				"Vael portás");
+		add(rows, "body.intersolarsystem.umbra",
+				"Umbra (black hole)",
+				"Umbra (Schwarzes Loch)",
+				"Umbra (fekete lyuk)");
+		add(rows, "mothership.intersolarsystem.place.umbra_orbit",
+				"Umbra, Halo station",
+				"Umbra, Halo-Station",
+				"Umbra, Halo-állomás");
+		add(rows, "site.intersolarsystem.umbra.halo_station",
+				"Halo Station",
+				"Halo-Station",
+				"Halo-állomás");
+		add(rows, "site.intersolarsystem.proxima_d.vael_harvester",
+				"Vael Flare Harvester",
+				"Vael-Flare-Sammler",
+				"Vael flerkollektor");
+		add(rows, "site.intersolarsystem.proxima_c.vael_array",
+				"Vael Listening Array",
+				"Vael-Lauschantennen",
+				"Vael lehallgató antennasor");
+		add(rows, "message.intersolarsystem.habitat.claimed",
+				"This suite is yours now. You will wake here.",
+				"Diese Suite gehört jetzt dir. Hier wirst du erwachen.",
+				"Ez a lakosztály most már a tiéd. Itt fogsz ébredni.");
+		add(rows, "message.intersolarsystem.habitat.opened",
+				"Doors opened.",
+				"Türen geöffnet.",
+				"Ajtók kinyitva.");
+		add(rows, "message.intersolarsystem.habitat.closed",
+				"Doors closed.",
+				"Türen geschlossen.",
+				"Ajtók bezárva.");
+		add(rows, "message.intersolarsystem.habitat.taken",
+				"This suite belongs to %s.",
+				"Diese Suite gehört %s.",
+				"Ez a lakosztály %s tulajdona.");
+		add(rows, "message.intersolarsystem.habitat.free",
+				"A free suite: a habitat key from the concierge makes it yours.",
+				"Eine freie Suite: ein Habitatschlüssel vom Concierge macht sie zu deiner.",
+				"Szabad lakosztály: a portástól kapott lakosztálykulcs a tiéddé teszi.");
+		add(rows, "message.intersolarsystem.umbra.caught",
+				"The station's tractor field caught you and set you down on the dock.",
+				"Das Traktorfeld der Station hat dich aufgefangen und am Dock abgesetzt.",
+				"Az állomás vonósugara elkapott, és letett a dokkon.");
 		check(rows);
 		return List.copyOf(rows);
 	}

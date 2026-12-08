@@ -8,7 +8,8 @@ feature helpers:
 * Proxima c: a frozen super-Earth far out, heavy, under a thin dusky sky: rust permafrost, ochre dunes, a great
   escarpment, glaciers with carbon dioxide frost.
 
-No people ever stood on c or d. Sizes: b and c are larger than any world so far (the world border), d smaller.
+No people of Earth ever stood on c or d; the Vael keep an outpost on each (proxima_sites.py). Flare crystal
+crops out on d, cryo pearl ice on c: the Vael buy both. Sizes: b and c are larger than any world so far (the world border), d smaller.
 
     python3 tools/worldgen/make_proxima.py
 """
@@ -36,13 +37,15 @@ WORLDS = {
     "proxima_d": dict(sky="#000000", fog="#000000", light="#140806", ambient=0.04, timelines="#intersolarsystem:on_moon",
                       terrain=hills(76, 0.55, 0.6), block="red_basalt",
                       surface=dict(base="red_basalt", top="scorched_regolith", alt="flare_glass", alt_chance=0.02,
-                                   under="scorched_regolith", depth=3, ore="nickel_iron_ore", ore_chance=70),
+                                   under="scorched_regolith", depth=3, ore="nickel_iron_ore", ore_chance=70,
+                                   patch="flare_crystal", patch_scale=20, patch_cut=0.86),
                       craters=[("proxima_d_crater", 4, 8, 4)]),
     "proxima_c": dict(sky="#4a2c30", fog="#5a3a3a", light="#120a0a", ambient=0.05,
                       timelines="#intersolarsystem:on_mars", terrain=hills(80, 0.65, 0.7), block="rust_permafrost",
                       surface=dict(base="rust_permafrost", top="ochre_sand", alt="rust_permafrost", alt_chance=0.1,
                                    under="rust_permafrost", depth=3, ore="deep_glacier_ice", ore_chance=40,
-                                   cap="carbon_dioxide_frost", cap_from=2600),
+                                   cap="carbon_dioxide_frost", cap_from=2600,
+                                   patch="cryo_pearl_ice", patch_scale=22, patch_cut=0.87),
                       craters=[("proxima_c_crater", 3, 6, 2)], particle=("minecraft:white_ash", 0.002)),
 }
 
@@ -73,6 +76,19 @@ def proxima_b():
         "settings": "minecraft:overworld"}})
 
 
+def umbra():
+    """Umbra, the black hole at the edge of the system: an empty void round the Vael station (no ground, no air
+    outside the station's field), where beds work, as in the Vael's suites."""
+    world("umbra", dict(sky="#000000", fog="#000000", light="#0c0a16", ambient=0.12,
+                        timelines="#intersolarsystem:in_orbit", terrain=-1.0, block="vael_hull"))
+    path = DATA / "intersolarsystem/dimension_type/umbra.json"
+    t = json.loads(path.read_text())
+    rule = {"can_set_spawn": "always", "can_sleep": "always", "destroy_on_use": False}
+    t["attributes"]["minecraft:gameplay/bed_rule"] = dict(rule)
+    t["attributes"]["minecraft:gameplay/straw_bed_rule"] = dict(rule)
+    write("intersolarsystem/dimension_type/umbra.json", t)
+
+
 def main():
     for wid, w in WORLDS.items():
         world(wid, copy.deepcopy(w))
@@ -81,6 +97,7 @@ def main():
             feature(name, dict(cfg, type="moon_terrain"))
         add_to_biome(wid, 2, [n for (n, _c) in features])
     proxima_b()
+    umbra()
     print("proxima worlds written:", ", ".join(list(WORLDS) + ["proxima_b"]))
 
 

@@ -9,5 +9,8 @@
   "ore": "intersolarsystem:deep_glacier_ice",
   "ore_chance": 40,
   "cap": "intersolarsystem:carbon_dioxide_frost",
-  "cap_from": 2600
+  "cap_from": 2600,
+  "patch": "intersolarsystem:cryo_pearl_ice",
+  "patch_scale": 22,
+  "patch_cut": 0.87
 }
