@@ -90,7 +90,8 @@ public final class Spaceports {
 			String station = m.station();
 			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.aboard_status",
 					station.isEmpty() ? Component.translatable("research_ship.intersolarsystem.scan.in_transit")
-							: Component.translatable("mothership.intersolarsystem.place." + station), m.driveTier()));
+							: Component.translatable("mothership.intersolarsystem.place." + station), m.driveTier(),
+					SpaceCrane.get(level.getServer()).built().size(), SpaceCrane.Module.values().length));
 			return;
 		}
 		if (SpaceportGuide.frame(level, pos).isEmpty() && !SpaceportState.get(level.getServer()).hasSite(
@@ -169,13 +170,13 @@ public final class Spaceports {
 		}
 	}
 
-	private static void line(ServerPlayer player, boolean ok, Component text) {
+	static void line(ServerPlayer player, boolean ok, Component text) {
 		player.sendSystemMessage(Component.literal(ok ? " ✔ " : " • ").withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.GRAY)
 				.append(text.copy().withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.WHITE)));
 	}
 
 	/** A material line: name, delivered / needed, and where it comes from (for the ones that are not obvious). */
-	private static Component material(Need need, int have) {
+	static Component material(Need need, int have) {
 		Component text = Component.translatable("spaceport.intersolarsystem.material", name(need.item()), have, need.count());
 		String key = "spaceport.intersolarsystem.source." + need.item().substring(need.item().indexOf(':') + 1);
 		if (have >= need.count() || !SOURCES.contains(need.item())) {
@@ -196,7 +197,8 @@ public final class Spaceports {
 			"intersolarsystem:station_window", "intersolarsystem:lab_bench", "intersolarsystem:specimen_tank",
 			"intersolarsystem:bunk_bed", "intersolarsystem:office_desk", "intersolarsystem:vending_machine",
 			"intersolarsystem:navigation_console", "intersolarsystem:diagnostic_console", "intersolarsystem:air_filter",
-			"minecraft:glass");
+			"minecraft:glass", "intersolarsystem:iridium_ingot", "intersolarsystem:solar_cell", "intersolarsystem:pipe",
+			"intersolarsystem:cable");
 
 	/** Appends where a facility's cabinet is, while it is not working yet. */
 	private static Component withWhere(ServerLevel level, BlockPos pos, boolean ok, Component text, Facility facility) {

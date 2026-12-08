@@ -207,6 +207,32 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ (berth.getY() + 1) + " " + (berth.getZ() + 0.5) + " -90 10");
 			context.waitTicks(40);
 			context.takeScreenshot("06p_research_shuttle_inside");
+			// The space crane's four modules on the hull (placed at once here): the whole ship, the dome, the hold.
+			game.getServer().runOnServer(server -> {
+				var space = server.getLevel(ShipDimensions.MOTHERSHIP);
+				hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.ensureConsole(server);
+				for (var module : hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.Module.values()) {
+					for (var e : hu.kriwdi.intersolarsystem.spaceport.Blueprint.of(module.blueprint())) {
+						BlockPos p = hu.kriwdi.intersolarsystem.spaceport.Blueprint.place(
+								hu.kriwdi.intersolarsystem.spaceport.Mothership.ORIGIN,
+								net.minecraft.world.level.block.Rotation.NONE, e);
+						space.getChunk(p.getX() >> 4, p.getZ() >> 4);
+						space.setBlock(p, e.state(), 2);
+					}
+				}
+			});
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -130 175 120 facing 0 100 -4");
+			context.waitTicks(100);
+			context.takeScreenshot("06q_mothership_modules");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 60 150 -110 facing 30 101 -4");
+			context.waitTicks(60);
+			context.takeScreenshot("06r_mothership_wing_rtg");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -44 126 2 facing -44 126 -9");
+			context.waitTicks(40);
+			context.takeScreenshot("06s_observation_dome");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -100 71 -4 -90 10");
+			context.waitTicks(40);
+			context.takeScreenshot("06t_cargo_hold");
 			game.getServer().runCommand("gamemode creative @a");
 
 			// Earth orbit: the ISS, the Earth below, and the night sky.

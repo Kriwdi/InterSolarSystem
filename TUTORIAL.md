@@ -341,6 +341,23 @@ Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és id
   - **Berendezett fedélzetek:** életfenntartó üzem (légtisztítók, oxigéngenerátorok, víztartályok, vezérlőterem), hidropónikus ágyások termő növényekkel és öntözőcsatornával, üvegfalú laborok (biológia, anyagvizsgálat, megfigyelő, a vezető kutató irodája), kabinsor (ágy, szekrény, íróasztal minden kabinban), étkező konyhával, gyengélkedő, társalgó, hangár leszállóbölcsőkkel és irányítófülkével, lépcsőzetes híd állomásokkal és hologram-asztallal.
   - A farmfedélzeten az élő talaj megművelhető.
 
+### Az űrdaru és a modulok
+
+Az anyahajó hangárjában, a hangár-vezérlőpult mellett áll az **űrdaru-konzol**. Ezzel a hajó saját darujával négy kiegészítő modult építhetsz a hajótest rögzítési pontjaira. Nem kell hozzá készlet, és vissza sem kell menni a Földre: az anyagot közvetlenül a konzolnak adod le, és a daru blokkról blokkra felépíti a modult, bárhol jár éppen a hajó.
+
+1. Jobb klikk a konzolra: kiírja a kiválasztott modult, a hatását és az anyaglistát (honnan szerezhető).
+2. **Guggolás + jobb klikk üres kézzel**: a következő modul. A leadott anyag modulonként megmarad.
+3. A tárgyat kézben tartva kattints a konzolra: leadja, amennyi kell. Ha minden megvan, a daru nekilát (a burkolat kb. fél perc).
+
+| Modul | Hol? | Anyag | Hatás |
+|---|---|---|---|
+| **Sugárvédő burkolat** | a lakórészek körül, a farmtól a hídig (az ablaksávok szabadok maradnak) | 32 titánlemez, 32 mare bazalt, 8 irídiumrúd, 16 rácsos tartó | a napkitörés és a mikrometeor-zápor többé nem okoz meghibásodást |
+| **Extra tartályok és raktér** | két tartály a hajó hátán a tat felől; a raktér a has alatt | 48 alumínium, 16 titánlemez, 24 cső, 8 vasblokk | minden út **negyedével rövidebb**; a raktérben 40+ láda és hordó (létra az alsó fedélzetről, az életfenntartás vezérlőterméből) |
+| **Megfigyelőkupola és labor** | a hajó hátán, a laborok fölött | 48 állomásüveg, 12 rácsos tartó, 2 laborasztal, 2 mintatartály, 12 áramkör | üvegkupola laborral; a **távcső** kiírja az itteni égitesteket (gravitáció, ismert helyszínek), és minden útvonalat az idejével és a szükséges hajtómű-szinttel (létra a felső fedélzet folyosójáról) |
+| **Napelem- és RTG-szárny** | bal- és jobboldalt, a szállásoknál | 24 napelemcella, 24 rácsos tartó, 32 kábel, 4 urán fűtőelem | az **energiabusz** többé nem hibásodik meg |
+
+A fedélzeti vezérlőszekrények kiírják, hány modul kész.
+
 ### A kutatókomp
 
 > Nem a saját (álló, rakéta alakú) kutatóhajód: a kutatókomp egy második, kisebb jármű, ami az anyahajóhoz tartozik.

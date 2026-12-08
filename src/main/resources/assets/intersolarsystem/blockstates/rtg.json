@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "intersolarsystem:block/rtg"
+    },
+    "facing=east": {
+      "model": "intersolarsystem:block/rtg",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "intersolarsystem:block/rtg",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "intersolarsystem:block/rtg",
+      "y": 270
+    }
+  }
+}

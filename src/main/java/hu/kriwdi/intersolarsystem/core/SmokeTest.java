@@ -47,9 +47,43 @@ public final class SmokeTest {
 			checkEarth(server);
 			checkResearchShip(server);
 			checkSpaceportGuide(server);
+			checkSpaceCrane(server);
 			LOGGER.info("[SMOKETEST] server started, stopping");
 			server.halt(false);
 		});
+	}
+
+	/** The space crane's modules: every blueprint has its key blocks, and the dome builds with its telescope. */
+	private static void checkSpaceCrane(MinecraftServer server) {
+		java.util.Map<String, String> key = java.util.Map.of("shielding", "radiation_shielding", "tanks", "chest",
+				"dome", "observatory_telescope", "wing", "rtg");
+		StringBuilder out = new StringBuilder();
+		for (var module : hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.Module.values()) {
+			var blocks = hu.kriwdi.intersolarsystem.spaceport.Blueprint.of(module.blueprint());
+			long found = blocks.stream().filter(e -> net.minecraft.core.registries.BuiltInRegistries.BLOCK
+					.getKey(e.state().getBlock()).getPath().equals(key.get(module.id()))).count();
+			out.append(module.id()).append('=').append(blocks.size()).append('/').append(found).append(' ');
+			if (blocks.isEmpty() || found == 0) {
+				LOGGER.error("[SMOKETEST-FAIL] space crane: module {} has no {}", module.id(), key.get(module.id()));
+			}
+		}
+		net.minecraft.server.level.ServerLevel space = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP);
+		boolean telescope = false;
+		if (space != null) {
+			for (var e : hu.kriwdi.intersolarsystem.spaceport.Blueprint.of("module_dome")) {
+				BlockPos p = hu.kriwdi.intersolarsystem.spaceport.Blueprint.place(
+						hu.kriwdi.intersolarsystem.spaceport.Mothership.ORIGIN, net.minecraft.world.level.block.Rotation.NONE, e);
+				space.getChunk(p.getX() >> 4, p.getZ() >> 4);
+				space.setBlock(p, e.state(), 2);
+				if (e.state().is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.OBSERVATORY_TELESCOPE)) {
+					telescope = space.getBlockState(p).is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.OBSERVATORY_TELESCOPE);
+				}
+			}
+		}
+		if (!telescope) {
+			LOGGER.error("[SMOKETEST-FAIL] space crane: the dome did not build its telescope");
+		}
+		LOGGER.info("[SMOKETEST] space crane modules (blocks/key blocks): {}telescope {}", out, telescope);
 	}
 
 	/**

@@ -3947,9 +3947,9 @@ public final class ModLangTable {
 				"Vermessungsplattform",
 				"Felmérő állvány");
 		add(rows, "spaceport.intersolarsystem.aboard_status",
-				"Ship's systems: nominal. The mothership is at: %s. Engines: tier %s.",
-				"Bordsysteme: in Ordnung. Das Mutterschiff ist bei: %s. Triebwerke: Stufe %s.",
-				"Fedélzeti rendszerek: rendben. Az anyahajó itt van: %s. Hajtómű: %s. szint.");
+				"Ship's systems: nominal. The mothership is at: %s. Engines: tier %s. Modules: %s/%s (space crane in the hangar).",
+				"Bordsysteme: in Ordnung. Das Mutterschiff ist bei: %s. Triebwerke: Stufe %s. Module: %s/%s (Weltraumkran im Hangar).",
+				"Fedélzeti rendszerek: rendben. Az anyahajó itt van: %s. Hajtómű: %s. szint. Modulok: %s/%s (űrdaru a hangárban).");
 		add(rows, "spaceport.intersolarsystem.not_spaceport",
 				"A dead control cabinet. It is not part of a Kármán spaceport: there is nothing to restore here.",
 				"Ein toter Steuerschrank. Er gehört zu keinem Kármán-Raumhafen: hier gibt es nichts instand zu setzen.",
@@ -4098,6 +4098,138 @@ public final class ModLangTable {
 				"Map to the Kármán Spaceport",
 				"Karte zum Kármán-Raumhafen",
 				"Térkép a Kármán-űrkikötőhöz");
+		add(rows, "block.intersolarsystem.space_crane_console",
+				"Space Crane Console",
+				"Weltraumkran-Pult",
+				"Űrdaru-konzol");
+		add(rows, "block.intersolarsystem.observatory_telescope",
+				"Observatory Telescope",
+				"Observatoriumsteleskop",
+				"Megfigyelő távcső");
+		add(rows, "block.intersolarsystem.rtg",
+				"Radioisotope Generator",
+				"Radionuklidbatterie",
+				"Radioizotópos generátor (RTG)");
+		add(rows, "block.intersolarsystem.radiation_shielding",
+				"Radiation Shielding",
+				"Strahlenschild",
+				"Sugárvédő burkolat");
+		add(rows, "space_crane.intersolarsystem.module.shielding",
+				"Radiation Shielding",
+				"Strahlenschild",
+				"Sugárvédő burkolat");
+		add(rows, "space_crane.intersolarsystem.module.tanks",
+				"Extra Tanks and Cargo Hold",
+				"Zusatztanks und Laderaum",
+				"Extra tartályok és raktér");
+		add(rows, "space_crane.intersolarsystem.module.dome",
+				"Observation Dome and Lab",
+				"Beobachtungskuppel mit Labor",
+				"Megfigyelőkupola és labor");
+		add(rows, "space_crane.intersolarsystem.module.wing",
+				"Solar and RTG Wing",
+				"Solar- und RTG-Flügel",
+				"Napelem- és RTG-szárny");
+		add(rows, "space_crane.intersolarsystem.effect.shielding",
+				"Effect: solar flares and micrometeor showers no longer break anything aboard.",
+				"Wirkung: Sonneneruptionen und Mikrometeoritenschauer beschädigen an Bord nichts mehr.",
+				"Hatás: a napkitörések és mikrometeor-záporok többé nem rongálnak meg semmit a fedélzeten.");
+		add(rows, "space_crane.intersolarsystem.effect.tanks",
+				"Effect: every journey takes a quarter less time; a cargo hold full of chests under the belly (ladder from the lower deck, life support).",
+				"Wirkung: jede Reise dauert ein Viertel kürzer; ein Laderaum voller Truhen unter dem Bauch (Leiter vom unteren Deck, Lebenserhaltung).",
+				"Hatás: minden út negyedével rövidebb; a has alatt ládákkal teli raktér (létra az alsó fedélzetről, az életfenntartásból).");
+		add(rows, "space_crane.intersolarsystem.effect.dome",
+				"Effect: a glass dome on the back with a telescope and a small lab (ladder from the upper deck, laboratories). The telescope shows the bodies here and every route with its time and engine tier.",
+				"Wirkung: eine Glaskuppel auf dem Rücken mit Teleskop und kleinem Labor (Leiter vom oberen Deck, Labore). Das Teleskop zeigt die Himmelskörper hier und jede Route mit Dauer und Triebwerksstufe.",
+				"Hatás: üvegkupola a hajó hátán távcsővel és kis laborral (létra a felső fedélzetről, a laborokból). A távcső megmutatja az itteni égitesteket, és minden útvonalat az idejével és a szükséges hajtómű-szinttel.");
+		add(rows, "space_crane.intersolarsystem.effect.wing",
+				"Effect: the power bus no longer fails (solar wings to port and starboard, RTGs at the tips).",
+				"Wirkung: der Energiebus fällt nicht mehr aus (Solarflügel backbord und steuerbord, RTGs an den Spitzen).",
+				"Hatás: az energiabusz többé nem hibásodik meg (napelemszárnyak jobbra és balra, a végükön RTG-k).");
+		add(rows, "space_crane.intersolarsystem.header",
+				"Space crane: %s (modules built: %s/%s)",
+				"Weltraumkran: %s (Module gebaut: %s/%s)",
+				"Űrdaru: %s (kész modulok: %s/%s)");
+		add(rows, "space_crane.intersolarsystem.hint",
+				"Hold the material and click the console to hand it over. Sneak + click with an empty hand: next module.",
+				"Material in der Hand halten und auf das Pult klicken. Schleichen + Klick mit leerer Hand: nächstes Modul.",
+				"Tartsd kézben az anyagot, és kattints a konzolra a leadáshoz. Guggolás + kattintás üres kézzel: következő modul.");
+		add(rows, "space_crane.intersolarsystem.building",
+				"The space crane is building: %s (%s%%)",
+				"Der Weltraumkran baut: %s (%s%%)",
+				"Az űrdaru építi: %s (%s%%)");
+		add(rows, "space_crane.intersolarsystem.started",
+				"The space crane starts on the %s: %s",
+				"Der Weltraumkran beginnt mit: %s – %s",
+				"Az űrdaru nekilát: %s – %s");
+		add(rows, "space_crane.intersolarsystem.done",
+				"Module finished: %s.",
+				"Modul fertig: %s.",
+				"Elkészült a modul: %s.");
+		add(rows, "space_crane.intersolarsystem.all_built",
+				"All four modules are built. The Ark-5 is complete.",
+				"Alle vier Module sind gebaut. Die Ark-5 ist vollständig.",
+				"Mind a négy modul kész. Az Ark-5 teljes.");
+		add(rows, "space_crane.intersolarsystem.not_aboard",
+				"The space crane works only aboard the mothership.",
+				"Der Weltraumkran arbeitet nur an Bord des Mutterschiffs.",
+				"Az űrdaru csak az anyahajó fedélzetén működik.");
+		add(rows, "space_crane.intersolarsystem.where.shielding",
+				"around the crew sections, from the farm to the bridge.",
+				"rund um die Mannschaftsbereiche, von der Farm bis zur Brücke.",
+				"a lakórészek körül, a farmtól a hídig.");
+		add(rows, "space_crane.intersolarsystem.where.tanks",
+				"tanks on the back at the stern, the cargo hold under the belly below life support.",
+				"Tanks auf dem Rücken am Heck, der Laderaum unter dem Bauch bei der Lebenserhaltung.",
+				"tartályok a hajó hátán a tat felől, a raktér a has alatt, az életfenntartás alatt.");
+		add(rows, "space_crane.intersolarsystem.where.dome",
+				"on the back above the laboratories.",
+				"auf dem Rücken über den Laboren.",
+				"a hajó hátán, a laborok fölött.");
+		add(rows, "space_crane.intersolarsystem.where.wing",
+				"to port and starboard, beside the quarters.",
+				"backbord und steuerbord, neben den Quartieren.",
+				"bal- és jobboldalt, a szállásoknál.");
+		add(rows, "space_crane.intersolarsystem.shielded",
+				"The radiation shielding took it: nothing aboard was harmed.",
+				"Der Strahlenschild hat es abgefangen: an Bord ist nichts beschädigt.",
+				"A sugárvédő burkolat felfogta: a fedélzeten semmi sem sérült.");
+		add(rows, "space_crane.intersolarsystem.scope.header",
+				"Telescope – the mothership is at: %s",
+				"Teleskop – das Mutterschiff ist bei: %s",
+				"Távcső – az anyahajó itt van: %s");
+		add(rows, "space_crane.intersolarsystem.scope.body",
+				"%s: gravity %s g, known sites: %s",
+				"%s: Schwerkraft %s g, bekannte Orte: %s",
+				"%s: gravitáció %s g, ismert helyszínek: %s");
+		add(rows, "space_crane.intersolarsystem.scope.routes",
+				"Routes from here:",
+				"Routen von hier:",
+				"Útvonalak innen:");
+		add(rows, "space_crane.intersolarsystem.scope.route",
+				"%s – %s (engine tier %s)",
+				"%s – %s (Triebwerksstufe %s)",
+				"%s – %s (hajtómű: %s. szint)");
+		add(rows, "space_crane.intersolarsystem.scope.travelling",
+				"Telescope: %s grows in the eyepiece. Arrival in about %s minutes.",
+				"Teleskop: %s wächst im Okular. Ankunft in etwa %s Minuten.",
+				"Távcső: %s egyre nagyobb a látómezőben. Érkezés kb. %s perc múlva.");
+		add(rows, "spaceport.intersolarsystem.source.iridium_ingot",
+				"the asteroid belt (iridium ore), smelted",
+				"der Asteroidengürtel (Iridiumerz), geschmolzen",
+				"a kisbolygóöv (irídiumérc), olvasztva");
+		add(rows, "spaceport.intersolarsystem.source.solar_cell",
+				"recipe (glass, silicon wafers, aluminium, wiring)",
+				"Rezept (Glas, Siliziumwafer, Aluminium, Kabel)",
+				"recept (üveg, szilíciumlapka, alumínium, vezeték)");
+		add(rows, "spaceport.intersolarsystem.source.pipe",
+				"recipe (see the recipe book)",
+				"Rezept (siehe Rezeptbuch)",
+				"recept (lásd a receptkönyvet)");
+		add(rows, "spaceport.intersolarsystem.source.cable",
+				"recipe (see the recipe book)",
+				"Rezept (siehe Rezeptbuch)",
+				"recept (lásd a receptkönyvet)");
 		check(rows);
 		return List.copyOf(rows);
 	}

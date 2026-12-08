@@ -63,7 +63,9 @@ public final class Mothership extends SavedData {
 	private static final List<String> FAULTS = List.of("coolant", "power", "air");
 
 	public static Mothership get(MinecraftServer server) {
-		return server.getDataStorage().computeIfAbsent(TYPE);
+		Mothership m = server.getDataStorage().computeIfAbsent(TYPE);
+		m.server = server;
+		return m;
 	}
 
 	public static void register() {
@@ -81,6 +83,16 @@ public final class Mothership extends SavedData {
 	/** Where the small ship can find the mothership: its station, or "" while it travels (or before it exists). */
 	public String station() {
 		return built && target.isEmpty() ? location : "";
+	}
+
+	/** The station the mothership is flying to ("" at rest). */
+	public String target() {
+		return target;
+	}
+
+	/** When it arrives (overworld game time). */
+	public long arrival() {
+		return arrival;
 	}
 
 	public int driveTier() {
@@ -133,8 +145,15 @@ public final class Mothership extends SavedData {
 	long legTicks(String from, String to, long now) {
 		long ticks = hu.kriwdi.intersolarsystem.travel.TravelMath.legTicks(placeOf(from), placeOf(to), driveTier, now)
 				/ hu.kriwdi.intersolarsystem.travel.TravelMath.MOTHERSHIP_SPEEDUP;
-		return Math.max(LEG_TICKS / 2, ticks);
+		ticks = Math.max(LEG_TICKS / 2, ticks);
+		if (server != null && SpaceCrane.has(server, SpaceCrane.Module.TANKS)) {
+			ticks = (long) (ticks * SpaceCrane.TANK_SPEEDUP);
+		}
+		return ticks;
 	}
+
+	/** Set while the mothership is saved data of a running server (the tank module shortens journeys). */
+	private transient MinecraftServer server;
 
 	/**
 	 * The side port where the small ship docks: on the lower deck's level, outside the hull on the starboard side, a
@@ -199,6 +218,7 @@ public final class Mothership extends SavedData {
 		m.location = "earth_orbit";
 		m.setDirty();
 		ResearchShip.ensureConsole(server);
+		SpaceCrane.ensureConsole(server);
 		for (ServerPlayer p : java.util.List.copyOf(hall.players())) {
 			if (p.blockPosition().distSqr(console) < 200 * 200) {
 				board(p);
@@ -325,8 +345,16 @@ public final class Mothership extends SavedData {
 					.get(space.getRandom().nextInt(4));
 			broadcast(server, Component.translatable("mothership.intersolarsystem.event." + event)
 					.withStyle(ChatFormatting.GOLD));
-			if (!event.equals("drift") && space.getRandom().nextFloat() < 0.5F && !space.players().isEmpty()) {
-				fault = FAULTS.get(space.getRandom().nextInt(FAULTS.size()));
+			boolean shielded = SpaceCrane.has(server, SpaceCrane.Module.SHIELDING)
+					&& (event.equals("micrometeors") || event.equals("solar_flare"));
+			if (shielded) {
+				broadcast(server, Component.translatable("space_crane.intersolarsystem.shielded")
+						.withStyle(ChatFormatting.AQUA));
+			}
+			if (!event.equals("drift") && !shielded && space.getRandom().nextFloat() < 0.5F && !space.players().isEmpty()) {
+				List<String> faults = SpaceCrane.has(server, SpaceCrane.Module.WING)
+						? FAULTS.stream().filter(f -> !f.equals("power")).toList() : FAULTS;
+				fault = faults.get(space.getRandom().nextInt(faults.size()));
 				setDirty();
 				broadcast(server, Component.translatable("mothership.intersolarsystem.fault_new",
 						Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.RED));

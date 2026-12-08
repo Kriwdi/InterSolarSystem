@@ -100,6 +100,21 @@ def tex_road_marking():
     save(img, "block/runway_marking")
 
 
+def tex_radiation_shielding():
+    """Heavy shielding tiles: dark grey plates, rivets, a yellow trefoil mark on every other tile."""
+    img, px, rnd = noise_img(41, "5d6066", "4a4d52", 0.35)
+    for i in range(16):
+        px[i, 0] = hexc("33363a")
+        px[0, i] = hexc("33363a")
+        px[i, 8] = hexc("3a3d41")
+        px[8, i] = hexc("3a3d41")
+    for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13), (5, 10), (10, 5)):
+        px[x, y] = hexc("8b8f96")
+    for (x, y) in ((11, 11), (12, 11), (11, 12), (12, 12), (12, 10), (10, 12), (13, 13)):
+        px[x, y] = hexc("d9a521")
+    save(img, "block/radiation_shielding")
+
+
 def tex_hazard():
     img, px, rnd = noise_img(6, "9a9a96", "7c7c78")
     for y in range(16):
@@ -757,6 +772,34 @@ def m_survey_scanner():
             e((7.5, 21, 5), (8.5, 22, 7), "chrome"), e((7, 14.5, 3.6), (9, 15.5, 4), "lamp_green")]
 
 
+def m_space_crane_console():
+    """The space crane's console: a desk with a joystick, the hull plan on a wide screen and a hazard-striped edge."""
+    return [e((0, 0, 4), (16, 10, 16), "metal_white"), e((-1, 10, 6), (17, 12, 16), "metal_dark",
+            rot={"origin": [8, 10, 11], "axis": "x", "angle": -22.5}),
+            e((-2, 12, 13), (18, 22, 14), "metal_dark", faces={"north": "screen"}), e((0, 0, 3.5), (16, 2, 4), "hazard"),
+            e((4, 11, 7), (5, 16, 8), "rubber"), e((3.5, 16, 6.5), (5.5, 17.5, 8.5), "lamp_red"),
+            e((10, 11.5, 7), (14, 12.5, 10), "chrome"), e((7, 22, 13.2), (9, 24, 14), "lamp_amber")]
+
+
+def m_telescope():
+    """The observatory telescope: a pier, a fork mount and a white tube pointing up."""
+    return [e((4, 0, 4), (12, 2, 12), "metal_dark"), e((6, 2, 6), (10, 12, 10), "metal_grey"),
+            e((4, 12, 5), (12, 14, 11), "metal_dark"), e((4, 14, 7), (5, 20, 9), "metal_dark"),
+            e((11, 14, 7), (12, 20, 9), "metal_dark"),
+            e((5.5, 12, 2), (10.5, 30, 7), "metal_white", rot={"origin": [8, 18, 8], "axis": "x", "angle": 22.5}),
+            e((5, 27, 0.5), (11, 31, 6.5), "metal_dark", rot={"origin": [8, 18, 8], "axis": "x", "angle": 22.5}),
+            e((6, 30.5, 1.5), (10, 31, 5.5), "glass_dark", rot={"origin": [8, 18, 8], "axis": "x", "angle": 22.5}),
+            e((3, 16, 9), (5, 18, 14), "chrome")]
+
+
+def m_rtg():
+    """A radioisotope generator: a dark finned cylinder with a trefoil band."""
+    els = [e((5, 0, 5), (11, 16, 11), "metal_dark"), e((4, 6, 4), (12, 10, 12), "yellow"), e((6, 16, 6), (10, 17, 10), "chrome")]
+    for (x0, z0, x1, z1) in ((7.5, 0, 8.5, 5), (7.5, 11, 8.5, 16), (0, 7.5, 5, 8.5), (11, 7.5, 16, 8.5)):
+        els.append(e((x0, 1, z0), (x1, 15, z1), "metal_grey"))
+    return els
+
+
 def m_blast_door():
     els = [e((-8, 0, 13), (24, 32, 16), "metal_dark")]
     for (y0, y1, x0, x1) in ((2, 30, -6, 22), (4, 28, -7, 23), (6, 26, -8, 24)):
@@ -863,6 +906,10 @@ BLOCKS = {
     "hangar_console": (P(m_hangar_console, (0, 0, 4, 16, 14, 16), ctor="new ResearchShipBlock(p, ResearchShipBlock.Role.HANGAR, {box})"), "Hangar Console", "Hangarpult", "Hangár-vezérlőpult"),
     "shuttle_helm": (P(m_shuttle_helm, (0, 0, 6, 16, 12, 16), ctor="new ResearchShipBlock(p, ResearchShipBlock.Role.HELM, {box})"), "Research Ship Helm", "Steuer des Forschungsschiffs", "Kutatóhajó-kormány"),
     "survey_scanner": (P(m_survey_scanner, (3, 0, 3, 13, 16, 13), light=5, ctor="new ResearchShipBlock(p, ResearchShipBlock.Role.SCANNER, {box})"), "Survey Scanner", "Vermessungsscanner", "Felderítő szkenner"),
+    "space_crane_console": (P(m_space_crane_console, (0, 0, 4, 16, 14, 16), ctor="new SpaceCraneBlock(p, SpaceCraneBlock.Role.CRANE, {box})"), "Space Crane Console", "Weltraumkran-Pult", "Űrdaru-konzol"),
+    "observatory_telescope": (P(m_telescope, (4, 0, 4, 12, 16, 12), ctor="new SpaceCraneBlock(p, SpaceCraneBlock.Role.TELESCOPE, {box})"), "Observatory Telescope", "Observatoriumsteleskop", "Megfigyelő távcső"),
+    "rtg": (P(m_rtg, (4, 0, 4, 12, 16, 12), light=6), "Radioisotope Generator", "Radionuklidbatterie", "Radioizotópos generátor (RTG)"),
+    "radiation_shielding": (C("radiation_shielding", "metal"), "Radiation Shielding", "Strahlenschild", "Sugárvédő burkolat"),
     "crane_hook": (P(m_crane_hook, (4, 0, 4, 12, 16, 12)), "Crane Hook", "Kranhaken", "Darukampó"),
     "cryo_pod": (P(m_cryo_pod, (2, 0, 2, 14, 16, 14), light=3), "Cryo Pod", "Kryokapsel", "Hibernációs fülke"),
     "lab_bench": (P(m_lab_bench, (0, 0, 1, 16, 15, 15)), "Lab Bench", "Labortisch", "Laborasztal"),
@@ -989,6 +1036,7 @@ if __name__ == "__main__":
     tex_asphalt("cracked_asphalt", 15, cracked=True)
     tex_road_marking()
     tex_hazard()
+    tex_radiation_shielding()
     tex_tiles("floor_tiles", "dcdcd4", "c4c4ba", "9a9a92")
     tex_tiles("wall_tiles", "a9c4b4", "8fae9c", "6e8a7a", size=5, seed=16)
     tex_carpet()

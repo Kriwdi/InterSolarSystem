@@ -157,6 +157,10 @@ The start barrel holds an explorer map to the nearest Kármán spaceport and the
 
 Vanilla places a structure only in chunks at most 8 chunks from its start chunk (`ChunkGenerator.createReferences`), so the 460 x 340 spaceport and the 235 x 144 airport were cut off. `worldgen/BigStructures.java` (with `mixin/ChunkGeneratorMixin.java`, after `applyBiomeDecoration`) works the start out for chunks further away (the same pure calculation the start chunk makes, cached), places their share and adds the structure reference. Chunks generated before this fix stay as they were.
 
+## Space crane and mothership modules
+
+The space crane console in the mothership's hangar (`spaceport/SpaceCrane.java`, placed beside the hangar console, also in ships launched before it existed) takes the materials for four add-on modules directly and builds them on the hull, 40 blocks a tick, wherever the mothership is. Blueprints: `tools/worldgen/mothership_modules.py` (same frame as the sections). Radiation shielding: solar flares and micrometeor showers cause no faults. Extra tanks and cargo hold: journeys a quarter shorter, a hold of chests under the belly. Observation dome and lab: the telescope lists the bodies at the station and every route with its time and engine tier. Solar and RTG wing: no power bus faults.
+
 ## Research shuttle
 
 A small walk-in craft that lives in berth 2 of the mothership's hangar (`spaceport/ResearchShip.java`). The fabricator makes its kit; the hangar console (beside the berth) has the hangar crane assemble it. Its helm (sneak: next destination, click: lift off after a 5 s countdown) flies everybody aboard, and its two cargo chests, to any solid body at the mothership's station: the landing zone or beside a known site (`SurveySite`), on flat ground found around it. Choosing the hangar docks it back in its berth. Sneak-clicking the hangar console with an empty hand recalls it empty on autopilot. The survey scanner aboard lists the body's sites with distance and compass direction.

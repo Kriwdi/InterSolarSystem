@@ -172,4 +172,4 @@ CI-ben ellenőrizve (build, 65 egységteszt, szerveres smoke test minden világg
   A kristály célját semmi sem mondja ki; a 30., 34., 35., 36. napló kerülgeti.
 - **Helyszínek** (`tools/worldgen/outer_sites.py`, 23 sablon), **naplók** 28–39 (`tools/lore/outer_logs.py`).
 
-Hátravan ebben a körben: az űrdaru és a négy anyahajó-modul; képernyőképek ellenőrzése.
+Az űrdaru és a négy anyahajó-modul elkészült (`spaceport/SpaceCrane.java`, `tools/worldgen/mothership_modules.py`).

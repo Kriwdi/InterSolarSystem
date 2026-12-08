@@ -227,6 +227,20 @@ public final class UrbanBlocks {
 			p -> new ResearchShipBlock(p, ResearchShipBlock.Role.SCANNER, new double[] {3, 0, 3, 13, 16, 13}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).lightLevel(state -> 5).noOcclusion());
 
+	public static final Block SPACE_CRANE_CONSOLE = register("space_crane_console",
+			p -> new SpaceCraneBlock(p, SpaceCraneBlock.Role.CRANE, new double[] {0, 0, 4, 16, 14, 16}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+
+	public static final Block OBSERVATORY_TELESCOPE = register("observatory_telescope",
+			p -> new SpaceCraneBlock(p, SpaceCraneBlock.Role.TELESCOPE, new double[] {4, 0, 4, 12, 16, 12}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+
+	public static final Block RTG = register("rtg",
+			p -> new ShipFacingBlock(p, new double[] {4, 0, 4, 12, 16, 12}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).lightLevel(state -> 6).noOcclusion());
+
+	public static final Block RADIATION_SHIELDING = register("radiation_shielding", Block::new, BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL));
+
 	public static final Block CRANE_HOOK = register("crane_hook",
 			p -> new ShipFacingBlock(p, new double[] {4, 0, 4, 12, 16, 12}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
