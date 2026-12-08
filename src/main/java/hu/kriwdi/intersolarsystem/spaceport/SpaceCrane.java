@@ -40,7 +40,7 @@ import hu.kriwdi.intersolarsystem.travel.SolarSystem;
 /**
  * The space crane: the mothership's own crane, run from a console in the hangar. It takes the materials for an add-on
  * module (no kit, no trip back to Earth) and builds the module on the hull's mount points, block by block, wherever
- * the mothership is. Blueprints: tools/worldgen/mothership_modules.py.
+ * the mothership is. Blueprints: tools/worldgen/wheel_ship.py (the ring sectors the base wheel leaves open).
  *
  * <ul>
  * <li><b>Radiation shielding</b>: solar flares and micrometeor showers no longer break anything aboard.</li>
@@ -90,7 +90,7 @@ public final class SpaceCrane extends SavedData {
 	}
 
 	/** The console's place aboard: in the hangar, two blocks from the hangar console. */
-	public static final BlockPos CONSOLE = Mothership.ORIGIN.offset(15, 31, -43);
+	public static final BlockPos CONSOLE = Mothership.template(242, 36, 17);
 	/** Blocks the crane sets per tick (the shielding is ~25 000 blocks: half a minute). */
 	private static final int BLOCKS_PER_TICK = 40;
 	/** A quarter off every journey with the extra tanks. */

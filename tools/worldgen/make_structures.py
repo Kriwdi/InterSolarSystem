@@ -1148,7 +1148,8 @@ def main():
     single_pool("karman_spaceport", "karman_spaceport")
     structure("karman_spaceport", "karman_spaceport", ["salt_flats", "ash_desert", "dried_seabed", "abandoned_farmland"],
               80, 30, 70050, -7, adaptation="beard_box", ground_offset=6)
-    karman.write_blueprints()
+    import wheel_ship
+    wheel_ship.main()
     loot_tables()
     for k, v in sizes.items():
         print(f"{k:28s} {v}")

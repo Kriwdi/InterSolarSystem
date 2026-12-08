@@ -45,6 +45,7 @@ public final class SmokeTest {
 			checkMars(server);
 			checkFarWorlds(server);
 			checkEarth(server);
+			checkWheel(server);
 			checkResearchShip(server);
 			checkSpaceportGuide(server);
 			checkSpaceCrane(server);
@@ -60,6 +61,86 @@ public final class SmokeTest {
 			LOGGER.info("[SMOKETEST] server started, stopping");
 			server.halt(false);
 		});
+	}
+
+	/**
+	 * The mothership wheel: every section and module built in the mothership dimension; the helm on the bridge, the
+	 * research ship's berth clear, the consoles' places free on a floor, the boarding spot free, and the docking port's
+	 * gangway opening into the gateway sector.
+	 */
+	private static void checkWheel(MinecraftServer server) {
+		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		if (space == null) {
+			LOGGER.error("[SMOKETEST-FAIL] no mothership dimension");
+			return;
+		}
+		for (var s : hu.kriwdi.intersolarsystem.spaceport.Section.values()) {
+			if (s.mothership()) {
+				hu.kriwdi.intersolarsystem.spaceport.Mothership.buildBlueprint(space, s.id());
+			}
+		}
+		for (var module : hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.Module.values()) {
+			hu.kriwdi.intersolarsystem.spaceport.Mothership.buildBlueprint(space, module.blueprint());
+		}
+		java.util.List<String> problems = new java.util.ArrayList<>();
+		BlockPos bridge = BlockPos.containing(hu.kriwdi.intersolarsystem.spaceport.Mothership.bridge());
+		boolean helm = false;
+		for (BlockPos p : BlockPos.betweenClosed(bridge.offset(-12, -1, -12), bridge.offset(12, 3, 12))) {
+			helm |= space.getBlockState(p).is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.MOTHERSHIP_HELM);
+		}
+		if (!helm) {
+			problems.add("no helm near the bridge spot");
+		}
+		for (net.minecraft.world.phys.Vec3 spot : new net.minecraft.world.phys.Vec3[] {hu.kriwdi.intersolarsystem.spaceport.Mothership.bridge(),
+				hu.kriwdi.intersolarsystem.spaceport.Mothership.hangar()}) {
+			BlockPos p = BlockPos.containing(spot);
+			if (!space.getBlockState(p).isAir() || !space.getBlockState(p.above()).isAir()
+					|| space.getBlockState(p.below()).isAir()) {
+				problems.add("spot " + p.toShortString() + " is not free on a floor");
+			}
+		}
+		for (BlockPos c : new BlockPos[] {hu.kriwdi.intersolarsystem.spaceport.ResearchShip.CONSOLE,
+				hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.CONSOLE}) {
+			if (!space.getBlockState(c).canBeReplaced() || space.getBlockState(c.below()).isAir()) {
+				problems.add("console place " + c.toShortString() + " is taken or floats");
+			}
+		}
+		BlockPos berth = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.BERTH;
+		int blocked = 0;
+		for (var part : hu.kriwdi.intersolarsystem.spaceport.ResearchShip.PARTS) {
+			if (!space.getBlockState(berth.offset(part.x(), part.y(), part.z())).isAir()) {
+				blocked++;
+			}
+		}
+		if (blocked > 0 || space.getBlockState(berth.below()).isAir()) {
+			problems.add(blocked + " of the research ship's blocks are taken at the berth");
+		}
+		BlockPos hatch = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockShip(space);
+		BlockPos inside = hatch.north(4);
+		if (!space.getBlockState(inside).isAir() || !space.getBlockState(hatch.north(1)).isAir()
+				|| space.getBlockState(inside.below()).isAir()) {
+			problems.add("the docking gangway does not open into the gateway");
+		}
+		// An old tube-hull ship with a chest in its hull is rebuilt as the wheel, the chest's contents in the hub.
+		BlockPos oldChest = hu.kriwdi.intersolarsystem.spaceport.Mothership.template(120, 40, 140);
+		space.setBlock(oldChest, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(), 3);
+		if (space.getBlockEntity(oldChest) instanceof net.minecraft.world.Container c) {
+			c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 5));
+		}
+		hu.kriwdi.intersolarsystem.spaceport.Mothership.smokeOldLayout(server, true);
+		hu.kriwdi.intersolarsystem.spaceport.Mothership.migrate(server);
+		hu.kriwdi.intersolarsystem.spaceport.Mothership.smokeOldLayout(server, false);
+		BlockPos store = hu.kriwdi.intersolarsystem.spaceport.Mothership.template(241, 45, 64);
+		boolean kept = space.getBlockEntity(store) instanceof net.minecraft.world.Container c
+				&& c.getItem(0).is(net.minecraft.world.item.Items.DIAMOND);
+		if (!kept || !space.getBlockState(oldChest).isAir()) {
+			problems.add("the old hull's migration lost the stores (kept " + kept + ")");
+		}
+		LOGGER.info("[SMOKETEST] mothership wheel: helm {}, berth blocked {}, hatch {}", helm, blocked,
+				hatch.toShortString());
+		for (String p : problems) {
+			LOGGER.error("[SMOKETEST-FAIL] mothership wheel: {}", p);
+		}
 	}
 
 	/** The space crane's modules: every blueprint has its key blocks, and the dome builds with its telescope. */

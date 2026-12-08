@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 /**
  * A crane blueprint: the blocks of one mothership section, relative to the crane console (in its north-facing frame),
  * in building order (bottom up, keel first). Read from /intersolarsystem/blueprints/&lt;section&gt;.txt.gz on the classpath (gzipped text),
- * one block per line: {@code x y z block[prop=value,...]}. Written by tools/worldgen/karman.py.
+ * one block per line: {@code x y z block[prop=value,...]}. Written by tools/worldgen/wheel_ship.py.
  */
 public final class Blueprint {
 	public record Entry(int x, int y, int z, BlockState state) {

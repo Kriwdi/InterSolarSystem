@@ -328,22 +328,36 @@ Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és id
 7. **Darukonzol:** sorban add a készleteket: gerinc, törzs, hajtóművek, reaktor, életfenntartás, farm, labor, szállás, hangár, híd. Üres kézzel kattintva megmondja, mi jön, és merre van a gyártógép. A daru látványosan, blokkról blokkra építi fel a csarnokban (a törzs a legnagyobb, néhány perc).
 8. **Indulás:** ha mind a tíz kész, és a telepen legalább 600 hajtóanyag van: **guggolás + jobb klikk üres kézzel a darukonzolra**. A közelben állók a fedélzetre kerülnek.
 
-**Az anyahajó** (kb. 350 m):
+**Az anyahajó** egy **kerék**, 120 blokk átmérőjű:
+- középen a **központ** (hub) áll egy tengelyen: négyszintes dob, a tengelyben létra. A fő szint a küllők találkozása, ide érkezel a fedélzetre. Fölötte a raktár, legfelül egy üvegtetős társalgó, legalul a hajtóműterem;
+- körülötte a **gyűrű 12 körcikkből** áll, és **mindegyik körcikket a saját küllője köti be a központba**;
+- a gyűrű körcikkei két fedélzetesek, a fedélzetek között létra van. Egy folyosó fut körbe, a körcikkek határán ajtókkal;
+- a daru a tíz szekcióból a központot, a hajtóművet és **8 körcikket** épít meg: kelet felé a híd, aztán a szállás, délen a kapu a dokkolóporttal, a farm, nyugaton az életfenntartás, a reaktor, északon a hangár, végül a labor;
+- **a kerék 4 helyen nyitott**: ezekbe a résekbe kerülnek az űrdaru moduljai, és **ha mind a négy kész, a kör bezárul**. Amíg egy rés üres, a szomszédos körcikk ajtaja üveggel van lezárva.
 - A **gyártógépen** készülnek a szekciókészletek: guggolás + jobb klikk vált a készletek között, utána leadod az anyagokat.
 - A **hajtómű-, reaktor- és laborkészlethez holdi anyag kell** (hélium-3 regolit, ilmenit, mare bazalt).
 - A **darukonzolnak** sorban add a készleteket: gerinc, törzs, hajtóművek, reaktor, életfenntartás, farm, labor, szállás, hangár, híd. A daru látványosan, blokkról blokkra építi fel a csarnokban (a törzs a legnagyobb, néhány perc).
 - Ha mind a tíz kész, és a telepen legalább 600 hajtóanyag van: **guggolás + jobb klikk üres kézzel a darukonzolra = indulás**. A közelben állók a fedélzetre kerülnek.
 - **A fedélzeten:**
   - A hídon áll a **kormányállás**: guggolva lapozod a célokat (Föld és Hold körüli pálya, majd a Merkúr, a Vénusz, a Mars, a kisbolygóöv és a Jupiter körüli pálya), és kiírja az út hosszát; sima kattintással indulsz. A Föld–Hold rendszeren belül kb. 10 perc az út, a távoli bolygókhoz a valódi átviteli idők szerint hosszabb; közben események történnek, néha **meghibásodás** (hűtőkör, energiabusz, légtisztítók): a hajó megáll, amíg valaki **javítókészlettel a kormányhoz** nem megy és meg nem oldja a javítótáblát.
-  - **Az anyahajó a mozgó bázis.** A kishajó csak a Föld–Hold rendszerben repül (Föld, Föld körüli pálya, Hold). Minden, ami ennél távolabb van, az anyahajóval érhető el: az anyahajó leparkol a bolygó körüli pályán, a kishajó a navigációs konzolon a **„Anyahajó”** céllal **kiköt az oldalsó dokkolóporton**, onnan pedig leszáll a bolygóra (vagy annak holdjára), és vissza.
+  - **Az anyahajó a mozgó bázis.** A kishajó csak a Föld–Hold rendszerben repül (Föld, Föld körüli pálya, Hold). Minden, ami ennél távolabb van, az anyahajóval érhető el: az anyahajó leparkol a bolygó körüli pályán, a kishajó a navigációs konzolon a **„Anyahajó”** céllal **kiköt a kapu-körcikk dokkolóportján** (a gyűrű déli külső falán), onnan pedig leszáll a bolygóra (vagy annak holdjára), és vissza.
   - **Hajtómű:** az anyahajó fúziós hajtóművel (3-as szint) indul; ezzel a Merkúr, a Vénusz, a Mars és a kisbolygóöv érhető el. A Jupiter rendszeréhez 4-es szint kell: a **plazmahajtómű-készletet** (irídium a kisbolygóövből) kézben tartva kattints a kormányra.
   - A hangárban a **hangárlift** levisz a pálya alatti égitestre. A **kutatókomppal** a holdakra is leszállhatsz (lásd [A kutatókomp](#a-kutatókomp)). Egy lerakott hangárlift (recept: titán, antenna, áramkör, mágnes, akkumulátor) bárhonnan visszavisz a hangárba.
-  - **Berendezett fedélzetek:** életfenntartó üzem (légtisztítók, oxigéngenerátorok, víztartályok, vezérlőterem), hidropónikus ágyások termő növényekkel és öntözőcsatornával, üvegfalú laborok (biológia, anyagvizsgálat, megfigyelő, a vezető kutató irodája), kabinsor (ágy, szekrény, íróasztal minden kabinban), étkező konyhával, gyengélkedő, társalgó, hangár leszállóbölcsőkkel és irányítófülkével, lépcsőzetes híd állomásokkal és hologram-asztallal.
+  - **A körcikkek:**
+    - **híd** (lent a kormányállás, állomások két ívben, hologram-asztal; fent eligazító és kapitányi kabin);
+    - **szállás** (lent étkező konyhával; fent kabinok ággyal, szekrénnyel, íróasztallal);
+    - **kapu** (lent a zsilip a dokkolóporttal, szkafanderszekrények, javítóállomás; fent gyengélkedő és társalgó);
+    - **farm** (két szint termő ágyás);
+    - **életfenntartás** (lent légtisztítók és vezérlés; fent víztartályok);
+    - **reaktor** (két szint magas csarnok, középen az álló reaktorgyűrű);
+    - **hangár** (két szint magas, a kutatókomp bölcsője, hangárlift);
+    - **labor** (lent biológia és anyagvizsgálat; fent felmérőszoba és könyvtár).
+  - **Régi mentés:** ha a hajód még a régi, cső alakú anyahajó volt, a következő indításkor kerékké épül át. A ládák tartalma a központ felső szintjén, a tengely körüli ládákba kerül, a kutatókomp és a kishajó pedig átkerül az új helyére.
   - A farmfedélzeten az élő talaj megművelhető.
 
 ### Az űrdaru és a modulok
 
-Az anyahajó hangárjában, a hangár-vezérlőpult mellett áll az **űrdaru-konzol**. Ezzel a hajó saját darujával négy kiegészítő modult építhetsz a hajótest rögzítési pontjaira. Nem kell hozzá készlet, és vissza sem kell menni a Földre: az anyagot közvetlenül a konzolnak adod le, és a daru blokkról blokkra felépíti a modult, bárhol jár éppen a hajó.
+Az anyahajó hangárjában, a hangár-vezérlőpult mellett áll az **űrdaru-konzol**. Ezzel a hajó saját darujával négy kiegészítő modult építhetsz. **Mindegyik egy körcikk**, ami a kerék egy-egy résébe kerül a saját küllőjével, és ha mind a négy kész, a gyűrű teljes kör lesz. Nem kell hozzá készlet, és vissza sem kell menni a Földre: az anyagot közvetlenül a konzolnak adod le, és a daru blokkról blokkra felépíti a modult, bárhol jár éppen a hajó.
 
 1. Jobb klikk a konzolra: kiírja a kiválasztott modult, a hatását és az anyaglistát (honnan szerezhető).
 2. **Guggolás + jobb klikk üres kézzel**: a következő modul. A leadott anyag modulonként megmarad.
@@ -351,10 +365,10 @@ Az anyahajó hangárjában, a hangár-vezérlőpult mellett áll az **űrdaru-ko
 
 | Modul | Hol? | Anyag | Hatás |
 |---|---|---|---|
-| **Sugárvédő burkolat** | a lakórészek körül, a farmtól a hídig (az ablaksávok szabadok maradnak) | 32 titánlemez, 32 mare bazalt, 8 irídiumrúd, 16 rácsos tartó | a napkitörés és a mikrometeor-zápor többé nem okoz meghibásodást |
-| **Extra tartályok és raktér** | két tartály a hajó hátán a tat felől; a raktér a has alatt | 48 alumínium, 16 titánlemez, 24 cső, 8 vasblokk | minden út **negyedével rövidebb**; a raktérben 40+ láda és hordó (létra az alsó fedélzetről, az életfenntartás vezérlőterméből) |
-| **Megfigyelőkupola és labor** | a hajó hátán, a laborok fölött | 48 állomásüveg, 12 rácsos tartó, 2 laborasztal, 2 mintatartály, 12 áramkör | üvegkupola laborral; a **távcső** kiírja az itteni égitesteket (gravitáció, ismert helyszínek), és minden útvonalat az idejével és a szükséges hajtómű-szinttel (létra a felső fedélzet folyosójáról) |
-| **Napelem- és RTG-szárny** | bal- és jobboldalt, a szállásoknál | 24 napelemcella, 24 rácsos tartó, 32 kábel, 4 urán fűtőelem | az **energiabusz** többé nem hibásodik meg |
+| **Sugárvédő burkolat** (óvóhely-körcikk: árnyékolt falak, priccsek, terelőárboc a tetőn) | a reaktor és a hangár közötti rés | 32 titánlemez, 32 mare bazalt, 8 irídiumrúd, 16 rácsos tartó | a napkitörés és a mikrometeor-zápor többé nem okoz meghibásodást |
+| **Extra tartályok és raktér** (raktér-körcikk, a tetején két tartály) | a labor és a híd közötti rés | 48 alumínium, 16 titánlemez, 24 cső, 8 vasblokk | minden út **negyedével rövidebb**; két szinten ládák és hordók sorai |
+| **Megfigyelőkupola és labor** (üvegboltozatos körcikk, a tetején üvegkupola) | a szállás és a kapu közötti rés | 48 állomásüveg, 12 rácsos tartó, 2 laborasztal, 2 mintatartály, 12 áramkör | a **távcső** egy pilléren áll (létrán fel); kiírja az itteni égitesteket (gravitáció, ismert helyszínek), és minden útvonalat az idejével és a szükséges hajtómű-szinttel |
+| **Napelem- és RTG-szárny** (energia-körcikk RTG-kkel, és egy 40 blokkos napelemszárny kifelé a gyűrűből) | a farm és az életfenntartás közötti rés | 24 napelemcella, 24 rácsos tartó, 32 kábel, 4 urán fűtőelem | az **energiabusz** többé nem hibásodik meg |
 
 A fedélzeti vezérlőszekrények kiírják, hány modul kész.
 
@@ -365,13 +379,13 @@ A fedélzeti vezérlőszekrények kiírják, hány modul kész.
 A kutatókomp egy kis, belül körbejárható űrhajó, ami az **anyahajó hangárjában** lakik. Vele az anyahajó pályájáról leszállhatsz a bolygóra **és a holdjaira is** (a hangárlift csak a fő égitestre visz le), akár közvetlenül egy küldetés-helyszín mellé, aztán visszarepülsz és **dokkolsz a hangárban**.
 
 1. **Készlet:** az űrkikötő **gyártógépén** guggolás + jobb klikkel válaszd ki a **kutatókomp-készletet** (az utolsó a sorban), és add le az anyagokat: 12 titánlemez, 8 áramkör, 6 akkumulátorcella, 2 javítókészlet.
-2. **Összeszerelés:** az anyahajó hangárjában, a hangárlift közelében áll a **hangár-vezérlőpult** (a 2. bölcső mellett). Kattints rá a készlettel: a hangárdaru kb. 10 másodperc alatt összerakja a hajót a bölcsőben.
+2. **Összeszerelés:** az anyahajó hangár-körcikkében (északon), a bölcső előtti szervizsorban áll a **hangár-vezérlőpult**, a hangárlift közelében. Kattints rá a készlettel: a hangárdaru kb. 10 másodperc alatt összerakja a hajót a bölcsőben.
 3. **Beszállás:** az ajtó a hajó jobb oldalán (a pult felé) van. Bent hátul két **raktárláda** és egy szekrény, középen a labor és az ülések, elöl a **felderítő szkenner** és a **kormány**.
 4. **Repülés:** a kormányon **guggolás + jobb klikk** lapozza a célokat, **sima jobb klikk** indít. 5 másodperc a visszaszámlálás (maradj bent!), aztán a hajó mindenkivel együtt átrepül. A ládák tartalma veled jön.
    - **Célok:** az anyahajó állomásának minden szilárd égiteste: a Föld körüli pályáról a Föld, a Hold körüliről a Hold, a Mars körüliről a Mars, a kisbolygóövből a Ceres, a Jupiter körüliről az Io, az Európa, a Ganümédész és a Kallisztó, és így tovább. Mindegyiknél választhatod a **leszállózónát** vagy **valamelyik ismert helyszínt** (például Apollo 15, Viking 1, a JUICE lezuhanási helye). A hajó a helyszín mellé, egy sík részre száll le, nem rá.
    - A gázóriásokra és a lebegő mezőkre (kisbolygóöv, gyűrűk) nem száll le: oda a hangárlift visz.
    - Amíg az anyahajó úton van, csak a hangárba lehet visszarepülni.
-5. **Dokkolás:** a kormányon válaszd az **„Az anyahajó hangárja (dokkolás)”** célt. A hajó visszaáll a 2. bölcsőbe, és a dokkolókarok rögzítik.
+5. **Dokkolás:** a kormányon válaszd az **„Az anyahajó hangárja (dokkolás)”** célt. A hajó visszaáll a bölcsőbe, és a dokkolókarok rögzítik.
 6. **Robotpilóta:** ha a hajó lent maradt (vagy elromlott benne valami), a hangár-vezérlőpulton **guggolás + jobb klikk üres kézzel** hazahozza, ha senki sincs benne. Dokkoláskor a hajó minden része újraépül.
 7. **Felderítő szkenner:** jobb klikk rá: kiírja az égitest gravitációját, és a legközelebbi tíz ismert helyszínt távolsággal és iránnyal („Viking 1: 2300 m, északnyugatra”). A hangárban azt mutatja, hol jár az anyahajó, és hány cél érhető el.
 

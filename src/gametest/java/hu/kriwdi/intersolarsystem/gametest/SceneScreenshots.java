@@ -141,7 +141,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 			// ship launches into its own dimension.
 			game.getServer().runCommand("gamemode spectator @a");
 			game.getServer().runCommand("setblock 60 170 60 intersolarsystem:crane_console[facing=north]");
-			game.getServer().runCommand("execute in minecraft:overworld run tp @a 60 215 95 180 35");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 60 245 75 facing 60 205 -8");
 			context.waitTicks(80);
 			game.getServer().runOnServer(server -> {
 				net.minecraft.server.level.ServerLevel earth = server.overworld();
@@ -173,13 +173,13 @@ public class SceneScreenshots implements FabricClientGameTest {
 			});
 			context.waitTicks(60);
 			context.takeScreenshot("06j_mothership_hangar");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 124 106 -4 -90 12");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 51 96 -24 facing 62 96 -18");
 			context.waitTicks(60);
 			context.takeScreenshot("06k_mothership_bridge");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -80 130 90 225 25");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 115 164 90 facing 5 94 -20");
 			context.waitTicks(80);
 			context.takeScreenshot("06l_mothership_outside");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 0 101 0 90 0");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 8 96 -20 facing 40 96 -20");
 			context.waitTicks(40);
 			context.takeScreenshot("06m_mothership_inside");
 			// The small ship docked at the side port.
@@ -198,8 +198,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 						hu.kriwdi.intersolarsystem.spaceport.ResearchShip.BERTH, java.util.List.of());
 			});
 			BlockPos berth = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.BERTH;
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (berth.getX() - 9) + " "
-					+ (berth.getY() + 2) + " " + (berth.getZ() + 11) + " facing " + (berth.getX() + 8) + " "
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (berth.getX() - 2) + " "
+					+ (berth.getY() + 2) + " " + (berth.getZ() + 5) + " facing " + (berth.getX() + 8) + " "
 					+ (berth.getY() + 2) + " " + berth.getZ());
 			context.waitTicks(60);
 			context.takeScreenshot("06o_research_shuttle_berth");
@@ -207,7 +207,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ (berth.getY() + 1) + " " + (berth.getZ() + 0.5) + " -90 10");
 			context.waitTicks(40);
 			context.takeScreenshot("06p_research_shuttle_inside");
-			// The space crane's four modules on the hull (placed at once here): the whole ship, the dome, the hold.
+			// The space crane's four modules close the wheel (placed at once here): the whole wheel, the wing, the dome, the hold.
 			game.getServer().runOnServer(server -> {
 				var space = server.getLevel(ShipDimensions.MOTHERSHIP);
 				hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.ensureConsole(server);
@@ -221,16 +221,16 @@ public class SceneScreenshots implements FabricClientGameTest {
 					}
 				}
 			});
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -60 140 70 facing 0 100 -4");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 95 184 70 facing 5 90 -20");
 			context.waitTicks(100);
 			context.takeScreenshot("06q_mothership_modules");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 45 128 -72 facing 30 101 -4");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -40 140 60 facing -60 103 20");
 			context.waitTicks(60);
 			context.takeScreenshot("06r_mothership_wing_rtg");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -44 126 2 facing -44 126 -9");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 25 97 18 facing 31 98 26");
 			context.waitTicks(40);
 			context.takeScreenshot("06s_observation_dome");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -100 71 -4 -90 10");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 44 96 -38 facing 56 96 -52");
 			context.waitTicks(40);
 			context.takeScreenshot("06t_cargo_hold");
 			game.getServer().runCommand("gamemode creative @a");

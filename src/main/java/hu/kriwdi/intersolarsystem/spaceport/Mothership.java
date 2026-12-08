@@ -27,7 +27,9 @@ import hu.kriwdi.intersolarsystem.space.MoonSites;
 
 /**
  * The mothership after launch: it lives in its own dimension (built from the same blueprints as in the assembly
- * hall), orbits a body and travels between them from the helm on the bridge. The hangar lift takes the crew down to
+ * hall), orbits a body and travels between them from the helm on the bridge. It is a wheel
+ * (tools/worldgen/wheel_ship.py): a hub on an axle and a ring of twelve sectors, each joined to the hub by a spoke;
+ * the space crane's four modules fill the ring's last gaps. The hangar lift takes the crew down to
  * the body below and back up. One mothership per world (the first one launched); a second launch is refused.
  *
  * <p>Places: "earth_orbit", "moon_orbit", and the parking orbit of every body that is reached only through the
@@ -44,6 +46,16 @@ public final class Mothership extends SavedData {
 	public static final int BASE_TIER = 3;
 	/** The crane console's place in the mothership dimension: the blueprints are laid out around it. */
 	public static final BlockPos ORIGIN = new BlockPos(5, 60, 48);
+	/**
+	 * The ship's layout: 1 the old tube hull (before the wheel), 2 the wheel. A mothership launched in the old layout
+	 * is rebuilt as the wheel at the next start ({@link #migrate}).
+	 */
+	public static final int LAYOUT = 2;
+	/** A template position (the frame of the blueprints, tools/worldgen/wheel_ship.py) in the mothership dimension. */
+	public static BlockPos template(int x, int y, int z) {
+		return ORIGIN.offset(x - 235, y - 1, z - 132);
+	}
+
 	/** Travel time between two places (ticks). */
 	public static final long LEG_TICKS = 12_000L;
 
@@ -52,6 +64,7 @@ public final class Mothership extends SavedData {
 			null);
 
 	private boolean built;
+	private int layout = LAYOUT;
 	private String location = "earth_orbit";
 	private String target = "";
 	private long arrival;
@@ -74,6 +87,113 @@ public final class Mothership extends SavedData {
 				get(server).tick(server);
 			}
 		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Mothership::migrate);
+	}
+
+	/**
+	 * A mothership launched as the old tube hull becomes the wheel: what was in its chests (and the research ship's
+	 * cargo) is kept, the tube is cleared, the wheel is built with the modules already added, the stores go into
+	 * chests on the hub's upper deck, and the research ship, the docked small ship and the people aboard are moved
+	 * to their new places.
+	 */
+	public static void migrate(MinecraftServer server) {
+		Mothership m = get(server);
+		if (!m.built || m.layout >= LAYOUT) {
+			return;
+		}
+		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		if (space == null) {
+			return;
+		}
+		java.util.List<net.minecraft.world.item.ItemStack> stores = new java.util.ArrayList<>();
+		ResearchShip research = ResearchShip.get(server);
+		java.util.List<java.util.List<net.minecraft.world.item.ItemStack>> cargo = research.leaveOldBerth(space);
+		// The old hull: x 40..420, y 8..80, z 8..152 in the template frame (the wings reached 70 to either side).
+		BlockPos lo = template(40, 8, 8);
+		BlockPos hi = template(420, 80, 152);
+		net.minecraft.world.level.block.state.BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+		for (int cx = lo.getX() >> 4; cx <= hi.getX() >> 4; cx++) {
+			for (int cz = lo.getZ() >> 4; cz <= hi.getZ() >> 4; cz++) {
+				space.getChunk(cx, cz);
+				for (int x = Math.max(lo.getX(), cx << 4); x <= Math.min(hi.getX(), (cx << 4) + 15); x++) {
+					for (int z = Math.max(lo.getZ(), cz << 4); z <= Math.min(hi.getZ(), (cz << 4) + 15); z++) {
+						for (int y = lo.getY(); y <= hi.getY(); y++) {
+							BlockPos p = new BlockPos(x, y, z);
+							if (space.getBlockState(p).isAir()) {
+								continue;
+							}
+							if (space.getBlockEntity(p) instanceof net.minecraft.world.Container c) {
+								for (int i = 0; i < c.getContainerSize(); i++) {
+									if (!c.getItem(i).isEmpty()) {
+										stores.add(c.getItem(i).copy());
+									}
+								}
+								c.clearContent();
+							}
+							space.setBlock(p, air, 2 | 16);
+						}
+					}
+				}
+			}
+		}
+		for (Section s : Section.values()) {
+			if (s.mothership()) {
+				buildBlueprint(space, s.id());
+			}
+		}
+		for (SpaceCrane.Module module : SpaceCrane.get(server).built()) {
+			buildBlueprint(space, module.blueprint());
+		}
+		// The stores: chests round the axle on the hub's upper deck.
+		int chest = 0;
+		for (int i = 0; i < stores.size(); i += 27) {
+			double a = Math.toRadians(chest * 20.0);
+			BlockPos p = template(235 + (int) Math.round(Math.cos(a) * 6), 45, 64 + (int) Math.round(Math.sin(a) * 6));
+			if (chest >= 18) {
+				p = template(235 + (int) Math.round(Math.cos(a) * 4), 45 + (chest / 18), 64 + (int) Math.round(Math.sin(a) * 4));
+			}
+			chest++;
+			space.setBlock(p, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(), 3);
+			if (space.getBlockEntity(p) instanceof net.minecraft.world.Container c) {
+				for (int j = 0; j < 27 && i + j < stores.size(); j++) {
+					c.setItem(j, stores.get(i + j));
+				}
+			}
+		}
+		research.enterNewBerth(space, cargo);
+		ResearchShip.ensureConsole(server);
+		SpaceCrane.ensureConsole(server);
+		var state = hu.kriwdi.intersolarsystem.ship.ShipStateAccess.get(server);
+		if (state.landingSite().map(site -> site.dimension().equals(ShipDimensions.MOTHERSHIP.identifier().toString()))
+				.orElse(false)) {
+			BlockPos hatch = dockShip(space);
+			state.setLandingSite(new hu.kriwdi.intersolarsystem.ship.ShipState.LandingSite(
+					ShipDimensions.MOTHERSHIP.identifier().toString(), hatch.getX(), hatch.getY(), hatch.getZ()));
+		}
+		for (ServerPlayer p : java.util.List.copyOf(space.players())) {
+			p.teleportTo(hangar().x, hangar().y, hangar().z);
+		}
+		m.layout = LAYOUT;
+		m.setDirty();
+		hu.kriwdi.intersolarsystem.InterSolarSystem.LOGGER.info("Rebuilt the mothership as the wheel ({} stacks kept)",
+				stores.size());
+	}
+
+	/** Smoke test: pretends an old tube-hull mothership was launched ({@code on}) or forgets it again. */
+	public static void smokeOldLayout(MinecraftServer server, boolean on) {
+		Mothership m = get(server);
+		m.built = on;
+		m.layout = on ? 1 : LAYOUT;
+		m.setDirty();
+	}
+
+	/** Places one blueprint (a section or a module) at once. */
+	public static void buildBlueprint(ServerLevel space, String name) {
+		for (Blueprint.Entry e : Blueprint.of(name)) {
+			BlockPos p = Blueprint.place(ORIGIN, Rotation.NONE, e);
+			space.getChunk(p.getX() >> 4, p.getZ() >> 4);
+			space.setBlock(p, e.state(), 2);
+		}
 	}
 
 	public boolean built() {
@@ -156,11 +276,11 @@ public final class Mothership extends SavedData {
 	private transient MinecraftServer server;
 
 	/**
-	 * The side port where the small ship docks: on the lower deck's level, outside the hull on the starboard side, a
-	 * short gangway through the hull.
+	 * The port where the small ship docks: outside the ring's outer wall at the gateway sector (south), on the main
+	 * deck's level, a short gangway through the wall.
 	 */
 	public static BlockPos dockingPort() {
-		return ORIGIN.offset(270 - 235, 32 - 1, 80 + 26 - 132);
+		return template(235, 36, 126);
 	}
 
 	/** Docks the small ship at the port (hull built around the hatch); returns the hatch. */
@@ -169,7 +289,7 @@ public final class Mothership extends SavedData {
 		net.minecraft.world.level.block.state.BlockState plating =
 				hu.kriwdi.intersolarsystem.content.ModBlocks.SHIP_PLATING.defaultBlockState();
 		// The gangway: a plated tube from inside the lower deck to the hatch.
-		for (int z = port.getZ() - 12; z < port.getZ(); z++) {
+		for (int z = port.getZ() - 3; z < port.getZ(); z++) {
 			for (int dx = -1; dx <= 1; dx++) {
 				for (int dy = -1; dy <= 3; dy++) {
 					BlockPos p = new BlockPos(port.getX() + dx, port.getY() + dy, z);
@@ -208,13 +328,10 @@ public final class Mothership extends SavedData {
 			if (!s.mothership()) {
 				continue;
 			}
-			for (Blueprint.Entry e : Blueprint.of(s.id())) {
-				BlockPos p = Blueprint.place(ORIGIN, Rotation.NONE, e);
-				space.getChunk(p.getX() >> 4, p.getZ() >> 4);
-				space.setBlock(p, e.state(), 2);
-			}
+			buildBlueprint(space, s.id());
 		}
 		m.built = true;
+		m.layout = LAYOUT;
 		m.location = "earth_orbit";
 		m.setDirty();
 		ResearchShip.ensureConsole(server);
@@ -229,12 +346,13 @@ public final class Mothership extends SavedData {
 
 	/** The bridge: where people arrive aboard. */
 	public static Vec3 bridge() {
-		// The bridge deck lies forward of the ship's centre (see tools/worldgen/karman.py: SHIP_X1 - 40).
-		return Vec3.atBottomCenterOf(ORIGIN.offset(402 - 40 - 235, 46 - 1, 80 - 132));
+		// The command deck in the east sector, behind the helm.
+		return Vec3.atBottomCenterOf(template(285, 36, 64));
 	}
 
+	/** Where the crew comes aboard: the hub's main deck, where the spokes meet. */
 	public static Vec3 hangar() {
-		return Vec3.atBottomCenterOf(ORIGIN.offset(58 + 200 - 235, 32 - 1, 80 - 132));
+		return Vec3.atBottomCenterOf(template(241, 36, 64));
 	}
 
 	public static void board(ServerPlayer player) {
@@ -438,6 +556,7 @@ public final class Mothership extends SavedData {
 		m.selected = t.getIntOr("selected", 0);
 		m.fault = t.getStringOr("fault", "");
 		m.driveTier = t.getIntOr("driveTier", BASE_TIER);
+		m.layout = t.getIntOr("layout", 1);
 		return m;
 	}
 
@@ -450,6 +569,7 @@ public final class Mothership extends SavedData {
 		t.putInt("selected", selected);
 		t.putString("fault", fault);
 		t.putInt("driveTier", driveTier);
+		t.putInt("layout", layout);
 		return t;
 	}
 }

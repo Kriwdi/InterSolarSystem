@@ -82,10 +82,10 @@ public final class ResearchShip extends SavedData {
 	public static final SavedDataType<ResearchShip> TYPE = new SavedDataType<>(ModIds.id("research_ship"),
 			ResearchShip::new, CODEC, null);
 
-	/** Berth 2 of the hangar, between the bulkheads (tools/worldgen/karman.py, hangar; the floor is the deck at 31). */
-	public static final BlockPos BERTH = Mothership.ORIGIN.offset(262 - 235, 33 - 1, 80 - 132);
-	/** The hangar console: beside the berth, in front of the hangar lift. */
-	public static final BlockPos CONSOLE = Mothership.ORIGIN.offset(252 - 235, 32 - 1, 89 - 132);
+	/** The berth in the hangar sector (tools/worldgen/wheel_ship.py: BERTH; bow to +x, on the bay's floor). */
+	public static final BlockPos BERTH = Mothership.template(226, 36, 11);
+	/** The hangar console: in the service row on the bay's inner side, facing the berth. */
+	public static final BlockPos CONSOLE = Mothership.template(240, 36, 17);
 	public static final String HANGAR = "hangar";
 	private static final int BUILD_PER_TICK = 2;
 	private static final int COUNTDOWN = 100;
@@ -428,6 +428,29 @@ public final class ResearchShip extends SavedData {
 		String body = id.contains(":") ? id.substring(0, id.indexOf(':')) : id;
 		return placesOn(server, body).stream().filter(d -> d.id().equals(id)).findFirst().map(Destination::name)
 				.orElse(Component.translatable("body.intersolarsystem." + body));
+	}
+
+	// ---------------------------------------------------------------- the wheel (Mothership.migrate)
+	/** Takes the ship off the old tube hull's berth (its cargo), or forgets a half-built one. */
+	List<List<ItemStack>> leaveOldBerth(ServerLevel space) {
+		List<List<ItemStack>> cargo = List.of();
+		if (phase == Phase.DOCKED && HANGAR.equals(place) && space.dimension().identifier().toString().equals(dimension)) {
+			cargo = takeDown(space, anchor);
+		}
+		return cargo;
+	}
+
+	/** Puts the ship (docked or being built) in the wheel's berth. */
+	void enterNewBerth(ServerLevel space, List<List<ItemStack>> cargo) {
+		if (HANGAR.equals(place) && phase != Phase.NONE && phase != Phase.LANDED) {
+			anchor = BERTH;
+			if (phase == Phase.BUILDING) {
+				buildIndex = 0;
+			} else {
+				putUp(space, BERTH, cargo);
+			}
+			setDirty();
+		}
 	}
 
 	// ---------------------------------------------------------------- flying

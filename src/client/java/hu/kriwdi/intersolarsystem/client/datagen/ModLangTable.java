@@ -4131,21 +4131,21 @@ public final class ModLangTable {
 				"Solar- und RTG-Flügel",
 				"Napelem- és RTG-szárny");
 		add(rows, "space_crane.intersolarsystem.effect.shielding",
-				"Effect: solar flares and micrometeor showers no longer break anything aboard.",
-				"Wirkung: Sonneneruptionen und Mikrometeoritenschauer beschädigen an Bord nichts mehr.",
-				"Hatás: a napkitörések és mikrometeor-záporok többé nem rongálnak meg semmit a fedélzeten.");
+				"Effect: solar flares and micrometeor showers no longer break anything aboard. The storm shelter sector: shielded walls, bunks, stores, the deflector mast on its roof.",
+				"Wirkung: Sonneneruptionen und Mikrometeoritenschauer beschädigen an Bord nichts mehr. Der Schutzraum-Sektor: abgeschirmte Wände, Kojen, Vorräte, der Deflektormast auf dem Dach.",
+				"Hatás: a napkitörések és mikrometeor-záporok többé nem rongálnak meg semmit a fedélzeten. Az óvóhely-körcikk: árnyékolt falak, priccsek, készletek, a tetején a terelőárboc.");
 		add(rows, "space_crane.intersolarsystem.effect.tanks",
-				"Effect: every journey takes a quarter less time; a cargo hold full of chests under the belly (ladder from the lower deck, life support).",
-				"Wirkung: jede Reise dauert ein Viertel kürzer; ein Laderaum voller Truhen unter dem Bauch (Leiter vom unteren Deck, Lebenserhaltung).",
-				"Hatás: minden út negyedével rövidebb; a has alatt ládákkal teli raktér (létra az alsó fedélzetről, az életfenntartásból).");
+				"Effect: every journey takes a quarter less time. The cargo sector: two decks of chests and barrels, and the propellant tanks on its roof.",
+				"Wirkung: jede Reise dauert ein Viertel kürzer. Der Frachtsektor: zwei Decks voller Truhen und Fässer, die Treibstofftanks auf dem Dach.",
+				"Hatás: minden út negyedével rövidebb. A raktér-körcikk: két fedélzetnyi láda és hordó, a tetején a hajtóanyag-tartályok.");
 		add(rows, "space_crane.intersolarsystem.effect.dome",
-				"Effect: a glass dome on the back with a telescope and a small lab (ladder from the upper deck, laboratories). The telescope shows the bodies here and every route with its time and engine tier.",
-				"Wirkung: eine Glaskuppel auf dem Rücken mit Teleskop und kleinem Labor (Leiter vom oberen Deck, Labore). Das Teleskop zeigt die Himmelskörper hier und jede Route mit Dauer und Triebwerksstufe.",
-				"Hatás: üvegkupola a hajó hátán távcsővel és kis laborral (létra a felső fedélzetről, a laborokból). A távcső megmutatja az itteni égitesteket, és minden útvonalat az idejével és a szükséges hajtómű-szinttel.");
+				"Effect: the observation sector, a hall under a glass vault and a glass dome, with the telescope on its pier and a small lab. The telescope shows the bodies here and every route with its time and engine tier.",
+				"Wirkung: der Beobachtungssektor, eine Halle unter einem Glasgewölbe und einer Glaskuppel, mit dem Teleskop auf seinem Pfeiler und einem kleinen Labor. Das Teleskop zeigt die Himmelskörper hier und jede Route mit Dauer und Triebwerksstufe.",
+				"Hatás: a megfigyelő körcikk, csarnok üvegboltozat és üvegkupola alatt, a pilléren a távcső, mellette kis labor. A távcső megmutatja az itteni égitesteket, és minden útvonalat az idejével és a szükséges hajtómű-szinttel.");
 		add(rows, "space_crane.intersolarsystem.effect.wing",
-				"Effect: the power bus no longer fails (solar wings to port and starboard, RTGs at the tips).",
-				"Wirkung: der Energiebus fällt nicht mehr aus (Solarflügel backbord und steuerbord, RTGs an den Spitzen).",
-				"Hatás: az energiabusz többé nem hibásodik meg (napelemszárnyak jobbra és balra, a végükön RTG-k).");
+				"Effect: the power bus no longer fails. The power sector: RTGs and radiators, and a solar wing reaching 40 blocks out of the ring with an RTG pod at its tip.",
+				"Wirkung: der Energiebus fällt nicht mehr aus. Der Energiesektor: RTGs und Radiatoren, ein Solarflügel, der 40 Blöcke aus dem Ring ragt, mit einer RTG-Kapsel an der Spitze.",
+				"Hatás: az energiabusz többé nem hibásodik meg. Az energia-körcikk: RTG-k és radiátorok, és egy napelemszárny, ami 40 blokkra kinyúlik a gyűrűből, a végén RTG-egységgel.");
 		add(rows, "space_crane.intersolarsystem.header",
 				"Space crane: %s (modules built: %s/%s)",
 				"Weltraumkran: %s (Module gebaut: %s/%s)",
@@ -4167,29 +4167,29 @@ public final class ModLangTable {
 				"Modul fertig: %s.",
 				"Elkészült a modul: %s.");
 		add(rows, "space_crane.intersolarsystem.all_built",
-				"All four modules are built. The Ark-5 is complete.",
-				"Alle vier Module sind gebaut. Die Ark-5 ist vollständig.",
-				"Mind a négy modul kész. Az Ark-5 teljes.");
+				"All four modules are built: the wheel is whole. The Ark-5 is complete.",
+				"Alle vier Module sind gebaut: das Rad ist geschlossen. Die Ark-5 ist vollständig.",
+				"Mind a négy modul kész: a kerék bezárult. Az Ark-5 teljes.");
 		add(rows, "space_crane.intersolarsystem.not_aboard",
 				"The space crane works only aboard the mothership.",
 				"Der Weltraumkran arbeitet nur an Bord des Mutterschiffs.",
 				"Az űrdaru csak az anyahajó fedélzetén működik.");
 		add(rows, "space_crane.intersolarsystem.where.shielding",
-				"around the crew sections, from the farm to the bridge.",
-				"rund um die Mannschaftsbereiche, von der Farm bis zur Brücke.",
-				"a lakórészek körül, a farmtól a hídig.");
+				"the ring's gap between the reactor and the hangar.",
+				"die Lücke im Ring zwischen Reaktor und Hangar.",
+				"a gyűrű rése a reaktor és a hangár között.");
 		add(rows, "space_crane.intersolarsystem.where.tanks",
-				"tanks on the back at the stern, the cargo hold under the belly below life support.",
-				"Tanks auf dem Rücken am Heck, der Laderaum unter dem Bauch bei der Lebenserhaltung.",
-				"tartályok a hajó hátán a tat felől, a raktér a has alatt, az életfenntartás alatt.");
+				"the ring's gap between the laboratory and the bridge.",
+				"die Lücke im Ring zwischen Labor und Brücke.",
+				"a gyűrű rése a labor és a híd között.");
 		add(rows, "space_crane.intersolarsystem.where.dome",
-				"on the back above the laboratories.",
-				"auf dem Rücken über den Laboren.",
-				"a hajó hátán, a laborok fölött.");
+				"the ring's gap between the quarters and the gateway.",
+				"die Lücke im Ring zwischen den Quartieren und der Schleuse.",
+				"a gyűrű rése a szállások és a zsilip között.");
 		add(rows, "space_crane.intersolarsystem.where.wing",
-				"to port and starboard, beside the quarters.",
-				"backbord und steuerbord, neben den Quartieren.",
-				"bal- és jobboldalt, a szállásoknál.");
+				"the ring's gap between the farm and life support.",
+				"die Lücke im Ring zwischen Farm und Lebenserhaltung.",
+				"a gyűrű rése a farm és az életfenntartás között.");
 		add(rows, "space_crane.intersolarsystem.shielded",
 				"The radiation shielding took it: nothing aboard was harmed.",
 				"Der Strahlenschild hat es abgefangen: an Bord ist nichts beschädigt.",
