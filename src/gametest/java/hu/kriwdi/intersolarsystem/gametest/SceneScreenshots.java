@@ -221,10 +221,10 @@ public class SceneScreenshots implements FabricClientGameTest {
 					}
 				}
 			});
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -130 175 120 facing 0 100 -4");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -60 140 70 facing 0 100 -4");
 			context.waitTicks(100);
 			context.takeScreenshot("06q_mothership_modules");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 60 150 -110 facing 30 101 -4");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 45 128 -72 facing 30 101 -4");
 			context.waitTicks(60);
 			context.takeScreenshot("06r_mothership_wing_rtg");
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a -44 126 2 facing -44 126 -9");
