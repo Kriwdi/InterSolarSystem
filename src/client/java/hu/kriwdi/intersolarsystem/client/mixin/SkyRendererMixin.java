@@ -300,7 +300,9 @@ public abstract class SkyRendererMixin {
 				poseStack.pushPose();
 				poseStack.rotateDegrees(Axis.XP, sunDegrees);
 				intersolarsystem$sprite(renderPass, poseStack, "far/red_dwarf", 100.0F,
-						"proxima_d".equals(body) ? 95.0F : "proxima_b".equals(body) ? 58.0F : 24.0F, 1.0F);
+						"proxima_d".equals(body) ? 95.0F : "proxima_b".equals(body) ? 50.0F : 24.0F,
+						// Drawn additively: over Proxima b's bright violet day it must be dimmer to stay red.
+						"proxima_b".equals(body) ? 0.4F : 1.0F);
 				poseStack.popPose();
 				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 6.0F, 52.0F, -24.0F, 1.0F);
 				if (!"proxima_b".equals(body)) {
