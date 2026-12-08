@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "intersolarsystem:raw_ram_meat",
+  "result": {
+    "id": "intersolarsystem:cooked_ram_meat"
+  }
+}

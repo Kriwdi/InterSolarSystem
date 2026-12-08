@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "intersolarsystem:acid_gland",
+    "minecraft:slime_ball",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "intersolarsystem:sealant",
+    "count": 2
+  }
+}

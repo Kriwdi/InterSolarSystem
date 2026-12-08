@@ -331,5 +331,201 @@
         "volume": 0.6
       }
     ]
+  },
+  "creature.boar.ambient": {
+    "subtitle": "subtitles.intersolarsystem.creature.boar.ambient",
+    "sounds": [
+      "intersolarsystem:creature/boar_grunt1",
+      "intersolarsystem:creature/boar_grunt2",
+      "intersolarsystem:creature/boar_grunt3"
+    ]
+  },
+  "creature.boar.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.boar.hurt",
+    "sounds": [
+      "intersolarsystem:creature/boar_hurt1",
+      "intersolarsystem:creature/boar_hurt2"
+    ]
+  },
+  "creature.boar.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.boar.death",
+    "sounds": [
+      "intersolarsystem:creature/boar_death"
+    ]
+  },
+  "creature.boar.charge": {
+    "subtitle": "subtitles.intersolarsystem.creature.boar.charge",
+    "sounds": [
+      "intersolarsystem:creature/boar_charge"
+    ]
+  },
+  "creature.ram.ambient": {
+    "subtitle": "subtitles.intersolarsystem.creature.ram.ambient",
+    "sounds": [
+      "intersolarsystem:creature/ram_bleat1",
+      "intersolarsystem:creature/ram_bleat2",
+      "intersolarsystem:creature/ram_bleat3"
+    ]
+  },
+  "creature.ram.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.ram.hurt",
+    "sounds": [
+      "intersolarsystem:creature/ram_hurt"
+    ]
+  },
+  "creature.ram.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.ram.death",
+    "sounds": [
+      "intersolarsystem:creature/ram_death"
+    ]
+  },
+  "creature.ram.headbutt": {
+    "subtitle": "subtitles.intersolarsystem.creature.ram.headbutt",
+    "sounds": [
+      "intersolarsystem:creature/ram_headbutt"
+    ]
+  },
+  "creature.toad.ambient": {
+    "subtitle": "subtitles.intersolarsystem.creature.toad.ambient",
+    "sounds": [
+      "intersolarsystem:creature/toad_croak1",
+      "intersolarsystem:creature/toad_croak2",
+      "intersolarsystem:creature/toad_croak3"
+    ]
+  },
+  "creature.toad.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.toad.hurt",
+    "sounds": [
+      "intersolarsystem:creature/toad_hurt"
+    ]
+  },
+  "creature.toad.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.toad.death",
+    "sounds": [
+      "intersolarsystem:creature/toad_death"
+    ]
+  },
+  "creature.toad.spit": {
+    "subtitle": "subtitles.intersolarsystem.creature.toad.spit",
+    "sounds": [
+      "intersolarsystem:creature/toad_spit1",
+      "intersolarsystem:creature/toad_spit2"
+    ]
+  },
+  "creature.drone.ambient": {
+    "subtitle": "subtitles.intersolarsystem.creature.drone.ambient",
+    "sounds": [
+      "intersolarsystem:creature/drone_buzz1",
+      "intersolarsystem:creature/drone_buzz2"
+    ]
+  },
+  "creature.drone.alert": {
+    "subtitle": "subtitles.intersolarsystem.creature.drone.alert",
+    "sounds": [
+      "intersolarsystem:creature/drone_alert"
+    ]
+  },
+  "creature.drone.shot": {
+    "subtitle": "subtitles.intersolarsystem.creature.drone.shot",
+    "sounds": [
+      "intersolarsystem:creature/drone_shot1",
+      "intersolarsystem:creature/drone_shot2",
+      "intersolarsystem:creature/drone_shot3"
+    ]
+  },
+  "creature.drone.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.drone.hurt",
+    "sounds": [
+      "intersolarsystem:creature/drone_hurt1",
+      "intersolarsystem:creature/drone_hurt2"
+    ]
+  },
+  "creature.drone.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.drone.death",
+    "sounds": [
+      "intersolarsystem:creature/drone_death"
+    ]
+  },
+  "creature.survivor.talk": {
+    "subtitle": "subtitles.intersolarsystem.creature.survivor.talk",
+    "sounds": [
+      "intersolarsystem:creature/survivor_talk1",
+      "intersolarsystem:creature/survivor_talk2",
+      "intersolarsystem:creature/survivor_talk3"
+    ]
+  },
+  "creature.survivor.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.survivor.hurt",
+    "sounds": [
+      "intersolarsystem:creature/survivor_hurt1",
+      "intersolarsystem:creature/survivor_hurt2"
+    ]
+  },
+  "creature.survivor.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.survivor.death",
+    "sounds": [
+      "intersolarsystem:creature/survivor_death"
+    ]
+  },
+  "creature.hound.ambient": {
+    "subtitle": "subtitles.intersolarsystem.creature.hound.ambient",
+    "sounds": [
+      "intersolarsystem:creature/hound_growl1",
+      "intersolarsystem:creature/hound_growl2",
+      "intersolarsystem:creature/hound_growl3"
+    ]
+  },
+  "creature.hound.howl": {
+    "subtitle": "subtitles.intersolarsystem.creature.hound.howl",
+    "sounds": [
+      "intersolarsystem:creature/hound_howl1",
+      "intersolarsystem:creature/hound_howl2"
+    ]
+  },
+  "creature.hound.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.hound.hurt",
+    "sounds": [
+      "intersolarsystem:creature/hound_hurt1",
+      "intersolarsystem:creature/hound_hurt2"
+    ]
+  },
+  "creature.hound.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.hound.death",
+    "sounds": [
+      "intersolarsystem:creature/hound_death"
+    ]
+  },
+  "creature.crawler.ambient": {
+    "subtitle": "subtitles.intersolarsystem.creature.crawler.ambient",
+    "sounds": [
+      "intersolarsystem:creature/crawler_clicks1",
+      "intersolarsystem:creature/crawler_clicks2"
+    ]
+  },
+  "creature.crawler.drill": {
+    "subtitle": "subtitles.intersolarsystem.creature.crawler.drill",
+    "sounds": [
+      "intersolarsystem:creature/crawler_drill"
+    ]
+  },
+  "creature.crawler.hurt": {
+    "subtitle": "subtitles.intersolarsystem.creature.crawler.hurt",
+    "sounds": [
+      "intersolarsystem:creature/crawler_hurt1",
+      "intersolarsystem:creature/crawler_hurt2"
+    ]
+  },
+  "creature.crawler.death": {
+    "subtitle": "subtitles.intersolarsystem.creature.crawler.death",
+    "sounds": [
+      "intersolarsystem:creature/crawler_death"
+    ]
+  },
+  "creature.moth.flutter": {
+    "subtitle": "subtitles.intersolarsystem.creature.moth.flutter",
+    "sounds": [
+      "intersolarsystem:creature/moth_flutter1",
+      "intersolarsystem:creature/moth_flutter2"
+    ]
   }
 }

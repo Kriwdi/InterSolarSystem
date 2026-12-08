@@ -4,11 +4,51 @@
       "argument": {
         "spawn_costs": {},
         "spawns_by_category": {
-          "ambient": [],
+          "ambient": [
+            {
+              "type": "intersolarsystem:dust_moth",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 10
+            }
+          ],
           "axolotls": [],
-          "creature": [],
+          "creature": [
+            {
+              "type": "intersolarsystem:rustback_boar",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 10
+            },
+            {
+              "type": "intersolarsystem:survivor",
+              "count": 1,
+              "weight": 1
+            }
+          ],
           "misc": [],
-          "monster": [],
+          "monster": [
+            {
+              "type": "intersolarsystem:rot_hound",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 50
+            },
+            {
+              "type": "intersolarsystem:scrap_crawler",
+              "count": 1,
+              "weight": 5
+            }
+          ],
           "underground_water_creature": [],
           "water_ambient": [],
           "water_creature": []

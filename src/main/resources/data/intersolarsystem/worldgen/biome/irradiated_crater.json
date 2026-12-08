@@ -8,7 +8,31 @@
           "axolotls": [],
           "creature": [],
           "misc": [],
-          "monster": [],
+          "monster": [
+            {
+              "type": "intersolarsystem:scrap_crawler",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 30
+            },
+            {
+              "type": "intersolarsystem:rot_hound",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 30
+            },
+            {
+              "type": "intersolarsystem:sentry_drone",
+              "count": 1,
+              "weight": 10
+            }
+          ],
           "underground_water_creature": [],
           "water_ambient": [],
           "water_creature": []

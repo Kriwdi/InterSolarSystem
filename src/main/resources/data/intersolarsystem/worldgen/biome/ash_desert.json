@@ -6,9 +6,48 @@
         "spawns_by_category": {
           "ambient": [],
           "axolotls": [],
-          "creature": [],
+          "creature": [
+            {
+              "type": "intersolarsystem:rustback_boar",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 8
+            },
+            {
+              "type": "intersolarsystem:survivor",
+              "count": 1,
+              "weight": 1
+            }
+          ],
           "misc": [],
-          "monster": [],
+          "monster": [
+            {
+              "type": "intersolarsystem:rot_hound",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 4,
+                "min_inclusive": 2
+              },
+              "weight": 40
+            },
+            {
+              "type": "intersolarsystem:scrap_crawler",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 10
+            },
+            {
+              "type": "intersolarsystem:sentry_drone",
+              "count": 1,
+              "weight": 6
+            }
+          ],
           "underground_water_creature": [],
           "water_ambient": [],
           "water_creature": []

@@ -28,6 +28,6 @@ Az eredeti ütemterv a 0–12. fázisra, az aktuális állapottal (2026-10-29). 
 1. **Kézi próba** a 3. fázisra (`runClient`): kimentés a ládákból, receptek, diagnosztika, tesztfelszállás, sikertelen felszállás, vezetékezés.
 2. **A 2. fázis maradéka:** több hajótest-osztály, bővíthető belső tér.
 3. **Kézi próba a mag-hurokra és a halott Földre** (új világban): kezdőhely, biome-ok, struktúrák, ércek, hajtómű-készletek.
-4. A 7. fázis második köre: saját élőlények, a struktúrák finomítása a próba alapján.
+4. A 7. fázis második köre: ~~saját élőlények~~ (kész, 2026-12-08: nyolc lény, lásd TUTORIAL 4. fejezet), a struktúrák finomítása a próba alapján.
 
 A 2026-11-02-i munka összefoglalója: `docs/status/2026-11-02-helyzetjelentes.md`.

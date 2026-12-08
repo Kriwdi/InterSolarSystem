@@ -329,6 +329,10 @@ ROCK_VARIETY = ["minecraft:ore_gravel", "minecraft:ore_granite_upper", "minecraf
                 "minecraft:ore_andesite_lower", "minecraft:ore_tuff"]
 SPACE_ORES = [NS + "ore_bauxite", NS + "ore_titanium", NS + "ore_uraninite", NS + "ore_spodumene",
               NS + "ore_monazite", NS + "ore_oil_shale"]
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "creatures"))
+from make_creature_data import spawns as creature_spawns  # noqa: E402  (the Earth's creatures, per biome)
+
 NO_SPAWNS = {"argument": {"spawn_costs": {}, "spawns_by_category": {
     c: [] for c in ("ambient", "axolotls", "creature", "misc", "monster", "underground_water_creature",
                     "water_ambient", "water_creature")}}, "modifier": "overlay"}
@@ -391,7 +395,7 @@ AMBIENT_CHANCE = {"ash_desert": 0.004, "dried_seabed": 0.003, "petrified_forest"
 
 def biomes():
     for name, b in BIOMES.items():
-        attrs = {"minecraft:gameplay/natural_mob_spawns": NO_SPAWNS,
+        attrs = {"minecraft:gameplay/natural_mob_spawns": creature_spawns(name),
                  "minecraft:visual/sky_color": b["sky"], "minecraft:visual/fog_color": b["fog"]}
         if "water_fog" in b:
             attrs["minecraft:visual/water_fog_color"] = b["water_fog"]

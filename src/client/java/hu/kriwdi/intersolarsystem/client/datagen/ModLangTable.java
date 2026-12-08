@@ -3266,6 +3266,318 @@ public final class ModLangTable {
 				"Landed on the moon with no name (%s, %s). A beacon is still on. It has not moved in years.",
 				"Auf dem Mond ohne Namen gelandet (%s, %s). Ein Peilsender läuft noch. Er hat sich seit Jahren nicht bewegt.",
 				"Leszálltunk a névtelen holdon (%s, %s). Egy jeladó még szól. Évek óta nem mozdult.");
+		add(rows, "entity.intersolarsystem.rustback_boar",
+				"Rustback Boar",
+				"Rostrücken-Keiler",
+				"Rozsdahátú vaddisznó");
+		add(rows, "entity.intersolarsystem.ash_ram",
+				"Ash Ram",
+				"Aschewidder",
+				"Hamugyapjas kos");
+		add(rows, "entity.intersolarsystem.acid_toad",
+				"Acid Toad",
+				"Säurekröte",
+				"Savbéka");
+		add(rows, "entity.intersolarsystem.acid_glob",
+				"Acid Glob",
+				"Säureklumpen",
+				"Savköpet");
+		add(rows, "entity.intersolarsystem.sentry_drone",
+				"Sentry Drone",
+				"Wachdrohne",
+				"Őrdrón");
+		add(rows, "entity.intersolarsystem.survivor",
+				"Survivor",
+				"Überlebender",
+				"Túlélő");
+		add(rows, "entity.intersolarsystem.rot_hound",
+				"Rot Hound",
+				"Moderhund",
+				"Dögkutya");
+		add(rows, "entity.intersolarsystem.scrap_crawler",
+				"Scrap Crawler",
+				"Schrottkrabbler",
+				"Roncsrágó");
+		add(rows, "entity.intersolarsystem.dust_moth",
+				"Dust Moth",
+				"Staubmotte",
+				"Pormoly");
+		add(rows, "item.intersolarsystem.raw_boar_meat",
+				"Raw Boar Meat",
+				"Rohes Keilerfleisch",
+				"Nyers vaddisznóhús");
+		add(rows, "item.intersolarsystem.cooked_boar_meat",
+				"Roast Boar Meat",
+				"Gebratenes Keilerfleisch",
+				"Sült vaddisznóhús");
+		add(rows, "item.intersolarsystem.raw_ram_meat",
+				"Raw Ram Meat",
+				"Rohes Widderfleisch",
+				"Nyers kosszelet");
+		add(rows, "item.intersolarsystem.cooked_ram_meat",
+				"Cooked Ram Meat",
+				"Gebratenes Widderfleisch",
+				"Sült kosszelet");
+		add(rows, "item.intersolarsystem.acid_gland",
+				"Acid Gland",
+				"Säuredrüse",
+				"Savmirigy");
+		add(rows, "item.intersolarsystem.acid_glob",
+				"Acid Glob",
+				"Säureklumpen",
+				"Savköpet");
+		add(rows, "item.intersolarsystem.rustback_boar_spawn_egg",
+				"Rustback Boar Spawn Egg",
+				"Rostrücken-Keiler-Spawn-Ei",
+				"Rozsdahátú vaddisznó idézőtojás");
+		add(rows, "item.intersolarsystem.ash_ram_spawn_egg",
+				"Ash Ram Spawn Egg",
+				"Aschewidder-Spawn-Ei",
+				"Hamugyapjas kos idézőtojás");
+		add(rows, "item.intersolarsystem.acid_toad_spawn_egg",
+				"Acid Toad Spawn Egg",
+				"Säurekröten-Spawn-Ei",
+				"Savbéka idézőtojás");
+		add(rows, "item.intersolarsystem.sentry_drone_spawn_egg",
+				"Sentry Drone Spawn Egg",
+				"Wachdrohnen-Spawn-Ei",
+				"Őrdrón idézőtojás");
+		add(rows, "item.intersolarsystem.survivor_spawn_egg",
+				"Survivor Spawn Egg",
+				"Überlebenden-Spawn-Ei",
+				"Túlélő idézőtojás");
+		add(rows, "item.intersolarsystem.rot_hound_spawn_egg",
+				"Rot Hound Spawn Egg",
+				"Moderhund-Spawn-Ei",
+				"Dögkutya idézőtojás");
+		add(rows, "item.intersolarsystem.scrap_crawler_spawn_egg",
+				"Scrap Crawler Spawn Egg",
+				"Schrottkrabbler-Spawn-Ei",
+				"Roncsrágó idézőtojás");
+		add(rows, "item.intersolarsystem.dust_moth_spawn_egg",
+				"Dust Moth Spawn Egg",
+				"Staubmotten-Spawn-Ei",
+				"Pormoly idézőtojás");
+		add(rows, "subtitles.intersolarsystem.creature.boar.ambient",
+				"Boar grunts",
+				"Keiler grunzt",
+				"Vaddisznó röfög");
+		add(rows, "subtitles.intersolarsystem.creature.boar.hurt",
+				"Boar squeals",
+				"Keiler quiekt",
+				"Vaddisznó visít");
+		add(rows, "subtitles.intersolarsystem.creature.boar.death",
+				"Boar dies",
+				"Keiler stirbt",
+				"Vaddisznó elpusztul");
+		add(rows, "subtitles.intersolarsystem.creature.boar.charge",
+				"Boar charges",
+				"Keiler greift an",
+				"Vaddisznó rohamoz");
+		add(rows, "subtitles.intersolarsystem.creature.ram.ambient",
+				"Ram bleats",
+				"Widder blökt",
+				"Kos béget");
+		add(rows, "subtitles.intersolarsystem.creature.ram.hurt",
+				"Ram hurts",
+				"Widder wird verletzt",
+				"Kos megsérül");
+		add(rows, "subtitles.intersolarsystem.creature.ram.death",
+				"Ram dies",
+				"Widder stirbt",
+				"Kos elpusztul");
+		add(rows, "subtitles.intersolarsystem.creature.ram.headbutt",
+				"Ram butts",
+				"Widder stößt zu",
+				"Kos öklel");
+		add(rows, "subtitles.intersolarsystem.creature.toad.ambient",
+				"Toad croaks",
+				"Kröte quakt",
+				"Béka brekeg");
+		add(rows, "subtitles.intersolarsystem.creature.toad.hurt",
+				"Toad squeaks",
+				"Kröte quiekt",
+				"Béka cincog");
+		add(rows, "subtitles.intersolarsystem.creature.toad.death",
+				"Toad dies",
+				"Kröte stirbt",
+				"Béka elpusztul");
+		add(rows, "subtitles.intersolarsystem.creature.toad.spit",
+				"Toad spits acid",
+				"Kröte spuckt Säure",
+				"Béka savat köp");
+		add(rows, "subtitles.intersolarsystem.creature.drone.ambient",
+				"Drone hums",
+				"Drohne brummt",
+				"Drón zúg");
+		add(rows, "subtitles.intersolarsystem.creature.drone.alert",
+				"Drone locks on",
+				"Drohne erfasst Ziel",
+				"Drón célra áll");
+		add(rows, "subtitles.intersolarsystem.creature.drone.shot",
+				"Drone fires",
+				"Drohne feuert",
+				"Drón tüzel");
+		add(rows, "subtitles.intersolarsystem.creature.drone.hurt",
+				"Drone clanks",
+				"Drohne scheppert",
+				"Drón csörren");
+		add(rows, "subtitles.intersolarsystem.creature.drone.death",
+				"Drone breaks apart",
+				"Drohne zerfällt",
+				"Drón szétesik");
+		add(rows, "subtitles.intersolarsystem.creature.survivor.talk",
+				"Survivor talks",
+				"Überlebender spricht",
+				"Túlélő beszél");
+		add(rows, "subtitles.intersolarsystem.creature.survivor.hurt",
+				"Survivor hurts",
+				"Überlebender wird verletzt",
+				"Túlélő megsérül");
+		add(rows, "subtitles.intersolarsystem.creature.survivor.death",
+				"Survivor dies",
+				"Überlebender stirbt",
+				"Túlélő meghal");
+		add(rows, "subtitles.intersolarsystem.creature.hound.ambient",
+				"Hound growls",
+				"Hund knurrt",
+				"Kutya morog");
+		add(rows, "subtitles.intersolarsystem.creature.hound.howl",
+				"Hound howls",
+				"Hund heult",
+				"Kutya vonyít");
+		add(rows, "subtitles.intersolarsystem.creature.hound.hurt",
+				"Hound yelps",
+				"Hund jault",
+				"Kutya vakkant");
+		add(rows, "subtitles.intersolarsystem.creature.hound.death",
+				"Hound dies",
+				"Hund stirbt",
+				"Kutya elpusztul");
+		add(rows, "subtitles.intersolarsystem.creature.crawler.ambient",
+				"Crawler clicks",
+				"Krabbler klickt",
+				"Roncsrágó kattog");
+		add(rows, "subtitles.intersolarsystem.creature.crawler.drill",
+				"Crawler drills",
+				"Krabbler bohrt",
+				"Roncsrágó fúr");
+		add(rows, "subtitles.intersolarsystem.creature.crawler.hurt",
+				"Crawler clanks",
+				"Krabbler scheppert",
+				"Roncsrágó csörren");
+		add(rows, "subtitles.intersolarsystem.creature.crawler.death",
+				"Crawler falls apart",
+				"Krabbler zerfällt",
+				"Roncsrágó szétesik");
+		add(rows, "subtitles.intersolarsystem.creature.moth.flutter",
+				"Moth flutters",
+				"Motte flattert",
+				"Moly verdes");
+		add(rows, "creature.intersolarsystem.survivor.name0",
+				"Mara",
+				"Mara",
+				"Mara");
+		add(rows, "creature.intersolarsystem.survivor.name1",
+				"Kovács",
+				"Kovács",
+				"Kovács");
+		add(rows, "creature.intersolarsystem.survivor.name2",
+				"Jonas",
+				"Jonas",
+				"Jonas");
+		add(rows, "creature.intersolarsystem.survivor.name3",
+				"Ilse",
+				"Ilse",
+				"Ilse");
+		add(rows, "creature.intersolarsystem.survivor.name4",
+				"Teo",
+				"Teo",
+				"Teo");
+		add(rows, "creature.intersolarsystem.survivor.name5",
+				"Bence",
+				"Bence",
+				"Bence");
+		add(rows, "creature.intersolarsystem.survivor.name6",
+				"Yara",
+				"Yara",
+				"Yara");
+		add(rows, "creature.intersolarsystem.survivor.name7",
+				"Okafor",
+				"Okafor",
+				"Okafor");
+		add(rows, "creature.intersolarsystem.survivor.name8",
+				"Lin",
+				"Lin",
+				"Lin");
+		add(rows, "creature.intersolarsystem.survivor.name9",
+				"Petra",
+				"Petra",
+				"Petra");
+		add(rows, "creature.intersolarsystem.survivor.name10",
+				"Ruben",
+				"Ruben",
+				"Ruben");
+		add(rows, "creature.intersolarsystem.survivor.name11",
+				"Szonja",
+				"Szonja",
+				"Szonja");
+		add(rows, "creature.intersolarsystem.survivor.line0",
+				"Keep your voice down. The drones hear further than they see.",
+				"Sprich leise. Die Drohnen hören weiter, als sie sehen.",
+				"Halkabban. A drónok messzebbre hallanak, mint ahová látnak.");
+		add(rows, "creature.intersolarsystem.survivor.line1",
+				"You came down from the sky in that thing? Then you know where they all went.",
+				"Du bist mit dem Ding vom Himmel gekommen? Dann weißt du, wohin sie alle gegangen sind.",
+				"Abban a vasban jöttél le az égből? Akkor tudod, hová mentek mind.");
+		add(rows, "creature.intersolarsystem.survivor.line2",
+				"The hounds circle first. When they stop circling, you run. Or you don't.",
+				"Die Hunde kreisen zuerst. Wenn sie aufhören, rennst du. Oder auch nicht.",
+				"A kutyák előbb köröznek. Amikor abbahagyják, futsz. Vagy nem.");
+		add(rows, "creature.intersolarsystem.survivor.line3",
+				"Boars give you three grunts. Nobody else on this planet is that polite.",
+				"Keiler grunzen dreimal. Sonst ist niemand auf diesem Planeten so höflich.",
+				"A vaddisznó háromszor röffent, mielőtt nekiront. Senki más nem ilyen udvarias ezen a bolygón.");
+		add(rows, "creature.intersolarsystem.survivor.line4",
+				"Got food? I trade fair. Mostly.",
+				"Hast du Essen? Ich handle fair. Meistens.",
+				"Van kajád? Becsületesen cserélek. Többnyire.");
+		add(rows, "creature.intersolarsystem.survivor.line5",
+				"The crawlers used to dig for us. Now they dig into us.",
+				"Die Krabbler haben früher für uns gegraben. Jetzt graben sie in uns.",
+				"A roncsrágók régen nekünk ástak. Most belénk.");
+		add(rows, "creature.intersolarsystem.survivor.line6",
+				"There was a garden past the salt. Green, I swear. Find it before the toads do.",
+				"Hinter dem Salz gab es einen Garten. Grün, ich schwöre. Finde ihn vor den Kröten.",
+				"A sómezőn túl volt egy kert. Zöld, esküszöm. Találd meg a békák előtt.");
+		add(rows, "creature.intersolarsystem.survivor.line7",
+				"My filter's on its last week. Then I find out what the air really tastes like.",
+				"Mein Filter hat noch eine Woche. Dann weiß ich, wie die Luft wirklich schmeckt.",
+				"A szűrőm még egy hétig bírja. Utána megtudom, milyen íze van valójában a levegőnek.");
+		add(rows, "creature.intersolarsystem.survivor.line8",
+				"Lights draw the moths. Moths draw everything else. Mind your lamps.",
+				"Licht lockt die Motten. Motten locken alles andere. Pass auf deine Lampen auf.",
+				"A fény odahúzza a molyokat. A molyok meg mindent mást. Vigyázz a lámpáiddal.");
+		add(rows, "creature.intersolarsystem.survivor.line9",
+				"If you're going up there, take me. No? Didn't think so.",
+				"Wenn du da hochfliegst, nimm mich mit. Nein? Dachte ich mir.",
+				"Ha felmész oda, vigyél magaddal. Nem? Gondoltam.");
+		add(rows, "creature.intersolarsystem.survivor.line10",
+				"Shear a ram, don't kill it. Wool grows back. Rams don't.",
+				"Schere einen Widder, töte ihn nicht. Wolle wächst nach. Widder nicht.",
+				"A kost nyírd, ne öld meg. A gyapjú visszanő, a kos nem.");
+		add(rows, "creature.intersolarsystem.survivor.line11",
+				"The radio still talks at night. Numbers. Always the same numbers.",
+				"Das Funkgerät spricht nachts noch. Zahlen. Immer dieselben Zahlen.",
+				"A rádió éjjel még beszél. Számok. Mindig ugyanazok a számok.");
+		add(rows, "creature.intersolarsystem.survivor.trade",
+				"Fair. Here, %s. Don't tell the others where you got it.",
+				"Fair. Hier, %s. Sag den anderen nicht, woher du es hast.",
+				"Rendben. Tessék, %s. Ne mondd el senkinek, honnan van.");
+		add(rows, "creature.intersolarsystem.survivor.no_trade",
+				"I've nothing left to give. Come back in a while.",
+				"Ich habe nichts mehr. Komm später wieder.",
+				"Nincs már mit adnom. Gyere vissza később.");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -52,7 +52,7 @@ Az új világ kezdőpontja mellett, kelet felé áll a **hajód**: félig beteme
 5. **Gyűjts fát**: a halott fákból (elhalt rönk) saját deszka készül, a rönkből faszén égethető. Élő fák csak az oázisban vannak. **A Föld talaja terméketlen:** kapálni, vetni és csemetét ültetni csak a hajó belsejében lehet.
 6. Készíts **kőcsákányt** (a kő megvan a föld alatt), és bányássz bauxitot és spodumént. Vascsákánnyal már titán, uraninit és monazit is bányászható.
 
-> A világban nincs állat és nincs szörny. Élelmet a romokból, az oázisból és a saját farmodról szerezhetsz.
+> A Földön kevés élőlény maradt, és azok sem barátságosak: vaddisznók, kosok, savas varangyok, megvadult őrdrónok, rothadt kutyák, roncsmászók, porlepkék, és néha egy túlélő. Lásd [A Föld élőlényei](#a-föld-élőlényei). Élelmet a romokból, az oázisból, a vadászatból és a saját farmodról szerezhetsz.
 
 ---
 
@@ -131,9 +131,34 @@ A tengerek kiszáradtak, és nincs Nether és End (a portál nem visz sehová). 
 
 **Veszélyek:**
 
+- **Élőlények:** lásd lent, [A Föld élőlényei](#a-föld-élőlényei).
 - **Savas mocsár:** a vízben sebződsz és megmérgeződsz.
 - **Sugárzó kráter:** amíg a biome-ban vagy, lassan sebződsz és éhezel.
 - **A teljes űrruha (mind a négy darab) mindkettő ellen véd.**
+
+### A Föld élőlényei
+
+Ami túlélte, az megtanult harcolni érte. Mindegyiknek saját mozgása, hangja és viselkedése van; a legtöbb jelez, mielőtt támad.
+
+| Élőlény | Hol él | Hogyan viselkedik | Mit ad |
+|---|---|---|---|
+| **Rozsdahátú vaddisznó** | hamusivatag, megkövült erdő, farmvidék, kanyonok, oázis | csordában jár. Ha 4 blokkon belül mész hozzá (nem guggolva, kaja nélkül a kezedben), háromszor morog, aztán **kapar és nekiront**. A rohamot ki lehet kerülni: ha falnak megy, **megszédül** pár másodpercre. Megütve az egész csorda rád jön. Krumplival, répával, céklával szaporítható. | nyers vaddisznóhús (sütve 8 éhség), bőr |
+| **Hamukos** | megapolisz, szeméthegyek, sósivatag, kanyonok, oázis | nyájban mászik a sziklákon (1 blokkot simán fellép, nagyot ugrik, nem sérül zuhanáskor). Félénk, de ha sarokba szorítod, **fejel** és ellök. **Nyírható** (1–3 szürke gyapjú, lassan visszanő). Búzával szaporítható. | nyers kosshús (sütve 6 éhség), szürke gyapjú, csont |
+| **Savas varangy** | savas mocsár, olajmező, oázis | ugrálva jár, tartja a távolságot, **felfújja a torkát** (látszik, ha készül), és savgolyót köp: sebez és megmérgez. A sav nem fog rajta. | savmirigy, nyálkagolyó |
+| **Őrdrón** | megapolisz, sósivatag, kráter, szeméthegyek, olajmező | egy ponthoz kötve **járőrözik** a levegőben. Ha meglát, a lencséje **gyorsan villog** (célzás), aztán **háromlövéses sorozatokat** ad le, és körözik körülötted. Sérülten füstöl és szikrázik. A túlélőkre is lő. | roncsfém, vezeték, áramkör |
+| **Túlélő** | ritkán bárhol, gyakrabban az oázisban | ember baltával. Nem támad, de megvédi magát, és harcol a kutyákkal és a mászókkal; a drónok elől elfut. **Cserél:** ha a kezedben sült húst, kenyeret, almát, sült krumplit, répát, krumplit vagy tiszta vizes kannát tartasz és jobb klikkelsz, ad érte valamit (roncsfém, vezeték, áramkör, tömítő, javítókészlet, akkumulátorcella, oxigénpatron). Pár csere után ki kell várni, amíg újra van mit adnia. Üres kézzel beszélget. | roncsfém, fonal |
+| **Rothadt kutya** | szinte mindenhol, éjjel és sötétben | **falkában** vadászik: előbb **körbejár** kb. 7 blokkra, aztán egyszerre rontanak rád, és rád ugranak. Éjszaka **vonyít**, a falka felel. A túlélőkre és a malacokra is vadászik. | csont, rothadt hús |
+| **Roncsmászó** | szeméthegyek, kráter, olajmező, tengerfenék, kanyonok | háromlábú fémpók: **falon is felmászik**, fúróval támad, ami a **mellvértet és a lábvértet koptatja**. Nem ég, nem mérgezhető. | roncsfém, vezeték, néha áramkör vagy akkumulátorcella |
+| **Porlepke** | oázis, megkövült erdő, farmvidék, mocsár | nappal pihen, éjjel repül, és **a fényhez gyűlik** (fáklya, lámpa). Ártalmatlan, halványan világít. | – |
+
+**Tippek:**
+
+- A vaddisznó elől **guggolva** el lehet osonni, vagy tarts a kezedben krumplit/répát.
+- A drón ellen fedezék kell: a lövései egyenesen jönnek, a fal megállítja őket.
+- A kutyafalkát **háttal a falnak** érdemes fogadni, hogy ne tudjanak körbevenni.
+- A **savmirigyből** tömítő (savmirigy + nyálkagolyó + üvegpalack → 2 tömítő) és akkumulátorcella (középen savmirigy, két oldalt roncsfém, felül rézrúd) is készül.
+- A húsok kemencében, füstölőben és tábortűzön is megsülnek.
+- Ha egy túlélőt megtámadsz, visszaüt; ha megölöd, nincs többé, akitől cserélhetnél.
 
 ### Az oázis és a hajó farmja
 
@@ -835,7 +860,6 @@ Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszat
 
 ## 17. Ami még nincs kész
 
-- **Saját élőlények** (mutánsok, drónok): most a világ üres.
 - A **Kuiper-öv, az Oort-felhő és a Plútó**, aztán a **Proxima-rendszer**: a következő körök.
 - Az **űrdaru** az anyahajó bővítéséhez: készül.
 - A Jezero alatti fal és a rover „kulcsa”: a történet folytatása (a fal már él).

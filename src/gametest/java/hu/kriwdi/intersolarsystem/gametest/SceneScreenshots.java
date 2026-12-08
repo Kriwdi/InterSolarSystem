@@ -34,11 +34,11 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("effect give @a minecraft:night_vision infinite 0 true");
 
 			// The ship's screens.
-			context.setScreen(() -> new NavigationScreen(1, 30_000L, "", "earth"));
+			context.setScreen(() -> new NavigationScreen(1, 30_000L, "", "earth", ""));
 			context.waitTicks(20);
 			context.takeScreenshot("03_navigation");
 			context.setScreen(() -> new NavigationScreen(1, 30_000L, "command.intersolarsystem.ship.fly_too_damaged",
-					"earth"));
+					"earth", ""));
 			context.waitTicks(10);
 			context.takeScreenshot("03b_navigation_blocked");
 			context.setScreen(() -> new WiringScreen(42L, 5));
@@ -83,6 +83,27 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in minecraft:overworld run tp @a 15 221 -5 0 30");
 			context.waitTicks(40);
 			context.takeScreenshot("06f_skeletons");
+			// The Earth's creatures in a row (frozen, turned three-quarters to the camera), then in profile.
+			String[] creatures = {"rustback_boar", "rustback_boar", "ash_ram", "ash_ram", "acid_toad", "sentry_drone",
+					"survivor", "rot_hound", "scrap_crawler", "dust_moth"};
+			String[] creatureTags = {"", ",Age:-24000", "", ",Sheared:1b", "", "", "", "", "", ""};
+			for (int i = 0; i < creatures.length; i++) {
+				boolean flies = creatures[i].equals("sentry_drone") || creatures[i].equals("dust_moth");
+				game.getServer().runCommand("summon intersolarsystem:" + creatures[i] + " " + (2.5 + i * 2.8) + " "
+						+ (flies ? 221.2 : 220.0) + " -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[150f,0f]"
+						+ creatureTags[i] + "}");
+			}
+			game.getServer().runCommand("gamemode spectator @a");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 15 224.5 -19 0 14");
+			context.waitTicks(40);
+			context.takeScreenshot("06f2_creatures");
+			game.getServer().runCommand("execute as @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=8] run "
+					+ "data merge entity @s {Rotation:[90f,0f]}");
+			context.waitTicks(10);
+			context.takeScreenshot("06f3_creatures_profile");
+			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=8]");
+			game.getServer().runCommand("kill @e[type=item]");
+			game.getServer().runCommand("gamemode creative @a");
 			// The salvage chain: diesel generator -> cable -> recycler (with a shredder) -> chest; four scrap metal in,
 			// iron nuggets out.
 			game.getServer().runCommand("setblock 2 220 -6 intersolarsystem:diesel_generator[facing=north]");

@@ -1,0 +1,34 @@
+package hu.kriwdi.intersolarsystem.client.creature;
+
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+
+import hu.kriwdi.intersolarsystem.creature.Creatures;
+
+/** Registers the creatures' model layers and renderers. */
+public final class CreatureClient {
+	private CreatureClient() {
+	}
+
+	public static void register() {
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.BOAR, BoarModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.RAM, RamModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.TOAD, ToadModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.DRONE, DroneModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.SURVIVOR, CreatureRenderers::survivorLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.HOUND, HoundModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.CRAWLER, CrawlerModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.MOTH, MothModel::createBodyLayer);
+		EntityRendererRegistry.register(Creatures.RUSTBACK_BOAR, CreatureRenderers.Boar::new);
+		EntityRendererRegistry.register(Creatures.ASH_RAM, CreatureRenderers.Ram::new);
+		EntityRendererRegistry.register(Creatures.ACID_TOAD, CreatureRenderers.Toad::new);
+		EntityRendererRegistry.register(Creatures.SENTRY_DRONE, CreatureRenderers.Drone::new);
+		EntityRendererRegistry.register(Creatures.SURVIVOR, CreatureRenderers.SurvivorRenderer::new);
+		EntityRendererRegistry.register(Creatures.ROT_HOUND, CreatureRenderers.Hound::new);
+		EntityRendererRegistry.register(Creatures.SCRAP_CRAWLER, CreatureRenderers.Crawler::new);
+		EntityRendererRegistry.register(Creatures.DUST_MOTH, CreatureRenderers.Moth::new);
+		EntityRendererRegistry.register(Creatures.ACID_GLOB, ThrownItemRenderer::new);
+	}
+}

@@ -143,13 +143,28 @@ A mixin into vanilla's sky renderer draws the dead Earth (dust storms drifting o
 
 ## The dead Earth
 
-A new world is the dead Earth: only the Overworld exists (no Nether, no End), the seas have dried out, and all vanilla biomes are replaced by twelve of the mod's own: ash desert, dried seabed, petrified forest, irradiated crater, frozen megalopolis, acid swamp, junk mountains, salt flats, deep canyons, oasis (the last living place), abandoned farmland and oil field. No vanilla animals, monsters, patrols, traders or phantoms spawn, and no vanilla ore generates: the caves and deepslate stay, the ores are the space programme's (bauxite, titanium, uraninite, spodumene, monazite, oil shale; silica sand and lithium salts on the surface). Iron and copper come only from salvage (smelt scrap metal and salvaged wiring). The acid swamp's water burns and the irradiated crater makes you sick unless you wear the full space suit.
+A new world is the dead Earth: only the Overworld exists (no Nether, no End), the seas have dried out, and all vanilla biomes are replaced by twelve of the mod's own: ash desert, dried seabed, petrified forest, irradiated crater, frozen megalopolis, acid swamp, junk mountains, salt flats, deep canyons, oasis (the last living place), abandoned farmland and oil field. No vanilla animals, monsters, patrols, traders or phantoms spawn (the Earth has its own creatures, below), and no vanilla ore generates: the caves and deepslate stay, the ores are the space programme's (bauxite, titanium, uraninite, spodumene, monazite, oil shale; silica sand and lithium salts on the surface). Iron and copper come only from salvage (smelt scrap metal and salvaged wiring). The acid swamp's water burns and the irradiated crater makes you sick unless you wear the full space suit.
 
 Materials make components (titanium plate, solar cell, battery cell, rare earth magnet, uranium fuel rod), titanium tools, and the engine upgrades: right-click the navigation console with an **Ion Drive Kit** (tier 2) or a **Fusion Drive Kit** (tier 3, needs helium-3 regolith from the Moon) while the ship is landed.
 
 Structures: small and large bunkers, a space centre, research lab and station, seed bank, terraformer, solar farm, dam, radio tower, hospital, barracks, airport, oil pumpjacks, farmhouses, crashed cargo capsules, satellites and rocket stages, mining drone sites, three failed colonies, dry shipwrecks, whale skeletons, a dead city and a metro network (jigsaw). A new world starts next to the ship, half buried where it came down, with a supply barrel; its hatch is already the ship's landing site.
 
 Existing worlds keep their old terrain; only new worlds get the dead Earth.
+
+## Creatures of the dead Earth
+
+Eight creatures of the mod's own, each with its own model, animation, sounds and behaviour (`creature/`, client models in `client/creature/`):
+
+- **Rustback boar** – herds; grunts three warnings at a player who comes close (not sneaking, no food in hand), paws the ground and charges; a charge into a wall stuns it. Breeds on potatoes, carrots and beetroot.
+- **Ash ram** – flocks on cliffs (steps up a block, jumps high, no fall damage), headbutts when cornered, can be sheared (gray wool, regrows). Breeds on wheat.
+- **Acid toad** – hops, keeps its distance, inflates its throat and spits acid globs (damage + poison). Drops acid glands (sealant and battery cell recipes).
+- **Sentry drone** – patrols around its post, blinks while locking on, fires three-shot hitscan bursts and orbits its target; smokes when damaged.
+- **Survivor** – a person with an axe; fights hounds and crawlers, flees drones, barters food and clean water for salvage, talks.
+- **Rot hound** – packs that circle, then rush and leap; howl at night.
+- **Scrap crawler** – a three-legged scrap spider that climbs walls and drills armour.
+- **Dust moth** – ambient; rests by day, gathers at block light at night.
+
+Biome spawn lists: `tools/creatures/make_creature_data.py` (also writes loot tables, recipes, item models); textures: `tools/art/make_creature_textures.py`; sounds: `tools/audio/make_creature_sounds.py`.
 
 ## Ship HUD
 

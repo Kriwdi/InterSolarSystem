@@ -6,9 +6,39 @@
         "spawns_by_category": {
           "ambient": [],
           "axolotls": [],
-          "creature": [],
+          "creature": [
+            {
+              "type": "intersolarsystem:survivor",
+              "count": 1,
+              "weight": 1
+            }
+          ],
           "misc": [],
-          "monster": [],
+          "monster": [
+            {
+              "type": "intersolarsystem:scrap_crawler",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 30
+            },
+            {
+              "type": "intersolarsystem:acid_toad",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 2,
+                "min_inclusive": 1
+              },
+              "weight": 15
+            },
+            {
+              "type": "intersolarsystem:sentry_drone",
+              "count": 1,
+              "weight": 10
+            }
+          ],
           "underground_water_creature": [],
           "water_ambient": [],
           "water_creature": []
