@@ -47,6 +47,7 @@ public class InterSolarSystem implements ModInitializer {
 		hu.kriwdi.intersolarsystem.space.MarsWeather.register();
 		hu.kriwdi.intersolarsystem.spaceport.Spaceports.register();
 		hu.kriwdi.intersolarsystem.spaceport.Mothership.register();
+		hu.kriwdi.intersolarsystem.spaceport.ResearchShip.register();
 		hu.kriwdi.intersolarsystem.salvage.Machines.register();
 		hu.kriwdi.intersolarsystem.salvage.Disassembly.register();
 		hu.kriwdi.intersolarsystem.worldgen.EarthEnvironment.register();

@@ -728,6 +728,35 @@ def m_generator():
             e((2, 5, 2.5), (8, 10, 3), "screen"), e((10, 6, 2.5), (11, 7, 3), "lamp_red"), e((-1, 3, 6), (1, 8, 10), "rust")]
 
 
+def m_hangar_console():
+    """The hangar's control console: a sloped desk with the berth plan on its screen, clamp levers and a call light."""
+    return [e((0, 0, 4), (16, 10, 16), "metal_grey"), e((-1, 10, 6), (17, 12, 16), "metal_dark",
+            rot={"origin": [8, 10, 11], "axis": "x", "angle": -22.5}),
+            e((0, 12, 13), (16, 21, 14), "metal_dark", faces={"north": "screen"}), e((2, 12, 7), (3, 17, 8), "chrome"),
+            e((13, 12, 7), (14, 17, 8), "chrome"), e((1.5, 17, 6.5), (3.5, 18, 8.5), "lamp_red"),
+            e((12.5, 17, 6.5), (14.5, 18, 8.5), "lamp_green"), e((5, 11.5, 6), (11, 12.5, 9), "hazard"),
+            e((7, 21, 13.2), (9, 23, 14), "lamp_amber")]
+
+
+def m_shuttle_helm():
+    """The research ship's helm: a compact pilot desk with a side stick, a throttle and two screens."""
+    return [e((1, 0, 6), (15, 9, 16), "metal_white"), e((0, 9, 7), (16, 11, 16), "metal_dark",
+            rot={"origin": [8, 9, 11], "axis": "x", "angle": -22.5}),
+            e((1, 11, 14), (7.5, 19, 15), "metal_dark", faces={"north": "screen"}),
+            e((8.5, 11, 14), (15, 19, 15), "metal_dark", faces={"north": "screen"}),
+            e((3, 11, 8), (4, 15, 9), "rubber"), e((2.5, 15, 7.5), (4.5, 16.5, 9.5), "metal_dark"),
+            e((12, 11, 8), (13, 13, 11), "chrome"), e((11.5, 13, 7.5), (13.5, 14, 9), "lamp_amber"),
+            e((7, 10.5, 8), (9, 11.5, 10), "lamp_green")]
+
+
+def m_survey_scanner():
+    """The survey scanner: a sensor column with a turning dish and a round screen."""
+    return [e((3, 0, 3), (13, 2, 13), "metal_dark"), e((5, 2, 5), (11, 14, 11), "metal_white", faces={"north": "screen"}),
+            e((4, 14, 4), (12, 15, 12), "metal_grey"), e((7, 15, 7), (9, 19, 9), "chrome"),
+            e((4, 19, 7), (12, 24, 8), "metal_white", rot={"origin": [8, 21, 7.5], "axis": "x", "angle": -22.5}),
+            e((7.5, 21, 5), (8.5, 22, 7), "chrome"), e((7, 14.5, 3.6), (9, 15.5, 4), "lamp_green")]
+
+
 def m_blast_door():
     els = [e((-8, 0, 13), (24, 32, 16), "metal_dark")]
     for (y0, y1, x0, x1) in ((2, 30, -6, 22), (4, 28, -7, 23), (6, 26, -8, 24)):
@@ -831,6 +860,9 @@ BLOCKS = {
     "manual_printer": (P(m_manual_printer, (1, 0, 2, 15, 10, 14), cls="ManualPrinterBlock"), "Manual Printer", "Handbuchdrucker", "Kézikönyv-nyomtató"),
     "mothership_helm": (P(m_helm, (0, 0, 4, 16, 14, 16), cls="MothershipHelmBlock"), "Mothership Helm", "Steuerstand des Mutterschiffs", "Anyahajó-kormányállás"),
     "hangar_lift": (P(m_lift, (0, 0, 0, 16, 2, 16), cls="HangarLiftBlock"), "Hangar Lift", "Hangarlift", "Hangárlift"),
+    "hangar_console": (P(m_hangar_console, (0, 0, 4, 16, 14, 16), ctor="new ResearchShipBlock(p, ResearchShipBlock.Role.HANGAR, {box})"), "Hangar Console", "Hangarpult", "Hangár-vezérlőpult"),
+    "shuttle_helm": (P(m_shuttle_helm, (0, 0, 6, 16, 12, 16), ctor="new ResearchShipBlock(p, ResearchShipBlock.Role.HELM, {box})"), "Research Ship Helm", "Steuer des Forschungsschiffs", "Kutatóhajó-kormány"),
+    "survey_scanner": (P(m_survey_scanner, (3, 0, 3, 13, 16, 13), light=5, ctor="new ResearchShipBlock(p, ResearchShipBlock.Role.SCANNER, {box})"), "Survey Scanner", "Vermessungsscanner", "Felderítő szkenner"),
     "crane_hook": (P(m_crane_hook, (4, 0, 4, 12, 16, 12)), "Crane Hook", "Kranhaken", "Darukampó"),
     "cryo_pod": (P(m_cryo_pod, (2, 0, 2, 14, 16, 14), light=3), "Cryo Pod", "Kryokapsel", "Hibernációs fülke"),
     "lab_bench": (P(m_lab_bench, (0, 0, 1, 16, 15, 15)), "Lab Bench", "Labortisch", "Laborasztal"),

@@ -769,7 +769,7 @@
    "pages": [
     "A gyártógép készíti a szekciókészleteket (guggolás + jobb klikk: készlet választása, utána add le az anyagokat). A hajtómű, a reaktor és a labor holdi anyagot kér.",
     "A darukonzolnak add a következő készletet: gerinc, törzs, hajtóművek, reaktor, életfenntartás, farm, labor, szállás, hangár, híd. A daru blokkról blokkra építi fel a szekciót a csarnokban.",
-    "Ha mind a tíz kész, és a telepen elég hajtóanyag van, az anyahajó indulhat."
+    "Ha mind a tíz kész, és a telepen elég hajtóanyag van, az anyahajó indulhat.", "A fedélzeten a hangár-vezérlőpult fogadja a kutatókomp-készletet: a hangárdaru a 2. bölcsőben összeszereli a kutatókompt. A kormányával a hangárból leszállhatsz az állomás égitestjeire (a leszállózónába vagy egy ismert helyszín mellé), és vissza a bölcsőbe; a felderítő szkenner megmutatja, merre vannak a helyszínek. Guggolva a pultnál üresen visszahívható."
    ]
   }
  }

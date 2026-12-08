@@ -190,6 +190,23 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ (port.getY() + 14) + " " + (port.getZ() + 30) + " 135 20");
 			context.waitTicks(60);
 			context.takeScreenshot("06n_ship_docked_at_mothership");
+			// The research shuttle in its hangar berth, from the hangar console and from inside.
+			game.getServer().runOnServer(server -> {
+				var hangar = server.getLevel(ShipDimensions.MOTHERSHIP);
+				hu.kriwdi.intersolarsystem.spaceport.ResearchShip.ensureConsole(server);
+				hu.kriwdi.intersolarsystem.spaceport.ResearchShip.putUp(hangar,
+						hu.kriwdi.intersolarsystem.spaceport.ResearchShip.BERTH, java.util.List.of());
+			});
+			BlockPos berth = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.BERTH;
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (berth.getX() - 9) + " "
+					+ (berth.getY() + 2) + " " + (berth.getZ() + 11) + " facing " + (berth.getX() + 8) + " "
+					+ (berth.getY() + 2) + " " + berth.getZ());
+			context.waitTicks(60);
+			context.takeScreenshot("06o_research_shuttle_berth");
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (berth.getX() + 3.5) + " "
+					+ (berth.getY() + 1) + " " + (berth.getZ() + 0.5) + " -90 10");
+			context.waitTicks(40);
+			context.takeScreenshot("06p_research_shuttle_inside");
 			game.getServer().runCommand("gamemode creative @a");
 
 			// Earth orbit: the ISS, the Earth below, and the night sky.

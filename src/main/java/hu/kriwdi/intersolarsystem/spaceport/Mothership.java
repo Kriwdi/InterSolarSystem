@@ -198,6 +198,7 @@ public final class Mothership extends SavedData {
 		m.built = true;
 		m.location = "earth_orbit";
 		m.setDirty();
+		ResearchShip.ensureConsole(server);
 		for (ServerPlayer p : java.util.List.copyOf(hall.players())) {
 			if (p.blockPosition().distSqr(console) < 200 * 200) {
 				board(p);

@@ -769,7 +769,7 @@
    "pages": [
     "The fabricator makes the section kits (sneak + right click chooses the kit, then deliver the materials). Engines, reactor and laboratory need the Moon's materials.",
     "Give the crane console the next kit: keel, hull, engines, reactor, life support, hydroponics, laboratory, quarters, hangar, bridge. The crane builds each section in the hall, block by block.",
-    "When all ten are built and the depot holds enough propellant, the mothership can leave."
+    "When all ten are built and the depot holds enough propellant, the mothership can leave.", "Aboard, the hangar console takes the research shuttle kit: the hangar crane assembles the research shuttle in berth 2. Its helm flies it from the hangar down to the bodies at the station (landing zone or beside a known site) and back into its berth; its survey scanner shows where the sites are. Sneak at the console to recall it empty."
    ]
   }
  }

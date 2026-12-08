@@ -2103,9 +2103,9 @@ public final class ModLangTable {
 				"Brückenbausatz (Mutterschiff)",
 				"Anyahajó-híd készlet");
 		add(rows, "item.intersolarsystem.research_ship_kit",
-				"Research Ship Kit",
-				"Forschungsschiff-Bausatz",
-				"Kutatóhajó-készlet");
+				"Research Shuttle Kit",
+				"Forschungsfähren-Bausatz",
+				"Kutatókomp-készlet");
 		add(rows, "spaceport.intersolarsystem.facility.power",
 				"Power Plant",
 				"Kraftwerk",
@@ -3578,6 +3578,374 @@ public final class ModLangTable {
 				"I've nothing left to give. Come back in a while.",
 				"Ich habe nichts mehr. Komm später wieder.",
 				"Nincs már mit adnom. Gyere vissza később.");
+		add(rows, "block.intersolarsystem.hangar_console",
+				"Hangar Console",
+				"Hangarpult",
+				"Hangár-vezérlőpult");
+		add(rows, "block.intersolarsystem.shuttle_helm",
+				"Research Shuttle Helm",
+				"Steuer der Forschungsfähre",
+				"Kutatókomp-kormány");
+		add(rows, "block.intersolarsystem.survey_scanner",
+				"Survey Scanner",
+				"Vermessungsscanner",
+				"Felderítő szkenner");
+		add(rows, "research_ship.intersolarsystem.hangar.no_mothership",
+				"The hangar console works only aboard the launched mothership.",
+				"Das Hangarpult arbeitet nur an Bord des gestarteten Mutterschiffs.",
+				"A hangár-vezérlőpult csak az elindított anyahajó fedélzetén működik.");
+		add(rows, "research_ship.intersolarsystem.hangar.need_kit",
+				"Berth 2 is empty. Bring a Research Shuttle Kit (the spaceport's fabricator makes it) and right-click the console with it: the hangar crane will assemble the ship.",
+				"Liegeplatz 2 ist leer. Bring einen Forschungsfähren-Bausatz (die Fertigungsmaschine des Raumhafens stellt ihn her) und klicke damit auf das Pult: der Hangarkran baut die Fähre zusammen.",
+				"A 2. bölcső üres. Hozz egy kutatókomp-készletet (az űrkikötő gyártógépe készíti), és kattints vele a pultra: a hangárdaru összeszereli a kompot.");
+		add(rows, "research_ship.intersolarsystem.hangar.started",
+				"The hangar crane starts assembling the research shuttle in berth 2.",
+				"Der Hangarkran beginnt, die Forschungsfähre auf Liegeplatz 2 zusammenzubauen.",
+				"A hangárdaru megkezdi a kutatókomp összeszerelését a 2. bölcsőben.");
+		add(rows, "research_ship.intersolarsystem.hangar.building",
+				"Assembling the research shuttle: %s%%",
+				"Forschungsfähre im Bau: %s%%",
+				"A kutatókomp épül: %s%%");
+		add(rows, "research_ship.intersolarsystem.hangar.done",
+				"The research shuttle is built and docked in berth 2. The door is on its starboard side, the helm in the bow.",
+				"Die Forschungsfähre ist fertig und liegt auf Liegeplatz 2. Die Tür ist an Steuerbord, das Steuer im Bug.",
+				"A kutatókomp elkészült, és a 2. bölcsőben dokkol. Az ajtaja a jobb oldalán, a kormánya az orrában van.");
+		add(rows, "research_ship.intersolarsystem.hangar.docked",
+				"The research shuttle is docked in berth 2.",
+				"Die Forschungsfähre liegt auf Liegeplatz 2.",
+				"A kutatókomp a 2. bölcsőben dokkol.");
+		add(rows, "research_ship.intersolarsystem.hangar.away",
+				"The research shuttle is down at: %s. Sneak + right-click with an empty hand to recall it on autopilot.",
+				"Die Forschungsfähre ist unten bei: %s. Schleichen + Rechtsklick mit leerer Hand holt sie per Autopilot zurück.",
+				"A kutatókomp lent van: %s. Guggolás + jobb klikk üres kézzel: robotpilóta hozza vissza.");
+		add(rows, "research_ship.intersolarsystem.hangar.crew_aboard",
+				"Someone is aboard the research shuttle: the autopilot does not fly with people. Fly it back from its helm.",
+				"Jemand ist an Bord der Forschungsfähre: der Autopilot fliegt nicht mit Menschen. Flieg sie vom Steuer aus zurück.",
+				"Valaki a kutatókompban van: a robotpilóta nem repül emberekkel. A kormányról kell visszahozni.");
+		add(rows, "research_ship.intersolarsystem.hangar.recalled",
+				"Autopilot engaged: the research shuttle is coming back to the hangar.",
+				"Autopilot aktiv: die Forschungsfähre kehrt in den Hangar zurück.",
+				"Robotpilóta bekapcsolva: a kutatókomp visszajön a hangárba.");
+		add(rows, "research_ship.intersolarsystem.helm.not_ready",
+				"The research shuttle is not ready to fly.",
+				"Die Forschungsfähre ist nicht startbereit.",
+				"A kutatókomp nem áll készen a repülésre.");
+		add(rows, "research_ship.intersolarsystem.helm.busy",
+				"The engines are already running.",
+				"Die Triebwerke laufen bereits.",
+				"A hajtóművek már járnak.");
+		add(rows, "research_ship.intersolarsystem.helm.no_targets",
+				"Nowhere to fly: the mothership is travelling, or no solid body lies below it. Wait until it parks in orbit.",
+				"Kein Ziel: das Mutterschiff ist unterwegs, oder unter ihm liegt kein fester Himmelskörper. Warte, bis es in einer Umlaufbahn parkt.",
+				"Nincs hová repülni: az anyahajó úton van, vagy nincs alatta szilárd égitest. Várd meg, amíg pályára áll.");
+		add(rows, "research_ship.intersolarsystem.helm.course",
+				"Course (%2$s/%3$s): %1$s. Right-click to lift off.",
+				"Kurs (%2$s/%3$s): %1$s. Rechtsklick zum Start.",
+				"Úti cél (%2$s/%3$s): %1$s. Jobb klikk: felszállás.");
+		add(rows, "research_ship.intersolarsystem.helm.countdown",
+				"Engines starting: lift-off in %s seconds. Destination: %s. Stay inside!",
+				"Triebwerke starten: Abheben in %s Sekunden. Ziel: %s. Bleibt drinnen!",
+				"Hajtóművek indulnak: felszállás %s másodperc múlva. Cél: %s. Maradjatok bent!");
+		add(rows, "research_ship.intersolarsystem.helm.t_minus",
+				"Lift-off in %s...",
+				"Abheben in %s...",
+				"Felszállás: %s...");
+		add(rows, "research_ship.intersolarsystem.helm.no_spot",
+				"No flat ground to land on there. The research shuttle stays where it is.",
+				"Dort gibt es keinen ebenen Landeplatz. Die Forschungsfähre bleibt, wo es ist.",
+				"Ott nincs sík leszállóhely. A kutatókomp marad, ahol van.");
+		add(rows, "research_ship.intersolarsystem.helm.docked",
+				"Docking clamps engaged: the research shuttle is docked in the hangar.",
+				"Andockklammern geschlossen: die Forschungsfähre liegt im Hangar.",
+				"A dokkolókarok rögzítettek: a kutatókomp a hangárban dokkol.");
+		add(rows, "research_ship.intersolarsystem.helm.landed",
+				"Touchdown: %s.",
+				"Aufgesetzt: %s.",
+				"Leszálltunk: %s.");
+		add(rows, "research_ship.intersolarsystem.dest.hangar",
+				"Mothership hangar (docking)",
+				"Hangar des Mutterschiffs (Andocken)",
+				"Az anyahajó hangárja (dokkolás)");
+		add(rows, "research_ship.intersolarsystem.dest.landing",
+				"%s – landing zone",
+				"%s – Landezone",
+				"%s – leszállózóna");
+		add(rows, "research_ship.intersolarsystem.dest.site",
+				"%s – %s",
+				"%s – %s",
+				"%s – %s");
+		add(rows, "research_ship.intersolarsystem.scan.aboard",
+				"The mothership is at: %s. The research shuttle can fly to %s places from here.",
+				"Das Mutterschiff ist bei: %s. Die Forschungsfähre kann von hier %s Ziele anfliegen.",
+				"Az anyahajó itt van: %s. A kutatókomp innen %s helyre tud repülni.");
+		add(rows, "research_ship.intersolarsystem.scan.in_transit",
+				"in transit",
+				"unterwegs",
+				"úton");
+		add(rows, "research_ship.intersolarsystem.scan.title",
+				"Survey of %s (surface gravity %s g):",
+				"Vermessung: %s (Schwerkraft %s g):",
+				"Felmérés – %s (gravitáció: %s g):");
+		add(rows, "research_ship.intersolarsystem.scan.none",
+				"No known sites on this world.",
+				"Keine bekannten Orte auf dieser Welt.",
+				"Ezen a világon nincs ismert helyszín.");
+		add(rows, "research_ship.intersolarsystem.scan.line",
+				"%s: %s m, %s",
+				"%s: %s m, %s",
+				"%s: %s m, %s");
+		add(rows, "research_ship.intersolarsystem.dir.n",
+				"north",
+				"Norden",
+				"északra");
+		add(rows, "research_ship.intersolarsystem.dir.ne",
+				"north-east",
+				"Nordosten",
+				"északkeletre");
+		add(rows, "research_ship.intersolarsystem.dir.e",
+				"east",
+				"Osten",
+				"keletre");
+		add(rows, "research_ship.intersolarsystem.dir.se",
+				"south-east",
+				"Südosten",
+				"délkeletre");
+		add(rows, "research_ship.intersolarsystem.dir.s",
+				"south",
+				"Süden",
+				"délre");
+		add(rows, "research_ship.intersolarsystem.dir.sw",
+				"south-west",
+				"Südwesten",
+				"délnyugatra");
+		add(rows, "research_ship.intersolarsystem.dir.w",
+				"west",
+				"Westen",
+				"nyugatra");
+		add(rows, "research_ship.intersolarsystem.dir.nw",
+				"north-west",
+				"Nordwesten",
+				"északnyugatra");
+		add(rows, "research_ship.intersolarsystem.dir.here",
+				"right here",
+				"genau hier",
+				"pont itt");
+		add(rows, "site.intersolarsystem.apollo",
+				"Apollo %s",
+				"Apollo %s",
+				"Apollo %s");
+		add(rows, "site.intersolarsystem.moon.luna9",
+				"Luna 9",
+				"Luna 9",
+				"Luna 9");
+		add(rows, "site.intersolarsystem.moon.surveyor3",
+				"Surveyor 3",
+				"Surveyor 3",
+				"Surveyor 3");
+		add(rows, "site.intersolarsystem.moon.lunokhod1",
+				"Luna 17 / Lunokhod 1",
+				"Luna 17 / Lunochod 1",
+				"Luna 17 / Lunohod 1");
+		add(rows, "site.intersolarsystem.moon.lunokhod2",
+				"Luna 21 / Lunokhod 2",
+				"Luna 21 / Lunochod 2",
+				"Luna 21 / Lunohod 2");
+		add(rows, "site.intersolarsystem.moon.change3",
+				"Chang'e 3",
+				"Chang'e 3",
+				"Csang-o 3");
+		add(rows, "site.intersolarsystem.moon.change4",
+				"Chang'e 4",
+				"Chang'e 4",
+				"Csang-o 4");
+		add(rows, "site.intersolarsystem.moon.chandrayaan3",
+				"Chandrayaan-3",
+				"Chandrayaan-3",
+				"Csandrajána–3");
+		add(rows, "site.intersolarsystem.moon.slim",
+				"SLIM",
+				"SLIM",
+				"SLIM");
+		add(rows, "site.intersolarsystem.moon.luna24",
+				"Luna 24",
+				"Luna 24",
+				"Luna 24");
+		add(rows, "site.intersolarsystem.moon.ark1_colony",
+				"Ark-1 colony",
+				"Ark-1-Kolonie",
+				"Bárka–1 kolónia");
+		add(rows, "site.intersolarsystem.mars.viking1",
+				"Viking 1",
+				"Viking 1",
+				"Viking–1");
+		add(rows, "site.intersolarsystem.mars.viking2",
+				"Viking 2",
+				"Viking 2",
+				"Viking–2");
+		add(rows, "site.intersolarsystem.mars.pathfinder",
+				"Mars Pathfinder",
+				"Mars Pathfinder",
+				"Mars Pathfinder");
+		add(rows, "site.intersolarsystem.mars.spirit",
+				"Spirit",
+				"Spirit",
+				"Spirit");
+		add(rows, "site.intersolarsystem.mars.opportunity",
+				"Opportunity",
+				"Opportunity",
+				"Opportunity");
+		add(rows, "site.intersolarsystem.mars.curiosity",
+				"Curiosity",
+				"Curiosity",
+				"Curiosity");
+		add(rows, "site.intersolarsystem.mars.perseverance",
+				"Perseverance",
+				"Perseverance",
+				"Perseverance");
+		add(rows, "site.intersolarsystem.mars.zhurong",
+				"Zhurong",
+				"Zhurong",
+				"Csu-zsung");
+		add(rows, "site.intersolarsystem.mars.insight",
+				"InSight",
+				"InSight",
+				"InSight");
+		add(rows, "site.intersolarsystem.mars.ark2_colony",
+				"Ark-2 colony",
+				"Ark-2-Kolonie",
+				"Bárka–2 kolónia");
+		add(rows, "site.intersolarsystem.venus.cloud_city",
+				"Aphrodite cloud city",
+				"Wolkenstadt Aphrodite",
+				"Aphrodité felhőváros");
+		add(rows, "site.intersolarsystem.venus.descent_capsule",
+				"Descent capsule",
+				"Landekapsel",
+				"Leszállókapszula");
+		add(rows, "site.intersolarsystem.venus.lift_foot",
+				"Foot of Aphrodite's lift",
+				"Fuß des Aphrodite-Aufzugs",
+				"Az Aphrodité-lift alja");
+		add(rows, "site.intersolarsystem.venus.venera9",
+				"Venera 9",
+				"Venera 9",
+				"Venyera–9");
+		add(rows, "site.intersolarsystem.venus.venera13",
+				"Venera 13",
+				"Venera 13",
+				"Venyera–13");
+		add(rows, "site.intersolarsystem.mercury.messenger_impact",
+				"MESSENGER impact crater",
+				"MESSENGER-Einschlagkrater",
+				"A MESSENGER becsapódási krátere");
+		add(rows, "site.intersolarsystem.mercury.sunshade_base",
+				"Sunshade base",
+				"Sonnenschild-Basis",
+				"Napernyő-bázis");
+		add(rows, "site.intersolarsystem.ceres.occator_station",
+				"Occator station",
+				"Occator-Station",
+				"Occator-állomás");
+		add(rows, "site.intersolarsystem.ceres.ahuna_cone",
+				"Ahuna Mons",
+				"Ahuna Mons",
+				"Ahuna Mons");
+		add(rows, "site.intersolarsystem.belt.mining_outpost",
+				"Mining outpost",
+				"Bergbau-Außenposten",
+				"Bányász-előőrs");
+		add(rows, "site.intersolarsystem.belt.ore_hauler_wreck",
+				"Ore hauler wreck",
+				"Wrack eines Erzfrachters",
+				"Ércszállító roncsa");
+		add(rows, "site.intersolarsystem.jupiter.aerostat",
+				"Jupiter aerostat",
+				"Jupiter-Aerostat",
+				"Jupiter-léghajóbázis");
+		add(rows, "site.intersolarsystem.jupiter.galileo_probe",
+				"Galileo probe",
+				"Galileo-Sonde",
+				"Galileo-szonda");
+		add(rows, "site.intersolarsystem.io.volcano_observatory",
+				"Volcano observatory",
+				"Vulkanobservatorium",
+				"Vulkánobszervatórium");
+		add(rows, "site.intersolarsystem.europa.drill_station",
+				"Ice drill station",
+				"Eisbohrstation",
+				"Jégfúró-állomás");
+		add(rows, "site.intersolarsystem.ganymede.uruk_camp",
+				"Uruk Sulcus camp",
+				"Lager am Uruk Sulcus",
+				"Uruk Sulcus-tábor");
+		add(rows, "site.intersolarsystem.ganymede.juice_crash",
+				"JUICE crash site",
+				"Absturzstelle von JUICE",
+				"A JUICE lezuhanási helye");
+		add(rows, "site.intersolarsystem.callisto.hope_base",
+				"HOPE base",
+				"HOPE-Basis",
+				"HOPE-bázis");
+		add(rows, "site.intersolarsystem.callisto.fuel_depot",
+				"Fuel depot",
+				"Treibstofflager",
+				"Üzemanyagraktár");
+		add(rows, "site.intersolarsystem.saturn.kronos_aerostat",
+				"Kronos aerostat",
+				"Aerostat Kronos",
+				"Kronosz léghajóbázis");
+		add(rows, "site.intersolarsystem.saturn.storm_buoy",
+				"Storm buoy",
+				"Sturmboje",
+				"Viharbója");
+		add(rows, "site.intersolarsystem.rings.daphnis_depot",
+				"Daphnis depot",
+				"Daphnis-Depot",
+				"Daphnisz-raktár");
+		add(rows, "site.intersolarsystem.rings.ice_hauler_wreck",
+				"Ice hauler wreck",
+				"Wrack eines Eisfrachters",
+				"Jégszállító roncsa");
+		add(rows, "site.intersolarsystem.enceladus.baghdad_lab",
+				"Baghdad Sulcus lab",
+				"Labor am Baghdad Sulcus",
+				"Baghdad Sulcus-labor");
+		add(rows, "site.intersolarsystem.enceladus.ocean_borehole",
+				"Ocean borehole",
+				"Ozeanbohrloch",
+				"Óceánfúrás");
+		add(rows, "site.intersolarsystem.uranus.meridian_aerostat",
+				"Meridian aerostat",
+				"Aerostat Meridian",
+				"Meridián léghajóbázis");
+		add(rows, "site.intersolarsystem.miranda.rupes_camp",
+				"Verona Rupes camp",
+				"Lager an der Verona Rupes",
+				"Verona Rupes-tábor");
+		add(rows, "site.intersolarsystem.miranda.fallen_lander",
+				"Fallen lander",
+				"Abgestürzter Lander",
+				"Lezuhant leszállóegység");
+		add(rows, "site.intersolarsystem.titania.messina_station",
+				"Messina station",
+				"Messina-Station",
+				"Messina-állomás");
+		add(rows, "site.intersolarsystem.neptune.le_verrier_aerostat",
+				"Le Verrier aerostat",
+				"Aerostat Le Verrier",
+				"Le Verrier léghajóbázis");
+		add(rows, "site.intersolarsystem.triton.hili_outpost",
+				"Hili outpost",
+				"Außenposten Hili",
+				"Hili-előőrs");
+		add(rows, "site.intersolarsystem.triton.geyser_field_camp",
+				"Geyser field camp",
+				"Lager im Geysirfeld",
+				"Gejzírmezei tábor");
+		add(rows, "site.intersolarsystem.nameless.survey_rig",
+				"Survey rig",
+				"Vermessungsplattform",
+				"Felmérő állvány");
 		check(rows);
 		return List.copyOf(rows);
 	}

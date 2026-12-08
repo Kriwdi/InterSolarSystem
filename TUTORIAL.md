@@ -314,9 +314,26 @@ Minden szekrény körül **törmeléket** (törmelék, törött beton) kell elta
   - A hídon áll a **kormányállás**: guggolva lapozod a célokat (Föld és Hold körüli pálya, majd a Merkúr, a Vénusz, a Mars, a kisbolygóöv és a Jupiter körüli pálya), és kiírja az út hosszát; sima kattintással indulsz. A Föld–Hold rendszeren belül kb. 10 perc az út, a távoli bolygókhoz a valódi átviteli idők szerint hosszabb; közben események történnek, néha **meghibásodás** (hűtőkör, energiabusz, légtisztítók): a hajó megáll, amíg valaki **javítókészlettel a kormányhoz** nem megy és meg nem oldja a javítótáblát.
   - **Az anyahajó a mozgó bázis.** A kishajó csak a Föld–Hold rendszerben repül (Föld, Föld körüli pálya, Hold). Minden, ami ennél távolabb van, az anyahajóval érhető el: az anyahajó leparkol a bolygó körüli pályán, a kishajó a navigációs konzolon a **„Anyahajó”** céllal **kiköt az oldalsó dokkolóporton**, onnan pedig leszáll a bolygóra (vagy annak holdjára), és vissza.
   - **Hajtómű:** az anyahajó fúziós hajtóművel (3-as szint) indul; ezzel a Merkúr, a Vénusz, a Mars és a kisbolygóöv érhető el. A Jupiter rendszeréhez 4-es szint kell: a **plazmahajtómű-készletet** (irídium a kisbolygóövből) kézben tartva kattints a kormányra.
-  - A hangárban a **hangárlift** levisz a pálya alatti égitestre. Egy lerakott hangárlift (recept: titán, antenna, áramkör, mágnes, akkumulátor) bárhonnan visszavisz a hangárba.
+  - A hangárban a **hangárlift** levisz a pálya alatti égitestre. A **kutatókomppal** a holdakra is leszállhatsz (lásd [A kutatókomp](#a-kutatókomp)). Egy lerakott hangárlift (recept: titán, antenna, áramkör, mágnes, akkumulátor) bárhonnan visszavisz a hangárba.
   - **Berendezett fedélzetek:** életfenntartó üzem (légtisztítók, oxigéngenerátorok, víztartályok, vezérlőterem), hidropónikus ágyások termő növényekkel és öntözőcsatornával, üvegfalú laborok (biológia, anyagvizsgálat, megfigyelő, a vezető kutató irodája), kabinsor (ágy, szekrény, íróasztal minden kabinban), étkező konyhával, gyengélkedő, társalgó, hangár leszállóbölcsőkkel és irányítófülkével, lépcsőzetes híd állomásokkal és hologram-asztallal.
   - A farmfedélzeten az élő talaj megművelhető.
+
+### A kutatókomp
+
+> Nem a saját (álló, rakéta alakú) kutatóhajód: a kutatókomp egy második, kisebb jármű, ami az anyahajóhoz tartozik.
+
+A kutatókomp egy kis, belül körbejárható űrhajó, ami az **anyahajó hangárjában** lakik. Vele az anyahajó pályájáról leszállhatsz a bolygóra **és a holdjaira is** (a hangárlift csak a fő égitestre visz le), akár közvetlenül egy küldetés-helyszín mellé, aztán visszarepülsz és **dokkolsz a hangárban**.
+
+1. **Készlet:** az űrkikötő **gyártógépén** guggolás + jobb klikkel válaszd ki a **kutatókomp-készletet** (az utolsó a sorban), és add le az anyagokat: 12 titánlemez, 8 áramkör, 6 akkumulátorcella, 2 javítókészlet.
+2. **Összeszerelés:** az anyahajó hangárjában, a hangárlift közelében áll a **hangár-vezérlőpult** (a 2. bölcső mellett). Kattints rá a készlettel: a hangárdaru kb. 10 másodperc alatt összerakja a hajót a bölcsőben.
+3. **Beszállás:** az ajtó a hajó jobb oldalán (a pult felé) van. Bent hátul két **raktárláda** és egy szekrény, középen a labor és az ülések, elöl a **felderítő szkenner** és a **kormány**.
+4. **Repülés:** a kormányon **guggolás + jobb klikk** lapozza a célokat, **sima jobb klikk** indít. 5 másodperc a visszaszámlálás (maradj bent!), aztán a hajó mindenkivel együtt átrepül. A ládák tartalma veled jön.
+   - **Célok:** az anyahajó állomásának minden szilárd égiteste: a Föld körüli pályáról a Föld, a Hold körüliről a Hold, a Mars körüliről a Mars, a kisbolygóövből a Ceres, a Jupiter körüliről az Io, az Európa, a Ganümédész és a Kallisztó, és így tovább. Mindegyiknél választhatod a **leszállózónát** vagy **valamelyik ismert helyszínt** (például Apollo 15, Viking 1, a JUICE lezuhanási helye). A hajó a helyszín mellé, egy sík részre száll le, nem rá.
+   - A gázóriásokra és a lebegő mezőkre (kisbolygóöv, gyűrűk) nem száll le: oda a hangárlift visz.
+   - Amíg az anyahajó úton van, csak a hangárba lehet visszarepülni.
+5. **Dokkolás:** a kormányon válaszd az **„Az anyahajó hangárja (dokkolás)”** célt. A hajó visszaáll a 2. bölcsőbe, és a dokkolókarok rögzítik.
+6. **Robotpilóta:** ha a hajó lent maradt (vagy elromlott benne valami), a hangár-vezérlőpulton **guggolás + jobb klikk üres kézzel** hazahozza, ha senki sincs benne. Dokkoláskor a hajó minden része újraépül.
+7. **Felderítő szkenner:** jobb klikk rá: kiírja az égitest gravitációját, és a legközelebbi tíz ismert helyszínt távolsággal és iránnyal („Viking 1: 2300 m, északnyugatra”). A hangárban azt mutatja, hol jár az anyahajó, és hány cél érhető el.
 
 ## 7. Receptek
 
@@ -865,6 +882,5 @@ Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszat
 - A Jezero alatti fal és a rover „kulcsa”: a történet folytatása (a fal már él).
 - **Több hajóosztály** és bővíthető belső tér: most egy alap hajó van.
 - **Bányászdrónok megjavítása**, olajfinomítás üzemanyaggá, víz- és levegőszűrés.
-- A **kutatóhajó** készlete és dokkolása az anyahajó hangárjába.
 
 A fejlesztés állapota a [`docs/roadmap.md`](docs/roadmap.md)-ben követhető.

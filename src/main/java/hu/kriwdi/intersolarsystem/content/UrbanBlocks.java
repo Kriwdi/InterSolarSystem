@@ -215,6 +215,18 @@ public final class UrbanBlocks {
 			p -> new HangarLiftBlock(p, new double[] {0, 0, 0, 16, 2, 16}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
+	public static final Block HANGAR_CONSOLE = register("hangar_console",
+			p -> new ResearchShipBlock(p, ResearchShipBlock.Role.HANGAR, new double[] {0, 0, 4, 16, 14, 16}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+
+	public static final Block SHUTTLE_HELM = register("shuttle_helm",
+			p -> new ResearchShipBlock(p, ResearchShipBlock.Role.HELM, new double[] {0, 0, 6, 16, 12, 16}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+
+	public static final Block SURVEY_SCANNER = register("survey_scanner",
+			p -> new ResearchShipBlock(p, ResearchShipBlock.Role.SCANNER, new double[] {3, 0, 3, 13, 16, 13}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).lightLevel(state -> 5).noOcclusion());
+
 	public static final Block CRANE_HOOK = register("crane_hook",
 			p -> new ShipFacingBlock(p, new double[] {4, 0, 4, 12, 16, 12}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());

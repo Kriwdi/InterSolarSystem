@@ -151,6 +151,10 @@ Structures: small and large bunkers, a space centre, research lab and station, s
 
 Existing worlds keep their old terrain; only new worlds get the dead Earth.
 
+## Research shuttle
+
+A small walk-in craft that lives in berth 2 of the mothership's hangar (`spaceport/ResearchShip.java`). The fabricator makes its kit; the hangar console (beside the berth) has the hangar crane assemble it. Its helm (sneak: next destination, click: lift off after a 5 s countdown) flies everybody aboard, and its two cargo chests, to any solid body at the mothership's station: the landing zone or beside a known site (`SurveySite`), on flat ground found around it. Choosing the hangar docks it back in its berth. Sneak-clicking the hangar console with an empty hand recalls it empty on autopilot. The survey scanner aboard lists the body's sites with distance and compass direction.
+
 ## Creatures of the dead Earth
 
 Eight creatures of the mod's own, each with its own model, animation, sounds and behaviour (`creature/`, client models in `client/creature/`):

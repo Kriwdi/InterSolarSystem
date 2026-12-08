@@ -45,9 +45,53 @@ public final class SmokeTest {
 			checkMars(server);
 			checkFarWorlds(server);
 			checkEarth(server);
+			checkResearchShip(server);
 			LOGGER.info("[SMOKETEST] server started, stopping");
 			server.halt(false);
 		});
+	}
+
+	/**
+	 * The research ship: built in the hangar berth, a stone in its first chest, taken down and put up again beside the
+	 * Moon's landing zone; the helm and the cargo must arrive. Also lists what the helm offers at Jupiter.
+	 */
+	private static void checkResearchShip(MinecraftServer server) {
+		net.minecraft.server.level.ServerLevel hangar = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP);
+		net.minecraft.server.level.ServerLevel moon = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOON);
+		if (hangar == null || moon == null) {
+			LOGGER.error("[SMOKETEST-FAIL] research ship: no mothership or moon dimension");
+			return;
+		}
+		BlockPos berth = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.BERTH;
+		hu.kriwdi.intersolarsystem.spaceport.ResearchShip.putUp(hangar, berth, java.util.List.of());
+		BlockPos chest = berth.offset(1, 1, -2);
+		if (hangar.getBlockEntity(chest) instanceof net.minecraft.world.Container c) {
+			c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE, 7));
+		}
+		var cargo = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.takeDown(hangar, berth);
+		hu.kriwdi.intersolarsystem.space.MoonSites.ensureBuilt(moon);
+		var dest = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.placesOn(server, "moon").get(0);
+		BlockPos spot = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.findSpot(moon, dest);
+		if (spot == null) {
+			LOGGER.error("[SMOKETEST-FAIL] research ship: no landing spot by the Moon's landing zone");
+			return;
+		}
+		hu.kriwdi.intersolarsystem.spaceport.ResearchShip.putUp(moon, spot, cargo);
+		boolean helm = moon.getBlockState(spot.offset(16, 1, 0)).is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.SHUTTLE_HELM);
+		boolean stone = moon.getBlockEntity(spot.offset(1, 1, -2)) instanceof net.minecraft.world.Container c
+				&& c.getItem(0).getCount() == 7;
+		boolean berthEmpty = hangar.getBlockState(berth.offset(16, 1, 0)).isAir();
+		if (!helm || !stone || !berthEmpty) {
+			LOGGER.error("[SMOKETEST-FAIL] research ship flight: helm {} cargo {} berth cleared {}", helm, stone, berthEmpty);
+		}
+		hu.kriwdi.intersolarsystem.spaceport.ResearchShip.takeDown(moon, spot);
+		StringBuilder jupiter = new StringBuilder();
+		for (String body : hu.kriwdi.intersolarsystem.spaceport.ResearchShip.bodiesAt("jupiter_orbit")) {
+			jupiter.append(body).append('(').append(hu.kriwdi.intersolarsystem.spaceport.ResearchShip.placesOn(server, body)
+					.size()).append(") ");
+		}
+		LOGGER.info("[SMOKETEST] research ship: {} parts, landed on the Moon at {}, helm {} cargo {}; from Jupiter orbit: {}",
+				hu.kriwdi.intersolarsystem.spaceport.ResearchShip.PARTS.size(), spot.toShortString(), helm, stone, jupiter);
 	}
 
 	/** Builds the ISS in the real orbit dimension and checks the docking port and the supply containers. */
