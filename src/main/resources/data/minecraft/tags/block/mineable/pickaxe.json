@@ -76,6 +76,10 @@
     "intersolarsystem:flare_glass",
     "intersolarsystem:red_basalt",
     "intersolarsystem:rust_permafrost",
-    "intersolarsystem:deep_glacier_ice"
+    "intersolarsystem:deep_glacier_ice",
+    "intersolarsystem:venus_tessera",
+    "intersolarsystem:io_red_sulfur",
+    "intersolarsystem:europa_chaos_ice",
+    "intersolarsystem:enceladus_blue_ice"
   ]
 }

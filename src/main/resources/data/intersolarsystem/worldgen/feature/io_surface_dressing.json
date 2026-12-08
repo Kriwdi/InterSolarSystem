@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:io_red_sulfur",
+  "patch_scale": 45,
+  "patch_cut": 0.62,
   "base": "intersolarsystem:io_silicate",
   "top": "intersolarsystem:sulfur_plain",
   "alt": "intersolarsystem:so2_frost",

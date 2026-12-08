@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:mercury_bright_ray",
+  "patch_scale": 40,
+  "patch_cut": 0.66,
   "base": "intersolarsystem:mercury_rock",
   "top": "intersolarsystem:mercury_regolith",
   "alt": "intersolarsystem:hollow_crust",

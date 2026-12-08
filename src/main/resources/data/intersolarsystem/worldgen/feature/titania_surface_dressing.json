@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:titania_dark_regolith",
+  "patch_scale": 50,
+  "patch_cut": 0.6,
   "base": "intersolarsystem:titania_ice",
   "top": "intersolarsystem:titania_ice",
   "alt": "intersolarsystem:titania_frost",

@@ -54,7 +54,7 @@ public final class Worlds {
 			new Site("venus/descent_capsule", 60, -170, -1)));
 	public static final World MERCURY = new World("mercury", dim("mercury"), 7_720, -0.62, false, -600, 900, 0, List.of(
 			new Site("mercury/sunshade_base", 0, 0, -1), new Site("mercury/messenger_impact", 180, -120, -1)));
-	public static final World CERES = new World("ceres", dim("ceres"), 1_490, -0.97, false, 300, 200, 0, List.of(
+	public static final World CERES = new World("ceres", dim("ceres"), 2_000, -0.97, false, 300, 200, 0, List.of(
 			new Site("ceres/occator_station", 0, 0, -1), new Site("ceres/ahuna_cone", 90, -60, -1)));
 	public static final World BELT = new World("asteroid_belt", dim("asteroid_belt"), 6_000, -1.0, true, 0, 0, 120, List.of(
 			new Site("belt/mining_outpost", 0, 0, 120), new Site("belt/ore_hauler_wreck", 60, 40, 140)));

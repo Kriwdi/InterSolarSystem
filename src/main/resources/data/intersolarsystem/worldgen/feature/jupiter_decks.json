@@ -1,0 +1,32 @@
+{
+  "type": "intersolarsystem:gas_decks",
+  "high": "intersolarsystem:ammonia_cloud",
+  "middle": "intersolarsystem:sulfide_cloud",
+  "low": "intersolarsystem:water_cloud",
+  "storm_block": "intersolarsystem:storm_cloud",
+  "underside": "intersolarsystem:metallic_hydrogen",
+  "underside_rarity": 260,
+  "storm_x": 2400,
+  "storm_z": 800,
+  "storm_rx": 380,
+  "storm_rz": 180,
+  "bands": 90.0,
+  "weather": {
+    "belts": [
+      "intersolarsystem:jupiter_zone_cloud",
+      "intersolarsystem:jupiter_belt_cloud",
+      "intersolarsystem:jupiter_zone_cloud",
+      "intersolarsystem:jupiter_orange_cloud",
+      "intersolarsystem:sulfide_cloud",
+      "intersolarsystem:jupiter_belt_cloud"
+    ],
+    "high_alt": "intersolarsystem:white_oval_cloud",
+    "vortex": "intersolarsystem:white_oval_cloud",
+    "vortex_rim": "intersolarsystem:brown_barge_cloud",
+    "vortex_chance": 0.35,
+    "tower": "intersolarsystem:thunderhead_cloud",
+    "lightning": "intersolarsystem:lightning_cloud",
+    "tower_chance": 0.22,
+    "haze": "intersolarsystem:haze_wisp"
+  }
+}

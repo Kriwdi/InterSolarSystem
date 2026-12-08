@@ -4386,6 +4386,102 @@ public final class ModLangTable {
 				"The first pod",
 				"Die erste Kapsel",
 				"Az első kapszula");
+		add(rows, "block.intersolarsystem.jupiter_zone_cloud",
+				"Jovian Zone Cloud",
+				"Jupiter-Zonenwolke",
+				"Jupiter-zónafelhő");
+		add(rows, "block.intersolarsystem.jupiter_belt_cloud",
+				"Jovian Belt Cloud",
+				"Jupiter-Gürtelwolke",
+				"Jupiter-övfelhő");
+		add(rows, "block.intersolarsystem.jupiter_orange_cloud",
+				"Jovian Orange Cloud",
+				"Orange Jupiterwolke",
+				"Narancs Jupiter-felhő");
+		add(rows, "block.intersolarsystem.white_oval_cloud",
+				"White Oval Cloud",
+				"Weiße Ovalwolke",
+				"Fehér ovális felhő");
+		add(rows, "block.intersolarsystem.brown_barge_cloud",
+				"Brown Barge Cloud",
+				"Braune Barkenwolke",
+				"Barna bárkafelhő");
+		add(rows, "block.intersolarsystem.saturn_gold_cloud",
+				"Saturnian Gold Cloud",
+				"Goldene Saturnwolke",
+				"Arany szaturnuszi felhő");
+		add(rows, "block.intersolarsystem.saturn_pale_cloud",
+				"Saturnian Pale Cloud",
+				"Blasse Saturnwolke",
+				"Halvány szaturnuszi felhő");
+		add(rows, "block.intersolarsystem.uranus_teal_cloud",
+				"Uranian Teal Cloud",
+				"Blaugrüne Uranuswolke",
+				"Kékeszöld uránuszi felhő");
+		add(rows, "block.intersolarsystem.uranus_bright_cloud",
+				"Uranian Bright Cloud",
+				"Helle Uranuswolke",
+				"Fényes uránuszi felhő");
+		add(rows, "block.intersolarsystem.neptune_deep_cloud",
+				"Neptunian Deep Cloud",
+				"Tiefe Neptunwolke",
+				"Mély neptunuszi felhő");
+		add(rows, "block.intersolarsystem.cirrus_cloud",
+				"Methane Cirrus",
+				"Methan-Zirrus",
+				"Metán pehelyfelhő");
+		add(rows, "block.intersolarsystem.thunderhead_cloud",
+				"Thunderhead Cloud",
+				"Gewitterturm-Wolke",
+				"Zivatartorony-felhő");
+		add(rows, "block.intersolarsystem.lightning_cloud",
+				"Lightning-Lit Cloud",
+				"Blitzerhellte Wolke",
+				"Villámfényű felhő");
+		add(rows, "block.intersolarsystem.haze_wisp",
+				"Haze Wisp",
+				"Dunstschleier",
+				"Párafátyol");
+		add(rows, "block.intersolarsystem.venus_tessera",
+				"Venusian Tessera",
+				"Venus-Tessera",
+				"Vénuszi tesszera");
+		add(rows, "block.intersolarsystem.mercury_bright_ray",
+				"Bright Ray Ejecta",
+				"Helle Strahlenauswurf",
+				"Fényes sugársáv-törmelék");
+		add(rows, "block.intersolarsystem.ceres_dark_regolith",
+				"Dark Cererian Regolith",
+				"Dunkler Ceres-Regolith",
+				"Sötét Ceres-regolit");
+		add(rows, "block.intersolarsystem.io_red_sulfur",
+				"Red Sulfur",
+				"Roter Schwefel",
+				"Vörös kén");
+		add(rows, "block.intersolarsystem.europa_chaos_ice",
+				"Chaos Terrain Ice",
+				"Chaos-Eis",
+				"Káoszterep-jég");
+		add(rows, "block.intersolarsystem.titan_organic_plain",
+				"Titan Organic Plain",
+				"Titan-Organikebene",
+				"Titáni szerves síkság");
+		add(rows, "block.intersolarsystem.enceladus_blue_ice",
+				"Fresh Blue Ice",
+				"Frisches Blaueis",
+				"Friss kék jég");
+		add(rows, "block.intersolarsystem.miranda_grey_regolith",
+				"Mirandan Grey Regolith",
+				"Grauer Miranda-Regolith",
+				"Szürke mirandai regolit");
+		add(rows, "block.intersolarsystem.titania_dark_regolith",
+				"Dark Titanian Regolith",
+				"Dunkler Titania-Regolith",
+				"Sötét titániai regolit");
+		add(rows, "block.intersolarsystem.triton_pink_frost",
+				"Pink Nitrogen Frost",
+				"Rosa Stickstoffreif",
+				"Rózsaszín nitrogéndér");
 		check(rows);
 		return List.copyOf(rows);
 	}

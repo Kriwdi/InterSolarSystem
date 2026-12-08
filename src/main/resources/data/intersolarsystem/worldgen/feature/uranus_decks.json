@@ -10,5 +10,18 @@
   "storm_z": 9000,
   "storm_rx": 1,
   "storm_rz": 1,
-  "bands": 70.0
+  "bands": 70.0,
+  "weather": {
+    "belts": [
+      "intersolarsystem:uranus_methane_cloud",
+      "intersolarsystem:uranus_teal_cloud",
+      "intersolarsystem:deep_sulfide_cloud",
+      "intersolarsystem:uranus_teal_cloud"
+    ],
+    "high_alt": "intersolarsystem:uranus_bright_cloud",
+    "vortex": "intersolarsystem:uranus_bright_cloud",
+    "vortex_rim": "intersolarsystem:uranus_teal_cloud",
+    "vortex_chance": 0.08,
+    "haze": "intersolarsystem:cirrus_cloud"
+  }
 }

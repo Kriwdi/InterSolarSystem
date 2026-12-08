@@ -7,6 +7,30 @@ block.intersolarsystem.pinnacle_frost|Pinnacle Frost|Zinnenreif|Tüskedér
 block.intersolarsystem.saturn_haze|Saturnian Haze|Saturn-Dunst|Szaturnuszi pára
 block.intersolarsystem.saturn_belt_cloud|Saturnian Belt Cloud|Saturn-Bandwolke|Szaturnuszi sávfelhő
 block.intersolarsystem.hexagon_storm_cloud|Hexagon Storm Cloud|Hexagon-Sturmwolke|Hatszögvihar-felhő
+block.intersolarsystem.venus_tessera|Venusian Tessera|Venus-Tessera|Vénuszi tesszera
+block.intersolarsystem.mercury_bright_ray|Bright Ray Ejecta|Helle Strahlenauswurf|Fényes sugársáv-törmelék
+block.intersolarsystem.ceres_dark_regolith|Dark Cererian Regolith|Dunkler Ceres-Regolith|Sötét Ceres-regolit
+block.intersolarsystem.io_red_sulfur|Red Sulfur|Roter Schwefel|Vörös kén
+block.intersolarsystem.europa_chaos_ice|Chaos Terrain Ice|Chaos-Eis|Káoszterep-jég
+block.intersolarsystem.titan_organic_plain|Titan Organic Plain|Titan-Organikebene|Titáni szerves síkság
+block.intersolarsystem.enceladus_blue_ice|Fresh Blue Ice|Frisches Blaueis|Friss kék jég
+block.intersolarsystem.miranda_grey_regolith|Mirandan Grey Regolith|Grauer Miranda-Regolith|Szürke mirandai regolit
+block.intersolarsystem.titania_dark_regolith|Dark Titanian Regolith|Dunkler Titania-Regolith|Sötét titániai regolit
+block.intersolarsystem.triton_pink_frost|Pink Nitrogen Frost|Rosa Stickstoffreif|Rózsaszín nitrogéndér
+block.intersolarsystem.jupiter_zone_cloud|Jovian Zone Cloud|Jupiter-Zonenwolke|Jupiter-zónafelhő
+block.intersolarsystem.jupiter_belt_cloud|Jovian Belt Cloud|Jupiter-Gürtelwolke|Jupiter-övfelhő
+block.intersolarsystem.jupiter_orange_cloud|Jovian Orange Cloud|Orange Jupiterwolke|Narancs Jupiter-felhő
+block.intersolarsystem.white_oval_cloud|White Oval Cloud|Weiße Ovalwolke|Fehér ovális felhő
+block.intersolarsystem.brown_barge_cloud|Brown Barge Cloud|Braune Barkenwolke|Barna bárkafelhő
+block.intersolarsystem.saturn_gold_cloud|Saturnian Gold Cloud|Goldene Saturnwolke|Arany szaturnuszi felhő
+block.intersolarsystem.saturn_pale_cloud|Saturnian Pale Cloud|Blasse Saturnwolke|Halvány szaturnuszi felhő
+block.intersolarsystem.uranus_teal_cloud|Uranian Teal Cloud|Blaugrüne Uranuswolke|Kékeszöld uránuszi felhő
+block.intersolarsystem.uranus_bright_cloud|Uranian Bright Cloud|Helle Uranuswolke|Fényes uránuszi felhő
+block.intersolarsystem.neptune_deep_cloud|Neptunian Deep Cloud|Tiefe Neptunwolke|Mély neptunuszi felhő
+block.intersolarsystem.cirrus_cloud|Methane Cirrus|Methan-Zirrus|Metán pehelyfelhő
+block.intersolarsystem.thunderhead_cloud|Thunderhead Cloud|Gewitterturm-Wolke|Zivatartorony-felhő
+block.intersolarsystem.lightning_cloud|Lightning-Lit Cloud|Blitzerhellte Wolke|Villámfényű felhő
+block.intersolarsystem.haze_wisp|Haze Wisp|Dunstschleier|Párafátyol
 block.intersolarsystem.ring_ice|Ring Ice|Ringeis|Gyűrűjég
 block.intersolarsystem.dusty_ring_ice|Dusty Ring Ice|Staubiges Ringeis|Poros gyűrűjég
 block.intersolarsystem.deuterium_ice|Heavy-Water Ice|Schwerwassereis|Nehézvízjég

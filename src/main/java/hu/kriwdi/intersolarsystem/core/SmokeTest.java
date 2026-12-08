@@ -48,6 +48,15 @@ public final class SmokeTest {
 			checkResearchShip(server);
 			checkSpaceportGuide(server);
 			checkSpaceCrane(server);
+			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
+			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
+				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
+						e.getValue().getZ());
+			}
+			for (var w : hu.kriwdi.intersolarsystem.space.Worlds.ALL) {
+				LOGGER.info("[SITEMAP-WORLD] {} {} {} {} {} {}", w.body(), w.size(), w.gravity(), w.landX(), w.landZ(),
+						w.zeroG());
+			}
 			LOGGER.info("[SMOKETEST] server started, stopping");
 			server.halt(false);
 		});

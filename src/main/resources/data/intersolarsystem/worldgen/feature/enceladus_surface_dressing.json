@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:enceladus_blue_ice",
+  "patch_scale": 40,
+  "patch_cut": 0.64,
   "base": "intersolarsystem:enceladus_ice",
   "top": "intersolarsystem:enceladus_snow",
   "alt": "intersolarsystem:enceladus_ice",

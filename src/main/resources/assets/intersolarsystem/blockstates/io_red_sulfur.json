@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/io_red_sulfur"
+      },
+      {
+        "model": "intersolarsystem:block/io_red_sulfur",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/io_red_sulfur",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/io_red_sulfur",
+        "y": 270
+      }
+    ]
+  }
+}

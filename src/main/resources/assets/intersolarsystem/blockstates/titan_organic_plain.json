@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/titan_organic_plain"
+      },
+      {
+        "model": "intersolarsystem:block/titan_organic_plain",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/titan_organic_plain",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/titan_organic_plain",
+        "y": 270
+      }
+    ]
+  }
+}

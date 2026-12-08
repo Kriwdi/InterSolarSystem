@@ -10,5 +10,21 @@
   "storm_z": 1200,
   "storm_rx": 420,
   "storm_rz": 220,
-  "bands": 150.0
+  "bands": 150.0,
+  "weather": {
+    "belts": [
+      "intersolarsystem:neptune_methane_cloud",
+      "intersolarsystem:neptune_deep_cloud",
+      "intersolarsystem:neptune_methane_cloud",
+      "intersolarsystem:deep_sulfide_cloud"
+    ],
+    "high_alt": "intersolarsystem:cirrus_cloud",
+    "vortex": "intersolarsystem:dark_spot_cloud",
+    "vortex_rim": "intersolarsystem:cirrus_cloud",
+    "vortex_chance": 0.2,
+    "tower": "intersolarsystem:cirrus_cloud",
+    "lightning": "intersolarsystem:lightning_cloud",
+    "tower_chance": 0.06,
+    "haze": "intersolarsystem:cirrus_cloud"
+  }
 }

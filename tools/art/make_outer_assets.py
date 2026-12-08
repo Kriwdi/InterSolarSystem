@@ -143,6 +143,56 @@ B = {
                           "Saturnian Belt Cloud", "Saturn-Bandwolke", "Szaturnuszi sávfelhő"),
     "hexagon_storm_cloud": ("cloud", ("5a7088", "7e94aa", "34465a"), "shovel", 0.4, "WOOL", 0,
                             "Hexagon Storm Cloud", "Hexagon-Sturmwolke", "Hatszögvihar-felhő"),
+    # Wide ground patches for the worlds that had few (PlanetSurfaceFeature's patch)
+    "venus_tessera": (("4a3a2e", "5e4a3a", "725a46", "866c56"), "striations", "pickaxe", 2.5, "STONE", 0,
+                      "Venusian Tessera", "Venus-Tessera", "Vénuszi tesszera"),
+    "mercury_bright_ray": (("9a9894", "b2b0aa", "c8c6c0", "dedcd6"), "dust", "shovel", 0.6, "SAND", 0,
+                           "Bright Ray Ejecta", "Helle Strahlenauswurf", "Fényes sugársáv-törmelék"),
+    "ceres_dark_regolith": (("1e1c1a", "282624", "33302c", "3e3a36"), "dust", "shovel", 0.6, "SAND", 0,
+                            "Dark Cererian Regolith", "Dunkler Ceres-Regolith", "Sötét Ceres-regolit"),
+    "io_red_sulfur": (("8a2a12", "a8381a", "c24a22", "d8642e"), "flows", "pickaxe", 1.0, "STONE", 0,
+                      "Red Sulfur", "Roter Schwefel", "Vörös kén"),
+    "europa_chaos_ice": (("7a5038", "946448", "ad7a5a", "c4946e"), "cracks", "pickaxe", 1.5, "GLASS", 0,
+                         "Chaos Terrain Ice", "Chaos-Eis", "Káoszterep-jég"),
+    "titan_organic_plain": (("5a3c1c", "6e4a24", "82582c", "966836"), "dust", "shovel", 0.5, "SAND", 0,
+                            "Titan Organic Plain", "Titan-Organikebene", "Titáni szerves síkság"),
+    "enceladus_blue_ice": (("8ac6e6", "a6d8f0", "c2e8f8", "e2f6ff"), "crystal", "pickaxe", 1.2, "GLASS", 0,
+                           "Fresh Blue Ice", "Frisches Blaueis", "Friss kék jég"),
+    "miranda_grey_regolith": (("4e5054", "5e6064", "6e7074", "808286"), "pebbles", "shovel", 0.6, "SAND", 0,
+                              "Mirandan Grey Regolith", "Grauer Miranda-Regolith", "Szürke mirandai regolit"),
+    "titania_dark_regolith": (("38342e", "46413a", "544e46", "625b52"), "dust", "shovel", 0.6, "SAND", 0,
+                              "Dark Titanian Regolith", "Dunkler Titania-Regolith", "Sötét titániai regolit"),
+    "triton_pink_frost": (("d8b0b0", "e6c2c0", "f0d4d2", "fae6e4"), "sparkle", "shovel", 0.4, "SNOW", 0,
+                          "Pink Nitrogen Frost", "Rosa Stickstoffreif", "Rózsaszín nitrogéndér"),
+    # Richer gas giants (GasDecksFeature's weather): zone and belt clouds, ovals, storm towers, lightning, haze
+    "jupiter_zone_cloud": ("streak", ("eadcc0", "fbf3e2", "cdbb98"), "shovel", 0.3, "WOOL", 0,
+                           "Jovian Zone Cloud", "Jupiter-Zonenwolke", "Jupiter-zónafelhő"),
+    "jupiter_belt_cloud": ("streak", ("9a5a38", "b87a52", "6e3a22"), "shovel", 0.4, "WOOL", 0,
+                           "Jovian Belt Cloud", "Jupiter-Gürtelwolke", "Jupiter-övfelhő"),
+    "jupiter_orange_cloud": ("streak", ("d08a4a", "e8a86a", "a8662e"), "shovel", 0.4, "WOOL", 0,
+                             "Jovian Orange Cloud", "Orange Jupiterwolke", "Narancs Jupiter-felhő"),
+    "white_oval_cloud": ("cloud", ("f4f2ee", "ffffff", "d6d2ca"), "shovel", 0.3, "WOOL", 0,
+                         "White Oval Cloud", "Weiße Ovalwolke", "Fehér ovális felhő"),
+    "brown_barge_cloud": ("cloud", ("5a3424", "74462e", "3e2216"), "shovel", 0.4, "WOOL", 0,
+                          "Brown Barge Cloud", "Braune Barkenwolke", "Barna bárkafelhő"),
+    "saturn_gold_cloud": ("streak", ("dcb86a", "f0d28c", "b8944a"), "shovel", 0.4, "WOOL", 0,
+                          "Saturnian Gold Cloud", "Goldene Saturnwolke", "Arany szaturnuszi felhő"),
+    "saturn_pale_cloud": ("streak", ("ece4cc", "faf4e2", "d2c8aa"), "shovel", 0.3, "WOOL", 0,
+                          "Saturnian Pale Cloud", "Blasse Saturnwolke", "Halvány szaturnuszi felhő"),
+    "uranus_teal_cloud": ("streak", ("6fb4b8", "8ed0d2", "4e9296"), "shovel", 0.3, "WOOL", 0,
+                          "Uranian Teal Cloud", "Blaugrüne Uranuswolke", "Kékeszöld uránuszi felhő"),
+    "uranus_bright_cloud": ("cloud", ("e4f8f8", "ffffff", "bce4e6"), "shovel", 0.3, "WOOL", 0,
+                            "Uranian Bright Cloud", "Helle Uranuswolke", "Fényes uránuszi felhő"),
+    "neptune_deep_cloud": ("streak", ("23397e", "34509e", "162660"), "shovel", 0.4, "WOOL", 0,
+                           "Neptunian Deep Cloud", "Tiefe Neptunwolke", "Mély neptunuszi felhő"),
+    "cirrus_cloud": ("cloud", ("eef2fa", "ffffff", "c8d2e6"), "shovel", 0.2, "WOOL", 0,
+                     "Methane Cirrus", "Methan-Zirrus", "Metán pehelyfelhő"),
+    "thunderhead_cloud": ("cloud", ("e2e6ec", "fafcff", "aab4c2"), "shovel", 0.4, "WOOL", 0,
+                          "Thunderhead Cloud", "Gewitterturm-Wolke", "Zivatartorony-felhő"),
+    "lightning_cloud": ("cloud", ("c8d8ff", "ffffff", "8aa4e8"), "shovel", 0.4, "WOOL", 12,
+                        "Lightning-Lit Cloud", "Blitzerhellte Wolke", "Villámfényű felhő"),
+    "haze_wisp": ("streak", ("e8e2d4", "f8f4ea", "d0c8b4"), "shovel", 0.1, "WOOL", 0,
+                  "Haze Wisp", "Dunstschleier", "Párafátyol"),
     # The rings
     "ring_ice": (("c8dbe6", "dbe8f0", "eaf2f7", "ffffff"), "crystal", "pickaxe", 0.9, "GLASS", 0,
                  "Ring Ice", "Ringeis", "Gyűrűjég"),
@@ -317,10 +367,28 @@ def item_icon(name):
     save(img, "item/" + name)
 
 
+def streak(seed, base, light, dark):
+    """A banded cloud: horizontal streaks of light and dark, wavy, for the zones and belts of the giants."""
+    base, light, dark = hexc(base), hexc(light), hexc(dark)
+    rnd = random.Random(seed)
+    n = tile_noise(seed + 9, 8)
+    phase = [rnd.uniform(0, 6.28) for _ in range(3)]
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            w = y + 1.2 * math.sin(x * 0.39 + phase[0]) + 0.6 * math.sin(x * 0.78 + phase[1])
+            v = 0.5 + 0.35 * math.sin(w * 0.785 + phase[2]) + 0.3 * (n[y][x] - 0.5)
+            px[x, y] = mix(dark, base, min(1.0, v * 1.8)) if v < 0.55 else mix(base, light, min(1.0, (v - 0.55) * 2.4))
+    return img
+
+
 def texture(name, spec):
     seed = sum(ord(c) * (i + 1) for i, c in enumerate(name))
     if spec[0] == "cloud":
         return cloud(seed, *spec[1])
+    if spec[0] == "streak":
+        return streak(seed, *spec[1])
     return surface(seed, spec[0], spec[1])
 
 
@@ -397,7 +465,7 @@ def java():
              " */",
              "public final class OuterBlocks {"]
     for name, (spec, *rest) in B.items():
-        if spec == "cloud":
+        if spec in ("cloud", "streak"):
             _pal, tool, strength, sound, light = rest[0], rest[1], rest[2], rest[3], rest[4]
         else:
             _style, tool, strength, sound, light = rest[0], rest[1], rest[2], rest[3], rest[4]
@@ -466,7 +534,7 @@ def main():
         simple_block(name)
         loot(name, DROPS.get(name))
     special_assets()
-    tool_of = {n: (r[1] if s == "cloud" else r[1]) for n, (s, *r) in B.items()}
+    tool_of = {n: r[1] for n, (s, *r) in B.items()}
     tool_of.update({"geyser_vent": "pickaxe", "nitrogen_geyser": "pickaxe", "dragonfly_flight_computer": "pickaxe"})
     for tool in ("pickaxe", "shovel"):
         path = TAGS / (tool + ".json")

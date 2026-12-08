@@ -11,5 +11,21 @@
   "storm_rx": 600,
   "storm_rz": 600,
   "hexagon": true,
-  "bands": 120.0
+  "bands": 120.0,
+  "weather": {
+    "belts": [
+      "intersolarsystem:saturn_belt_cloud",
+      "intersolarsystem:saturn_gold_cloud",
+      "intersolarsystem:saturn_pale_cloud",
+      "intersolarsystem:saturn_gold_cloud"
+    ],
+    "high_alt": "intersolarsystem:saturn_pale_cloud",
+    "vortex": "intersolarsystem:saturn_pale_cloud",
+    "vortex_rim": "intersolarsystem:saturn_haze",
+    "vortex_chance": 0.12,
+    "tower": "intersolarsystem:thunderhead_cloud",
+    "lightning": "intersolarsystem:lightning_cloud",
+    "tower_chance": 0.08,
+    "haze": "intersolarsystem:haze_wisp"
+  }
 }

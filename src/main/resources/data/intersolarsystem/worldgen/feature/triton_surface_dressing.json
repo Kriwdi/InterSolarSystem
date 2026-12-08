@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:triton_pink_frost",
+  "patch_scale": 70,
+  "patch_cut": 0.63,
   "base": "intersolarsystem:cantaloupe_ice",
   "top": "intersolarsystem:cantaloupe_ice",
   "alt": "intersolarsystem:nitrogen_ice",

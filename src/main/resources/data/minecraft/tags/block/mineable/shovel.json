@@ -55,6 +55,26 @@
     "intersolarsystem:scorched_regolith",
     "intersolarsystem:iron_oxide_dust",
     "intersolarsystem:ochre_sand",
-    "intersolarsystem:carbon_dioxide_frost"
+    "intersolarsystem:carbon_dioxide_frost",
+    "intersolarsystem:jupiter_zone_cloud",
+    "intersolarsystem:jupiter_belt_cloud",
+    "intersolarsystem:jupiter_orange_cloud",
+    "intersolarsystem:white_oval_cloud",
+    "intersolarsystem:brown_barge_cloud",
+    "intersolarsystem:saturn_gold_cloud",
+    "intersolarsystem:saturn_pale_cloud",
+    "intersolarsystem:uranus_teal_cloud",
+    "intersolarsystem:uranus_bright_cloud",
+    "intersolarsystem:neptune_deep_cloud",
+    "intersolarsystem:cirrus_cloud",
+    "intersolarsystem:thunderhead_cloud",
+    "intersolarsystem:lightning_cloud",
+    "intersolarsystem:haze_wisp",
+    "intersolarsystem:mercury_bright_ray",
+    "intersolarsystem:ceres_dark_regolith",
+    "intersolarsystem:titan_organic_plain",
+    "intersolarsystem:miranda_grey_regolith",
+    "intersolarsystem:titania_dark_regolith",
+    "intersolarsystem:triton_pink_frost"
   ]
 }

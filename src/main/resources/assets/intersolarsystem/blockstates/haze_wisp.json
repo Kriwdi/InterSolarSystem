@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/haze_wisp"
+      },
+      {
+        "model": "intersolarsystem:block/haze_wisp",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/haze_wisp",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/haze_wisp",
+        "y": 270
+      }
+    ]
+  }
+}

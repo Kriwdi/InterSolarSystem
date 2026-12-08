@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:europa_chaos_ice",
+  "patch_scale": 70,
+  "patch_cut": 0.66,
   "base": "intersolarsystem:europa_ice",
   "top": "intersolarsystem:europa_ice",
   "alt": "intersolarsystem:lineae_ice",

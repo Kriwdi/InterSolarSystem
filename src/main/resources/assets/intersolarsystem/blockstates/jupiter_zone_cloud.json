@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/jupiter_zone_cloud"
+      },
+      {
+        "model": "intersolarsystem:block/jupiter_zone_cloud",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/jupiter_zone_cloud",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/jupiter_zone_cloud",
+        "y": 270
+      }
+    ]
+  }
+}

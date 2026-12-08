@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/venus_tessera"
+      },
+      {
+        "model": "intersolarsystem:block/venus_tessera",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/venus_tessera",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/venus_tessera",
+        "y": 270
+      }
+    ]
+  }
+}

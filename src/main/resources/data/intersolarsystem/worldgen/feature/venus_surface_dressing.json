@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:venus_tessera",
+  "patch_scale": 90,
+  "patch_cut": 0.64,
   "base": "intersolarsystem:venus_basalt",
   "top": "intersolarsystem:venus_regolith",
   "alt": "intersolarsystem:sulfur_crust",

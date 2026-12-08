@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:titan_organic_plain",
+  "patch_scale": 80,
+  "patch_cut": 0.6,
   "base": "intersolarsystem:titan_bedrock_ice",
   "top": "intersolarsystem:titan_bedrock_ice",
   "alt": "intersolarsystem:hydrocarbon_sludge",

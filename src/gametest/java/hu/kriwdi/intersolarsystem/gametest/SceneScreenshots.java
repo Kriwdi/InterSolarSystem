@@ -423,6 +423,17 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.waitTicks(60);
 				context.takeScreenshot("19" + tag + "_" + w.body() + "_eye");
 			}
+			// The giants' weather: over the decks away from the aerostat (bands, ovals, thunderheads), then inside the
+			// middle deck among the towers.
+			for (String giant : new String[] {"jupiter", "saturn", "uranus", "neptune"}) {
+				String in = "execute in intersolarsystem:" + giant + " run tp @a ";
+				game.getServer().runCommand(in + "700 260 700 135 30");
+				context.waitTicks(200);
+				context.takeScreenshot("19g_" + giant + "_weather_above");
+				game.getServer().runCommand(in + "900 150 900 45 -8");
+				context.waitTicks(120);
+				context.takeScreenshot("19g_" + giant + "_weather_inside");
+			}
 			// Charon hanging still in Pluto's sky, and Pluto in Charon's.
 			for (var w : java.util.List.of(hu.kriwdi.intersolarsystem.space.Worlds.PLUTO,
 					hu.kriwdi.intersolarsystem.space.Worlds.CHARON)) {

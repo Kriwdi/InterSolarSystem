@@ -46,27 +46,50 @@ TERRAIN = {
 }
 
 GAS = {
+    # Jupiter moved here from make_planets.py's plain cloud_decks: the Great Red Spot is the storm oval.
+    "jupiter": dict(high="ammonia_cloud", middle="sulfide_cloud", low="water_cloud", storm_block="storm_cloud",
+                    underside="metallic_hydrogen", underside_rarity=260, storm_x=2400, storm_z=800, storm_rx=380,
+                    storm_rz=180, bands=90.0,
+                    weather=dict(belts=["jupiter_zone_cloud", "jupiter_belt_cloud", "jupiter_zone_cloud",
+                                        "jupiter_orange_cloud", "sulfide_cloud", "jupiter_belt_cloud"],
+                                 high_alt="white_oval_cloud", vortex="white_oval_cloud",
+                                 vortex_rim="brown_barge_cloud", vortex_chance=0.35, tower="thunderhead_cloud",
+                                 lightning="lightning_cloud", tower_chance=0.22, haze="haze_wisp")),
     "saturn": dict(high="saturn_haze", middle="saturn_belt_cloud", low="water_cloud", storm_block="hexagon_storm_cloud",
                    underside="metallic_hydrogen", underside_rarity=520, storm_x=0, storm_z=-2500, storm_rx=600,
-                   storm_rz=600, hexagon=True, bands=120.0),
+                   storm_rz=600, hexagon=True, bands=120.0,
+                   weather=dict(belts=["saturn_belt_cloud", "saturn_gold_cloud", "saturn_pale_cloud",
+                                       "saturn_gold_cloud"],
+                                high_alt="saturn_pale_cloud", vortex="saturn_pale_cloud", vortex_rim="saturn_haze",
+                                vortex_chance=0.12, tower="thunderhead_cloud", lightning="lightning_cloud",
+                                tower_chance=0.08, haze="haze_wisp")),
     "uranus": dict(high="uranus_methane_cloud", middle="deep_sulfide_cloud", low="water_cloud",
                    storm_block="uranus_methane_cloud", underside="diamond_hail", underside_rarity=300, storm_x=9000,
-                   storm_z=9000, storm_rx=1, storm_rz=1, bands=70.0),
+                   storm_z=9000, storm_rx=1, storm_rz=1, bands=70.0,
+                   weather=dict(belts=["uranus_methane_cloud", "uranus_teal_cloud", "deep_sulfide_cloud",
+                                       "uranus_teal_cloud"],
+                                high_alt="uranus_bright_cloud", vortex="uranus_bright_cloud",
+                                vortex_rim="uranus_teal_cloud", vortex_chance=0.08, haze="cirrus_cloud")),
     "neptune": dict(high="neptune_methane_cloud", middle="deep_sulfide_cloud", low="water_cloud",
                     storm_block="dark_spot_cloud", underside="diamond_hail", underside_rarity=300, storm_x=1800,
-                    storm_z=1200, storm_rx=420, storm_rz=220, bands=150.0),
+                    storm_z=1200, storm_rx=420, storm_rz=220, bands=150.0,
+                    weather=dict(belts=["neptune_methane_cloud", "neptune_deep_cloud", "neptune_methane_cloud",
+                                        "deep_sulfide_cloud"],
+                                 high_alt="cirrus_cloud", vortex="dark_spot_cloud", vortex_rim="cirrus_cloud",
+                                 vortex_chance=0.2, tower="cirrus_cloud", lightning="lightning_cloud",
+                                 tower_chance=0.06, haze="cirrus_cloud")),
 }
 
 BLACK = dict(sky="#000000", fog="#000000", light="#0a0a0c", ambient=0.03, timelines="#intersolarsystem:on_moon")
 
 WORLDS = {
     "ganymede": dict(BLACK, terrain=hills(80, 0.4, 0.5), block="ganymede_dark_ice",
-                     surface=dict(base="ganymede_dark_ice", top="ganymede_dark_ice", alt="grooved_ice", alt_chance=0.03,
+                     surface=dict(patch="grooved_ice", patch_scale=70, patch_cut=0.66, base="ganymede_dark_ice", top="ganymede_dark_ice", alt="grooved_ice", alt_chance=0.03,
                                   under="ganymede_dark_ice", depth=3, ore="europa_salt", ore_chance=60,
                                   cap="ganymede_frost", cap_from=2800),
                      craters=[("ganymede_crater_large", 7, 9, 7), ("ganymede_crater_small", 3, 6, 3)]),
     "callisto": dict(BLACK, terrain=hills(78, 0.3), block="callisto_ice",
-                     surface=dict(base="callisto_ice", top="callisto_regolith", alt="callisto_ice", alt_chance=0.05,
+                     surface=dict(patch="callisto_ice", patch_scale=60, patch_cut=0.68, base="callisto_ice", top="callisto_regolith", alt="callisto_ice", alt_chance=0.05,
                                   under="callisto_regolith", depth=3, ore="nickel_iron_ore", ore_chance=80),
                      craters=[("callisto_crater_large", 6, 9, 3), ("callisto_crater_small", 3, 5, 1)]),
     "saturn": dict(sky="#d8c48e", fog="#e8d6a8", light="#1a1610", ambient=0.06,
@@ -76,28 +99,28 @@ WORLDS = {
                          timelines="#intersolarsystem:in_orbit", terrain=-1.0, block="ring_ice"),
     "titan": dict(sky="#b88a3c", fog="#a8762c", light="#2a1a08", ambient=0.07, timelines="#intersolarsystem:on_moon",
                   terrain=hills(86, 0.45, 0.9), block="titan_bedrock_ice", sea=70,
-                  surface=dict(base="titan_bedrock_ice", top="titan_bedrock_ice", alt="hydrocarbon_sludge",
+                  surface=dict(patch="titan_organic_plain", patch_scale=80, patch_cut=0.6, base="titan_bedrock_ice", top="titan_bedrock_ice", alt="hydrocarbon_sludge",
                                alt_chance=0.05, under="titan_bedrock_ice", depth=3, ore="cryolava_ice", ore_chance=90),
                   craters=[], particle=("minecraft:falling_water", 0.012), water="#4a3416"),
     "enceladus": dict(BLACK, terrain=hills(84, 0.15), block="enceladus_ice",
-                      surface=dict(base="enceladus_ice", top="enceladus_snow", alt="enceladus_ice", alt_chance=0.08,
+                      surface=dict(patch="enceladus_blue_ice", patch_scale=40, patch_cut=0.64, base="enceladus_ice", top="enceladus_snow", alt="enceladus_ice", alt_chance=0.08,
                                    under="enceladus_snow", depth=3),
                       craters=[("enceladus_crater", 3, 6, 6)], particle=("minecraft:snowflake", 0.004)),
     "uranus": dict(sky="#8fd8dc", fog="#b8eef0", light="#10181a", ambient=0.06, timelines="#intersolarsystem:on_venus",
                    terrain=-1.0, block="uranus_methane_cloud", particle=("minecraft:white_ash", 0.006), height=320),
     "miranda": dict(BLACK, terrain=hills(80, 0.35), block="miranda_ice",
-                    surface=dict(base="miranda_ice", top="miranda_ice", alt="corona_ice", alt_chance=0.05,
+                    surface=dict(patch="miranda_grey_regolith", patch_scale=55, patch_cut=0.6, base="miranda_ice", top="miranda_ice", alt="corona_ice", alt_chance=0.05,
                                  under="miranda_ice", depth=3),
                     craters=[("miranda_crater", 4, 7, 5)]),
     "titania": dict(BLACK, terrain=hills(80, 0.35, 0.5), block="titania_ice",
-                    surface=dict(base="titania_ice", top="titania_ice", alt="titania_frost", alt_chance=0.06,
+                    surface=dict(patch="titania_dark_regolith", patch_scale=50, patch_cut=0.6, base="titania_ice", top="titania_ice", alt="titania_frost", alt_chance=0.06,
                                  under="titania_ice", depth=3),
                     craters=[("titania_crater_large", 6, 9, 6), ("titania_crater_small", 3, 5, 2)]),
     "neptune": dict(sky="#3a5ac0", fog="#5a7ad8", light="#0a1020", ambient=0.05,
                     timelines="#intersolarsystem:on_jupiter", terrain=-1.0, block="neptune_methane_cloud",
                     particle=("minecraft:snowflake", 0.004), height=320),
     "triton": dict(BLACK, terrain=hills(82, 0.2), block="cantaloupe_ice",
-                   surface=dict(base="cantaloupe_ice", top="cantaloupe_ice", alt="nitrogen_ice", alt_chance=0.08,
+                   surface=dict(patch="triton_pink_frost", patch_scale=70, patch_cut=0.63, base="cantaloupe_ice", top="cantaloupe_ice", alt="nitrogen_ice", alt_chance=0.08,
                                 under="cantaloupe_ice", depth=3, cap="nitrogen_ice", cap_from=1500),
                    craters=[]),
     "pluto": dict(BLACK, terrain=hills(80, 0.45, 0.7), block="pluto_water_ice",
@@ -120,10 +143,20 @@ WORLDS = {
 }
 
 
+def blocks_of(v):
+    if isinstance(v, str):
+        return b(v)
+    if isinstance(v, list):
+        return [blocks_of(i) for i in v]
+    if isinstance(v, dict):
+        return {k: blocks_of(i) for k, i in v.items()}
+    return v
+
+
 def feature(name, cfg):
     out = {"type": NS + cfg.pop("type")}
     for k, v in cfg.items():
-        out[k] = b(v) if isinstance(v, str) and k not in ("style",) else v
+        out[k] = v if k == "style" else blocks_of(v)
     write(f"intersolarsystem/worldgen/feature/{name}.json", out)
     write(f"intersolarsystem/worldgen/placed_feature/{name}.json", {"feature": NS + name, "placement": []})
 
@@ -154,7 +187,11 @@ def main():
             path.write_text(json.dumps(biome, indent=2) + "\n")
     for wid, cfg in GAS.items():
         feature(wid + "_decks", dict(cfg, type="gas_decks"))
-        add_to_biome(wid, 0, [wid + "_decks"])
+        biome = add_to_biome(wid, 0, [wid + "_decks"])
+        if NS + "cloud_decks" in biome["features"][0]:
+            biome["features"][0].remove(NS + "cloud_decks")
+            path = DATA / f"intersolarsystem/worldgen/biome/{wid}_surface.json"
+            path.write_text(json.dumps(biome, indent=2) + "\n")
     feature("ring_field", dict(type="ring_field", ice="ring_ice", dusty="dusty_ring_ice", heavy="deuterium_ice",
                                plane=120, half_thickness=14))
     add_to_biome("saturn_rings", 0, ["ring_field"])

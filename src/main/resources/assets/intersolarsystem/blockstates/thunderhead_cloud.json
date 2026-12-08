@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/thunderhead_cloud"
+      },
+      {
+        "model": "intersolarsystem:block/thunderhead_cloud",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/thunderhead_cloud",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/thunderhead_cloud",
+        "y": 270
+      }
+    ]
+  }
+}

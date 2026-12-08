@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:callisto_ice",
+  "patch_scale": 60,
+  "patch_cut": 0.68,
   "base": "intersolarsystem:callisto_ice",
   "top": "intersolarsystem:callisto_regolith",
   "alt": "intersolarsystem:callisto_ice",

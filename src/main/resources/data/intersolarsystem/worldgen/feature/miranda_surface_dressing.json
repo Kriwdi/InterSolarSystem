@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:miranda_grey_regolith",
+  "patch_scale": 55,
+  "patch_cut": 0.6,
   "base": "intersolarsystem:miranda_ice",
   "top": "intersolarsystem:miranda_ice",
   "alt": "intersolarsystem:corona_ice",

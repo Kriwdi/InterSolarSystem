@@ -20,7 +20,8 @@ import net.minecraft.world.level.levelgen.feature.Feature;
  * (z = 0). The worlds beyond Mars use it (Venus, Mercury, Ceres, Io, Europa).
  */
 public record PlanetSurfaceFeature(BlockState base, BlockState top, BlockState alt, float altChance, BlockState under,
-		int depth, Optional<BlockState> ore, int oreChance, Optional<BlockState> cap, int capFrom) implements Feature {
+		int depth, Optional<BlockState> ore, int oreChance, Optional<BlockState> cap, int capFrom,
+		Optional<BlockState> patch, int patchScale, float patchCut) implements Feature {
 	public static final MapCodec<PlanetSurfaceFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			BlockState.CODEC.fieldOf("base").forGetter(PlanetSurfaceFeature::base),
 			BlockState.CODEC.fieldOf("top").forGetter(PlanetSurfaceFeature::top),
@@ -31,7 +32,10 @@ public record PlanetSurfaceFeature(BlockState base, BlockState top, BlockState a
 			BlockState.CODEC.optionalFieldOf("ore").forGetter(PlanetSurfaceFeature::ore),
 			Codec.intRange(0, 10_000).optionalFieldOf("ore_chance", 0).forGetter(PlanetSurfaceFeature::oreChance),
 			BlockState.CODEC.optionalFieldOf("cap").forGetter(PlanetSurfaceFeature::cap),
-			Codec.intRange(0, 100_000).optionalFieldOf("cap_from", 0).forGetter(PlanetSurfaceFeature::capFrom)
+			Codec.intRange(0, 100_000).optionalFieldOf("cap_from", 0).forGetter(PlanetSurfaceFeature::capFrom),
+			BlockState.CODEC.optionalFieldOf("patch").forGetter(PlanetSurfaceFeature::patch),
+			Codec.intRange(4, 2000).optionalFieldOf("patch_scale", 48).forGetter(PlanetSurfaceFeature::patchScale),
+			Codec.floatRange(0.0F, 1.0F).optionalFieldOf("patch_cut", 0.62F).forGetter(PlanetSurfaceFeature::patchCut)
 	).apply(instance, PlanetSurfaceFeature::new));
 
 	@Override
@@ -57,6 +61,9 @@ public record PlanetSurfaceFeature(BlockState base, BlockState top, BlockState a
 					}
 					continue;
 				}
+				// Patches: wide regions of another ground (smooth noise, so they read as terrain units, not specks).
+				boolean inPatch = patch.isPresent()
+						&& CloudDeckFeature.noise(level.getSeed() ^ 0x7A1L, x, z, patchScale) > patchCut;
 				for (int d = 0; d < depth + 8; d++) {
 					int y = surface - d;
 					if (y < level.getMinY()) {
@@ -67,7 +74,9 @@ public record PlanetSurfaceFeature(BlockState base, BlockState top, BlockState a
 						continue;
 					}
 					BlockState state;
-					if (d == 0) {
+					if (d < 2 && inPatch) {
+						state = patch.get();
+					} else if (d == 0) {
 						state = altChance > 0 && random.nextFloat() < altChance ? alt : top;
 					} else if (d < depth) {
 						state = under;

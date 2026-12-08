@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:ceres_dark_regolith",
+  "patch_scale": 50,
+  "patch_cut": 0.6,
   "base": "intersolarsystem:ceres_clay",
   "top": "intersolarsystem:ceres_clay",
   "alt": "intersolarsystem:carbonate_salt",

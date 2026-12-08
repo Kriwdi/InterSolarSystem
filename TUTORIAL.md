@@ -814,6 +814,15 @@ Ehhez **6-os szintű anyahajó-hajtómű** kell.
 
 Mindhárom holdon **mélyhideg** van: hőpajzs kell.
 
+## 13k2. Időjárás a gázóriásokon
+
+A négy óriás felhőrétegei nem egyszínű lapok:
+- A középső réteg **sávonként váltja a színét** (a Jupiteren krémszínű zónák, vörösesbarna és narancs övek, a Szaturnuszon arany és halvány sávok, az Uránuszon ciánkék és kékeszöld, a Neptunuszon kék és mélykék). A sávok szélei hullámosak, a felhőtetők hullámzanak.
+- **Kisebb örvények:** fehér oválisok barna spirálkarral a Jupiteren, sötét foltok fehér pehelyfelhő-peremmel a Neptunuszon.
+- **Zivatartornyok** nőnek fel a vízfelhőkből minden rétegen át, tetejükön lapos „üllővel”. A magjukban **villámfényű felhő** világít (Jupiter, ritkábban Szaturnusz, Neptunusz).
+- Fent vékony **párafátylak** sodródnak.
+- Az aerosztát körül kb. 300 blokkon belül nyugodt az idő.
+
 ## 13l. A Neptunusz és a Triton
 
 **A Neptunusz:** mélykék felhők, és a **Naprendszer legerősebb szelei**, időnként lökésekkel. A fedélzeten guggolva kapaszkodhatsz meg. Valahol a felhőkben ott a **Nagy Sötét Folt**. A kishajó a **Le Verrier aerosztátnál** köt ki.
@@ -986,3 +995,108 @@ Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszat
 - **Bányászdrónok megjavítása**, olajfinomítás üzemanyaggá, víz- és levegőszűrés.
 
 A fejlesztés állapota a [`docs/roadmap.md`](docs/roadmap.md)-ben követhető.
+
+## Függelék: a világok térképe
+
+<!-- site-map:start -->
+
+A helyszínek pontos helye, ahogy a játék lerakja őket (a füstteszt naplójából generálva: `tools/docs/site_map.py`). Irány: É = -Z, K = +X. A távolság blokkban (1 blokk = 1 méter) értendő, a leszállóhelytől. A Hold és a Mars helyszínei a világ közepétől (0, 0) mérve. A Proxima b leszállóhelye a világ magjától függ: a táblázat egy példavilágot mutat, a város mindig a leszállóhelyen áll.
+
+| Világ | Méret (határ) | Gravitáció | Leszállóhely |
+|---|---|---|---|
+| Vénusz | 19200 blokk | 0.90 g | 1200, -400 |
+| Merkúr | 7720 blokk | 0.38 g | -600, 900 |
+| Ceres | 2000 blokk | 0.03 g | 300, 200 |
+| Aszteroidaöv | 6000 blokk | súlytalanság | 0, 0 |
+| Jupiter | 20000 blokk | 2.50 g | 0, 0 |
+| Ió | 5770 blokk | 0.18 g | 400, -300 |
+| Európa | 4940 blokk | 0.13 g | -200, 500 |
+| Ganümédész | 8340 blokk | 0.15 g | 300, -200 |
+| Kallisztó | 7630 blokk | 0.13 g | -400, 300 |
+| Szaturnusz | 20000 blokk | 1.07 g | 0, 0 |
+| Szaturnusz gyűrűi | 6000 blokk | súlytalanság | 0, 0 |
+| Titán | 8150 blokk | 0.14 g | 500, 400 |
+| Enceladus | 2000 blokk | 0.01 g | 0, -300 |
+| Uránusz | 20000 blokk | 0.89 g | 0, 0 |
+| Miranda | 2000 blokk | 0.01 g | 160, 0 |
+| Titánia | 2500 blokk | 0.04 g | 200, -120 |
+| Neptunusz | 20000 blokk | 1.14 g | 0, 0 |
+| Triton | 4290 blokk | 0.08 g | -250, 350 |
+| Névtelen hold | 2000 blokk | 0.01 g | 0, 0 |
+| Plútó | 3760 blokk | 0.06 g | 0, 200 |
+| Kharón | 2000 blokk | 0.03 g | 200, 300 |
+| Kuiper-öv | 6000 blokk | súlytalanság | 0, 0 |
+| Oort-felhő | 6000 blokk | súlytalanság | 0, 0 |
+| Proxima b | 16000 blokk | 1.00 g | 576, -1536 |
+| Proxima c | 9000 blokk | 1.60 g | 0, 0 |
+| Proxima d | 4000 blokk | 0.40 g | 0, 0 |
+
+| Világ | Helyszín | Koordináta (X, Y, Z) | Irány | Távolság |
+|---|---|---|---|---|
+| Vénusz | Aphrodité felhőváros | 1200, 200, -400 | – | 0 |
+| Vénusz | Leszállókapszula | 1260, 65, -570 | É | 180 |
+| Vénusz | Az Aphrodité-lift alja | 1214, 62, -400 | K | 14 |
+| Vénusz | Venyera–13 | 1360, 62, -310 | DK | 184 |
+| Vénusz | Venyera–9 | 1060, 63, -340 | DNy | 152 |
+| Merkúr | A MESSENGER becsapódási krátere | -420, 77, 780 | ÉK | 216 |
+| Merkúr | Napernyő-bázis | -600, 77, 900 | – | 0 |
+| Ceres | Ahuna Mons | 390, 74, 140 | ÉK | 108 |
+| Ceres | Occator-állomás | 300, 77, 200 | – | 0 |
+| Aszteroidaöv | Bányász-előőrs | 0, 120, 0 | – | 0 |
+| Aszteroidaöv | Ércszállító roncsa | 60, 140, 40 | DK | 72 |
+| Jupiter | Jupiter-léghajóbázis | 0, 230, 0 | – | 0 |
+| Jupiter | Galileo-szonda | 220, 146, 140 | DK | 261 |
+| Ió | Vulkánobszervatórium | 400, 67, -300 | – | 0 |
+| Európa | Jégfúró-állomás | -200, 82, 500 | – | 0 |
+| Ganümédész | A JUICE lezuhanási helye | 470, 69, -90 | DK | 202 |
+| Ganümédész | Uruk Sulcus-tábor | 300, 67, -200 | – | 0 |
+| Kallisztó | Üzemanyagraktár | -460, 79, 340 | DNy | 72 |
+| Kallisztó | HOPE-bázis | -400, 78, 300 | – | 0 |
+| Szaturnusz | Kronosz léghajóbázis | 0, 230, 0 | – | 0 |
+| Szaturnusz | Viharbója | 0, 190, -1900 | É | 1900 |
+| Szaturnusz gyűrűi | Daphnisz-raktár | 0, 120, 0 | – | 0 |
+| Szaturnusz gyűrűi | Jégszállító roncsa | -70, 128, 50 | DNy | 86 |
+| Titán | a Dragonfly leszállóhelye | 390, 71, 340 | ÉNy | 125 |
+| Titán | a Huygens leszállóegység | 650, 71, 310 | ÉK | 175 |
+| Titán | a Kraken-kikötő | 500, 72, 660 | D | 260 |
+| Titán | a Selk lakóállomás | 500, 71, 400 | – | 0 |
+| Titán | a Sotra kriovulkán | 200, 71, 580 | DNy | 350 |
+| Enceladus | Baghdad Sulcus-labor | 0, 82, -300 | – | 0 |
+| Enceladus | Óceánfúrás | 50, 83, -210 | DK | 103 |
+| Uránusz | Meridián léghajóbázis | 0, 230, 0 | – | 0 |
+| Miranda | Lezuhant leszállóegység | 10, 79, 30 | Ny | 153 |
+| Miranda | Verona Rupes-tábor | 160, 224, 0 | – | 0 |
+| Titánia | Messina-állomás | 200, 69, -120 | – | 0 |
+| Neptunusz | Le Verrier léghajóbázis | 0, 230, 0 | – | 0 |
+| Triton | Gejzírmezei tábor | -130, 83, 270 | ÉK | 144 |
+| Triton | Hili-előőrs | -250, 83, 350 | – | 0 |
+| Névtelen hold | Felmérő állvány | 0, 62, 0 | – | 0 |
+| Plútó | Magvető-felderítő roncsa | 900, 74, -850 | ÉK | 1383 |
+| Plútó | Tombaugh raktár | 0, 70, 200 | – | 0 |
+| Kharón | Kharón átjátszó | 200, 78, 300 | – | 0 |
+| Kuiper-öv | Arrokoth őrhely | 0, 120, 0 | – | 0 |
+| Oort-felhő | Magvető jeladó | 0, 120, 0 | – | 0 |
+| Proxima b | Az első kapszula | 716, 67, -1484 | K | 149 |
+| Proxima b | Magvetővár | 576, 63, -1536 | – | 0 |
+| Hold | Bárka–1 kolónia | 0, 69, 1363 | D | 1363 |
+| Hold | Csandrajána–3 | 494, 69, 1060 | DK | 1169 |
+| Hold | Csang-o 3 | -298, 71, -674 | ÉNy | 737 |
+| Hold | Csang-o 4 | 2713, 68, 694 | K | 2800 |
+| Hold | Luna 24 | 950, 70, -194 | K | 970 |
+| Hold | Luna 9 | -983, 70, -108 | Ny | 989 |
+| Hold | Luna 17 / Lunohod 1 | -535, 68, -585 | ÉNy | 793 |
+| Hold | Luna 21 / Lunohod 2 | 465, 69, -395 | ÉK | 610 |
+| Hold | SLIM | 386, 71, 204 | DK | 437 |
+| Hold | Surveyor 3 | -344, 66, 40 | Ny | 346 |
+| Mars | Bárka–2 kolónia | 2284, 82, -541 | K | 2347 |
+| Mars | Curiosity | 4047, 106, 135 | K | 4049 |
+| Mars | InSight | 3993, 110, -132 | K | 3995 |
+| Mars | Opportunity | -163, 70, 57 | Ny | 173 |
+| Mars | Mars Pathfinder | -978, 71, -563 | ÉNy | 1128 |
+| Mars | Perseverance | 2350, 88, -503 | K | 2403 |
+| Mars | Spirit | 5167, 103, 429 | K | 5185 |
+| Mars | Viking–1 | -1412, 41, -656 | ÉNy | 1557 |
+| Mars | Viking–2 | -3954, 93, -1403 | Ny | 4196 |
+| Mars | Csu-zsung | 3237, 97, -738 | K | 3320 |
+
+<!-- site-map:end -->

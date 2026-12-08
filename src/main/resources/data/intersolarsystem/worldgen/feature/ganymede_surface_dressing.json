@@ -1,5 +1,8 @@
 {
   "type": "intersolarsystem:planet_surface",
+  "patch": "intersolarsystem:grooved_ice",
+  "patch_scale": 70,
+  "patch_cut": 0.66,
   "base": "intersolarsystem:ganymede_dark_ice",
   "top": "intersolarsystem:ganymede_dark_ice",
   "alt": "intersolarsystem:grooved_ice",
