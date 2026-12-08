@@ -47,7 +47,8 @@ public class NavigationScreen extends Screen {
 			Map.entry("enceladus", 0xFFF4F8FA), Map.entry("miranda", 0xFFA7ACB0), Map.entry("titania", 0xFF948F86),
 			Map.entry("triton", 0xFFD8C6C2), Map.entry("nameless", 0xFF55504A),
 			Map.entry("pluto", 0xFFE0C9A6), Map.entry("charon", 0xFF9A928A), Map.entry("kuiper_belt", 0xFFA0624A),
-			Map.entry("oort_cloud", 0xFF8EA6C8));
+			Map.entry("oort_cloud", 0xFF8EA6C8), Map.entry("proxima_b", 0xFF6FCF8A), Map.entry("proxima_c", 0xFFB07A52),
+			Map.entry("proxima_d", 0xFF8A3A22));
 	/** Rough orbit radii in AU, only for placing the bodies on the map strip (log scale). */
 	private static final Map<String, Double> ORBIT_AU = Map.ofEntries(
 			Map.entry("mercury", 0.39), Map.entry("venus", 0.72), Map.entry("earth", 1.0), Map.entry("earth_orbit", 1.0),
@@ -55,7 +56,8 @@ public class NavigationScreen extends Screen {
 			Map.entry("mars", 1.52), Map.entry("ceres", 2.77), Map.entry("jupiter", 5.2), Map.entry("saturn", 9.5),
 			Map.entry("uranus", 19.2), Map.entry("neptune", 30.1), Map.entry("mothership", 1.0),
 			Map.entry("asteroid_belt", 2.6), Map.entry("pluto", 39.5), Map.entry("kuiper_belt", 44.0),
-			Map.entry("oort_cloud", 120.0));
+			Map.entry("oort_cloud", 120.0), Map.entry("proxima_b", 260.0), Map.entry("proxima_c", 300.0),
+			Map.entry("proxima_d", 230.0));
 
 	private final int engineTier;
 	private final long serverTimeAtOpen;

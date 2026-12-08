@@ -710,6 +710,34 @@
     "> survey\nKuiper belt road, segment 3: 212 objects charted, 37 contact binaries, 4 with ammonia frost. Road uploaded to Arrokoth Watch. Next waypoint: Oort cloud, 2,000 AU. Transfer to waypoint 3: turbo-class drives only.",
     "> last\nBEACON ACTIVE. BATTERY 3%. IF RECOVERED, RETURN DATA TO THE SEED SOWER."
    ]
+  },
+  "terminal_45": {
+   "title": "SOWERHOLD LIBRARY",
+   "subtitle": "founders' archive / Librarian E. Ndiaye",
+   "pages": [
+    "> archive\nYear 1. The Seed Sower is down. We meant to land the pods and keep the ark in orbit; the fold brought us in too low and too fast, and the captain chose the plain over the sea. The hull held. The library held. Every vault reads green.",
+    "> archive, year 3\nThe grass took first, then clover, then the oaks from the vault. The native life is a red film on the rocks; it does not eat ours and ours does not eat it. The first children from the embryo bank are walking. We teach them the names of everything.",
+    "> archive, year 9\nWe took the big dish apart for the roofs of the first houses and the bell. The captain says the beacon in the Oort cloud will keep calling without us. If the tenders come, the square in the middle is theirs. Keep it clear.",
+    "> archive, year 212\nThe old speech is mostly gone; the children trade with gestures and green stones and they are happy. This terminal keeps the founders' words for whoever can read them. Welcome to Proxima b. You are the first guest."
+   ]
+  },
+  "terminal_46": {
+   "title": "FIRST POD",
+   "subtitle": "lander log / automatic",
+   "pages": [
+    "> descent\nPOD 1 OF 40. Ahead of the ark by six hours. Atmosphere: nitrogen 77%, oxygen 21%, breathable. Gravity 1.06 g. Surface temperature 14 C. Sky: violet by day. The star is three times as wide as the Sun from Earth and the colour of a coal.",
+    "> soil\nSEEDING PROGRAMME 1: grasses, clover, nitrogen fixers. Soil cultures released. Germination at day 9: POSITIVE. The flowers in the ring were sown by hand on day 30 by the first crew to walk here.",
+    "> status\nPOD 1 CLOSED. Library copy transferred to the ark's hall. The pod stays where it fell, as the founders asked: so that someone would see where it began."
+   ]
+  },
+  "terminal_47": {
+   "title": "THE SPIRE",
+   "subtitle": "captain's log / Capt. M. Varga",
+   "pages": [
+    "> spire\nWe hung the Sower's landing light up here so the pods could find us, and kept it lit. From the top you can see the whole of it: the walls, the fields, the hull with the avenue through it, and the forests going on to the edge of the sky.",
+    "> beyond\nThe other worlds of this star are dead. Proxima d, close in, is scorched rust and glass; the flares strip it bare. Proxima c, far out, is a frozen desert under a dusky sky. We surveyed both from orbit and set no foot on either. Leave them to the wind.",
+    "> last\nI am old. If you have come from the Solar System, tell them the library lived. Tell them it grew. And ring the bell when you leave: the children like it."
+   ]
   }
  },
  "manuals": {

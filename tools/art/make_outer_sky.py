@@ -142,6 +142,58 @@ def charon(n=96):
     save(planet(n, n * 0.34, n * 0.34, body), "environment/celestial/far/charon")
 
 
+def red_dwarf(n=96):
+    """Proxima Centauri as its planets see it: a coal-red disc three times the Sun's width, darker at the limb, a few
+    starspots, and a soft glow round it (drawn additively, so black is nothing)."""
+    rnd = random.Random(4243)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    px = img.load()
+    spots = [(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0.06, 0.12)) for _ in range(4)]
+    for y in range(n):
+        for x in range(n):
+            dx, dy = (x - n / 2 + 0.5) / (n * 0.3), (y - n / 2 + 0.5) / (n * 0.3)
+            r = math.sqrt(dx * dx + dy * dy)
+            if r <= 1:
+                mu = math.sqrt(1 - r * r)
+                c = mix(hexc("8a1a08"), hexc("ffb070"), mu ** 0.7)
+                for (sx, sy, sr) in spots:
+                    if (dx - sx) ** 2 + (dy - sy) ** 2 < sr * sr:
+                        c = shade(c, 0.55)
+                px[x, y] = c
+            else:
+                glow = max(0.0, 1 - (r - 1) / 0.65) ** 2
+                px[x, y] = shade(hexc("ff5a20"), glow * 0.55)
+    save(img, "environment/celestial/far/red_dwarf")
+
+
+def alpha_centauri(n=32):
+    """Alpha Centauri A and B from Proxima: a pair of brilliant stars, yellow-white and orange, close together."""
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    px = img.load()
+    for (cx, cy, col, size) in ((n * 0.4, n * 0.48, "fff4d8", 2.6), (n * 0.62, n * 0.54, "ffc890", 1.9)):
+        for y in range(n):
+            for x in range(n):
+                d = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+                v = max(0.0, 1 - d / (size * 2.2)) ** 1.5
+                if v > 0:
+                    old = px[x, y]
+                    new = shade(hexc(col), v)
+                    px[x, y] = tuple(min(255, a + b) for a, b in zip(old[:3], new[:3])) + (255,)
+    save(img, "environment/celestial/far/alpha_centauri")
+
+
+def proxima_b_dot(n=16):
+    """Proxima b seen from its neighbours: a small blue-green point."""
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    px = img.load()
+    for y in range(n):
+        for x in range(n):
+            d = math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2)
+            v = max(0.0, 1 - d / (n * 0.3)) ** 1.3
+            px[x, y] = shade(hexc("a8e8d0"), v)
+    save(img, "environment/celestial/far/proxima_b")
+
+
 def aurora(n=96):
     """Curtains of light: additively drawn, so black is nothing."""
     img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
@@ -165,4 +217,7 @@ if __name__ == "__main__":
     aurora()
     pluto()
     charon()
+    red_dwarf()
+    alpha_centauri()
+    proxima_b_dot()
     print("outer sky sprites written")

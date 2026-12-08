@@ -120,7 +120,7 @@ public final class ModItems {
 	/** Tier 6, from Saturn's heavy-water ice and Titan's resin: the ice giants. */
 	public static final Item DEUTERIUM_DRIVE_KIT = register("deuterium_drive_kit", Item::new,
 			new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
-	/** Tier 7: the turbo drive. Nothing in this solar system needs it. */
+	/** Tier 7: the turbo drive, for the Oort cloud and Proxima Centauri. */
 	public static final Item TURBO_DRIVE_KIT = register("turbo_drive_kit", Item::new,
 			new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 

@@ -94,7 +94,9 @@ public final class SpaceEnvironment {
 			if (player.isCreative() || player.isSpectator()) {
 				continue;
 			}
-			if (orbit || moon || mars || far.isPresent()) {
+			if (far.isPresent() && Worlds.breathable(far.get())) {
+				VacuumBreathing.breatheAir(player, now);
+			} else if (orbit || moon || mars || far.isPresent()) {
 				// Mars has air, but six millibars of carbon dioxide: as good as none.
 				VacuumBreathing.breathe(player, now);
 				far.ifPresent(w -> PlanetHazards.tick(player, w, now));

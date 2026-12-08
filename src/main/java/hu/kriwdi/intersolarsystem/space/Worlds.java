@@ -32,6 +32,16 @@ public final class Worlds {
 	 */
 	public record World(String body, ResourceKey<Level> dimension, int size, double gravity, boolean zeroG,
 			int landX, int landZ, int landHeight, List<Site> sites) {
+		/** Proxima b's landing is found in the world's own terrain (its plains), see {@link ProximaLanding}. */
+		@Override
+		public int landX() {
+			return ProximaLanding.BODY.equals(body) ? ProximaLanding.x() : landX;
+		}
+
+		@Override
+		public int landZ() {
+			return ProximaLanding.BODY.equals(body) ? ProximaLanding.z() : landZ;
+		}
 	}
 
 	private static ResourceKey<Level> dim(String id) {
@@ -91,6 +101,11 @@ public final class Worlds {
 			new Site("kuiper/arrokoth_watch", 0, 0, 120)));
 	public static final World OORT = new World("oort_cloud", dim("oort_cloud"), 6_000, -1.0, true, 0, 0, 120, List.of(
 			new Site("oort/seedship_beacon", 0, 0, 120)));
+	// ---- The Proxima Centauri system (tools/worldgen/make_proxima.py, proxima_sites.py). No one ever stood on c or d.
+	public static final World PROXIMA_B = new World("proxima_b", dim("proxima_b"), 16_000, 0.0, false, 0, 0, 0, List.of(
+			new Site("proxima_b/sowerhold", 0, 0, -1), new Site("proxima_b/first_pod", 140, 52, -1)));
+	public static final World PROXIMA_C = new World("proxima_c", dim("proxima_c"), 9_000, 0.6, false, 0, 0, 0, List.of());
+	public static final World PROXIMA_D = new World("proxima_d", dim("proxima_d"), 4_000, -0.6, false, 0, 0, 0, List.of());
 	/** Gas giants: decks at the same heights as Jupiter's ({@link CloudDeckFeature}). */
 	public static final List<World> GAS_GIANTS = List.of(JUPITER, SATURN, URANUS, NEPTUNE);
 
@@ -100,7 +115,7 @@ public final class Worlds {
 
 	public static final List<World> ALL = List.of(VENUS, MERCURY, CERES, BELT, JUPITER, IO, EUROPA, GANYMEDE, CALLISTO,
 			SATURN, RINGS, TITAN, ENCELADUS, URANUS, MIRANDA, TITANIA, NEPTUNE, TRITON, NAMELESS,
-			PLUTO, CHARON, KUIPER, OORT);
+			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D);
 	private static final Map<String, World> BY_BODY = ALL.stream()
 			.collect(java.util.stream.Collectors.toUnmodifiableMap(World::body, w -> w));
 
@@ -153,7 +168,13 @@ public final class Worlds {
 
 	/** Airless places where the stars show by day (the client's sky). */
 	public static boolean starry(ResourceKey<Level> key) {
-		return byDimension(key).map(w -> w != VENUS && w != TITAN && !GAS_GIANTS.contains(w)).orElse(false);
+		return byDimension(key).map(w -> w != VENUS && w != TITAN && w != PROXIMA_B && w != PROXIMA_C
+				&& !GAS_GIANTS.contains(w)).orElse(false);
+	}
+
+	/** Worlds with air to breathe: only Proxima b, where the Seed Sower's library took root. */
+	public static boolean breathable(World w) {
+		return w == PROXIMA_B;
 	}
 
 	/**

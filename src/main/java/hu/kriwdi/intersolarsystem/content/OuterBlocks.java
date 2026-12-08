@@ -101,6 +101,22 @@ public final class OuterBlocks {
 			BlockBehaviour.Properties.of().strength(0.5F, 3.0F).sound(SoundType.SAND));
 	public static final Block PRIMORDIAL_ICE = ModBlocks.registerExternal("primordial_ice", Block::new,
 			BlockBehaviour.Properties.of().strength(3.0F, 3.0F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops().lightLevel(s -> 6));
+	public static final Block SCORCHED_REGOLITH = ModBlocks.registerExternal("scorched_regolith", Block::new,
+			BlockBehaviour.Properties.of().strength(0.7F, 3.0F).sound(SoundType.SAND));
+	public static final Block IRON_OXIDE_DUST = ModBlocks.registerExternal("iron_oxide_dust", Block::new,
+			BlockBehaviour.Properties.of().strength(0.5F, 3.0F).sound(SoundType.SAND));
+	public static final Block FLARE_GLASS = ModBlocks.registerExternal("flare_glass", Block::new,
+			BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops().lightLevel(s -> 3));
+	public static final Block RED_BASALT = ModBlocks.registerExternal("red_basalt", Block::new,
+			BlockBehaviour.Properties.of().strength(2.5F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+	public static final Block RUST_PERMAFROST = ModBlocks.registerExternal("rust_permafrost", Block::new,
+			BlockBehaviour.Properties.of().strength(1.8F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+	public static final Block OCHRE_SAND = ModBlocks.registerExternal("ochre_sand", Block::new,
+			BlockBehaviour.Properties.of().strength(0.5F, 3.0F).sound(SoundType.SAND));
+	public static final Block CARBON_DIOXIDE_FROST = ModBlocks.registerExternal("carbon_dioxide_frost", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.SNOW));
+	public static final Block DEEP_GLACIER_ICE = ModBlocks.registerExternal("deep_glacier_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(2.2F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops());
 	/** Enceladus: a water geyser that throws you high into the near-weightless sky. */
 	public static final Block GEYSER_VENT = ModBlocks.registerExternal("geyser_vent",
 			p -> new GeyserBlock(p, 1.7, 30, false), BlockBehaviour.Properties.of().strength(1.4F, 3.0F)

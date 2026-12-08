@@ -229,6 +229,24 @@ B = {
                     "Comet Crust", "Kometenkruste", "Üstököskéreg"),
     "primordial_ice": (("3a4a8a", "5a72c0", "8ea8e8", "dce6ff"), "crystal", "pickaxe", 3.0, "AMETHYST", 6,
                        "Primordial Ice", "Ur-Eis", "Ősjég"),
+    # Proxima d: airless, flare-scorched, close to its red dwarf
+    "scorched_regolith": (("2e1410", "421c14", "56261a", "6c3222"), "dust", "shovel", 0.7, "SAND", 0,
+                          "Scorched Regolith", "Versengter Regolith", "Perzselt regolit"),
+    "iron_oxide_dust": (("7a2e14", "963a1a", "b04a22", "c85e2c"), "dunes", "shovel", 0.5, "SAND", 0,
+                        "Iron Oxide Dust", "Eisenoxidstaub", "Vas-oxid por"),
+    "flare_glass": (("140a0a", "2a1010", "5a1a12", "c8461e"), "flows", "pickaxe", 2.0, "GLASS", 3,
+                    "Flare Glass", "Flare-Glas", "Flerüveg"),
+    "red_basalt": (("2a1c1a", "3a2622", "4a302a", "5c3c34"), "cracks", "pickaxe", 2.5, "STONE", 0,
+                   "Red Basalt", "Roter Basalt", "Vörös bazalt"),
+    # Proxima c: a frozen super-Earth with a thin, dusky sky
+    "rust_permafrost": (("4a2a24", "5e362c", "724236", "8a5444"), "cracks", "pickaxe", 1.8, "STONE", 0,
+                        "Rust Permafrost", "Rost-Permafrost", "Rozsdás permafroszt"),
+    "ochre_sand": (("8a5a30", "a06a3a", "b47c48", "c89058"), "dunes", "shovel", 0.5, "SAND", 0,
+                   "Ochre Sand", "Ockersand", "Okkerhomok"),
+    "carbon_dioxide_frost": (("b8b0b4", "ccc4c8", "dcd6da", "f2eef0"), "sparkle", "shovel", 0.4, "SNOW", 0,
+                             "Carbon Dioxide Frost", "Kohlendioxidreif", "Szén-dioxid-dér"),
+    "deep_glacier_ice": (("2a4258", "34526c", "426482", "56789a"), "veins", "pickaxe", 2.2, "GLASS", 0,
+                         "Deep Glacier Ice", "Tiefes Gletschereis", "Mélygleccserjég"),
 }
 
 DROPS = {"vent_colony": ("biosample", 1, 2), "diamond_hail": ("minecraft:diamond", 1, 2)}

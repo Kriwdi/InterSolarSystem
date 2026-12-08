@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/rust_permafrost"
+      },
+      {
+        "model": "intersolarsystem:block/rust_permafrost",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/rust_permafrost",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/rust_permafrost",
+        "y": 270
+      }
+    ]
+  }
+}

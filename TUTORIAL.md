@@ -851,9 +851,31 @@ A Plútó, a Kharón és a Kuiper-öv **6-os**, az Oort-felhő **7-es (turbó) a
 |---|---|---|
 | Sugárzás | a Ganümédész sarki vidékei (1000 blokkon túl) | sugárvédelem |
 | Mélyhideg | Titán, Enceladus, Miranda, Titánia | hőpajzs |
-| Szélsőséges hideg | Triton, Plútó, Kharón, Kuiper-öv, Oort-felhő | hőpajzs (gyorsabban fogy) |
+| Szélsőséges hideg | Triton, Plútó, Kharón, Kuiper-öv, Oort-felhő, Proxima c | hőpajzs (gyorsabban fogy) |
+| Sugárzás (csillagkitörések) | Proxima d | sugárvédelem |
 | Gyűrűvihar | a Szaturnusz gyűrűi | nyomásálló héj |
 | Mélység | Szaturnusz, Uránusz, Neptunusz (mint a Jupiteren) | hőpajzs és nyomásálló héj |
+
+## 13o. A Proxima-rendszer: Proxima b, c, d
+
+**Hogyan jutsz el oda:** olvasd el a **Magvető jeladó** terminálját az Oort-felhőben (43. napló). Ez felfedi a három bolygót a konzolon. Az anyahajónak **7-es (turbó) hajtómű** kell. Az út a Földről kb. másfél óra valós időben, az Oort-felhőből kb. 20 perc.
+
+**Proxima b** (16 000 blokk, Föld-gravitáció, **belélegezhető levegő**, nem kell űrruha):
+- Igazi Minecraft-világ: erdők, síkságok, tengerek, hegyek, barlangok, falvak, állatok, éjjel szörnyek. Ez a Magvető könyvtárából kikelt élet.
+- Az ég ibolyás, a nap egy **parázsvörös törpecsillag**, háromszor akkora, mint a mi Napunk. Éjjel az **Alfa Centauri A és B** fényes kettőscsillagként látszik.
+- A leszállóhelyet a játék a világ legközelebbi nagy síkságán keresi meg. Ott áll **Magvetővár**, a 200 blokk átmérőjű, fallal körülvett város:
+  - középen a **Leszállótér**, amelyet az alapítók a kísérőhajóknak tartottak szabadon (ide száll le a hajód);
+  - északra a Magvető lezuhant **törzse**, ma a **Könyvtár**: a főút a hajó csarnokán vezet át, polcok, magtrezorok és az alapítók archívuma (45. napló);
+  - **piac** szökőkúttal és haranggal, **üvegház** fákkal és virágokkal, **földek**, **karámok** sövénnyel;
+  - a **Torony** tetején a kapitány utolsó naplója (47. napló) és egy harang;
+  - közel száz ház falusiakkal. A szakmájukat a házakban lévő munkaállomásokról veszik, ezért lehet velük kereskedni.
+- A falakon kívül, keletre az **első kapszula** áll, virággyűrű közepén (46. napló).
+
+**Proxima d** (4000 blokk, gyenge gravitáció, nincs levegő): közel kering a csillaghoz. Perzselt rozsdaregolit, vörös bazalt, hasadékok, vas-oxid dűnék, és **flerüveg**, ahol a csillagkitörések megolvasztották a talajt. Sugárzás: **sugárvédelem** kell.
+
+**Proxima c** (9000 blokk, **nehéz**, erős gravitáció): fagyott szuperföld egy alkonyi ég alatt. Rozsdás permafroszt, okkerdűnék, egy hosszú, magas peremlejtő, és gleccserhegyek szén-dioxid-dérrel. **Szélsőséges hideg**: hőpajzs kell.
+
+A c-n és a d-n soha nem járt ember: ott nincs semmilyen épület, csak a táj.
 
 ## 13h. Űrruha-modulok
 

@@ -51,6 +51,10 @@
     "intersolarsystem:methane_frost",
     "intersolarsystem:tholin_regolith",
     "intersolarsystem:mordor_tholin",
-    "intersolarsystem:comet_crust"
+    "intersolarsystem:comet_crust",
+    "intersolarsystem:scorched_regolith",
+    "intersolarsystem:iron_oxide_dust",
+    "intersolarsystem:ochre_sand",
+    "intersolarsystem:carbon_dioxide_frost"
   ]
 }

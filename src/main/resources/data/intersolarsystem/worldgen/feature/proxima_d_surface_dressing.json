@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "intersolarsystem:red_basalt",
+  "top": "intersolarsystem:scorched_regolith",
+  "alt": "intersolarsystem:flare_glass",
+  "alt_chance": 0.02,
+  "under": "intersolarsystem:scorched_regolith",
+  "depth": 3,
+  "ore": "intersolarsystem:nickel_iron_ore",
+  "ore_chance": 70
+}

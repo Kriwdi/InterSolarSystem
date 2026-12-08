@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/ochre_sand"
+      },
+      {
+        "model": "intersolarsystem:block/ochre_sand",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/ochre_sand",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/ochre_sand",
+        "y": 270
+      }
+    ]
+  }
+}

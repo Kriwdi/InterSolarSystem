@@ -1,0 +1,10 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "escarpment",
+  "primary": "intersolarsystem:rust_permafrost",
+  "secondary": "intersolarsystem:rust_permafrost",
+  "accent": "intersolarsystem:red_basalt",
+  "centre_x": 260,
+  "size": 900,
+  "height": 60
+}

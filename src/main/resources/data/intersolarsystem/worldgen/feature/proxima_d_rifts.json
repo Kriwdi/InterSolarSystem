@@ -1,0 +1,9 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "canyons",
+  "primary": "intersolarsystem:red_basalt",
+  "secondary": "intersolarsystem:flare_glass",
+  "accent": "intersolarsystem:red_basalt",
+  "centre_z": -90,
+  "height": 34
+}

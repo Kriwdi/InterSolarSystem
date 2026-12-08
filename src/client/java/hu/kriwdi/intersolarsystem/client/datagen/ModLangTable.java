@@ -2843,9 +2843,9 @@ public final class ModLangTable {
 				"SONNENERUPTION",
 				"NAPKITÖRÉS");
 		add(rows, "hazard.intersolarsystem.radiation",
-				"RADIATION: JUPITER'S BELTS",
-				"STRAHLUNG: JUPITERS GÜRTEL",
-				"SUGÁRZÁS: A JUPITER SUGÁRÖVEI");
+				"RADIATION: NO SHIELDING",
+				"STRAHLUNG: KEINE ABSCHIRMUNG",
+				"SUGÁRZÁS: NINCS ÁRNYÉKOLÁS");
 		add(rows, "hazard.intersolarsystem.jupiter_pressure",
 				"CRUSHING PRESSURE",
 				"ERDRÜCKENDER DRUCK",
@@ -3155,9 +3155,9 @@ public final class ModLangTable {
 				"Neptunumlaufbahn",
 				"Neptunusz-pálya");
 		add(rows, "mothership.intersolarsystem.turbo_installed",
-				"The turbo drive is in. It hums at a pitch nobody can hear. Nothing in this solar system needs it.",
-				"Der Turboantrieb ist eingebaut. Er summt in einer Tonhöhe, die niemand hört. Nichts in diesem Sonnensystem braucht ihn.",
-				"A turbóhajtómű a helyén van. Olyan hangon zümmög, amit senki sem hall. Ebben a Naprendszerben semmihez sem kell.");
+				"The turbo drive is in. It hums at a pitch nobody can hear. It was built for the Oort cloud, and for what lies past it.",
+				"Der Turboantrieb ist eingebaut. Er summt in einer Tonhöhe, die niemand hört. Er wurde für die Oortsche Wolke gebaut und für das, was dahinter liegt.",
+				"A turbóhajtómű a helyén van. Olyan hangon zümmög, amit senki sem hall. Az Oort-felhőhöz építették, és ahhoz, ami azon túl van.");
 		add(rows, "nav.intersolarsystem.discovered",
 				"New entry on the navigation console: %s (from Neptune's orbit)",
 				"Neuer Eintrag in der Navigationskonsole: %s (von der Neptunumlaufbahn)",
@@ -4322,6 +4322,70 @@ public final class ModLangTable {
 				"Seed Sower beacon",
 				"Sämann-Leuchtfeuer",
 				"Magvető jeladó");
+		add(rows, "block.intersolarsystem.scorched_regolith",
+				"Scorched Regolith",
+				"Versengter Regolith",
+				"Perzselt regolit");
+		add(rows, "block.intersolarsystem.iron_oxide_dust",
+				"Iron Oxide Dust",
+				"Eisenoxidstaub",
+				"Vas-oxid por");
+		add(rows, "block.intersolarsystem.flare_glass",
+				"Flare Glass",
+				"Flare-Glas",
+				"Flerüveg");
+		add(rows, "block.intersolarsystem.red_basalt",
+				"Red Basalt",
+				"Roter Basalt",
+				"Vörös bazalt");
+		add(rows, "block.intersolarsystem.rust_permafrost",
+				"Rust Permafrost",
+				"Rost-Permafrost",
+				"Rozsdás permafroszt");
+		add(rows, "block.intersolarsystem.ochre_sand",
+				"Ochre Sand",
+				"Ockersand",
+				"Okkerhomok");
+		add(rows, "block.intersolarsystem.carbon_dioxide_frost",
+				"Carbon Dioxide Frost",
+				"Kohlendioxidreif",
+				"Szén-dioxid-dér");
+		add(rows, "block.intersolarsystem.deep_glacier_ice",
+				"Deep Glacier Ice",
+				"Tiefes Gletschereis",
+				"Mélygleccserjég");
+		add(rows, "body.intersolarsystem.proxima_b",
+				"Proxima b",
+				"Proxima b",
+				"Proxima b");
+		add(rows, "body.intersolarsystem.proxima_c",
+				"Proxima c",
+				"Proxima c",
+				"Proxima c");
+		add(rows, "body.intersolarsystem.proxima_d",
+				"Proxima d",
+				"Proxima d",
+				"Proxima d");
+		add(rows, "mothership.intersolarsystem.place.proxima_b_orbit",
+				"Proxima b orbit",
+				"Proxima-b-Umlaufbahn",
+				"Proxima b pálya");
+		add(rows, "mothership.intersolarsystem.place.proxima_c_orbit",
+				"Proxima c orbit",
+				"Proxima-c-Umlaufbahn",
+				"Proxima c pálya");
+		add(rows, "mothership.intersolarsystem.place.proxima_d_orbit",
+				"Proxima d orbit",
+				"Proxima-d-Umlaufbahn",
+				"Proxima d pálya");
+		add(rows, "site.intersolarsystem.proxima_b.sowerhold",
+				"Sowerhold",
+				"Sämannsburg",
+				"Magvetővár");
+		add(rows, "site.intersolarsystem.proxima_b.first_pod",
+				"The first pod",
+				"Die erste Kapsel",
+				"Az első kapszula");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -710,6 +710,34 @@
     "> felmeres\nKuiper-öv útvonal, 3. szakasz: 212 objektum feltérképezve, 37 érintkező kettős, 4 ammóniadéres. Az útvonal feltöltve az Arrokoth őrhelyre. Következő útpont: Oort-felhő, 2000 CSE. Átmenet a 3. útpontra: csak turbóosztályú hajtóművel.",
     "> utolso\nJELADÓ AKTÍV. AKKUMULÁTOR 3%. HA MEGTALÁLJÁK, AZ ADATOKAT JUTTASSÁK VISSZA A MAGVETŐNEK."
    ]
+  },
+  "terminal_45": {
+   "title": "MAGVETŐVÁR KÖNYVTÁR",
+   "subtitle": "alapítói archívum / E. Ndiaye könyvtáros",
+   "pages": [
+    "> archivum\n1. év. A Magvető lent van. Úgy terveztük, hogy a kapszulákat leküldjük, a bárkát pályán tartjuk; a hajtogatás túl alacsonyan és túl gyorsan hozott be minket, és a kapitány a síkságot választotta a tenger helyett. A törzs kitartott. A könyvtár kitartott. Minden trezor zöldet mutat.",
+    "> archivum, 3. ev\nElőször a fű eredt meg, aztán a lóhere, aztán a trezor tölgyei. A helyi élet vörös hártya a sziklákon; nem eszi a mienket, és a mienk sem eszi őt. Az embriókészlet első gyermekei már járnak. Megtanítjuk nekik mindennek a nevét.",
+    "> archivum, 9. ev\nA nagy tányért szétszedtük az első házak tetejéhez és a haranghoz. A kapitány azt mondja, az Oort-felhőbeli jeladó nélkülünk is hívni fog. Ha jönnek a kísérőhajók, a középső tér az övék. Tartsátok szabadon.",
+    "> archivum, 212. ev\nA régi beszéd nagyrészt elveszett; a gyerekek kézjelekkel és zöld kövekkel kereskednek, és boldogok. Ez a terminál megőrzi az alapítók szavait annak, aki el tudja olvasni. Isten hozott a Proxima b-n. Te vagy az első vendég."
+   ]
+  },
+  "terminal_46": {
+   "title": "ELSŐ KAPSZULA",
+   "subtitle": "leszállóegység-napló / automatikus",
+   "pages": [
+    "> ereszkedes\n1/40. KAPSZULA. Hat órával a bárka előtt. Légkör: nitrogén 77%, oxigén 21%, belélegezhető. Gravitáció 1,06 g. Felszíni hőmérséklet 14 °C. Az ég nappal ibolyaszínű. A csillag háromszor olyan széles, mint a Nap a Földről, és olyan színű, mint a parázs.",
+    "> talaj\n1. VETÉSI PROGRAM: füvek, lóhere, nitrogénkötők. Talajkultúrák kiengedve. Csírázás a 9. napon: POZITÍV. A kör virágait a 30. napon kézzel vetette el az első csapat, amely itt járt.",
+    "> allapot\n1. KAPSZULA LEZÁRVA. A könyvtár másolata átkerült a bárka csarnokába. A kapszula ott marad, ahová esett, ahogy az alapítók kérték: hogy valaki lássa, hol kezdődött."
+   ]
+  },
+  "terminal_47": {
+   "title": "A TORONY",
+   "subtitle": "kapitányi napló / Varga M. kapitány",
+   "pages": [
+    "> torony\nIde akasztottuk fel a Magvető leszállófényét, hogy a kapszulák megtaláljanak, és égve tartottuk. A tetejéről minden látszik: a falak, a földek, a törzs a rajta átfutó sugárúttal, és az erdők az ég pereméig.",
+    "> tul\nA csillag többi világa halott. A közeli Proxima d perzselt rozsda és üveg; a flerek csupaszra tépik. A távoli Proxima c fagyott sivatag egy alkonyi ég alatt. Mindkettőt pályáról mértük fel, és egyikre sem tettük a lábunkat. Hagyjuk őket a szélnek.",
+    "> utolso\nÖreg vagyok. Ha a Naprendszerből jöttél, mondd meg nekik, hogy a könyvtár élt. Mondd meg, hogy kinőtt. És húzd meg a harangot, mielőtt elmész: a gyerekek szeretik."
+   ]
   }
  },
  "manuals": {

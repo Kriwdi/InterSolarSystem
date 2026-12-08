@@ -264,6 +264,36 @@
       "status": "landing",
       "min_tier": 7,
       "via_mothership": true
+    },
+    {
+      "id": "proxima_b",
+      "kind": "planet",
+      "transfer_days": 25000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
+    },
+    {
+      "id": "proxima_d",
+      "kind": "planet",
+      "transfer_days": 25000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
+    },
+    {
+      "id": "proxima_c",
+      "kind": "planet",
+      "transfer_days": 25000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
     }
   ]
 }

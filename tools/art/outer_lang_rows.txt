@@ -44,6 +44,14 @@ block.intersolarsystem.kbo_ice|Ultra-Red Ice|Ultrarotes Eis|Ultravörös jég
 block.intersolarsystem.amorphous_ice|Amorphous Ice|Amorphes Eis|Amorf jég
 block.intersolarsystem.comet_crust|Comet Crust|Kometenkruste|Üstököskéreg
 block.intersolarsystem.primordial_ice|Primordial Ice|Ur-Eis|Ősjég
+block.intersolarsystem.scorched_regolith|Scorched Regolith|Versengter Regolith|Perzselt regolit
+block.intersolarsystem.iron_oxide_dust|Iron Oxide Dust|Eisenoxidstaub|Vas-oxid por
+block.intersolarsystem.flare_glass|Flare Glass|Flare-Glas|Flerüveg
+block.intersolarsystem.red_basalt|Red Basalt|Roter Basalt|Vörös bazalt
+block.intersolarsystem.rust_permafrost|Rust Permafrost|Rost-Permafrost|Rozsdás permafroszt
+block.intersolarsystem.ochre_sand|Ochre Sand|Ockersand|Okkerhomok
+block.intersolarsystem.carbon_dioxide_frost|Carbon Dioxide Frost|Kohlendioxidreif|Szén-dioxid-dér
+block.intersolarsystem.deep_glacier_ice|Deep Glacier Ice|Tiefes Gletschereis|Mélygleccserjég
 block.intersolarsystem.geyser_vent|Geyser Vent|Geysirschlot|Gejzírkürtő
 block.intersolarsystem.nitrogen_geyser|Nitrogen Geyser|Stickstoffgeysir|Nitrogéngejzír
 block.intersolarsystem.dragonfly_flight_computer|Dragonfly Flight Computer|Dragonfly-Flugrechner|Dragonfly fedélzeti számítógép

@@ -20,6 +20,8 @@ public class InterSolarSystem implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// First of the server-start listeners: Proxima b's landing must be known before any site is placed.
+		hu.kriwdi.intersolarsystem.space.ProximaLanding.register();
 		ModItems.initialize();
 		ModBlocks.initialize();
 		hu.kriwdi.intersolarsystem.content.ModEntities.initialize();

@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:crater",
+  "min_radius": 3,
+  "max_radius": 6,
+  "floor": "intersolarsystem:ochre_sand",
+  "fresh": "intersolarsystem:rust_permafrost",
+  "rim": "intersolarsystem:rust_permafrost"
+}

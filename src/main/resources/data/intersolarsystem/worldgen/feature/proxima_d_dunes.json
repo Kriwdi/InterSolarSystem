@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "dunes",
+  "primary": "intersolarsystem:scorched_regolith",
+  "secondary": "intersolarsystem:iron_oxide_dust",
+  "accent": "intersolarsystem:iron_oxide_dust",
+  "height": 60
+}

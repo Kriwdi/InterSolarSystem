@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:crater",
+  "min_radius": 4,
+  "max_radius": 8,
+  "floor": "intersolarsystem:scorched_regolith",
+  "fresh": "intersolarsystem:flare_glass",
+  "rim": "intersolarsystem:red_basalt"
+}

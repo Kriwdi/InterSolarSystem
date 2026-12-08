@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:proxima_d",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "intersolarsystem:proxima_d_surface"
+    },
+    "settings": "intersolarsystem:proxima_d"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "ice_mountains",
+  "primary": "intersolarsystem:deep_glacier_ice",
+  "secondary": "intersolarsystem:deep_glacier_ice",
+  "accent": "intersolarsystem:carbon_dioxide_frost",
+  "centre_x": -700,
+  "centre_z": -500,
+  "size": 520,
+  "height": 90
+}

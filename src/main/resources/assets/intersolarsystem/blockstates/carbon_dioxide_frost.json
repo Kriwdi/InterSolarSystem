@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/carbon_dioxide_frost"
+      },
+      {
+        "model": "intersolarsystem:block/carbon_dioxide_frost",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/carbon_dioxide_frost",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/carbon_dioxide_frost",
+        "y": 270
+      }
+    ]
+  }
+}

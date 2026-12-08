@@ -93,10 +93,26 @@ public abstract class SkyRendererMixin {
 		intersolarsystem$partialTicks = partialTicks;
 	}
 
+	/** Around Proxima Centauri the red dwarf replaces the Sun ({@link #intersolarsystem$drawFarSky}). */
+	@Inject(method = "renderSun", at = @At("HEAD"), cancellable = true)
+	private void intersolarsystem$redDwarf(final RenderPass renderPass, final float rainBrightness,
+			final PoseStack poseStack, final CallbackInfo ci) {
+		if (intersolarsystem$atProxima()) {
+			ci.cancel();
+		}
+	}
+
+	@Unique
+	private static boolean intersolarsystem$atProxima() {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		return mc.level != null && mc.level.dimension().identifier().getPath().startsWith("proxima_");
+	}
+
 	@Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)
 	private void intersolarsystem$noMoonOnTheMoon(final RenderPass renderPass, final MoonPhase moonPhase,
 			final float rainBrightness, final PoseStack poseStack, final CallbackInfo ci) {
-		if (EarthInSky.current() == EarthInSky.View.FROM_MOON || ShipView.active() || intersolarsystem$onMars()) {
+		if (EarthInSky.current() == EarthInSky.View.FROM_MOON || ShipView.active() || intersolarsystem$onMars()
+				|| intersolarsystem$atProxima()) {
 			ci.cancel();
 		}
 	}
@@ -276,6 +292,19 @@ public abstract class SkyRendererMixin {
 			// the Moon from Earth).
 			case "pluto" -> intersolarsystem$fixed(renderPass, poseStack, "far/charon", 22.0F, -30.0F, 10.0F, 0.9F);
 			case "charon" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 40.0F, -25.0F, -6.0F, 0.9F);
+			// Proxima Centauri: a coal-red sun three times the Sun's width from b, huge from d, small from c; Alpha
+			// Centauri A and B a brilliant pair in the night; b a blue-green point from its neighbours.
+			case "proxima_b", "proxima_c", "proxima_d" -> {
+				poseStack.pushPose();
+				poseStack.rotateDegrees(Axis.XP, sunDegrees);
+				intersolarsystem$sprite(renderPass, poseStack, "far/red_dwarf", 100.0F,
+						"proxima_d".equals(body) ? 95.0F : "proxima_b".equals(body) ? 58.0F : 24.0F, 1.0F);
+				poseStack.popPose();
+				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 6.0F, 52.0F, -24.0F, 1.0F);
+				if (!"proxima_b".equals(body)) {
+					intersolarsystem$fixed(renderPass, poseStack, "far/proxima_b", 2.5F, -44.0F, 18.0F, 1.0F);
+				}
+			}
 			case "kuiper_belt" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 1.5F, -60.0F, 30.0F, 0.6F);
 			default -> {
 			}

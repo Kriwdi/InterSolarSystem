@@ -152,6 +152,9 @@ public final class SpaceSites extends SavedData {
 			}
 			SiteTemplates.place(level, s.template(), at);
 			PLACED_AT.put(s.template(), at);
+			if (ProximaCity.CITY.equals(s.template())) {
+				ProximaCity.populate(level, at);
+			}
 		}
 		state.placed.add(w.body());
 		state.setDirty();

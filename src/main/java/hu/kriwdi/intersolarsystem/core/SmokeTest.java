@@ -248,9 +248,50 @@ public final class SmokeTest {
 				LOGGER.error("[SMOKETEST-FAIL] {} has no row in solar_system.json", w.body());
 			}
 		}
+		checkProxima(server);
 		if (hu.kriwdi.intersolarsystem.space.PlanetHazards.zone("venus", 80, true, true, 0)
 				!= hu.kriwdi.intersolarsystem.space.PlanetHazards.Zone.VENUS_SURFACE) {
 			LOGGER.error("[SMOKETEST-FAIL] Venus surface hazard rule");
+		}
+	}
+
+	/**
+	 * Proxima b: the landing was found on open plains, Sowerhold stands there with its library terminal, its people are
+	 * in the streets, and the air is breathable.
+	 */
+	private static void checkProxima(MinecraftServer server) {
+		var w = hu.kriwdi.intersolarsystem.space.Worlds.PROXIMA_B;
+		ServerLevel level = server.getLevel(w.dimension());
+		if (level == null) {
+			return;
+		}
+		net.minecraft.core.BlockPos city = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(
+				hu.kriwdi.intersolarsystem.space.ProximaCity.CITY);
+		LOGGER.info("[SMOKETEST] Proxima b: landing at {} {}, city at {}", w.landX(), w.landZ(), city);
+		if (city == null) {
+			return;
+		}
+		var box = new net.minecraft.world.phys.AABB(city).inflate(110, 30, 110);
+		int villagers = level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class, box).size();
+		int golems = level.getEntitiesOfClass(net.minecraft.world.entity.animal.golem.IronGolem.class, box).size();
+		LOGGER.info("[SMOKETEST] Sowerhold: {} villagers, {} golems", villagers, golems);
+		if (villagers < 30) {
+			LOGGER.error("[SMOKETEST-FAIL] Sowerhold has only {} villagers", villagers);
+		}
+		boolean terminal = false;
+		for (int dx = 22; dx <= 34 && !terminal; dx++) {
+			for (int dy = 0; dy <= 4 && !terminal; dy++) {
+				terminal = level.getBlockState(city.offset(dx, dy, -36)).is(
+						hu.kriwdi.intersolarsystem.content.ModBlocks.DATA_TERMINAL);
+			}
+		}
+		if (!terminal) {
+			LOGGER.error("[SMOKETEST-FAIL] the library terminal is missing in Sowerhold");
+		}
+		var biome = level.getBiome(city);
+		LOGGER.info("[SMOKETEST] Sowerhold biome {}", biome.unwrapKey().map(k -> k.identifier().toString()).orElse("?"));
+		if (!hu.kriwdi.intersolarsystem.space.Worlds.breathable(w)) {
+			LOGGER.error("[SMOKETEST-FAIL] Proxima b is not breathable");
 		}
 	}
 

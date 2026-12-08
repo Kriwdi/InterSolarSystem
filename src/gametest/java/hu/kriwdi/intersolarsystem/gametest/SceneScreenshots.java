@@ -437,6 +437,33 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.waitTicks(20);
 				context.takeScreenshot("19z_" + w.body() + "_sky_north");
 			}
+			// Sowerhold on Proxima b: from above the south gate, from the Spire, its library nave, and the red sun.
+			BlockPos city = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(
+					hu.kriwdi.intersolarsystem.space.ProximaCity.CITY);
+			if (city != null) {
+				String pb = "execute in intersolarsystem:proxima_b run tp @a ";
+				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 70) + " " + (city.getZ() + 150)
+						+ " facing " + city.getX() + " " + city.getY() + " " + (city.getZ() - 10));
+				context.waitTicks(200);
+				context.takeScreenshot("19y_sowerhold_aerial");
+				game.getServer().runCommand(pb + (city.getX() - 46) + " " + (city.getY() + 33) + " " + (city.getZ() - 40)
+						+ " facing " + (city.getX() + 10) + " " + city.getY() + " " + (city.getZ() + 10));
+				context.waitTicks(100);
+				context.takeScreenshot("19y_sowerhold_from_spire");
+				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 2) + " " + (city.getZ() - 20)
+						+ " facing " + city.getX() + " " + (city.getY() + 2) + " " + (city.getZ() - 36));
+				context.waitTicks(60);
+				context.takeScreenshot("19y_sowerhold_street");
+				game.getServer().runCommand(pb + (city.getX() + 10) + " " + (city.getY() + 2) + " " + (city.getZ() - 36)
+						+ " facing " + (city.getX() + 28) + " " + (city.getY() + 2) + " " + (city.getZ() - 36));
+				context.waitTicks(40);
+				context.takeScreenshot("19y_sowerhold_library");
+				game.getServer().runCommand("time set 1000");
+				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 2) + " " + city.getZ() + " -90 -15");
+				context.waitTicks(40);
+				context.takeScreenshot("19y_proxima_sunrise");
+				game.getServer().runCommand("time set 6000");
+			}
 			BlockPos foot = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("venus/venera13");
 			if (foot != null) {
 				game.getServer().runCommand("execute in intersolarsystem:venus run tp @a " + (foot.getX() + 7) + " "

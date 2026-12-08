@@ -119,11 +119,11 @@ public final class PlanetHazards {
 				}
 				yield f == 0 ? Zone.NONE : Zone.FLARE_WARNING;
 			}
-			case "io", "europa" -> open ? Zone.RADIATION : Zone.NONE;
+			case "io", "europa", "proxima_d" -> open ? Zone.RADIATION : Zone.NONE;
 			case "jupiter", "saturn", "uranus", "neptune" -> y < JUPITER_DEATH ? Zone.JUPITER_DEATH
 					: y < JUPITER_HEAT ? Zone.JUPITER_HEAT : y < JUPITER_CRUSH ? Zone.JUPITER_PRESSURE : Zone.NONE;
 			case "titan", "enceladus", "miranda", "titania" -> open ? Zone.CRYO_COLD : Zone.NONE;
-			case "triton", "nameless", "pluto", "charon", "kuiper_belt", "oort_cloud" -> open ? Zone.EXTREME_COLD : Zone.NONE;
+			case "triton", "nameless", "pluto", "charon", "kuiper_belt", "oort_cloud", "proxima_c" -> open ? Zone.EXTREME_COLD : Zone.NONE;
 			case "saturn_rings" -> {
 				int s = ringStorm(time);
 				yield s == 2 && open ? Zone.RING_STORM : s == 0 ? Zone.NONE : Zone.RING_STORM_WARNING;

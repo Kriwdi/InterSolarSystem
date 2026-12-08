@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "dunes",
+  "primary": "intersolarsystem:rust_permafrost",
+  "secondary": "intersolarsystem:ochre_sand",
+  "accent": "intersolarsystem:ochre_sand",
+  "height": 60
+}
