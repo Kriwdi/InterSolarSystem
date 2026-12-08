@@ -1,0 +1,13 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "intersolarsystem:pluto_water_ice",
+  "top": "intersolarsystem:tholin_regolith",
+  "alt": "intersolarsystem:methane_frost",
+  "alt_chance": 0.05,
+  "under": "intersolarsystem:tholin_regolith",
+  "depth": 2,
+  "ore": "intersolarsystem:nitrogen_ice",
+  "ore_chance": 40,
+  "cap": "intersolarsystem:methane_frost",
+  "cap_from": 1350
+}

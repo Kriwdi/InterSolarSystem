@@ -33,6 +33,14 @@ TERRAIN = {
                                       accent="scarp_ice", centre_x=100, size=500, height=140))],
     "titania": [("messina_chasmata", dict(style="canyons", primary="titania_ice", secondary="titania_frost",
                                           accent="titania_ice", centre_z=80, height=30))],
+    "pluto": [("sputnik_planitia", dict(style="glacier_plain", primary="convection_ice", secondary="nitrogen_ice",
+                                         accent="methane_frost", centre_x=300, centre_z=200, size=650, height=70)),
+              ("tenzing_montes", dict(style="ice_mountains", primary="pluto_water_ice", secondary="pluto_water_ice",
+                                      accent="methane_frost", centre_x=-520, centre_z=420, size=380, height=70)),
+              ("tartarus_dorsa", dict(style="blades", primary="blade_ice", secondary="blade_ice",
+                                      accent="methane_frost", centre_x=1050, centre_z=-950, size=600, height=14))],
+    "charon": [("serenity_chasma", dict(style="canyons", primary="charon_ice", secondary="charon_ice",
+                                        accent="charon_ice", centre_z=60, height=26))],
     "triton": [("triton_cantaloupe", dict(style="cantaloupe", primary="cantaloupe_ice", secondary="nitrogen_ice",
                                           accent="geyser_soot", special="nitrogen_geyser"))],
 }
@@ -92,6 +100,19 @@ WORLDS = {
                    surface=dict(base="cantaloupe_ice", top="cantaloupe_ice", alt="nitrogen_ice", alt_chance=0.08,
                                 under="cantaloupe_ice", depth=3, cap="nitrogen_ice", cap_from=1500),
                    craters=[]),
+    "pluto": dict(BLACK, terrain=hills(80, 0.45, 0.7), block="pluto_water_ice",
+                  surface=dict(base="pluto_water_ice", top="tholin_regolith", alt="methane_frost", alt_chance=0.05,
+                               under="tholin_regolith", depth=2, ore="nitrogen_ice", ore_chance=40,
+                               cap="methane_frost", cap_from=1350),
+                  craters=[("pluto_crater", 4, 8, 7)], particle=("minecraft:snowflake", 0.002)),
+    "charon": dict(BLACK, terrain=hills(78, 0.4), block="charon_ice",
+                   surface=dict(base="charon_ice", top="charon_ice", alt="amorphous_ice", alt_chance=0.03,
+                                under="charon_ice", depth=3, cap="mordor_tholin", cap_from=700),
+                   craters=[("charon_crater_large", 6, 9, 5), ("charon_crater_small", 3, 5, 2)]),
+    "kuiper_belt": dict(sky="#000000", fog="#000000", light="#08080a", ambient=0.03,
+                        timelines="#intersolarsystem:in_orbit", terrain=-1.0, block="kbo_ice"),
+    "oort_cloud": dict(sky="#000000", fog="#000000", light="#050507", ambient=0.02,
+                       timelines="#intersolarsystem:in_orbit", terrain=-1.0, block="comet_crust"),
     "nameless": dict(BLACK, terrain=hills(78, 0.7, 0.6), block="nameless_rock",
                    surface=dict(base="nameless_rock", top="nameless_rock", alt="callisto_regolith", alt_chance=0.1,
                                 under="nameless_rock", depth=2),
@@ -144,6 +165,12 @@ def main():
     feature("enceladus_ocean", dict(type="subsurface_ocean", floor="minecraft:tuff", life="microbial_mat",
                                     colony="vent_colony", vent="minecraft:magma_block", floor_y=12, shell=26))
     add_to_biome("enceladus", 1, ["enceladus_ocean"])
+    feature("kuiper_field", dict(type="icy_field", crust="kbo_ice", body="kbo_ice", core="amorphous_ice",
+                                 frost="methane_frost", rarity=3, min_radius=3, max_radius=7, binary_chance=0.25))
+    add_to_biome("kuiper_belt", 0, ["kuiper_field"])
+    feature("oort_field", dict(type="icy_field", crust="comet_crust", body="amorphous_ice", core="primordial_ice",
+                               frost="amorphous_ice", rarity=14, min_radius=2, max_radius=6))
+    add_to_biome("oort_cloud", 0, ["oort_field"])
     print("outer worlds written:", ", ".join(WORLDS))
 
 

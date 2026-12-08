@@ -33,6 +33,17 @@ block.intersolarsystem.cantaloupe_ice|Cantaloupe Terrain Ice|Kantalupen-Eis|Sár
 block.intersolarsystem.geyser_soot|Geyser Soot|Geysirruß|Gejzírkorom
 block.intersolarsystem.nameless_rock|Dark Moon Rock|Dunkles Mondgestein|Sötét holdkőzet
 block.intersolarsystem.silent_crystal|Silent Crystal|Stummer Kristall|Néma kristály
+block.intersolarsystem.pluto_water_ice|Plutonian Water Ice|Plutonisches Wassereis|Plútói vízjég
+block.intersolarsystem.methane_frost|Methane Frost|Methanreif|Metándér
+block.intersolarsystem.tholin_regolith|Tholin Regolith|Tholin-Regolith|Tolinregolit
+block.intersolarsystem.convection_ice|Convection Cell Ice|Konvektionszellen-Eis|Konvekciós cellajég
+block.intersolarsystem.blade_ice|Bladed Methane Ice|Klingen-Methaneis|Pengés metánjég
+block.intersolarsystem.charon_ice|Charonian Ice|Charon-Eis|Kháróni jég
+block.intersolarsystem.mordor_tholin|Mordor Tholin Frost|Mordor-Tholinreif|Mordor-tolindér
+block.intersolarsystem.kbo_ice|Ultra-Red Ice|Ultrarotes Eis|Ultravörös jég
+block.intersolarsystem.amorphous_ice|Amorphous Ice|Amorphes Eis|Amorf jég
+block.intersolarsystem.comet_crust|Comet Crust|Kometenkruste|Üstököskéreg
+block.intersolarsystem.primordial_ice|Primordial Ice|Ur-Eis|Ősjég
 block.intersolarsystem.geyser_vent|Geyser Vent|Geysirschlot|Gejzírkürtő
 block.intersolarsystem.nitrogen_geyser|Nitrogen Geyser|Stickstoffgeysir|Nitrogéngejzír
 block.intersolarsystem.dragonfly_flight_computer|Dragonfly Flight Computer|Dragonfly-Flugrechner|Dragonfly fedélzeti számítógép

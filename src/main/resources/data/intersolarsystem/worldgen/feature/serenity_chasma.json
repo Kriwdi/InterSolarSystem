@@ -1,0 +1,9 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "canyons",
+  "primary": "intersolarsystem:charon_ice",
+  "secondary": "intersolarsystem:charon_ice",
+  "accent": "intersolarsystem:charon_ice",
+  "centre_z": 60,
+  "height": 26
+}

@@ -821,13 +821,37 @@ Mindhárom holdon **mélyhideg** van: hőpajzs kell.
 **A Triton** (4290 blokk): „sárgadinnyehéj”-terep (gödröcskés cellák), nitrogénjég, a sarkokon nitrogénsapka, és **nitrogéngejzírek**, amelyek szélirányban sötét csíkot hagynak. **Szélsőséges hideg** (-235 °C): a hőpajzs nagyon keményen dolgozik.
 - **Hili előőrs:** az utolsó állomás. Olvasd el a terminálját.
 
-## 13m. Ruhamodulok a külső Naprendszerben
+## 13m. A Neptunuszon túl: Plútó, Kharón, Kuiper-öv, Oort-felhő
+
+A Plútó, a Kharón és a Kuiper-öv **6-os**, az Oort-felhő **7-es (turbó) anyahajó-hajtóművet** kér. A négy hely mind **szélsőséges hideg**, ezért a hőpajzs nagyon keményen dolgozik. A naplók (40–44.) a **Magvető** útját követik: az Aurora bárkája a Proxima Centauri b felé indult, és elhallgatott.
+
+**A Plútó** (3760 blokk, gyenge gravitáció):
+- A leszállóhely a **Sputnik Planitián** van, a „szív” nitrogénjég-gleccserén. A felszíne lassan forrongó cellákból áll, köztük árkokkal.
+- **Tombaugh raktár:** négy üzemanyaggömb, lakómodul (40. napló), garázs lánctalpassal és hangárlifttel.
+- Északnyugatra a **Tenzing Montes** jéghegyei emelkednek, a csúcsukon metándér.
+- Messze délkeletre (kb. 900, -850) a **Tartarus Dorsa** metánjég-pengéi állnak, köztük a **Magvető 3-as felderítőjének roncsa** a fekete dobozzal (44. napló).
+- A felszín tolinos regolit, a sarki sapka metándér.
+- Az égen mozdulatlanul, hatalmasan lóg a **Kharón**.
+
+**A Kharón** (2000 blokk): szürke vízjég, az északi sarkon a vörös **Mordor Macula**, a közepén a **Serenity Chasma** kanyonja.
+- **Kharón átjátszó:** három tányér kifelé fordítva, és egy kunyhó (41. napló).
+- Az égen a Plútó áll.
+
+**A Kuiper-öv** (súlytalanság, mint az aszteroidaövben): vörös jégvilágok, némelyik két összetapadt gömb.
+- **Arrokoth őrhely:** a hóember alakú Arrokoth nagyobbik lebenyén áll. A darun a **New Horizons** szonda lóg (42. napló).
+
+**Az Oort-felhő** (súlytalanság): ritka üstökösmagok, amorf jég alatt ősi, halványan derengő jéggel.
+- **Magvető jeladó:** óriási tányér a Proxima felé fordítva, RTG-oszlop, menedék (43. napló) és egy láda a Magvető készleteiből.
+
+**Hasznos:** két tömb amorf, Kuiper-, Kharón- vagy plútói vízjég, egy üvegpalack és egy akkumulátorcella 2 oxigénpalackot ad (a gyűrűjéghez hasonlóan).
+
+## 13n. Ruhamodulok a külső Naprendszerben
 
 | Veszély | Hol | Modul |
 |---|---|---|
 | Sugárzás | a Ganümédész sarki vidékei (1000 blokkon túl) | sugárvédelem |
 | Mélyhideg | Titán, Enceladus, Miranda, Titánia | hőpajzs |
-| Szélsőséges hideg | Triton | hőpajzs (gyorsabban fogy) |
+| Szélsőséges hideg | Triton, Plútó, Kharón, Kuiper-öv, Oort-felhő | hőpajzs (gyorsabban fogy) |
 | Gyűrűvihar | a Szaturnusz gyűrűi | nyomásálló héj |
 | Mélység | Szaturnusz, Uránusz, Neptunusz (mint a Jupiteren) | hőpajzs és nyomásálló héj |
 

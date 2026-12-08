@@ -421,6 +421,10 @@ from outer_logs import OUTER_TERMINALS  # noqa: E402
 
 TERMINALS.update(OUTER_TERMINALS)
 
+from kuiper_logs import KUIPER_TERMINALS  # noqa: E402
+
+TERMINALS.update(KUIPER_TERMINALS)
+
 MANUALS = {
     "nav_console": {
         "en": {"title": "Navigation console", "subtitle": "Manual N-1, Aurora tender class", "pages": [

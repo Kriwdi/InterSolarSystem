@@ -79,6 +79,28 @@ public final class OuterBlocks {
 			BlockBehaviour.Properties.of().strength(2.4F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
 	public static final Block SILENT_CRYSTAL = ModBlocks.registerExternal("silent_crystal", Block::new,
 			BlockBehaviour.Properties.of().strength(6.0F, 6.0F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops().lightLevel(s -> 7));
+	public static final Block PLUTO_WATER_ICE = ModBlocks.registerExternal("pluto_water_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops());
+	public static final Block METHANE_FROST = ModBlocks.registerExternal("methane_frost", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.SNOW));
+	public static final Block THOLIN_REGOLITH = ModBlocks.registerExternal("tholin_regolith", Block::new,
+			BlockBehaviour.Properties.of().strength(0.6F, 3.0F).sound(SoundType.SAND));
+	public static final Block CONVECTION_ICE = ModBlocks.registerExternal("convection_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(1.0F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops());
+	public static final Block BLADE_ICE = ModBlocks.registerExternal("blade_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(1.6F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops());
+	public static final Block CHARON_ICE = ModBlocks.registerExternal("charon_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(1.4F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops());
+	public static final Block MORDOR_THOLIN = ModBlocks.registerExternal("mordor_tholin", Block::new,
+			BlockBehaviour.Properties.of().strength(0.6F, 3.0F).sound(SoundType.SAND));
+	public static final Block KBO_ICE = ModBlocks.registerExternal("kbo_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(1.3F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops());
+	public static final Block AMORPHOUS_ICE = ModBlocks.registerExternal("amorphous_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(1.1F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops().lightLevel(s -> 2));
+	public static final Block COMET_CRUST = ModBlocks.registerExternal("comet_crust", Block::new,
+			BlockBehaviour.Properties.of().strength(0.5F, 3.0F).sound(SoundType.SAND));
+	public static final Block PRIMORDIAL_ICE = ModBlocks.registerExternal("primordial_ice", Block::new,
+			BlockBehaviour.Properties.of().strength(3.0F, 3.0F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops().lightLevel(s -> 6));
 	/** Enceladus: a water geyser that throws you high into the near-weightless sky. */
 	public static final Block GEYSER_VENT = ModBlocks.registerExternal("geyser_vent",
 			p -> new GeyserBlock(p, 1.7, 30, false), BlockBehaviour.Properties.of().strength(1.4F, 3.0F)

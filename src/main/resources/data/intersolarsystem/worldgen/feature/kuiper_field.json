@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:icy_field",
+  "crust": "intersolarsystem:kbo_ice",
+  "body": "intersolarsystem:kbo_ice",
+  "core": "intersolarsystem:amorphous_ice",
+  "frost": "intersolarsystem:methane_frost",
+  "rarity": 3,
+  "min_radius": 3,
+  "max_radius": 7,
+  "binary_chance": 0.25
+}

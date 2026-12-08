@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/mordor_tholin"
+      },
+      {
+        "model": "intersolarsystem:block/mordor_tholin",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/mordor_tholin",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/mordor_tholin",
+        "y": 270
+      }
+    ]
+  }
+}

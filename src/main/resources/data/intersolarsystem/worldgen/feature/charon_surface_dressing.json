@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "intersolarsystem:charon_ice",
+  "top": "intersolarsystem:charon_ice",
+  "alt": "intersolarsystem:amorphous_ice",
+  "alt_chance": 0.03,
+  "under": "intersolarsystem:charon_ice",
+  "depth": 3,
+  "cap": "intersolarsystem:mordor_tholin",
+  "cap_from": 700
+}

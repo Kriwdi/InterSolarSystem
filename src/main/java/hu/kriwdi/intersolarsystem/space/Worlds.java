@@ -82,6 +82,15 @@ public final class Worlds {
 	/** Never named on the console: only a log at Triton's outpost gives its orbit (see travel.Discoveries). */
 	public static final World NAMELESS = new World("nameless", dim("nameless"), 2_000, -0.99, false, 0, 0, 0, List.of(
 			new Site("nameless/survey_rig", 0, 0, -1)));
+	// ---- Beyond Neptune (tools/worldgen/make_outer_planets.py, kuiper_sites.py).
+	public static final World PLUTO = new World("pluto", dim("pluto"), 3_760, -0.94, false, 0, 200, 0, List.of(
+			new Site("pluto/tombaugh_depot", 0, 0, -1), new Site("pluto/scout_wreck", 900, -1050, -1)));
+	public static final World CHARON = new World("charon", dim("charon"), 2_000, -0.97, false, 200, 300, 0, List.of(
+			new Site("charon/relay_station", 0, 0, -1)));
+	public static final World KUIPER = new World("kuiper_belt", dim("kuiper_belt"), 6_000, -1.0, true, 0, 0, 120, List.of(
+			new Site("kuiper/arrokoth_watch", 0, 0, 120)));
+	public static final World OORT = new World("oort_cloud", dim("oort_cloud"), 6_000, -1.0, true, 0, 0, 120, List.of(
+			new Site("oort/seedship_beacon", 0, 0, 120)));
 	/** Gas giants: decks at the same heights as Jupiter's ({@link CloudDeckFeature}). */
 	public static final List<World> GAS_GIANTS = List.of(JUPITER, SATURN, URANUS, NEPTUNE);
 
@@ -90,7 +99,8 @@ public final class Worlds {
 	public static final int VENUS_LIFT_DX = 14;
 
 	public static final List<World> ALL = List.of(VENUS, MERCURY, CERES, BELT, JUPITER, IO, EUROPA, GANYMEDE, CALLISTO,
-			SATURN, RINGS, TITAN, ENCELADUS, URANUS, MIRANDA, TITANIA, NEPTUNE, TRITON, NAMELESS);
+			SATURN, RINGS, TITAN, ENCELADUS, URANUS, MIRANDA, TITANIA, NEPTUNE, TRITON, NAMELESS,
+			PLUTO, CHARON, KUIPER, OORT);
 	private static final Map<String, World> BY_BODY = ALL.stream()
 			.collect(java.util.stream.Collectors.toUnmodifiableMap(World::body, w -> w));
 
@@ -138,7 +148,7 @@ public final class Worlds {
 	/** Weightless places: Earth orbit and the asteroid belt (floating, handholds, tether, the manoeuvring unit). */
 	public static boolean weightless(ResourceKey<Level> key) {
 		return key.equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.ORBIT) || key.equals(BELT.dimension())
-				|| key.equals(RINGS.dimension());
+				|| key.equals(RINGS.dimension()) || key.equals(KUIPER.dimension()) || key.equals(OORT.dimension());
 	}
 
 	/** Airless places where the stars show by day (the client's sky). */

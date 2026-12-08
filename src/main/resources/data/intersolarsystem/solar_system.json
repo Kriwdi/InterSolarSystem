@@ -226,6 +226,44 @@
       "min_tier": 6,
       "via_mothership": true,
       "hidden": true
+    },
+    {
+      "id": "pluto",
+      "kind": "dwarf_planet",
+      "transfer_days": 5110,
+      "synodic_days": 367,
+      "status": "landing",
+      "assist": "jupiter",
+      "min_tier": 6,
+      "via_mothership": true
+    },
+    {
+      "id": "charon",
+      "kind": "moon",
+      "parent": "pluto",
+      "transfer_days": 5110,
+      "synodic_days": 367,
+      "status": "landing",
+      "min_tier": 6,
+      "via_mothership": true
+    },
+    {
+      "id": "kuiper_belt",
+      "kind": "belt",
+      "transfer_days": 5840,
+      "synodic_days": 366,
+      "status": "landing",
+      "min_tier": 6,
+      "via_mothership": true
+    },
+    {
+      "id": "oort_cloud",
+      "kind": "belt",
+      "transfer_days": 18250,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true
     }
   ]
 }

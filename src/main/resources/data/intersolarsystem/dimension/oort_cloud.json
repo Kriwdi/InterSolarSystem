@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:oort_cloud",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "intersolarsystem:oort_cloud_surface"
+    },
+    "settings": "intersolarsystem:oort_cloud"
+  }
+}

@@ -65,6 +65,13 @@
     "intersolarsystem:silent_crystal",
     "intersolarsystem:geyser_vent",
     "intersolarsystem:nitrogen_geyser",
-    "intersolarsystem:dragonfly_flight_computer"
+    "intersolarsystem:dragonfly_flight_computer",
+    "intersolarsystem:pluto_water_ice",
+    "intersolarsystem:convection_ice",
+    "intersolarsystem:blade_ice",
+    "intersolarsystem:charon_ice",
+    "intersolarsystem:kbo_ice",
+    "intersolarsystem:amorphous_ice",
+    "intersolarsystem:primordial_ice"
   ]
 }

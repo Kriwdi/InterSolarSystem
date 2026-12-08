@@ -107,6 +107,41 @@ def neptune(n=96):
     save(planet(n, n * 0.34, n * 0.34, body), "environment/celestial/far/neptune")
 
 
+def pluto(n=96):
+    """Pluto as Charon sees it: tan and cream, the white heart of Tombaugh Regio, the dark red whale of Cthulhu."""
+    rnd = random.Random(1930)
+
+    def body(dx, dy):
+        c = mix(hexc("c9a27a"), hexc("e6d2b4"), 0.5 + 0.3 * math.sin(dx * 5 + dy * 3) + rnd.uniform(-0.06, 0.06))
+        heart = min(((dx - 0.12) / 0.26) ** 2 + ((dy - 0.05) / 0.3) ** 2,
+                    ((dx - 0.38) / 0.2) ** 2 + ((dy - 0.12) / 0.24) ** 2)
+        if heart < 1:
+            c = mix(hexc("f6f2ea"), c, heart ** 2)
+        whale = ((dx + 0.38) / 0.42) ** 2 + ((dy - 0.3) / 0.16) ** 2
+        if whale < 1:
+            c = mix(hexc("5a2a1c"), c, whale)
+        if dy < -0.75:
+            c = mix(c, hexc("d8c8b0"), 0.5)
+        return c
+
+    save(planet(n, n * 0.34, n * 0.34, body), "environment/celestial/far/pluto")
+
+
+def charon(n=96):
+    """Charon as Pluto sees it: grey water ice, the dark red cap of Mordor Macula over its pole, a canyon belt."""
+    rnd = random.Random(1978)
+
+    def body(dx, dy):
+        c = mix(hexc("7a7470"), hexc("b0aaa4"), 0.5 + rnd.uniform(-0.12, 0.12))
+        if dy < -0.55:
+            c = mix(hexc("6a2e22"), c, min(1.0, (dy + 1.0) / 0.45) ** 1.5)
+        if abs(dy - 0.05 - 0.08 * math.sin(dx * 4)) < 0.03:
+            c = shade(c, 0.6)
+        return c
+
+    save(planet(n, n * 0.34, n * 0.34, body), "environment/celestial/far/charon")
+
+
 def aurora(n=96):
     """Curtains of light: additively drawn, so black is nothing."""
     img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
@@ -128,4 +163,6 @@ if __name__ == "__main__":
     uranus()
     neptune()
     aurora()
+    pluto()
+    charon()
     print("outer sky sprites written")

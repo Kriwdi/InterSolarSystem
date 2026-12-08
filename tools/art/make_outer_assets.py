@@ -1,5 +1,6 @@
 """The ground, clouds and special blocks of the outer system (Ganymede, Callisto, Saturn and its rings, Titan,
-Enceladus, Uranus, Miranda, Titania, Neptune, Triton and the moon nobody names), its new items (the drive kits of
+Enceladus, Uranus, Miranda, Titania, Neptune, Triton, the moon nobody names, Pluto, Charon, the Kuiper belt and the
+Oort cloud), its new items (the drive kits of
 tiers 5 to 7, the biosample, tholin resin), and what goes with them: textures, models, blockstates, the generated
 Java (OuterBlocks.java), loot tables, mining tags and language rows. One table drives it all.
 
@@ -203,6 +204,31 @@ B = {
                     "Dark Moon Rock", "Dunkles Mondgestein", "Sötét holdkőzet"),
     "silent_crystal": (("2a2440", "4a3a78", "8a6ac8", "d8c8ff"), "crystal", "pickaxe", 6.0, "AMETHYST", 7,
                        "Silent Crystal", "Stummer Kristall", "Néma kristály"),
+    # Pluto
+    "pluto_water_ice": (("6f7a86", "84909c", "9aa6b2", "b4bec8"), "cracks", "pickaxe", 2.0, "STONE", 0,
+                        "Plutonian Water Ice", "Plutonisches Wassereis", "Plútói vízjég"),
+    "methane_frost": (("d8c8cc", "e6d8dc", "f2e8ea", "ffffff"), "sparkle", "shovel", 0.4, "SNOW", 0,
+                      "Methane Frost", "Methanreif", "Metándér"),
+    "tholin_regolith": (("3a1a10", "4e2416", "63301e", "7a4028"), "dust", "shovel", 0.6, "SAND", 0,
+                        "Tholin Regolith", "Tholin-Regolith", "Tolinregolit"),
+    "convection_ice": (("d8cbb8", "e4d8c6", "eee4d4", "faf4ea"), "dimples", "pickaxe", 1.0, "GLASS", 0,
+                       "Convection Cell Ice", "Konvektionszellen-Eis", "Konvekciós cellajég"),
+    "blade_ice": (("8e7a80", "a48e94", "baa4a8", "d4c2c4"), "striations", "pickaxe", 1.6, "GLASS", 0,
+                  "Bladed Methane Ice", "Klingen-Methaneis", "Pengés metánjég"),
+    # Charon
+    "charon_ice": (("5e5e5c", "727270", "868684", "9c9c98"), "pebbles", "pickaxe", 1.4, "GLASS", 0,
+                   "Charonian Ice", "Charon-Eis", "Kháróni jég"),
+    "mordor_tholin": (("5a2214", "72301c", "8c4226", "a65632"), "dust", "shovel", 0.6, "SAND", 0,
+                      "Mordor Tholin Frost", "Mordor-Tholinreif", "Mordor-tolindér"),
+    # The Kuiper belt and the Oort cloud
+    "kbo_ice": (("6a3424", "84442e", "9c573a", "b46c4a"), "pebbles", "pickaxe", 1.3, "GLASS", 0,
+                "Ultra-Red Ice", "Ultrarotes Eis", "Ultravörös jég"),
+    "amorphous_ice": (("8aa6c8", "a6bfdc", "c4d6ec", "eaf2fc"), "crystal", "pickaxe", 1.1, "GLASS", 2,
+                      "Amorphous Ice", "Amorphes Eis", "Amorf jég"),
+    "comet_crust": (("0e0c0c", "181514", "231f1c", "2f2a26"), "dust", "shovel", 0.5, "SAND", 0,
+                    "Comet Crust", "Kometenkruste", "Üstököskéreg"),
+    "primordial_ice": (("3a4a8a", "5a72c0", "8ea8e8", "dce6ff"), "crystal", "pickaxe", 3.0, "AMETHYST", 6,
+                       "Primordial Ice", "Ur-Eis", "Ősjég"),
 }
 
 DROPS = {"vent_colony": ("biosample", 1, 2), "diamond_hail": ("minecraft:diamond", 1, 2)}

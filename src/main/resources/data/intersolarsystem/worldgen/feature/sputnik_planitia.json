@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "glacier_plain",
+  "primary": "intersolarsystem:convection_ice",
+  "secondary": "intersolarsystem:nitrogen_ice",
+  "accent": "intersolarsystem:methane_frost",
+  "centre_x": 300,
+  "centre_z": 200,
+  "size": 650,
+  "height": 70
+}

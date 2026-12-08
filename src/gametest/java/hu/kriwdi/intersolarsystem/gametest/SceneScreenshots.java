@@ -423,6 +423,20 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.waitTicks(60);
 				context.takeScreenshot("19" + tag + "_" + w.body() + "_eye");
 			}
+			// Charon hanging still in Pluto's sky, and Pluto in Charon's.
+			for (var w : java.util.List.of(hu.kriwdi.intersolarsystem.space.Worlds.PLUTO,
+					hu.kriwdi.intersolarsystem.space.Worlds.CHARON)) {
+				int wy = game.getServer().computeOnServer(server -> MoonSites.surface(server.getLevel(w.dimension()),
+						w.landX(), w.landZ()).getY());
+				game.getServer().runCommand("execute in " + w.dimension().identifier() + " run tp @a " + w.landX() + " "
+						+ (wy + 3) + " " + (w.landZ() + 20) + " 0 -55");
+				context.waitTicks(60);
+				context.takeScreenshot("19z_" + w.body() + "_sky_south");
+				game.getServer().runCommand("execute in " + w.dimension().identifier() + " run tp @a " + w.landX() + " "
+						+ (wy + 3) + " " + (w.landZ() + 20) + " 180 -55");
+				context.waitTicks(20);
+				context.takeScreenshot("19z_" + w.body() + "_sky_north");
+			}
 			BlockPos foot = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("venus/venera13");
 			if (foot != null) {
 				game.getServer().runCommand("execute in intersolarsystem:venus run tp @a " + (foot.getX() + 7) + " "

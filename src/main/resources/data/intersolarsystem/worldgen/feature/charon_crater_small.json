@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:crater",
+  "min_radius": 3,
+  "max_radius": 5,
+  "floor": "intersolarsystem:charon_ice",
+  "fresh": "intersolarsystem:amorphous_ice",
+  "rim": "intersolarsystem:charon_ice"
+}

@@ -661,6 +661,55 @@
     "> folt\nA Nagy Sötét Folt megint elmozdult, kelet-északkelet felé, a világos kísérőfelhője vitorlaként lovagol fölötte. A Voyager–2 1989-ben látott egyet, és öt évvel később eltűnt. A miénk tizenkét éve tart.",
     "> utolso\nA burkolat nem bír ki még egy ilyen évszakot. A leszállóegységgel lemegyünk a Tritonra, a Hilibe. Sigrún követ valamit a Proteuson túl, és kell neki az antennás csapat. Ha valaki olvassa ezt: a Tritonra mentünk. Gyere utánunk."
    ]
+  },
+  "terminal_40": {
+   "title": "TOMBAUGH RAKTÁR",
+   "subtitle": "raktárnapló / R. Okafor szállásmester",
+   "pages": [
+    "> raktar\nA Sputnik Planitia ezer kilométer széles fagyott nitrogénjég-gleccser. Alulról forr fel, lassan, városnyi cellákban; a köztük futó árkokban süllyed vissza a régi jég. Egy cellára építettünk. Évente néhány centit mozdul. A tartályok szánon állnak.",
+    "> raktar, 2391\nÁthaladt a Magvető. Nem szállt le, akkora hajó nem száll le; kilenc napig lebegett a szív felett, amíg felszivattyúztuk neki a nitrogént reakcióanyagnak. A kapitánya rádión köszönetet mondott, és azt mondta, ha a Magvető elhallgat, a kísérőhajók utánamennek. Aztán elment a Kharón mellett.",
+    "> raktar, 2392\nA 3-as felderítő lezuhant a Tartarus Dorsában, a pengék között, háromnapi lánctalpas útra keletre. A fekete doboza még villog. Nem értük el. A pengék metánjégből vannak, magasabbak a lánctalposnál, és mozognak, amikor fent van a nap.",
+    "> raktar, utolso\nNégy tartály tele. Ha kísérőhajó vagy, vidd, ami kell. A Kharónon van az átjátszó. Az átjátszó tudja, merre ment a Magvető."
+   ]
+  },
+  "terminal_41": {
+   "title": "KHARÓN ÁTJÁTSZÓ",
+   "subtitle": "vevőnapló / I. Valdés technikus",
+   "pages": [
+    "> atjatszo\nA Kharón fele akkora, mint a Plútó, és egymás felé fordulva keringenek: innen a Plútó soha nem mozdul az égen. A vörös sapka az északi sarkon a Mordor Macula, a Plútó elszökő levegője, ránk fagyva tolinként. A tányérok a másik irányba néznek, kifelé.",
+    "> atjatszo, 2393\nA Magvető jeladója: 4 óra 15 percenként egy jel az Oort-felhőből, ahol az utolsó útpontját hagyta, mögötte pedig, hónapról hónapra halványabban, magának a Magvetőnek a vivője. Az irány állandó. Proxima Centauri, 4,24 fényév.",
+    "> atjatszo, 2397\nA vivő elhallgatott. Se vészjel, se hibakód: reggel ott volt a pásztázásban, este már nem. A jeladó tovább sípol, az útpont tehát ép. Ami történt, azon túl történt.",
+    "> atjatszo, utolso\nBeküldtem a hírt. A kísérőhajóknak azt mondták, kövessék. A jeladó őrzi az irányt; ehhez illő hajtómű kell. A tányérokat ne fordítsd el."
+   ]
+  },
+  "terminal_42": {
+   "title": "ARROKOTH ŐRHELY",
+   "subtitle": "felmérési napló / Dr. H. Sato",
+   "pages": [
+    "> arrokoth\n486958 Arrokoth: két vörös jégrög, amely olyan gyengéden sodródott össze, hogy nem tört el, négy és fél milliárd éve, és azóta így maradt. Idekint soha semmi nem volt meleg. Ez a legősibb érintetlen dolog, amin ember valaha állt.",
+    "> szonda\nA vontató tavaly tavasszal hozta vissza a New Horizonst hetven CSE-ről. 2006-ban indult, 2015-ben a Plútónál, 2019-ben itt járt, aztán csak ment tovább, a plutóniuma hűlt, míg el nem hallgatott. Most a darun lóg, fénytelen fóliával, a tányérja még mindig egy Nap felé néz, amely csak egy csillag.",
+    "> felderitok\nA Magvető felderítői utat térképeztek fel az övön át: néhány száz méteres jégvilágok, némelyik párban, mint ez. A jegük amorf, sosem volt elég meleg, hogy kristályosodjon. Két tömbje egy akkumulátorcellával palackba bontva oxigént ad, és arra szükséged lesz.",
+    "> orhely, utolso\nAz út az Oort-felhőnél ér véget: ezerszer messzebb, mint ez a hely, túl azon, amire a fúziós hajtómű egy élet alatt képes. Csak a turbóhajtómű jut el odáig. A Magvetőnek jobb volt."
+   ]
+  },
+  "terminal_43": {
+   "title": "MAGVETŐ JELADÓ",
+   "subtitle": "3/3. útpont / automatikus",
+   "pages": [
+    "> jelado\n3/3. ÚTPONT. Üstökösmag, belső Oort-felhő. Nap: -17 magnitúdó, fényes csillag. Energia: RTG-oszlop, 6 év után 61%. Jelközök: 4 óra 15 perc. Irány a célhoz: RÖGZÍTVE.",
+    "> cel\nProxima Centauri b. Tömeg 1,07 Föld. Keringés 11,2 nap, egy vörös törpe lakhatósági zónájában. Felszíni víz valószínű. Hosszú bázisú színképek (2388): oxigén, vízgőz, klorofillszerű vörös él. Élet jelei: ERŐS.",
+    "> uzenet\nAnnak a kísérőhajónak, amely ezt olvassa. A Magvető az élet könyvtárát viszi: magokat, embriókat, talajkultúrákat. Ha itt vagy, elhallgatott. Kövesd az irányt. Derítsd ki, miért. Ha a könyvtár megmaradt, valami nőni fog.",
+    "> irany\nAz irány ebben a terminálban és a mellette lévő navigációs konzolban van tárolva. Ha jön egy hajó, amelynek hajtóműve 4,24 fényévre való, a konzol megmutatja neki az utat."
+   ]
+  },
+  "terminal_44": {
+   "title": "MAGVETŐ 3-AS FELDERÍTŐ",
+   "subtitle": "fekete doboz / automatikus",
+   "pages": [
+    "> hiba\nHELYZET ELVESZTVE 2392-03-14. Ok: metánpenge gázkiáramlása a szonda alatt, helyi délben. Ellenőrizetlen ereszkedés. Becsapódási sebesség 41 m/s. Felmérési adatok: ÉPEK.",
+    "> felmeres\nKuiper-öv útvonal, 3. szakasz: 212 objektum feltérképezve, 37 érintkező kettős, 4 ammóniadéres. Az útvonal feltöltve az Arrokoth őrhelyre. Következő útpont: Oort-felhő, 2000 CSE. Átmenet a 3. útpontra: csak turbóosztályú hajtóművel.",
+    "> utolso\nJELADÓ AKTÍV. AKKUMULÁTOR 3%. HA MEGTALÁLJÁK, AZ ADATOKAT JUTTASSÁK VISSZA A MAGVETŐNEK."
+   ]
   }
  },
  "manuals": {
@@ -769,7 +818,7 @@
    "pages": [
     "A gyártógép készíti a szekciókészleteket (guggolás + jobb klikk: készlet választása, utána add le az anyagokat). A hajtómű, a reaktor és a labor holdi anyagot kér.",
     "A darukonzolnak add a következő készletet: gerinc, törzs, hajtóművek, reaktor, életfenntartás, farm, labor, szállás, hangár, híd. A daru blokkról blokkra építi fel a szekciót a csarnokban.",
-    "Ha mind a tíz kész, és a telepen elég hajtóanyag van, az anyahajó indulhat.", "A fedélzeten a hangár-vezérlőpult fogadja a kutatókomp-készletet: a hangárdaru a 2. bölcsőben összeszereli a kutatókompt. A kormányával a hangárból leszállhatsz az állomás égitestjeire (a leszállózónába vagy egy ismert helyszín mellé), és vissza a bölcsőbe; a felderítő szkenner megmutatja, merre vannak a helyszínek. Guggolva a pultnál üresen visszahívható."
+    "Ha mind a tíz kész, és a telepen elég hajtóanyag van, az anyahajó indulhat."
    ]
   }
  }

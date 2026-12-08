@@ -37,6 +37,13 @@ import net.minecraft.world.level.levelgen.feature.Feature;
  * stands {@code height} blocks higher, a sheer cliff of {@code accent} on its western face.</li>
  * <li>{@code canyons} (Titania's Messina Chasmata): long rifts 400 blocks apart, V-shaped and up to {@code height}
  * deep, frost ({@code secondary}) on their floors.</li>
+ * <li>{@code glacier_plain} (Pluto's Sputnik Planitia): a basin {@code size} blocks round the centre, its ice levelled
+ * at {@code height}, cut into convection cells ({@code primary}) by shallow troughs of {@code secondary}; the margin
+ * slopes up to the old ground over 40 blocks.</li>
+ * <li>{@code ice_mountains} (Pluto's Tenzing Montes): ridged peaks of water ice ({@code primary}) up to {@code height}
+ * blocks, methane frost ({@code accent}) on the upper half, within {@code size} of the centre.</li>
+ * <li>{@code blades} (Pluto's Tartarus Dorsa): parallel blades of methane ice ({@code primary}) running north to south,
+ * up to {@code height} high, frosted tips ({@code accent}), within {@code size} of the centre.</li>
  * </ul>
  */
 public record MoonTerrainFeature(String style, BlockState primary, BlockState secondary, BlockState accent,
@@ -82,6 +89,9 @@ public record MoonTerrainFeature(String style, BlockState primary, BlockState se
 					case "coronae" -> corona(level, pos, seed, x, z, top);
 					case "escarpment" -> escarpment(level, pos, x, z, top);
 					case "canyons" -> canyon(level, pos, x, z, top);
+					case "glacier_plain" -> glacierPlain(level, pos, seed, x, z, top);
+					case "ice_mountains" -> iceMountain(level, pos, seed, x, z, top);
+					case "blades" -> blade(level, pos, seed, x, z, top);
 					default -> {
 						return false;
 					}
@@ -282,5 +292,86 @@ public record MoonTerrainFeature(String style, BlockState primary, BlockState se
 			set(level, pos, x, top - d, z, Blocks.AIR.defaultBlockState());
 		}
 		set(level, pos, x, Math.max(level.getMinY() + 2, top - depth), z, secondary);
+	}
+
+	// ---------------------------------------------------------------- Pluto
+	private void glacierPlain(WorldGenLevel level, BlockPos.MutableBlockPos pos, long seed, int x, int z, int top) {
+		double dx = x - centreX;
+		double dz = (z - centreZ) / 0.8;
+		double dist = Math.hypot(dx, dz);
+		double a = Math.atan2(dz, dx);
+		double edge = size * (1.0 + 0.12 * Math.sin(a * 3 + 0.7) + 0.05 * Math.sin(a * 7));
+		if (dist > edge) {
+			return;
+		}
+		double t = Math.min(1.0, (edge - dist) / 40.0);
+		int floor = (int) Math.round(top + (height - top) * t);
+		for (int y = floor + 1; y <= top + 3; y++) {
+			set(level, pos, x, y, z, Blocks.AIR.defaultBlockState());
+		}
+		for (int y = top; y < floor; y++) {
+			set(level, pos, x, y, z, primary);
+		}
+		// Convection cells some 26 blocks across: troughs where two cells meet.
+		final int cell = 26;
+		int cx = Math.floorDiv(x, cell);
+		int cz = Math.floorDiv(z, cell);
+		double f1 = Double.MAX_VALUE;
+		double f2 = Double.MAX_VALUE;
+		for (int i = -1; i <= 1; i++) {
+			for (int j = -1; j <= 1; j++) {
+				double px = (cx + i) * cell + LunarTerrain.hash(seed, cx + i, cz + j) * cell;
+				double pz = (cz + j) * cell + LunarTerrain.hash(seed ^ 0x51L, cx + i, cz + j) * cell;
+				double d = Math.hypot(x - px, z - pz);
+				if (d < f1) {
+					f2 = f1;
+					f1 = d;
+				} else if (d < f2) {
+					f2 = d;
+				}
+			}
+		}
+		if (t >= 1.0 && f2 - f1 < 1.4) {
+			set(level, pos, x, floor, z, Blocks.AIR.defaultBlockState());
+			set(level, pos, x, floor - 1, z, secondary);
+		} else {
+			set(level, pos, x, floor, z, t >= 1.0 ? primary : secondary);
+		}
+	}
+
+	private void iceMountain(WorldGenLevel level, BlockPos.MutableBlockPos pos, long seed, int x, int z, int top) {
+		double dist = Math.hypot(x - centreX, z - centreZ);
+		if (dist > size) {
+			return;
+		}
+		double fall = 1.0 - dist / size;
+		fall = fall * fall * (3 - 2 * fall);
+		double ridge = 1.0 - Math.abs(2 * CloudDeckFeature.noise(seed, x, z, 70.0) - 1);
+		double detail = CloudDeckFeature.noise(seed ^ 0x2BL, x, z, 21.0);
+		int h = (int) Math.round(height * fall * Math.pow(ridge, 3) * (0.75 + 0.25 * detail));
+		if (h < 2) {
+			return;
+		}
+		for (int k = 1; k <= h; k++) {
+			set(level, pos, x, top + k, z, k > h / 2 && k >= h - 3 ? accent : primary);
+		}
+	}
+
+	private void blade(WorldGenLevel level, BlockPos.MutableBlockPos pos, long seed, int x, int z, int top) {
+		double dist = Math.hypot(x - centreX, z - centreZ);
+		if (dist > size) {
+			return;
+		}
+		double w = x + 5 * Math.sin(z / 29.0) + 2 * Math.sin(z / 7.0);
+		int phase = Math.floorMod((int) Math.floor(w), 9);
+		if (phase > 1) {
+			return;
+		}
+		double fall = Math.min(1.0, (size - dist) / 120.0);
+		double saw = 0.55 + 0.45 * Math.sin(z / 4.5 + Math.floor(w / 9.0));
+		int h = (int) Math.round(height * fall * saw * (0.6 + 0.4 * CloudDeckFeature.noise(seed, x, z, 80.0)));
+		for (int k = 1; k <= h; k++) {
+			set(level, pos, x, top + k, z, k == h ? accent : primary);
+		}
 	}
 }

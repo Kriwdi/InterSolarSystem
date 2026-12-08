@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:charon",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "intersolarsystem:charon_surface"
+    },
+    "settings": "intersolarsystem:charon"
+  }
+}

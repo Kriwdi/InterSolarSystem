@@ -4230,6 +4230,98 @@ public final class ModLangTable {
 				"recipe (see the recipe book)",
 				"Rezept (siehe Rezeptbuch)",
 				"recept (lásd a receptkönyvet)");
+		add(rows, "block.intersolarsystem.pluto_water_ice",
+				"Plutonian Water Ice",
+				"Plutonisches Wassereis",
+				"Plútói vízjég");
+		add(rows, "block.intersolarsystem.methane_frost",
+				"Methane Frost",
+				"Methanreif",
+				"Metándér");
+		add(rows, "block.intersolarsystem.tholin_regolith",
+				"Tholin Regolith",
+				"Tholin-Regolith",
+				"Tolinregolit");
+		add(rows, "block.intersolarsystem.convection_ice",
+				"Convection Cell Ice",
+				"Konvektionszellen-Eis",
+				"Konvekciós cellajég");
+		add(rows, "block.intersolarsystem.blade_ice",
+				"Bladed Methane Ice",
+				"Klingen-Methaneis",
+				"Pengés metánjég");
+		add(rows, "block.intersolarsystem.charon_ice",
+				"Charonian Ice",
+				"Charon-Eis",
+				"Kháróni jég");
+		add(rows, "block.intersolarsystem.mordor_tholin",
+				"Mordor Tholin Frost",
+				"Mordor-Tholinreif",
+				"Mordor-tolindér");
+		add(rows, "block.intersolarsystem.kbo_ice",
+				"Ultra-Red Ice",
+				"Ultrarotes Eis",
+				"Ultravörös jég");
+		add(rows, "block.intersolarsystem.amorphous_ice",
+				"Amorphous Ice",
+				"Amorphes Eis",
+				"Amorf jég");
+		add(rows, "block.intersolarsystem.comet_crust",
+				"Comet Crust",
+				"Kometenkruste",
+				"Üstököskéreg");
+		add(rows, "block.intersolarsystem.primordial_ice",
+				"Primordial Ice",
+				"Ur-Eis",
+				"Ősjég");
+		add(rows, "body.intersolarsystem.pluto",
+				"Pluto",
+				"Pluto",
+				"Plútó");
+		add(rows, "body.intersolarsystem.charon",
+				"Charon",
+				"Charon",
+				"Kharón");
+		add(rows, "body.intersolarsystem.kuiper_belt",
+				"Kuiper belt",
+				"Kuipergürtel",
+				"Kuiper-öv");
+		add(rows, "body.intersolarsystem.oort_cloud",
+				"Oort cloud",
+				"Oortsche Wolke",
+				"Oort-felhő");
+		add(rows, "mothership.intersolarsystem.place.pluto_orbit",
+				"Pluto orbit",
+				"Plutoumlaufbahn",
+				"Plútó-pálya");
+		add(rows, "mothership.intersolarsystem.place.kuiper_belt_orbit",
+				"Kuiper belt (Arrokoth)",
+				"Kuipergürtel (Arrokoth)",
+				"Kuiper-öv (Arrokoth)");
+		add(rows, "mothership.intersolarsystem.place.oort_cloud_orbit",
+				"Oort cloud (beacon)",
+				"Oortsche Wolke (Leuchtfeuer)",
+				"Oort-felhő (jeladó)");
+		add(rows, "site.intersolarsystem.pluto.tombaugh_depot",
+				"Tombaugh depot",
+				"Tombaugh-Depot",
+				"Tombaugh raktár");
+		add(rows, "site.intersolarsystem.pluto.scout_wreck",
+				"Seed Sower scout wreck",
+				"Wrack der Sämann-Sonde",
+				"Magvető-felderítő roncsa");
+		add(rows, "site.intersolarsystem.charon.relay_station",
+				"Charon relay",
+				"Charon-Relais",
+				"Kharón átjátszó");
+		add(rows, "site.intersolarsystem.kuiper.arrokoth_watch",
+				"Arrokoth watch",
+				"Arrokoth-Wache",
+				"Arrokoth őrhely");
+		add(rows, "site.intersolarsystem.oort.seedship_beacon",
+				"Seed Sower beacon",
+				"Sämann-Leuchtfeuer",
+				"Magvető jeladó");
 		check(rows);
 		return List.copyOf(rows);
 	}

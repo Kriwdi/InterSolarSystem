@@ -161,6 +161,10 @@ Vanilla places a structure only in chunks at most 8 chunks from its start chunk 
 
 The space crane console in the mothership's hangar (`spaceport/SpaceCrane.java`, placed beside the hangar console, also in ships launched before it existed) takes the materials for four add-on modules directly and builds them on the hull, 40 blocks a tick, wherever the mothership is. Blueprints: `tools/worldgen/mothership_modules.py` (same frame as the sections). Radiation shielding: solar flares and micrometeor showers cause no faults. Extra tanks and cargo hold: journeys a quarter shorter, a hold of chests under the belly. Observation dome and lab: the telescope lists the bodies at the station and every route with its time and engine tier. Solar and RTG wing: no power bus faults.
 
+## Beyond Neptune
+
+Pluto, Charon, the Kuiper belt (mothership tier 6) and the Oort cloud (tier 7), from `tools/worldgen/make_outer_planets.py` (terrain styles `glacier_plain`, `ice_mountains` and `blades` in `MoonTerrainFeature`, the `icy_field` feature for the floating ice worlds) and `tools/worldgen/kuiper_sites.py` (Tombaugh depot, a scout wreck in Tartarus Dorsa, Charon relay, Arrokoth watch with New Horizons, the Seed Sower beacon). Pluto and Charon hang fixed in each other's sky. All four are extremely cold. Logs 40-44 (`tools/lore/kuiper_logs.py`) follow the Seed Sower towards Proxima Centauri.
+
 ## Research shuttle
 
 A small walk-in craft that lives in berth 2 of the mothership's hangar (`spaceport/ResearchShip.java`). The fabricator makes its kit; the hangar console (beside the berth) has the hangar crane assemble it. Its helm (sneak: next destination, click: lift off after a 5 s countdown) flies everybody aboard, and its two cargo chests, to any solid body at the mothership's station: the landing zone or beside a known site (`SurveySite`), on flat ground found around it. Choosing the hangar docks it back in its berth. Sneak-clicking the hangar console with an empty hand recalls it empty on autopilot. The survey scanner aboard lists the body's sites with distance and compass direction.

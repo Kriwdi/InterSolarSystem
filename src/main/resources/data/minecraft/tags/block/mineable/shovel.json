@@ -47,6 +47,10 @@
     "intersolarsystem:titania_frost",
     "intersolarsystem:neptune_methane_cloud",
     "intersolarsystem:dark_spot_cloud",
-    "intersolarsystem:geyser_soot"
+    "intersolarsystem:geyser_soot",
+    "intersolarsystem:methane_frost",
+    "intersolarsystem:tholin_regolith",
+    "intersolarsystem:mordor_tholin",
+    "intersolarsystem:comet_crust"
   ]
 }

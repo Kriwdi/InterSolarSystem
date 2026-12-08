@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "ice_mountains",
+  "primary": "intersolarsystem:pluto_water_ice",
+  "secondary": "intersolarsystem:pluto_water_ice",
+  "accent": "intersolarsystem:methane_frost",
+  "centre_x": -520,
+  "centre_z": 420,
+  "size": 380,
+  "height": 70
+}

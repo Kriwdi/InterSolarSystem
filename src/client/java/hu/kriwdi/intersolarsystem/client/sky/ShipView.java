@@ -123,6 +123,9 @@ public final class ShipView {
 			case "neptune" -> new Scene(0x3A5AC0, 0x5A7AD8, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F);
 			case "triton" -> new Scene(-1, 0xA5A88F, LANDED_DEPTH, 1.0F, 0.0F, null, null, 0.0F);
 			case "nameless" -> new Scene(-1, 0x46423E, LANDED_DEPTH, 1.0F, 0.0F, null, null, 0.0F);
+			case "pluto" -> new Scene(-1, 0xD9C3A0, LANDED_DEPTH, 1.0F, 0.0F, null, null, 0.0F);
+			case "charon" -> new Scene(-1, 0x8C8580, LANDED_DEPTH, 1.0F, 0.0F, null, null, 0.0F);
+			case "kuiper_belt", "oort_cloud" -> new Scene(-1, -1, 0.0F, 1.0F, 0.0F, null, null, 0.0F);
 			case "earth_orbit" -> new Scene(-1, -1, 0.0F, 1.0F, 0.0F, EARTH_BELOW, null, 0.0F);
 			case "earth" -> new Scene(EARTH_SKY, EARTH_GROUND, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F,
 					ground.isEmpty() ? "ash_desert" : ground);

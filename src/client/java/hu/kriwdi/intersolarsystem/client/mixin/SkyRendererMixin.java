@@ -272,6 +272,11 @@ public abstract class SkyRendererMixin {
 			case "titania" -> intersolarsystem$fixed(renderPass, poseStack, "far/uranus", 7.0F, -42.0F, -8.0F, 1.0F);
 			case "triton" -> intersolarsystem$fixed(renderPass, poseStack, "far/neptune", 9.0F, -38.0F, 12.0F, 1.0F);
 			case "nameless" -> intersolarsystem$fixed(renderPass, poseStack, "far/neptune", 2.0F, -50.0F, 12.0F, 1.0F);
+			// Pluto and Charon are locked face to face: each hangs still in the other's sky, Charon huge (seven times
+			// the Moon from Earth).
+			case "pluto" -> intersolarsystem$fixed(renderPass, poseStack, "far/charon", 22.0F, -30.0F, 10.0F, 0.9F);
+			case "charon" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 40.0F, -25.0F, -6.0F, 0.9F);
+			case "kuiper_belt" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 1.5F, -60.0F, 30.0F, 0.6F);
 			default -> {
 			}
 		}

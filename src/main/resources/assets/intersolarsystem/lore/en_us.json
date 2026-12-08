@@ -661,6 +661,55 @@
     "> spot\nThe Great Dark Spot has moved again, east-north-east, its bright companion cloud riding above it like a sail. Voyager 2 saw one in 1989 and it was gone five years later. Ours has lasted twelve.",
     "> last\nThe hull cannot take another season of this. We are taking the lander down to Triton, to Hili. Sigrún has been tracking something out past Proteus and wants the dish crew. If anyone reads this: we went to Triton. Follow."
    ]
+  },
+  "terminal_40": {
+   "title": "TOMBAUGH DEPOT",
+   "subtitle": "depot log / Quartermaster R. Okafor",
+   "pages": [
+    "> depot\nSputnik Planitia is a glacier of frozen nitrogen a thousand kilometres wide. It boils over from below, slowly, in cells the size of towns; the troughs between them are where the old ice sinks. We built on a cell. It moves a few centimetres a year. The tanks are on skids.",
+    "> depot, 2391\nThe Seed Sower came through. It did not land, nothing that big lands; it hung over the heart for nine days while we pumped nitrogen up for its reaction mass. Its captain thanked us over the radio and said the tenders would follow if the Sower went quiet. Then it went out past Charon.",
+    "> depot, 2392\nScout 3 went down in Tartarus Dorsa, among the blades, three days' crawl east. Its black box still blinks. We could not reach it. The blades are methane ice, taller than the crawler, and they move when the sun is up.",
+    "> depot, last\nFour tanks full. If you are a tender, take what you need. Charon has the relay. The relay knows where the Sower went."
+   ]
+  },
+  "terminal_41": {
+   "title": "CHARON RELAY",
+   "subtitle": "receiver log / Tech. I. Valdés",
+   "pages": [
+    "> relay\nCharon is half Pluto's size and they are locked face to face: from here Pluto never moves in the sky. The red cap over the north pole is Mordor Macula, Pluto's escaping air frozen onto us as tholin. The dishes point the other way, out.",
+    "> relay, 2393\nThe Sower's beacon: one ping every 4 h 15 min from the Oort cloud, where it left its last waypoint, and behind it, fainter each month, the Sower's own carrier. Course steady. Proxima Centauri, 4.24 light years.",
+    "> relay, 2397\nThe carrier stopped. No distress call, no fault code: it was there in the morning sweep and not in the evening. The beacon goes on pinging, so the waypoint is intact. Whatever happened, happened past it.",
+    "> relay, last\nI have sent the word inward. The tenders were told to follow. The beacon holds the course; you will need an engine to match. Do not repoint the dishes."
+   ]
+  },
+  "terminal_42": {
+   "title": "ARROKOTH WATCH",
+   "subtitle": "survey log / Dr. H. Sato",
+   "pages": [
+    "> arrokoth\n486958 Arrokoth: two lumps of red ice that drifted together so gently they never broke, four and a half billion years ago, and have stayed that way. Nothing out here has ever been warm. It is the oldest untouched thing anyone has stood on.",
+    "> probe\nThe tug brought New Horizons back from seventy AU last spring. Launched 2006, Pluto 2015, here 2019, then on and on, its plutonium cooling until it went silent. It hangs in the gantry now, foil dull, the dish still aimed at a Sun that is just a star.",
+    "> scouts\nThe Sower's scouts mapped a road through the belt: icy worlds a few hundred metres across, some of them pairs like this one. Their ice is amorphous, never warm enough to crystallise. Two blocks of it split with a battery cell into a bottle give the oxygen you will need.",
+    "> watch, last\nThe road ends at the Oort cloud: a thousand times farther than here, past the edge of what the fusion drives can do in a lifetime. Only the turbo drive goes that far. The Sower had better."
+   ]
+  },
+  "terminal_43": {
+   "title": "SEED SOWER BEACON",
+   "subtitle": "waypoint 3 of 3 / automatic",
+   "pages": [
+    "> beacon\nWAYPOINT 3 OF 3. Comet nucleus, inner Oort cloud. Sun: magnitude -17, a bright star. Power: RTG stack, 61% after 6 years. Ping interval 4 h 15 min. Course to target: LOCKED.",
+    "> target\nProxima Centauri b. Mass 1.07 Earths. Orbit 11.2 days, in the habitable zone of a red dwarf. Surface water likely. Long-baseline spectra (2388): oxygen, water vapour, chlorophyll-like red edge. Signs of life: STRONG.",
+    "> message\nTo the tender that reads this. The Sower carries the library of life: seeds, embryos, soil cultures. If you are here, it has gone quiet. Follow the course. Find out why. If the library survived, something will be growing.",
+    "> course\nThe course is stored in this terminal and in the navigation console beside it. When a ship with a drive fit for 4.24 light years comes, the console will give it the way."
+   ]
+  },
+  "terminal_44": {
+   "title": "SOWER SCOUT 3",
+   "subtitle": "black box / automatic",
+   "pages": [
+    "> fault\nATTITUDE LOST 2392-03-14. Cause: outgassing from a methane blade under the probe at local noon. Descent uncontrolled. Impact speed 41 m/s. Survey data: INTACT.",
+    "> survey\nKuiper belt road, segment 3: 212 objects charted, 37 contact binaries, 4 with ammonia frost. Road uploaded to Arrokoth Watch. Next waypoint: Oort cloud, 2,000 AU. Transfer to waypoint 3: turbo-class drives only.",
+    "> last\nBEACON ACTIVE. BATTERY 3%. IF RECOVERED, RETURN DATA TO THE SEED SOWER."
+   ]
   }
  },
  "manuals": {
@@ -769,7 +818,7 @@
    "pages": [
     "The fabricator makes the section kits (sneak + right click chooses the kit, then deliver the materials). Engines, reactor and laboratory need the Moon's materials.",
     "Give the crane console the next kit: keel, hull, engines, reactor, life support, hydroponics, laboratory, quarters, hangar, bridge. The crane builds each section in the hall, block by block.",
-    "When all ten are built and the depot holds enough propellant, the mothership can leave.", "Aboard, the hangar console takes the research shuttle kit: the hangar crane assembles the research shuttle in berth 2. Its helm flies it from the hangar down to the bodies at the station (landing zone or beside a known site) and back into its berth; its survey scanner shows where the sites are. Sneak at the console to recall it empty."
+    "When all ten are built and the depot holds enough propellant, the mothership can leave."
    ]
   }
  }

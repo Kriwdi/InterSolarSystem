@@ -338,5 +338,30 @@
   -14,
   -51,
   -14
+ ],
+ "pluto/tombaugh_depot": [
+  -26,
+  -4,
+  -26
+ ],
+ "pluto/scout_wreck": [
+  -12,
+  -4,
+  -12
+ ],
+ "charon/relay_station": [
+  -22,
+  -4,
+  -24
+ ],
+ "kuiper/arrokoth_watch": [
+  -20,
+  -29,
+  -20
+ ],
+ "oort/seedship_beacon": [
+  -20,
+  -29,
+  -21
  ]
 }

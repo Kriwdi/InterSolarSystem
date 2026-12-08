@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "blades",
+  "primary": "intersolarsystem:blade_ice",
+  "secondary": "intersolarsystem:blade_ice",
+  "accent": "intersolarsystem:methane_frost",
+  "centre_x": 1050,
+  "centre_z": -950,
+  "size": 600,
+  "height": 14
+}

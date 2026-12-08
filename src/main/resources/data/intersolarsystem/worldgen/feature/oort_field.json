@@ -1,0 +1,10 @@
+{
+  "type": "intersolarsystem:icy_field",
+  "crust": "intersolarsystem:comet_crust",
+  "body": "intersolarsystem:amorphous_ice",
+  "core": "intersolarsystem:primordial_ice",
+  "frost": "intersolarsystem:amorphous_ice",
+  "rarity": 14,
+  "min_radius": 2,
+  "max_radius": 6
+}
