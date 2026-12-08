@@ -296,14 +296,37 @@ Minden kattintás egy lépés, és mindegyik ad alkatrészeket. Ha rossz a szers
 
 Világonként 3 hatalmas űrkikötő van, a középponttól kb. 6–8 km-re (460 × 340 blokk). Itt indultak a Bárkák, és itt építheted meg a saját anyahajódat. Több űrkikötőt is helyreállíthatsz.
 
-**Helyreállítás** (sorrendben, mindegyiknek saját vezérlőszekrénye van; jobb klikk rá: ellenőrzőlista):
-1. **Erőmű** (kupolás reaktorépület): kábel, áramkör, titánlemez, urán fűtőelem; kalibrálás nyomás-minijátékkal.
-2. **Indítóközpont**: áramkör, vezeték, üvegszilánk, akkumulátor; vezetékes kalibrálás. Itt van a **kézikönyv-nyomtató** (papírral nyomtat).
-3. **Gyártócsarnok**: titánlemez, mágnes, áramkör, vas; szelepes kalibrálás. Itt van a **gyártógép**.
-4. **Üzemanyagtelep**: cső, fémhulladék, alumínium, áramkör. Utána **hajtóanyagot** tárol: bitumen +2, hélium-3 regolit +12 egység.
-5. **Szerelődaru** (az összeszerelő csarnokban): kábel, titán, akkumulátor, mágnes.
+> **Régebbi világ?** Az űrkikötő (és a repülőtér) a korábbi verziókban csak a kezdősarkánál generálódott le: hiányzott a szerelőcsarnok nagy része, az erőmű, az üzemanyagtelep. Ez javítva van, de a már bejárt területen a hiányzó rész nem pótlódik. Új világban, vagy a világ egy még be nem járt űrkikötőjénél minden a helyén van (`/locate structure intersolarsystem:karman_spaceport`).
 
-Minden szekrény körül **törmeléket** (törmelék, törött beton) kell eltakarítani, és kell, hogy az előző létesítmény működjön. Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és időnként **meghibásodik**: ilyenkor javítókészlettel kattints a szekrényre, és jön egy szelepes minijáték. Ha az erőmű áll, az egész űrkikötő leáll.
+**Lépésről lépésre:**
+
+1. **Keresd meg.** A kezdőhordóban van egy **térkép a Kármán-űrkikötőhöz** (piros X jelöli), és két kézikönyv: *Az űrkikötő* és *Az anyahajó*.
+2. **Bárhol kezded, a kikötő elmondja, merre menj.** Kattints jobb klikkel bármelyik vezérlőszekrényre: az ellenőrzőlista megmutatja, melyik létesítmény jön, **és merre van** („Erőmű: 140 m, keletre”). Üres kézzel kattintva egy működő szekrény a következő lépést mondja.
+3. **Takarítás:** minden szekrény körül **törmelék** (törmelék, törött beton) van; ezt el kell takarítani.
+4. **Anyagok:** az ellenőrzőlista soronként mutatja, mi kell, mennyi van nálad, és **honnan szerezheted** (pl. „titánérc → rúd → lemez”, „a Hold felszíne”). A tárgyat kézben tartva kattints a szekrényre; leadja, amennyit kell.
+5. **Kalibrálás:** ha minden anyag megvan, jön a minijáték (nyomás, vezetékezés vagy szelep).
+
+**A létesítmények sorrendben** (mindegyikhez kell, hogy az előző működjön):
+
+| # | Létesítmény | Hol? | Anyag | Honnan? |
+|---|---|---|---|---|
+| 1 | **Erőmű** (kupolás reaktor, hűtőtornyok) | a kikötő szélén, a két hűtőtorony mellett | 16 kábel, 4 áramkör, 6 titánlemez, 2 urán fűtőelem | kábel: recept; áramkör: romok, gépek szétszerelése; titán: titánérc → rúd → lemez; urán: uraninit a sugárzó kráterből |
+| 2 | **Indítóközpont** | a szerelőcsarnokkal szemben, az út túloldalán | 8 áramkör, 8 vezeték, 8 üvegszilánk, 2 akkumulátor | romok, betört ablakok, gépek szétszerelése |
+| 3 | **Gyártócsarnok** (benne a **gyártógép**) | az indítóközpont mellett, szintén az út túloldalán | 8 titánlemez, 4 ritkaföldfém-mágnes, 6 áramkör, 16 vas | mágnes: monacit érc → ritkaföldfém-por + vas |
+| 4 | **Üzemanyagtelep** | a gyártócsarnok mögött, a nagy tartályoknál | 16 cső, 16 fémhulladék, 8 alumínium, 2 áramkör | alumínium: bauxit olvasztása |
+| 5 | **Szerelődaru** (benne a **darukonzol**) | a nagy szerelőcsarnokban, középen | 8 kábel, 8 titánlemez, 4 akkumulátor, 2 mágnes | |
+
+Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és időnként **meghibásodik**: ilyenkor javítókészlettel kattints a szekrényre, és jön egy szelepes minijáték. Ha az erőmű áll, az egész űrkikötő leáll. Az **üzemanyagtelep** a helyreállítás után **hajtóanyagot** tárol: bitumen +2, hélium-3 regolit +12 egység (a szekrényre kattintva adod le).
+
+> A vezérlőszekrények máshol (bunkerekben, kolóniákon, az anyahajón) csak díszek; ott a szekrény ezt meg is mondja. Az anyahajó fedélzetén a szekrény az anyahajó állapotát mutatja.
+
+**Az anyahajó felépítése:**
+
+6. **Gyártógép:** guggolás + jobb klikk vált a szekciókészletek között; a gyártógép kiírja a kiválasztott készlet teljes anyaglistáját (forrásokkal), és jelzi, ha **épp ez a darunak következő** szekció. Utána a tárgyakat kézben tartva leadod az anyagokat, és kész a készlet.
+   - A **hajtómű-, reaktor- és laborkészlethez holdi anyag kell** (hélium-3 regolit, ilmenit, mare bazalt): ehhez előbb a saját kutatóhajóddal el kell jutnod a Holdra.
+   - A berendezéshez kellő tárgyak (rácsos tartó, darukampó, állomásüveg, állomásablak, labor­asztal, mintatartály, emeletes ágy, irodai íróasztal, italautomata) **receptből is elkészíthetők**, nem csak a romokból (lásd a [Receptek](#7-receptek) részt).
+7. **Darukonzol:** sorban add a készleteket: gerinc, törzs, hajtóművek, reaktor, életfenntartás, farm, labor, szállás, hangár, híd. Üres kézzel kattintva megmondja, mi jön, és merre van a gyártógép. A daru látványosan, blokkról blokkra építi fel a csarnokban (a törzs a legnagyobb, néhány perc).
+8. **Indulás:** ha mind a tíz kész, és a telepen legalább 600 hajtóanyag van: **guggolás + jobb klikk üres kézzel a darukonzolra**. A közelben állók a fedélzetre kerülnek.
 
 **Az anyahajó** (kb. 350 m):
 - A **gyártógépen** készülnek a szekciókészletek: guggolás + jobb klikk vált a készletek között, utána leadod az anyagokat.
@@ -404,6 +427,22 @@ A **hematitgömböcskék** kohóban vasrúddá olvaszthatók.
 | Urán fűtőelem | 2 titánlemez, 1 dúsított urán | 1 |
 | **Ionhajtómű-készlet** | 4 titánlemez, 1 mágnes, 2 akkumulátorcella, 1 áramkör, 1 napelemcella | 1 |
 | **Fúziós hajtómű-készlet** | 4 titánlemez, 1 hélium-3 regolit (Hold), 2 urán fűtőelem, 1 áramkör, 1 mágnes | 1 |
+
+### Az anyahajó berendezése
+
+Ezek a romokban is megtalálhatók, de receptből is készülnek (a gyártógép ellenőrzőlistája megmondja, melyik szekcióhoz mi kell).
+
+| Tárgy | Hozzávalók | Darab |
+|---|---|---|
+| Rácsos tartó | 5 alumíniumrúd (X alakban) | 4 |
+| Darukampó | 1 vaslánc, 3 vasrúd, 1 titánlemez | 1 |
+| Állomásüveg | 4 alumíniumrúd, 5 üveg | 4 |
+| Állomásablak | 4 alumíniumrúd, 4 üveg, 1 titánlemez | 4 |
+| Laborasztal | 3 kőlap (sima kő), 4 vasrúd, 1 áramkör | 1 |
+| Mintatartály | 5 üveg, 2 vasrúd, 1 áramkör | 1 |
+| Emeletes ágy | 6 vasrúd, 2 gyapjú | 1 |
+| Irodai íróasztal | 3 deszka, 2 vasrúd | 1 |
+| Italautomata | 6 vasrúd, 2 üveg, 1 áramkör | 1 |
 
 ### Titán szerszámok
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": "intersolarsystem:aluminium_ingot"
+  },
+  "pattern": [
+    "A A",
+    " A ",
+    "A A"
+  ],
+  "result": {
+    "id": "intersolarsystem:truss",
+    "count": 4
+  }
+}

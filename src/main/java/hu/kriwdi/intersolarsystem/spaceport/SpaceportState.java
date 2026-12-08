@@ -167,6 +167,18 @@ public class SpaceportState extends SavedData {
 		return sites;
 	}
 
+	/** Whether a site already restored in part lies around this position (worlds from before the spaceport check). */
+	public boolean hasSite(String dimension, BlockPos pos) {
+		for (Site s : sites) {
+			if (s.dimension.equals(dimension) && Math.abs(s.x - pos.getX()) <= SITE_RADIUS
+					&& Math.abs(s.z - pos.getZ()) <= SITE_RADIUS
+					&& s.facilities.values().stream().anyMatch(f -> f.calibrated)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** The site this position belongs to, created on first use. */
 	public Site site(String dimension, BlockPos pos) {
 		for (Site s : sites) {

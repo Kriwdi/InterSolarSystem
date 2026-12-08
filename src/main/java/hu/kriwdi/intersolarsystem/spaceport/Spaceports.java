@@ -84,6 +84,21 @@ public final class Spaceports {
 
 	// ---------------------------------------------------------------- cabinets
 	public static void cabinet(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack held, Facility facility) {
+		if (level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP)) {
+			// Aboard, the cabinets are the ship's own systems: they report, they take nothing.
+			Mothership m = Mothership.get(level.getServer());
+			String station = m.station();
+			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.aboard_status",
+					station.isEmpty() ? Component.translatable("research_ship.intersolarsystem.scan.in_transit")
+							: Component.translatable("mothership.intersolarsystem.place." + station), m.driveTier()));
+			return;
+		}
+		if (SpaceportGuide.frame(level, pos).isEmpty() && !SpaceportState.get(level.getServer()).hasSite(
+				level.dimension().identifier().toString(), pos)) {
+			// A cabinet in a bunker, a city or on another world: dead equipment, not a spaceport to restore.
+			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.not_spaceport"));
+			return;
+		}
 		Site site = site(level, pos);
 		FacilityState state = site.facility(facility);
 		Component title = Component.translatable("spaceport.intersolarsystem.facility." + facility.id());
@@ -120,15 +135,15 @@ public final class Spaceports {
 		player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.checklist", title)
 				.withStyle(ChatFormatting.GOLD));
 		if (previous != null) {
-			line(player, previousOk, Component.translatable("spaceport.intersolarsystem.needs_previous",
-					Component.translatable("spaceport.intersolarsystem.facility." + previous.id())));
+			line(player, previousOk, withWhere(level, pos, previousOk, Component.translatable(
+					"spaceport.intersolarsystem.needs_previous",
+					Component.translatable("spaceport.intersolarsystem.facility." + previous.id())), previous));
 		}
 		line(player, debris == 0, Component.translatable("spaceport.intersolarsystem.debris", debris, DEBRIS_RADIUS));
 		for (Need need : facility.needs()) {
 			int have = state.delivered.getOrDefault(need.item(), 0);
 			materials &= have >= need.count();
-			line(player, have >= need.count(), Component.translatable("spaceport.intersolarsystem.material", name(need.item()),
-					have, need.count()));
+			line(player, have >= need.count(), material(need, have));
 		}
 		boolean ready = previousOk && debris == 0 && materials;
 		line(player, false, Component.translatable(ready ? "spaceport.intersolarsystem.calibrate_now"
@@ -159,6 +174,58 @@ public final class Spaceports {
 				.append(text.copy().withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.WHITE)));
 	}
 
+	/** A material line: name, delivered / needed, and where it comes from (for the ones that are not obvious). */
+	private static Component material(Need need, int have) {
+		Component text = Component.translatable("spaceport.intersolarsystem.material", name(need.item()), have, need.count());
+		String key = "spaceport.intersolarsystem.source." + need.item().substring(need.item().indexOf(':') + 1);
+		if (have >= need.count() || !SOURCES.contains(need.item())) {
+			return text;
+		}
+		return text.copy().append(Component.literal(" – ").withStyle(ChatFormatting.DARK_GRAY))
+				.append(Component.translatable(key).withStyle(ChatFormatting.GRAY));
+	}
+
+	/** Items whose checklist line says where to find them. */
+	static final java.util.Set<String> SOURCES = java.util.Set.of("intersolarsystem:salvaged_circuit",
+			"intersolarsystem:salvaged_wiring", "intersolarsystem:glass_shards", "intersolarsystem:scrap_metal",
+			"intersolarsystem:helium3_regolith", "intersolarsystem:ilmenite_ore", "intersolarsystem:mare_basalt",
+			"intersolarsystem:living_soil", "intersolarsystem:clean_water_canister", "minecraft:white_wool",
+			"minecraft:iron_block", "minecraft:iron_ingot", "intersolarsystem:aluminium_ingot",
+			"intersolarsystem:titanium_plate", "intersolarsystem:uranium_fuel_rod", "intersolarsystem:rare_earth_magnet",
+			"intersolarsystem:crane_hook", "intersolarsystem:truss", "intersolarsystem:station_glass",
+			"intersolarsystem:station_window", "intersolarsystem:lab_bench", "intersolarsystem:specimen_tank",
+			"intersolarsystem:bunk_bed", "intersolarsystem:office_desk", "intersolarsystem:vending_machine",
+			"intersolarsystem:navigation_console", "intersolarsystem:diagnostic_console", "intersolarsystem:air_filter",
+			"minecraft:glass");
+
+	/** Appends where a facility's cabinet is, while it is not working yet. */
+	private static Component withWhere(ServerLevel level, BlockPos pos, boolean ok, Component text, Facility facility) {
+		if (ok) {
+			return text;
+		}
+		return SpaceportGuide.whereCabinet(level, pos, facility)
+				.map(w -> (Component) text.copy().append(Component.literal(" (").append(w).append(")")
+						.withStyle(ChatFormatting.AQUA)))
+				.orElse(text);
+	}
+
+	/** The next thing to do at this spaceport, and where: the first facility not restored, or the fabricator. */
+	private static void nextStep(ServerLevel level, BlockPos pos, ServerPlayer player, Site site) {
+		for (Facility f : Facility.values()) {
+			if (!site.facility(f).calibrated) {
+				Component where = SpaceportGuide.whereCabinet(level, pos, f).orElse(Component.empty());
+				player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.next_facility",
+						Component.translatable("spaceport.intersolarsystem.facility." + f.id()), where)
+						.withStyle(ChatFormatting.AQUA));
+				return;
+			}
+		}
+		Component fab = SpaceportGuide.where(level, pos, SpaceportGuide.FABRICATOR).orElse(Component.empty());
+		Component crane = SpaceportGuide.where(level, pos, SpaceportGuide.CRANE_CONSOLE).orElse(Component.empty());
+		player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.next_build", fab, crane)
+				.withStyle(ChatFormatting.AQUA));
+	}
+
 	/** Rubble and broken concrete left near the cabinet. */
 	private static int debris(ServerLevel level, BlockPos pos) {
 		int n = 0;
@@ -175,6 +242,9 @@ public final class Spaceports {
 	/** A restored facility: status, and what it still takes (fuel rods, propellant, repairs). */
 	private static void running(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack held, Facility facility,
 			Site site, Component title) {
+		if (held.isEmpty()) {
+			nextStep(level, pos, player, site);
+		}
 		if (facility == Facility.POWER) {
 			if (held.getItem() == ModItems.URANIUM_FUEL_ROD) {
 				held.shrink(1);
@@ -221,8 +291,9 @@ public final class Spaceports {
 		Section[] all = Section.values();
 		Section recipe = all[Math.floorMod(site.recipe, all.length)];
 		if (!site.working(Facility.FABRICATION)) {
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.needs_working",
-					Component.translatable("spaceport.intersolarsystem.facility.fabrication")));
+			player.sendSystemMessage(withWhere(level, pos, false, Component.translatable(
+					"spaceport.intersolarsystem.needs_working",
+					Component.translatable("spaceport.intersolarsystem.facility.fabrication")), Facility.FABRICATION));
 			return;
 		}
 		if (held.isEmpty() && player.isShiftKeyDown()) {
@@ -230,8 +301,6 @@ public final class Spaceports {
 			site.fabricatorDelivered.clear();
 			changed(level);
 			recipe = all[site.recipe];
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.recipe", name(recipe.kit())));
-			return;
 		}
 		if (!held.isEmpty()) {
 			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
@@ -247,13 +316,16 @@ public final class Spaceports {
 			}
 		}
 		boolean done = true;
-		player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.recipe", name(recipe.kit()))
-				.withStyle(ChatFormatting.GOLD));
+		Component header = Component.translatable("spaceport.intersolarsystem.recipe", name(recipe.kit()));
+		if (recipe.mothership() && site.sectionsDone < Section.mothershipSections()
+				&& Section.values()[site.sectionsDone] == recipe) {
+			header = header.copy().append(Component.translatable("spaceport.intersolarsystem.recipe_next_for_crane"));
+		}
+		player.sendSystemMessage(header.copy().withStyle(ChatFormatting.GOLD));
 		for (Need need : recipe.needs()) {
 			int have = site.fabricatorDelivered.getOrDefault(need.item(), 0);
 			done &= have >= need.count();
-			line(player, have >= need.count(), Component.translatable("spaceport.intersolarsystem.material", name(need.item()),
-					have, need.count()));
+			line(player, have >= need.count(), material(need, have));
 		}
 		if (done) {
 			site.fabricatorDelivered.clear();
@@ -272,8 +344,9 @@ public final class Spaceports {
 	public static void crane(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack held) {
 		Site site = site(level, pos);
 		if (!site.working(Facility.CRANE)) {
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.needs_working",
-					Component.translatable("spaceport.intersolarsystem.facility.crane")));
+			player.sendSystemMessage(withWhere(level, pos, false, Component.translatable(
+					"spaceport.intersolarsystem.needs_working",
+					Component.translatable("spaceport.intersolarsystem.facility.crane")), Facility.CRANE));
 			return;
 		}
 		int total = Section.mothershipSections();
@@ -299,8 +372,10 @@ public final class Spaceports {
 		}
 		Section next = Section.values()[site.sectionsDone];
 		if (held.isEmpty() || !held.is(item(next.kit()))) {
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.crane_next", site.sectionsDone, total,
-					name(next.kit())));
+			player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.crane_next", site.sectionsDone, total,
+					name(next.kit())).withStyle(ChatFormatting.GOLD));
+			SpaceportGuide.where(level, pos, SpaceportGuide.FABRICATOR).ifPresent(w -> player.sendSystemMessage(
+					Component.translatable("spaceport.intersolarsystem.crane_next_where", w).withStyle(ChatFormatting.AQUA)));
 			return;
 		}
 		held.shrink(1);

@@ -151,6 +151,12 @@ Structures: small and large bunkers, a space centre, research lab and station, s
 
 Existing worlds keep their old terrain; only new worlds get the dead Earth.
 
+## Kármán spaceport and big structures
+
+The start barrel holds an explorer map to the nearest Kármán spaceport and the two manuals. The facility cabinets work only inside a Kármán spaceport (`spaceport/SpaceportGuide.java` finds the structure's piece, its origin and rotation, and turns template positions into world positions): each checklist says which facility is next and how far and in which direction its cabinet is, and every material line names where to get it. Elsewhere (bunkers, colonies, mothership blueprints) the cabinets are decoration; aboard the mothership they show its status. The mothership's furnishings (truss, crane hook, station glass and windows, lab bench, specimen tank, bunk bed, office desk, vending machine) also have recipes.
+
+Vanilla places a structure only in chunks at most 8 chunks from its start chunk (`ChunkGenerator.createReferences`), so the 460 x 340 spaceport and the 235 x 144 airport were cut off. `worldgen/BigStructures.java` (with `mixin/ChunkGeneratorMixin.java`, after `applyBiomeDecoration`) works the start out for chunks further away (the same pure calculation the start chunk makes, cached), places their share and adds the structure reference. Chunks generated before this fix stay as they were.
+
 ## Research shuttle
 
 A small walk-in craft that lives in berth 2 of the mothership's hangar (`spaceport/ResearchShip.java`). The fabricator makes its kit; the hangar console (beside the berth) has the hangar crane assemble it. Its helm (sneak: next destination, click: lift off after a 5 s countdown) flies everybody aboard, and its two cargo chests, to any solid body at the mothership's station: the landing zone or beside a known site (`SurveySite`), on flat ground found around it. Choosing the hangar docks it back in its berth. Sneak-clicking the hangar console with an empty hand recalls it empty on autopilot. The survey scanner aboard lists the body's sites with distance and compass direction.

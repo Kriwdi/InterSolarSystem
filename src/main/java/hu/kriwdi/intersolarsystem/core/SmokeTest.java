@@ -46,9 +46,68 @@ public final class SmokeTest {
 			checkFarWorlds(server);
 			checkEarth(server);
 			checkResearchShip(server);
+			checkSpaceportGuide(server);
 			LOGGER.info("[SMOKETEST] server started, stopping");
 			server.halt(false);
 		});
+	}
+
+	/**
+	 * The spaceport guide: the nearest Kármán spaceport's frame, and the cabinets, the fabricator and the crane console
+	 * where the guide says they are.
+	 */
+	private static void checkSpaceportGuide(MinecraftServer server) {
+		net.minecraft.server.level.ServerLevel earth = server.overworld();
+		var structure = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+				.getOrThrow(hu.kriwdi.intersolarsystem.spaceport.SpaceportGuide.KARMAN);
+		BlockPos near = earth.findNearestMapStructure(net.minecraft.core.HolderSet.direct(structure),
+				earth.getRespawnData().pos(), 400, false);
+		if (near == null) {
+			LOGGER.error("[SMOKETEST-FAIL] spaceport guide: no spaceport found");
+			return;
+		}
+		var start = earth.getChunk(near.getX() >> 4, near.getZ() >> 4,
+				net.minecraft.world.level.chunk.status.ChunkStatus.STRUCTURE_STARTS).getStartForStructure(structure.value());
+		if (start == null) {
+			LOGGER.error("[SMOKETEST-FAIL] spaceport guide: no start at {}", near.toShortString());
+			return;
+		}
+		near = start.getBoundingBox().getCenter();
+		earth.getChunk(near.getX() >> 4, near.getZ() >> 4);
+		var frame = hu.kriwdi.intersolarsystem.spaceport.SpaceportGuide.frame(earth, near);
+		if (frame.isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] spaceport guide: no frame at {}", near.toShortString());
+			return;
+		}
+		StringBuilder found = new StringBuilder();
+		java.util.Map<String, BlockPos> targets = new java.util.LinkedHashMap<>();
+		targets.put("power_cabinet", new BlockPos(404, 1, 203));
+		targets.put("crane_cabinet", new BlockPos(238, 1, 133));
+		targets.put("control_cabinet", new BlockPos(306, 1, 176));
+		targets.put("fuel_cabinet", new BlockPos(276, 1, 279));
+		targets.put("fabrication_cabinet", new BlockPos(240, 1, 178));
+		targets.put("fabricator", hu.kriwdi.intersolarsystem.spaceport.SpaceportGuide.FABRICATOR);
+		targets.put("crane_console", hu.kriwdi.intersolarsystem.spaceport.SpaceportGuide.CRANE_CONSOLE);
+		for (var e : targets.entrySet()) {
+			BlockPos at = frame.get().toWorld(e.getValue());
+			earth.getChunk(at.getX() >> 4, at.getZ() >> 4);
+			boolean ok = false;
+			for (int y = at.getY() - 40; y <= at.getY() + 40 && !ok; y++) {
+				ok = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+						earth.getBlockState(new BlockPos(at.getX(), y, at.getZ())).getBlock()).getPath().equals(e.getKey());
+			}
+			found.append(e.getKey()).append('=').append(ok).append(' ');
+			if (!ok) {
+				String near2 = "";
+				for (int dx = -24; dx <= 24; dx++) for (int dz = -24; dz <= 24; dz++) for (int y = at.getY() - 20; y <= at.getY() + 20; y++) {
+					BlockPos q = new BlockPos(at.getX() + dx, y, at.getZ() + dz);
+					if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(earth.getBlockState(q).getBlock()).getPath().equals(e.getKey())) near2 += q.toShortString() + ";";
+				}
+				LOGGER.error("[SMOKETEST-FAIL] spaceport guide: no {} at {} (found {}) state {}", e.getKey(), at.toShortString(), near2, earth.getBlockState(at));
+			}
+		}
+		LOGGER.info("[SMOKETEST] spaceport guide: frame {} {}, {}", frame.get().origin().toShortString(),
+				frame.get().rotation(), found);
 	}
 
 	/**

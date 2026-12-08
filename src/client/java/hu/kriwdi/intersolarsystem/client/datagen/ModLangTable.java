@@ -3946,6 +3946,158 @@ public final class ModLangTable {
 				"Survey rig",
 				"Vermessungsplattform",
 				"Felmérő állvány");
+		add(rows, "spaceport.intersolarsystem.aboard_status",
+				"Ship's systems: nominal. The mothership is at: %s. Engines: tier %s.",
+				"Bordsysteme: in Ordnung. Das Mutterschiff ist bei: %s. Triebwerke: Stufe %s.",
+				"Fedélzeti rendszerek: rendben. Az anyahajó itt van: %s. Hajtómű: %s. szint.");
+		add(rows, "spaceport.intersolarsystem.not_spaceport",
+				"A dead control cabinet. It is not part of a Kármán spaceport: there is nothing to restore here.",
+				"Ein toter Steuerschrank. Er gehört zu keinem Kármán-Raumhafen: hier gibt es nichts instand zu setzen.",
+				"Halott vezérlőszekrény. Nem egy Kármán-űrkikötő része: itt nincs mit helyreállítani.");
+		add(rows, "spaceport.intersolarsystem.guide.here",
+				"right here",
+				"genau hier",
+				"itt van");
+		add(rows, "spaceport.intersolarsystem.guide.distance",
+				"%s m %s",
+				"%s m %s",
+				"%s m-re %s");
+		add(rows, "spaceport.intersolarsystem.next_facility",
+				"Next step: %s – its cabinet is %s.",
+				"Nächster Schritt: %s – der Schrank ist %s.",
+				"Következő lépés: %s – a szekrénye: %s.");
+		add(rows, "spaceport.intersolarsystem.next_build",
+				"Every facility works. The fabricator (%s) makes the section kits; the crane console (%s) builds the mothership from them.",
+				"Alle Anlagen laufen. Die Fertigungsmaschine (%s) baut die Sektionsbausätze, das Kranpult (%s) baut daraus das Mutterschiff.",
+				"Minden létesítmény működik. A gyártógép (%s) készíti a szekciókészleteket, a darukonzol (%s) építi belőlük az anyahajót.");
+		add(rows, "spaceport.intersolarsystem.recipe_next_for_crane",
+				" – the crane needs this one now",
+				" – diesen braucht der Kran jetzt",
+				" – most ez kell a darunak");
+		add(rows, "spaceport.intersolarsystem.crane_next_where",
+				"The fabricator makes the kits: %s.",
+				"Die Fertigungsmaschine baut die Bausätze: %s.",
+				"A készleteket a gyártógép készíti: %s.");
+		add(rows, "spaceport.intersolarsystem.source.salvaged_circuit",
+				"chests in ruins; take machines apart with the multitool",
+				"Kisten in Ruinen; Maschinen mit dem Multitool zerlegen",
+				"romok ládái; gépek szétszerelése multiszerszámmal");
+		add(rows, "spaceport.intersolarsystem.source.salvaged_wiring",
+				"chests in ruins; take wrecks and machines apart",
+				"Kisten in Ruinen; Wracks und Maschinen zerlegen",
+				"romok ládái; roncsok és gépek szétszerelése");
+		add(rows, "spaceport.intersolarsystem.source.glass_shards",
+				"break broken windows; take wrecks apart",
+				"zerbrochene Fenster abbauen; Wracks zerlegen",
+				"betört ablakok kibányászása; roncsok szétszerelése");
+		add(rows, "spaceport.intersolarsystem.source.scrap_metal",
+				"wrecks, cars, chests; rusted panels in the crafting grid",
+				"Wracks, Autos, Kisten; rostige Platten in der Werkbank",
+				"roncsok, autók, ládák; rozsdás panel a barkácsasztalon");
+		add(rows, "spaceport.intersolarsystem.source.helium3_regolith",
+				"the Moon's surface",
+				"die Mondoberfläche",
+				"a Hold felszíne");
+		add(rows, "spaceport.intersolarsystem.source.ilmenite_ore",
+				"the Moon (ilmenite ore)",
+				"der Mond (Ilmeniterz)",
+				"a Hold (ilmenit érc)");
+		add(rows, "spaceport.intersolarsystem.source.mare_basalt",
+				"the Moon's dark seas",
+				"die dunklen Meere des Mondes",
+				"a Hold sötét tengerei");
+		add(rows, "spaceport.intersolarsystem.source.living_soil",
+				"the oasis (dig it with a shovel), the refuge's chests",
+				"die Oase (mit der Schaufel graben), die Kisten der Zuflucht",
+				"az oázis (ásóval), a menedéktelep ládái");
+		add(rows, "spaceport.intersolarsystem.source.clean_water_canister",
+				"dip an empty water canister in the oasis",
+				"einen leeren Wasserkanister in die Oase tauchen",
+				"üres vizeskanna az oázis vizébe mártva");
+		add(rows, "spaceport.intersolarsystem.source.white_wool",
+				"shear ash rams; chests",
+				"Aschewidder scheren; Kisten",
+				"hamukos nyírása; ládák");
+		add(rows, "spaceport.intersolarsystem.source.iron_block",
+				"smelt scrap metal, 9 ingots a block",
+				"Schrott schmelzen, 9 Barren je Block",
+				"roncsfém olvasztása, 9 rúd egy blokk");
+		add(rows, "spaceport.intersolarsystem.source.iron_ingot",
+				"smelt scrap metal (iron nuggets)",
+				"Schrott schmelzen (Eisenklumpen)",
+				"roncsfém olvasztása (vasrögök)");
+		add(rows, "spaceport.intersolarsystem.source.aluminium_ingot",
+				"smelt bauxite",
+				"Bauxit schmelzen",
+				"bauxit olvasztása");
+		add(rows, "spaceport.intersolarsystem.source.titanium_plate",
+				"titanium ore → ingot → plate",
+				"Titanerz → Barren → Platte",
+				"titánérc → rúd → lemez");
+		add(rows, "spaceport.intersolarsystem.source.uranium_fuel_rod",
+				"uraninite from the irradiated crater, then the recipe",
+				"Uraninit aus dem verstrahlten Krater, dann das Rezept",
+				"uraninit a sugárzó kráterből, aztán recept");
+		add(rows, "spaceport.intersolarsystem.source.rare_earth_magnet",
+				"monazite ore (rare earth dust) + iron",
+				"Monaziterz (Seltenerdstaub) + Eisen",
+				"monacit érc (ritkaföldfém-por) + vas");
+		add(rows, "spaceport.intersolarsystem.source.crane_hook",
+				"recipe; or the spaceport's halls",
+				"Rezept; oder die Hallen des Raumhafens",
+				"recept; vagy az űrkikötő csarnokai");
+		add(rows, "spaceport.intersolarsystem.source.truss",
+				"recipe (aluminium); or ruins",
+				"Rezept (Aluminium); oder Ruinen",
+				"recept (alumínium); vagy romok");
+		add(rows, "spaceport.intersolarsystem.source.station_glass",
+				"recipe (aluminium + glass); or the colonies",
+				"Rezept (Aluminium + Glas); oder die Kolonien",
+				"recept (alumínium + üveg); vagy a kolóniák");
+		add(rows, "spaceport.intersolarsystem.source.station_window",
+				"recipe (aluminium, glass, titanium); or the research station",
+				"Rezept (Aluminium, Glas, Titan); oder die Forschungsstation",
+				"recept (alumínium, üveg, titán); vagy a kutatóállomás");
+		add(rows, "spaceport.intersolarsystem.source.lab_bench",
+				"recipe; or the research lab and station",
+				"Rezept; oder Forschungslabor und -station",
+				"recept; vagy a kutatólabor és -állomás");
+		add(rows, "spaceport.intersolarsystem.source.specimen_tank",
+				"recipe; or the research lab, the terraformer",
+				"Rezept; oder das Forschungslabor, der Terraformer",
+				"recept; vagy a kutatólabor, a terraformáló");
+		add(rows, "spaceport.intersolarsystem.source.bunk_bed",
+				"recipe; or bunkers and barracks",
+				"Rezept; oder Bunker und Kasernen",
+				"recept; vagy bunkerek és laktanyák");
+		add(rows, "spaceport.intersolarsystem.source.office_desk",
+				"recipe; or offices, the spaceport's control centre",
+				"Rezept; oder Büros, das Kontrollzentrum des Raumhafens",
+				"recept; vagy irodák, az űrkikötő indítóközpontja");
+		add(rows, "spaceport.intersolarsystem.source.vending_machine",
+				"recipe; or the spaceport's housing, airports",
+				"Rezept; oder die Wohnblöcke des Raumhafens, Flughäfen",
+				"recept; vagy az űrkikötő lakóépületei, repülőterek");
+		add(rows, "spaceport.intersolarsystem.source.navigation_console",
+				"recipe (see the recipe book)",
+				"Rezept (siehe Rezeptbuch)",
+				"recept (lásd a receptkönyvet)");
+		add(rows, "spaceport.intersolarsystem.source.diagnostic_console",
+				"recipe (see the recipe book)",
+				"Rezept (siehe Rezeptbuch)",
+				"recept (lásd a receptkönyvet)");
+		add(rows, "spaceport.intersolarsystem.source.air_filter",
+				"recipe (wool and charcoal)",
+				"Rezept (Wolle und Holzkohle)",
+				"recept (gyapjú és faszén)");
+		add(rows, "spaceport.intersolarsystem.source.glass",
+				"smelt sand or glass shards",
+				"Sand oder Glasscherben schmelzen",
+				"homok vagy üvegszilánk olvasztása");
+		add(rows, "item.intersolarsystem.spaceport_map",
+				"Map to the Kármán Spaceport",
+				"Karte zum Kármán-Raumhafen",
+				"Térkép a Kármán-űrkikötőhöz");
 		check(rows);
 		return List.copyOf(rows);
 	}

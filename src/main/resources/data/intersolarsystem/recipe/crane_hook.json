@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:iron_chain",
+    "I": "minecraft:iron_ingot",
+    "T": "intersolarsystem:titanium_plate"
+  },
+  "pattern": [
+    " C ",
+    " I ",
+    "ITI"
+  ],
+  "result": {
+    "id": "intersolarsystem:crane_hook",
+    "count": 1
+  }
+}

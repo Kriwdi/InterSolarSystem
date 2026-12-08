@@ -28,6 +28,7 @@
 		"fabric-api": ">=0.165.0"
 	},
 	"mixins": [
+		"intersolarsystem.mixins.json",
 		{
 			"config": "intersolarsystem.client.mixins.json",
 			"environment": "client"
