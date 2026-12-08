@@ -111,8 +111,10 @@ public abstract class SkyRendererMixin {
 	@Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)
 	private void intersolarsystem$noMoonOnTheMoon(final RenderPass renderPass, final MoonPhase moonPhase,
 			final float rainBrightness, final PoseStack poseStack, final CallbackInfo ci) {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		// Earth's Moon belongs only to Earth's sky (and orbit): not to Mars, the far worlds or Proxima.
 		if (EarthInSky.current() == EarthInSky.View.FROM_MOON || ShipView.active() || intersolarsystem$onMars()
-				|| intersolarsystem$atProxima()) {
+				|| (mc.level != null && hu.kriwdi.intersolarsystem.space.Worlds.byDimension(mc.level.dimension()).isPresent())) {
 			ci.cancel();
 		}
 	}
