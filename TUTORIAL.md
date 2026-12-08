@@ -872,13 +872,13 @@ A Plútó, a Kharón és a Kuiper-öv **6-os**, az Oort-felhő **7-es (turbó) a
 **Proxima b** (16 000 blokk, Föld-gravitáció, **belélegezhető levegő**, nem kell űrruha):
 - Igazi Minecraft-világ: erdők, síkságok, tengerek, hegyek, barlangok, falvak, állatok, éjjel szörnyek. Ez a Magvető könyvtárából kikelt élet.
 - Az ég ibolyás, a nap egy **parázsvörös törpecsillag**, háromszor akkora, mint a mi Napunk. Éjjel az **Alfa Centauri A és B** fényes kettőscsillagként látszik.
-- A leszállóhelyet a játék a világ legközelebbi nagy síkságán keresi meg. Ott áll **Magvetővár**, a 200 blokk átmérőjű, fallal körülvett város:
-  - középen a **Leszállótér**, amelyet az alapítók a kísérőhajóknak tartottak szabadon (ide száll le a hajód);
-  - északra a Magvető lezuhant **törzse**, ma a **Könyvtár**: a főút a hajó csarnokán vezet át, polcok, magtrezorok és az alapítók archívuma (45. napló);
-  - **piac** szökőkúttal és haranggal, **üvegház** fákkal és virágokkal, **földek**, **karámok** sövénnyel;
-  - a **Torony** tetején a kapitány utolsó naplója (47. napló) és egy harang;
-  - közel száz ház falusiakkal. A szakmájukat a házakban lévő munkaállomásokról veszik, ezért lehet velük kereskedni.
-- A falakon kívül, keletre az **első kapszula** áll, virággyűrű közepén (46. napló).
+- A leszállóhelyet a játék a világ legközelebbi nagy síkságán keresi meg. Ott áll **Vöröskút**, a Magvető népének városa. Két évszázad alatt kőből és fából építették, mint egy hatalmas falut. Fallal körülvett kör, 256 blokk átmérőjű:
+  - középen az **Égi kör**: kerek tér, amelyet az alapítók a kísérőhajóknak tartottak szabadon (ide száll le a hajód). Négy kút és padok állnak körülötte;
+  - északra, a főutca végén a **templom**: főhajó oszlopsorokkal és padokkal, kereszthajó, félkör alakú szentély oltárral, színes üvegablakok, csillárok. A keleti kereszthajóban az alapítók kápolnája a Magvető ereklyéivel. A templom előtt áll a 44 blokk magas **harangtorony**: létrán fel lehet mászni, fent a harang és a kapitány naplója (47. napló);
+  - keletre a **piac** a névadó **vörös kúttal**, színes ponyvás standokkal és fedett vásárcsarnokkal;
+  - a **városháza** (harangtoronnyal), a **kovácsműhely**, a **Lámpás fogadó** (söntés, asztalok, szobák az emeleten), a **magtár** és a **szélmalom**, a **gyümölcsös** méhkaptárakkal, a **földek** madárijesztőkkel, az **istálló** és három **karám**;
+  - körút és rácsos mellékutcák, kutak és lámpaoszlopok mentén **110 ház** öt stílusban. Vannak földszintes kunyhók és kétszintes, gerendavázas emeletű polgárházak. Mindegyikben ágy, munkaállomás, asztal székekkel, polc és cserepes virág van, sokuk mögött kert. Közel 120 falusi lakik itt. A szakmájukat a házak munkaállomásairól veszik, ezért lehet velük kereskedni.
+- A városon kívül, nyugatra (kb. 360 blokkra) a réten fekszik maga a **Magvető**, a lezuhant bárka benőtt törzse. Belül polcok, magtrezorok és az alapítók archívuma (45. napló). Keletre az **első kapszula** áll virággyűrű közepén (46. napló).
 
 **Proxima d** (4000 blokk, gyenge gravitáció, nincs levegő): közel kering a csillaghoz. Perzselt rozsdaregolit, vörös bazalt, hasadékok, vas-oxid dűnék, és **flerüveg**, ahol a csillagkitörések megolvasztották a talajt. Sugárzás: **sugárvédelem** kell.
 

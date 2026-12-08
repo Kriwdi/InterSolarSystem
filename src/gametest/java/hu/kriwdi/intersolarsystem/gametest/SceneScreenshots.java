@@ -448,27 +448,39 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.waitTicks(20);
 				context.takeScreenshot("19z_" + w.body() + "_sky_north");
 			}
-			// Sowerhold on Proxima b: from above the south gate, from the Spire, its library nave, and the red sun.
+			// Redwell on Proxima b: from above the south gate, from the bell tower, a street, the temple nave, the market
+			// well, and the Seed Sower's hull out in the meadows.
 			BlockPos city = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(
 					hu.kriwdi.intersolarsystem.space.ProximaCity.CITY);
 			if (city != null) {
 				String pb = "execute in intersolarsystem:proxima_b run tp @a ";
-				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 70) + " " + (city.getZ() + 150)
+				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 80) + " " + (city.getZ() + 190)
 						+ " facing " + city.getX() + " " + city.getY() + " " + (city.getZ() - 10));
-				context.waitTicks(200);
-				context.takeScreenshot("19y_sowerhold_aerial");
-				game.getServer().runCommand(pb + (city.getX() - 46) + " " + (city.getY() + 33) + " " + (city.getZ() - 40)
-						+ " facing " + (city.getX() + 10) + " " + city.getY() + " " + (city.getZ() + 10));
+				context.waitTicks(240);
+				context.takeScreenshot("19y_redwell_aerial");
+				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 39) + " " + (city.getZ() - 37)
+						+ " facing " + (city.getX() + 40) + " " + city.getY() + " " + (city.getZ() + 30));
 				context.waitTicks(100);
-				context.takeScreenshot("19y_sowerhold_from_spire");
-				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 2) + " " + (city.getZ() - 20)
-						+ " facing " + city.getX() + " " + (city.getY() + 2) + " " + (city.getZ() - 36));
+				context.takeScreenshot("19y_redwell_from_tower");
+				game.getServer().runCommand(pb + (city.getX() - 30) + " " + (city.getY() + 2) + " " + (city.getZ() + 40)
+						+ " facing " + (city.getX() - 30) + " " + (city.getY() + 3) + " " + (city.getZ() + 80));
 				context.waitTicks(60);
-				context.takeScreenshot("19y_sowerhold_street");
-				game.getServer().runCommand(pb + (city.getX() + 10) + " " + (city.getY() + 2) + " " + (city.getZ() - 36)
-						+ " facing " + (city.getX() + 28) + " " + (city.getY() + 2) + " " + (city.getZ() - 36));
+				context.takeScreenshot("19y_redwell_street");
+				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 3) + " " + (city.getZ() - 46)
+						+ " facing " + city.getX() + " " + (city.getY() + 4) + " " + (city.getZ() - 98));
 				context.waitTicks(40);
-				context.takeScreenshot("19y_sowerhold_library");
+				context.takeScreenshot("19y_redwell_temple");
+				game.getServer().runCommand(pb + (city.getX() + 46) + " " + (city.getY() + 4) + " " + (city.getZ() + 12)
+						+ " facing " + (city.getX() + 60) + " " + (city.getY() + 2) + " " + city.getZ());
+				context.waitTicks(40);
+				context.takeScreenshot("19y_redwell_market");
+				BlockPos hull = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("proxima_b/sower_hull");
+				if (hull != null) {
+					game.getServer().runCommand(pb + (hull.getX() + 30) + " " + (hull.getY() + 20) + " "
+							+ (hull.getZ() + 40) + " facing " + hull.getX() + " " + hull.getY() + " " + hull.getZ());
+					context.waitTicks(100);
+					context.takeScreenshot("19y_sower_hull");
+				}
 				game.getServer().runCommand("time set 1000");
 				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 2) + " " + city.getZ() + " -90 -15");
 				context.waitTicks(40);

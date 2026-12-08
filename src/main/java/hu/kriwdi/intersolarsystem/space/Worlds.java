@@ -103,7 +103,8 @@ public final class Worlds {
 			new Site("oort/seedship_beacon", 0, 0, 120)));
 	// ---- The Proxima Centauri system (tools/worldgen/make_proxima.py, proxima_sites.py). No one ever stood on c or d.
 	public static final World PROXIMA_B = new World("proxima_b", dim("proxima_b"), 16_000, 0.0, false, 0, 0, 0, List.of(
-			new Site("proxima_b/sowerhold", 0, 0, -1), new Site("proxima_b/first_pod", 140, 52, -1)));
+			new Site("proxima_b/redwell", 0, 0, -1), new Site("proxima_b/sower_hull", -330, 140, -1),
+			new Site("proxima_b/first_pod", 200, 70, -1)));
 	public static final World PROXIMA_C = new World("proxima_c", dim("proxima_c"), 9_000, 0.6, false, 0, 0, 0, List.of());
 	public static final World PROXIMA_D = new World("proxima_d", dim("proxima_d"), 4_000, -0.6, false, 0, 0, 0, List.of());
 	/** Gas giants: decks at the same heights as Jupiter's ({@link CloudDeckFeature}). */

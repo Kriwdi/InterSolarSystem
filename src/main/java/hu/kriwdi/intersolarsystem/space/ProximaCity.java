@@ -10,17 +10,18 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The people of Sowerhold, the Seed Sower's city on Proxima b (template: tools/worldgen/proxima_sites.py): villagers
- * on its streets, who take their trades from the workstations in the houses and sleep in their beds, a few iron
- * golems to keep the gates, cats, and the animals in the pens. Spawned once, when the city is placed.
+ * The people of Redwell, the city of the Seed Sower's descendants on Proxima b (template:
+ * tools/worldgen/proxima_city.py): villagers on its streets, who take their trades from the workstations in the houses
+ * and sleep in their beds, iron golems to keep the gates, cats, and the animals in the paddocks. Spawned once, when the
+ * city is placed.
  */
 public final class ProximaCity {
-	public static final String CITY = "proxima_b/sowerhold";
+	public static final String CITY = "proxima_b/redwell";
 	/** The city wall's radius in the template. */
-	private static final int RADIUS = 100;
-	private static final int VILLAGERS = 70;
-	private static final int GOLEMS = 6;
-	private static final int CATS = 8;
+	private static final int RADIUS = 128;
+	private static final int VILLAGERS = 120;
+	private static final int GOLEMS = 10;
+	private static final int CATS = 14;
 
 	private ProximaCity() {
 	}
@@ -31,11 +32,12 @@ public final class ProximaCity {
 		spawn(level, origin, random, net.minecraft.world.entity.EntityTypes.VILLAGER, VILLAGERS);
 		spawn(level, origin, random, net.minecraft.world.entity.EntityTypes.IRON_GOLEM, GOLEMS);
 		spawn(level, origin, random, net.minecraft.world.entity.EntityTypes.CAT, CATS);
-		// The pens (the template's x 22..46, z 38..58, split in two by a hedge).
-		penned(level, origin.offset(28, 1, 46), random, net.minecraft.world.entity.EntityTypes.COW, 4);
-		penned(level, origin.offset(28, 1, 52), random, net.minecraft.world.entity.EntityTypes.PIG, 3);
-		penned(level, origin.offset(40, 1, 46), random, net.minecraft.world.entity.EntityTypes.SHEEP, 5);
-		penned(level, origin.offset(40, 1, 52), random, net.minecraft.world.entity.EntityTypes.CHICKEN, 6);
+		// The three paddocks south-east of the circle (PADDOCKS in the template's script).
+		penned(level, origin.offset(38, 1, 90), random, net.minecraft.world.entity.EntityTypes.COW, 5);
+		penned(level, origin.offset(38, 1, 94), random, net.minecraft.world.entity.EntityTypes.CHICKEN, 6);
+		penned(level, origin.offset(57, 1, 90), random, net.minecraft.world.entity.EntityTypes.PIG, 4);
+		penned(level, origin.offset(57, 1, 94), random, net.minecraft.world.entity.EntityTypes.HORSE, 2);
+		penned(level, origin.offset(89, 1, 51), random, net.minecraft.world.entity.EntityTypes.SHEEP, 6);
 	}
 
 	private static void spawn(ServerLevel level, BlockPos origin, RandomSource random, EntityType<? extends Mob> type,
@@ -43,7 +45,7 @@ public final class ProximaCity {
 		int placed = 0;
 		for (int tries = 0; tries < count * 40 && placed < count; tries++) {
 			double a = random.nextDouble() * Math.PI * 2;
-			double r = 18 + random.nextDouble() * (RADIUS - 26);
+			double r = 28 + random.nextDouble() * (RADIUS - 36);
 			BlockPos ground = origin.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r));
 			if (!street(level.getBlockState(ground)) || !level.getBlockState(ground.above()).isAir()
 					|| !level.getBlockState(ground.above(2)).isAir()) {
@@ -75,6 +77,7 @@ public final class ProximaCity {
 
 	private static boolean street(BlockState s) {
 		return s.is(Blocks.STONE_BRICKS) || s.is(Blocks.POLISHED_ANDESITE) || s.is(Blocks.DIRT_PATH)
-				|| s.is(Blocks.COBBLESTONE) || s.is(Blocks.SMOOTH_STONE) || s.is(Blocks.MOSSY_STONE_BRICKS);
+				|| s.is(Blocks.COBBLESTONE) || s.is(Blocks.MOSSY_COBBLESTONE) || s.is(Blocks.ANDESITE)
+				|| s.is(Blocks.PACKED_MUD);
 	}
 }

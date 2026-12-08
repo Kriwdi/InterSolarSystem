@@ -265,7 +265,7 @@ public final class SmokeTest {
 	}
 
 	/**
-	 * Proxima b: the landing was found on open plains, Sowerhold stands there with its library terminal, its people are
+	 * Proxima b: the landing was found on open plains, Redwell stands there with its library terminal, its people are
 	 * in the streets, and the air is breathable.
 	 */
 	private static void checkProxima(MinecraftServer server) {
@@ -280,25 +280,28 @@ public final class SmokeTest {
 		if (city == null) {
 			return;
 		}
-		var box = new net.minecraft.world.phys.AABB(city).inflate(110, 30, 110);
+		var box = new net.minecraft.world.phys.AABB(city).inflate(140, 40, 140);
 		int villagers = level.getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class, box).size();
 		int golems = level.getEntitiesOfClass(net.minecraft.world.entity.animal.golem.IronGolem.class, box).size();
-		LOGGER.info("[SMOKETEST] Sowerhold: {} villagers, {} golems", villagers, golems);
-		if (villagers < 30) {
-			LOGGER.error("[SMOKETEST-FAIL] Sowerhold has only {} villagers", villagers);
+		LOGGER.info("[SMOKETEST] Redwell: {} villagers, {} golems", villagers, golems);
+		if (villagers < 60) {
+			LOGGER.error("[SMOKETEST-FAIL] Redwell has only {} villagers", villagers);
 		}
+		// The founders' terminal in the temple's bell tower (x -4..4, z -41..-33 in the template).
 		boolean terminal = false;
-		for (int dx = 22; dx <= 34 && !terminal; dx++) {
-			for (int dy = 0; dy <= 4 && !terminal; dy++) {
-				terminal = level.getBlockState(city.offset(dx, dy, -36)).is(
-						hu.kriwdi.intersolarsystem.content.ModBlocks.DATA_TERMINAL);
+		for (int dx = -4; dx <= 4 && !terminal; dx++) {
+			for (int dy = 30; dy <= 44 && !terminal; dy++) {
+				for (int dz = -41; dz <= -33 && !terminal; dz++) {
+					terminal = level.getBlockState(city.offset(dx, dy, dz)).is(
+							hu.kriwdi.intersolarsystem.content.ModBlocks.DATA_TERMINAL);
+				}
 			}
 		}
 		if (!terminal) {
-			LOGGER.error("[SMOKETEST-FAIL] the library terminal is missing in Sowerhold");
+			LOGGER.error("[SMOKETEST-FAIL] the bell tower terminal is missing in Redwell");
 		}
 		var biome = level.getBiome(city);
-		LOGGER.info("[SMOKETEST] Sowerhold biome {}", biome.unwrapKey().map(k -> k.identifier().toString()).orElse("?"));
+		LOGGER.info("[SMOKETEST] Redwell biome {}", biome.unwrapKey().map(k -> k.identifier().toString()).orElse("?"));
 		if (!hu.kriwdi.intersolarsystem.space.Worlds.breathable(w)) {
 			LOGGER.error("[SMOKETEST-FAIL] Proxima b is not breathable");
 		}

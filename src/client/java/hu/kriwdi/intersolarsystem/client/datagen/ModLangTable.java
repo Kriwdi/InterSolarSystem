@@ -4378,10 +4378,14 @@ public final class ModLangTable {
 				"Proxima d orbit",
 				"Proxima-d-Umlaufbahn",
 				"Proxima d pálya");
-		add(rows, "site.intersolarsystem.proxima_b.sowerhold",
-				"Sowerhold",
-				"Sämannsburg",
-				"Magvetővár");
+		add(rows, "site.intersolarsystem.proxima_b.redwell",
+				"Redwell",
+				"Rotbrunn",
+				"Vöröskút");
+		add(rows, "site.intersolarsystem.proxima_b.sower_hull",
+				"The Seed Sower",
+				"Der Sämann",
+				"A Magvető");
 		add(rows, "site.intersolarsystem.proxima_b.first_pod",
 				"The first pod",
 				"Die erste Kapsel",
