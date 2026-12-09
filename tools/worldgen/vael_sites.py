@@ -354,9 +354,9 @@ def collector(b):
                     stud = outer and abs(dz) == 3 and int(math.degrees(a) + 360) % 15 < 3
                     b.set(x, y, zr + dz, LIGHT if stud else TRIM if outer else HULL)
             elif d < ring - 2.6:
-                # Four spokes to the lens.
+                # Four diagonal spokes to the lens (the view straight through the ring stays clear).
                 a = math.degrees(math.atan2(y - COLLECTOR_Y, x)) % 90
-                if (a < 4 or a > 86) and d > 7:
+                if abs(a - 45) < 4 and d > 7:
                     b.set(x, y, zr, S("flare_crystal"))
                 elif d <= 7:
                     b.set(x, y, zr, GLASS if d > 5.5 else LIGHT if d < 2.5 else S("flare_crystal"))

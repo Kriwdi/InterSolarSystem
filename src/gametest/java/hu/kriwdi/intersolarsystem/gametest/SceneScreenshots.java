@@ -754,8 +754,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.waitTicks(60);
 				context.takeScreenshot("19v_umbra_black_hole");
 				// The Vael city round the station: from high over its south-east, then down on an avenue under the maglev.
-				game.getServer().runCommand(um + (hx + 380) + " " + (hy + 150) + " " + (hz + 380) + " facing " + (hx + 120)
-						+ " " + hy + " " + (hz + 120));
+				game.getServer().runCommand(um + (hx + 260) + " " + (hy + 70) + " " + (hz + 330) + " facing " + (hx + 200)
+						+ " " + (hy + 20) + " " + (hz + 200));
 				context.waitTicks(260);
 				context.takeScreenshot("19v_umbra_city_aerial");
 				game.getServer().runCommand(um + (hx + 200) + " " + (hy + 4) + " " + (hz + 263) + " facing " + (hx + 300)
