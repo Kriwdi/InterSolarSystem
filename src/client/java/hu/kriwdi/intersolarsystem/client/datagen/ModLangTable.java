@@ -9782,6 +9782,186 @@ public final class ModLangTable {
 				"That share is already at zero.",
 				"Der Anteil ist schon bei null.",
 				"Ez a csatorna már nullán áll.");
+		add(rows, "item.intersolarsystem.corona_sampler",
+				"Corona Sampler",
+				"Koronasammler",
+				"Korona-mintavevő");
+		add(rows, "item.intersolarsystem.solar_plasma_crystal",
+				"Solar Plasma Crystal",
+				"Sonnenplasmakristall",
+				"Napplazma-kristály");
+		add(rows, "tooltip.intersolarsystem.corona_sampler",
+				"Carry it on a Sun flyby: a pass under 2.2 solar radii scoops plasma that sets into crystals.",
+				"Bei einem Sonnenvorbeiflug dabei haben: ein Durchgang unter 2,2 Sonnenradien schöpft Plasma, das zu Kristallen erstarrt.",
+				"Vidd magaddal egy Nap-hintamanőverre: 2,2 napsugár alatti áthaladásnál plazmát merít, ami kristállyá dermed.");
+		add(rows, "tooltip.intersolarsystem.solar_plasma_crystal",
+				"Captured corona. Fills a reactor to the brim in one go.",
+				"Eingefangene Korona. Füllt einen Reaktor auf einmal ganz.",
+				"Befogott napkorona. Egyszerre csordultig tölt egy reaktort.");
+		add(rows, "flyby.intersolarsystem.unknown",
+				"Gravity assist past %s: the leg's start is not on record (an older course); not this time.",
+				"Swing-by an %s: Start der Etappe nicht aufgezeichnet (alter Kurs); diesmal nicht.",
+				"Hintamanőver: %s – a szakasz kezdete nincs naplózva (régi útvonal), most nem megy.");
+		add(rows, "flyby.intersolarsystem.soon",
+				"Gravity assist past %s: the window opens in %s%% of the leg.",
+				"Swing-by an %s: das Fenster öffnet in %s%% der Etappe.",
+				"Hintamanőver: %s – az ablak a szakasz %s%%-a múlva nyílik.");
+		add(rows, "flyby.intersolarsystem.open",
+				"Gravity assist past %s: the window is OPEN.",
+				"Swing-by an %s: das Fenster ist OFFEN.",
+				"Hintamanőver: %s – az ablak NYITVA.");
+		add(rows, "flyby.intersolarsystem.how",
+				"Aim the pass so the path leaves towards the destination; lower turns harder but runs through heat and radiation. Burn deep in the well.",
+				"Den Durchgang so zielen, dass die Bahn zum Ziel abgeht; tiefer dreht stärker, aber durch Hitze und Strahlung. Tief im Schwerefeld zünden.",
+				"Úgy célozd az áthaladást, hogy a pálya a cél felé hagyja el; mélyebben erősebben fordul, de hőn és sugárzáson át vezet. A gravitációs kút mélyén gyújts.");
+		add(rows, "flyby.intersolarsystem.fly",
+				"Fly the %s pass",
+				"%s-Vorbeiflug steuern",
+				"%s-hintamanőver repülése");
+		add(rows, "flyby.intersolarsystem.missed",
+				"The %s window has closed for this leg.",
+				"Das %s-Fenster ist für diese Etappe zu.",
+				"A(z) %s-ablak erre a szakaszra bezárult.");
+		add(rows, "flyby.intersolarsystem.done",
+				"The %s pass was flown on this leg.",
+				"Der %s-Vorbeiflug ist auf dieser Etappe geflogen.",
+				"A(z) %s-hintamanőver erre a szakaszra megvolt.");
+		add(rows, "flyby.intersolarsystem.crashed",
+				"The pass dropped into %s's grip: emergency burn, power lines overloaded. No time saved.",
+				"Der Durchgang fiel in den Griff von %s: Notzündung, Leitungen überlastet. Keine Zeit gespart.",
+				"Az áthaladás %s szorításába zuhant: vészgyújtás, túlterhelt vezetékek. Nincs időnyereség.");
+		add(rows, "flyby.intersolarsystem.result",
+				"%s pass: closest %s radii, turned %s° of %s°, burn %s%% efficient. %s min saved.",
+				"%s-Durchgang: nächster Punkt %s Radien, %s° von %s° gedreht, Zündung %s%% wirksam. %s min gespart.",
+				"%s-áthaladás: legközelebb %s sugár, %s° fordulás (cél %s°), gyújtás %s%%-os. %s perc nyereség.");
+		add(rows, "flyby.intersolarsystem.aerobrake",
+				"The pass grazed %s's atmosphere: the hull glowed, the coolant boiled.",
+				"Der Durchgang streifte die Atmosphäre von %s: der Rumpf glühte, das Kühlmittel kochte.",
+				"Az áthaladás súrolta %s légkörét: izzott a burok, felforrt a hűtőfolyadék.");
+		add(rows, "flyby.intersolarsystem.corona_heat",
+				"Inside %s's corona: radiators at their limit, coolant boiling.",
+				"In der Korona von %s: Radiatoren am Limit, Kühlmittel kocht.",
+				"%s koronájában: a radiátorok a határon, forr a hűtőfolyadék.");
+		add(rows, "flyby.intersolarsystem.ring_hit",
+				"Ring particles rattled the hull: a breach somewhere aft.",
+				"Ringteilchen prasselten auf den Rumpf: irgendwo achtern ein Leck.",
+				"Gyűrűrészecskék kopogtak a burkon: valahol hátul lék.");
+		add(rows, "flyby.intersolarsystem.dose",
+				"Everyone aboard took about %s mSv in the belts.",
+				"Alle an Bord bekamen in den Gürteln etwa %s mSv ab.",
+				"A fedélzeten mindenki nagyjából %s mSv-et kapott a sugárövekben.");
+		add(rows, "flyby.intersolarsystem.sampled",
+				"The corona sampler came back glowing: %s solar plasma crystals.",
+				"Der Koronasammler kam glühend zurück: %s Sonnenplasmakristalle.",
+				"Izzva tért vissza a korona-mintavevő: %s napplazma-kristály.");
+		add(rows, "flyby.intersolarsystem.no_sampler",
+				"Close enough to scoop the corona; with a corona sampler aboard it would have.",
+				"Nah genug, um Korona zu schöpfen; mit einem Koronasammler an Bord hätte es geklappt.",
+				"Elég közel voltatok a koronához; egy korona-mintavevővel merítettetek volna.");
+		add(rows, "screen.intersolarsystem.flyby.title",
+				"Gravity Assist: %s",
+				"Swing-by: %s",
+				"Hintamanőver: %s");
+		add(rows, "screen.intersolarsystem.flyby.hint",
+				"Aim the approach, then fly it: hold space to burn",
+				"Anflug zielen, dann fliegen: Leertaste hält die Zündung",
+				"Célozd be a megközelítést, aztán repüld: szóköz = gyújtás");
+		add(rows, "screen.intersolarsystem.flyby.target",
+				"destination",
+				"Ziel",
+				"cél");
+		add(rows, "screen.intersolarsystem.flyby.aim",
+				"Closest pass %s radii · turn %s° (wanted %s°)",
+				"Nächster Punkt %s Radien · Drehung %s° (gesucht %s°)",
+				"Legközelebb %s sugár · fordulás %s° (cél %s°)");
+		add(rows, "screen.intersolarsystem.flyby.crash_warning",
+				"THIS PATH HITS THE BODY",
+				"DIESE BAHN TRIFFT DEN KÖRPER",
+				"EZ A PÁLYA BECSAPÓDIK");
+		add(rows, "screen.intersolarsystem.flyby.hazard_heat",
+				"Grazes the atmosphere: heat",
+				"Streift die Atmosphäre: Hitze",
+				"Súrolja a légkört: hő");
+		add(rows, "screen.intersolarsystem.flyby.hazard_corona",
+				"Through the corona: heat and radiation",
+				"Durch die Korona: Hitze und Strahlung",
+				"A koronán át: hő és sugárzás");
+		add(rows, "screen.intersolarsystem.flyby.hazard_ring",
+				"Crosses the rings: debris",
+				"Kreuzt die Ringe: Trümmer",
+				"Átszeli a gyűrűket: törmelék");
+		add(rows, "screen.intersolarsystem.flyby.hazard_rad",
+				"Through the radiation belts",
+				"Durch die Strahlungsgürtel",
+				"A sugárövezeten át");
+		add(rows, "screen.intersolarsystem.flyby.hazard_clear",
+				"Clear of hazards",
+				"Frei von Gefahren",
+				"Veszélytelen");
+		add(rows, "screen.intersolarsystem.flyby.keys_aim",
+				"Up/Down: aim (Shift: fine) · Enter: commit · Esc: not now",
+				"Hoch/Runter: zielen (Shift: fein) · Enter: los · Esc: nicht jetzt",
+				"Fel/Le: célzás (Shift: finom) · Enter: indulás · Esc: most nem");
+		add(rows, "screen.intersolarsystem.flyby.flying",
+				"Distance %s radii · speed %s",
+				"Abstand %s Radien · Tempo %s",
+				"Távolság %s sugár · sebesség %s");
+		add(rows, "screen.intersolarsystem.flyby.keys_fly",
+				"Space: burn (fuel bar)",
+				"Leertaste: zünden (Tankanzeige)",
+				"Szóköz: gyújtás (üzemanyagcsík)");
+		add(rows, "screen.intersolarsystem.flyby.done",
+				"Closest %s radii · turn %s°/%s° · burn %s%% · saves %s%% of the rest of the leg",
+				"Nächster %s Radien · Drehung %s°/%s° · Zündung %s%% · spart %s%% der Restetappe",
+				"Legközelebb %s sugár · fordulás %s°/%s° · gyújtás %s%% · a hátralévő út %s%%-át spórolja");
+		add(rows, "screen.intersolarsystem.flyby.crashed",
+				"Too low: %s radii. Emergency burn. (turn %s°/%s°, burn %s%%, saving %s%%)",
+				"Zu tief: %s Radien. Notzündung. (Drehung %s°/%s°, Zündung %s%%, %s%%)",
+				"Túl mély: %s sugár. Vészgyújtás. (fordulás %s°/%s°, gyújtás %s%%, %s%%)");
+		add(rows, "screen.intersolarsystem.flyby.sampler",
+				"Corona sampler aboard: under 2.2 radii it scoops plasma.",
+				"Koronasammler an Bord: unter 2,2 Radien schöpft er Plasma.",
+				"Korona-mintavevő a fedélzeten: 2,2 sugár alatt plazmát merít.");
+		add(rows, "screen.intersolarsystem.flyby.no_sampler",
+				"No corona sampler aboard.",
+				"Kein Koronasammler an Bord.",
+				"Nincs korona-mintavevő a fedélzeten.");
+		add(rows, "screen.intersolarsystem.flyby.close",
+				"Enter or Esc: close",
+				"Enter oder Esc: schließen",
+				"Enter vagy Esc: bezárás");
+		add(rows, "codex.intersolarsystem.tab.log",
+				"Log %s",
+				"Logbuch %s",
+				"Napló %s");
+		add(rows, "codex.intersolarsystem.log_entry",
+				"Log entry %s",
+				"Logeintrag %s",
+				"Naplóbejegyzés %s");
+		add(rows, "log.intersolarsystem.stamp",
+				"Day %s, %s",
+				"Tag %s, %s",
+				"%s. nap, %s");
+		add(rows, "log.intersolarsystem.depart",
+				"The mothership left %s for %s (about %s minutes).",
+				"Das Mutterschiff verließ %s Richtung %s (etwa %s Minuten).",
+				"Az anyahajó elindult: %s → %s (nagyjából %s perc).");
+		add(rows, "log.intersolarsystem.arrive",
+				"The mothership reached %s.",
+				"Das Mutterschiff erreichte %s.",
+				"Az anyahajó megérkezett: %s.");
+		add(rows, "log.intersolarsystem.flyby",
+				"Gravity assist past %s: %s%% of the rest of the leg saved.",
+				"Swing-by an %s: %s%% der Restetappe gespart.",
+				"Hintamanőver %s mellett: a hátralévő út %s%%-a megspórolva.");
+		add(rows, "log.intersolarsystem.flyby_abort",
+				"Gravity assist past %s went wrong: emergency burn (%s%%).",
+				"Swing-by an %s ging schief: Notzündung (%s%%).",
+				"A(z) %s melletti hintamanőver balul sült el: vészgyújtás (%s%%).");
+		add(rows, "body.intersolarsystem.sun",
+				"the Sun",
+				"die Sonne",
+				"a Nap");
 		check(rows);
 		return List.copyOf(rows);
 	}

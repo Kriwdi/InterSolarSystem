@@ -283,7 +283,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of().strength(0.8F, 2.0F).sound(SoundType.WOOL).noOcclusion());
 
 	public static final Block REACTOR = register("reactor",
-			p -> new ShipMachineBlock(p, 8, s -> s.is(ModItems.URANIUM_FUEL_ROD), 4, "reactor",
+			p -> new ShipMachineBlock(p, 8, s -> s.is(ModItems.URANIUM_FUEL_ROD) || s.is(ModItems.SOLAR_PLASMA_CRYSTAL), 4, "reactor",
 					net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, new double[] {1, 0, 1, 15, 16, 15}),
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).lightLevel(s -> 3 + s.getValue(
 					ShipMachineBlock.LEVEL)).noOcclusion());

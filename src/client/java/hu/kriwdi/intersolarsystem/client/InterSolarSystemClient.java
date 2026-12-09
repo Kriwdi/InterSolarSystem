@@ -29,7 +29,7 @@ import hu.kriwdi.intersolarsystem.ship.RepairBoardPayloads;
 public class InterSolarSystemClient implements ClientModInitializer {
 	/** Items of the long-voyage content with a tooltip under {@code tooltip.intersolarsystem.<id>}. */
 	public static final java.util.Set<String> TOOLTIPS = new java.util.HashSet<>(java.util.List.of(
-			"recycler_membrane", "water_recycler", "power_panel"));
+			"recycler_membrane", "water_recycler", "power_panel", "corona_sampler", "solar_plasma_crystal"));
 
 	@Override
 	public void onInitializeClient() {
@@ -37,6 +37,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
 				hu.kriwdi.intersolarsystem.content.ModEntities.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		hu.kriwdi.intersolarsystem.client.creature.CreatureClient.register();
+		hu.kriwdi.intersolarsystem.client.game.MinigameClient.register();
 		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.register();
 		hu.kriwdi.intersolarsystem.client.gear.BackpackLayer.register();
 		hu.kriwdi.intersolarsystem.client.render.DeckSignRenderer.register();

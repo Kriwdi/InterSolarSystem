@@ -65,7 +65,7 @@ public final class ModCreativeTab {
 			"survey_scanner", "mining_drone", "dragonfly_flight_computer", "observatory_telescope",
 			"radiation_shielding", "manual_printer", "data_terminal", "ceiling_light", "metal_grating", "blast_door",
 			"lander_engine", "rover_wheel", "antenna_dish", "radio_set", "tank_module", "water_recycler", "power_panel",
-			"recycler_membrane");
+			"recycler_membrane", "corona_sampler", "solar_plasma_crystal");
 	/** Ruin furniture whose name sounds like ship equipment. */
 	private static final Set<String> EARTH = Set.of("filing_cabinet", "graffiti");
 	/** Words in the id of a block from another world than the Earth. */

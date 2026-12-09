@@ -34,7 +34,7 @@ public class CodexScreen extends Screen {
 	private static final int GOLD = 0xFFE8C46A;
 	private static final int SIDE = 150;
 	private static final int ROW = 18;
-	private static final String[] TABS = {"item", "world", "creature"};
+	private static final String[] TABS = {"item", "world", "creature", "log"};
 
 	private List<GearPayloads.Entry> entries;
 	private int tab;
@@ -115,6 +115,9 @@ public class CodexScreen extends Screen {
 		if (key.startsWith("item:")) {
 			return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).map(ItemStack::new).orElse(ItemStack.EMPTY);
 		}
+		if (key.startsWith("log:")) {
+			return new ItemStack(Items.WRITABLE_BOOK);
+		}
 		if (key.startsWith("creature:")) {
 			return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id + "_spawn_egg")).map(ItemStack::new)
 					.orElse(new ItemStack(Items.SPYGLASS));
@@ -129,6 +132,9 @@ public class CodexScreen extends Screen {
 		}
 		if (key.startsWith("world:")) {
 			return Component.translatable("body.intersolarsystem." + id);
+		}
+		if (key.startsWith("log:")) {
+			return Component.translatable("codex.intersolarsystem.log_entry", Integer.parseInt(id) + 1);
 		}
 		return BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(id)).map(t -> t.getDescription())
 				.orElse(Component.literal(id));

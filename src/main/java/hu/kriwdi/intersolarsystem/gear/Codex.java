@@ -182,6 +182,13 @@ public final class Codex {
 				out.add(new GearPayloads.Entry(key, 2, List.of(), List.of(), "", creatureFacts(id)));
 			}
 		}
+		// The ship's log, newest first: one entry per line written.
+		List<hu.kriwdi.intersolarsystem.progress.ShipLog.Entry> log = hu.kriwdi.intersolarsystem.progress.ShipLog
+				.get(server).entries();
+		for (int i = log.size() - 1; i >= 0; i--) {
+			var line = log.get(i);
+			out.add(new GearPayloads.Entry("log:" + i, 2, List.of(), List.of(), "", List.of(line.stamp(), line.text())));
+		}
 		return new GearPayloads.Codex(out);
 	}
 

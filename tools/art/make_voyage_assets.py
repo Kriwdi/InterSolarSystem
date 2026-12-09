@@ -133,3 +133,48 @@ if __name__ == "__main__":
     power_panel()
     items()
     print("voyage assets written")
+
+
+def flyby_items():
+    o = OUTLINE
+    item("corona_sampler", [
+        "................",
+        "......oooo......",
+        ".....oGGGGo.....",
+        "....oGgggggo....",
+        "....oGgYYggo....",
+        "....oGgggggo....",
+        ".....oGGGGo.....",
+        "......oMMo......",
+        "......oMMo......",
+        ".....oMWWMo.....",
+        "....oMWWWWMo....",
+        "....oMWDDWMo....",
+        "....oMWWWWMo....",
+        ".....oMMMMo.....",
+        "......oooo......",
+        "................",
+    ], {"o": o, "G": hexc("d9a521"), "g": hexc("3a2a10"), "Y": hexc("ffe08a"), "M": hexc("8d959c"),
+        "W": hexc("e9ecea"), "D": hexc("c5382a")})
+    item("solar_plasma_crystal", [
+        "................",
+        ".......oo.......",
+        "......oYYo......",
+        ".....oYWYYo.....",
+        ".....oYWOYo.....",
+        "....oYYOOOYo....",
+        "....oYWOROYo....",
+        "...oYYOORROYo...",
+        "...oYOORRROYo...",
+        "....oYORROYo....",
+        "....oYOOROYo....",
+        ".....oYOOYo.....",
+        ".....oYYOYo.....",
+        "......oYYo......",
+        ".......oo.......",
+        "................",
+    ], {"o": hexc("5a2a08"), "Y": hexc("ffd34a"), "W": hexc("fffbe0"), "O": hexc("ff9a2c"), "R": hexc("e8461e")})
+
+
+if __name__ == "__main__":
+    flyby_items()

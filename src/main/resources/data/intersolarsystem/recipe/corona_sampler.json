@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": "intersolarsystem:radiation_shielding",
+    "T": "intersolarsystem:titanium_plate",
+    "C": "intersolarsystem:salvaged_circuit",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "RGR",
+    "TCT",
+    " T "
+  ],
+  "result": {
+    "id": "intersolarsystem:corona_sampler",
+    "count": 1
+  }
+}

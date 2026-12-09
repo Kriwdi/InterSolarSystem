@@ -383,6 +383,18 @@ public final class Body {
 				s.trend(), s.ambient(), s.infection(), s.germ(), s.cure()));
 	}
 
+	/** A burst of radiation (a flyby through a belt, a solar storm caught outside the shelter): mSv, halved by a tablet. */
+	public static void irradiate(ServerPlayer player, float mSv) {
+		if (player.isCreative() || player.isSpectator()) {
+			return;
+		}
+		BodyState s = get(player);
+		float taken = s.blocker() > 0 ? mSv * 0.5F : mSv;
+		set(player, new BodyState(s.dose() + taken, s.temp(), s.zeroG(), s.fracture(), s.splinted(), s.blocker(),
+				s.purge(), s.trained(), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient(), s.infection(), s.germ(),
+				s.cure()));
+	}
+
 	/** A heat pack (positive seconds) or cooling pack (negative). */
 	public static void warmth(ServerPlayer player, int seconds) {
 		BodyState s = get(player);

@@ -67,7 +67,8 @@ public class ShipMachineBlock extends ShipFacingBlock {
 					Component.translatable("block.intersolarsystem." + key)));
 			return InteractionResult.SUCCESS_SERVER;
 		}
-		int next = Math.min(max, now + perItem);
+		// A solar plasma crystal fills a reactor to the brim.
+		int next = stack.is(ModItems.SOLAR_PLASMA_CRYSTAL) ? max : Math.min(max, now + perItem);
 		level.setBlock(pos, state.setValue(LEVEL, next), Block.UPDATE_ALL);
 		stack.consume(1, serverPlayer);
 		level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.8F, 1.0F);

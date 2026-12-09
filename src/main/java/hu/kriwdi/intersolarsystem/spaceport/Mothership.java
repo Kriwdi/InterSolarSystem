@@ -73,6 +73,9 @@ public final class Mothership extends SavedData {
 	private int driveTier = BASE_TIER;
 	/** A fault aboard during a journey ("" none): the ship holds its course until it is repaired at the helm. */
 	private String fault = "";
+	/** When the current leg started (0: unknown, an older save), and whether its gravity assist was flown. */
+	private long departed;
+	private boolean assistDone;
 	/** Faults the journey can throw, and the repair board each needs. */
 	private static final List<String> FAULTS = List.of("coolant", "power", "air");
 
@@ -241,6 +244,51 @@ public final class Mothership extends SavedData {
 	/** The station the mothership is flying to ("" at rest). */
 	public String target() {
 		return target;
+	}
+
+	public String location() {
+		return location;
+	}
+
+	/** How far along the current leg is, 0..1 (-1: not travelling or unknown). */
+	public double progress(long now) {
+		if (target.isEmpty() || departed <= 0 || arrival <= departed) {
+			return -1;
+		}
+		return Math.clamp((double) (now - departed) / (arrival - departed), 0.0, 1.0);
+	}
+
+	public boolean assistDone() {
+		return assistDone;
+	}
+
+	public void markAssist() {
+		assistDone = true;
+		setDirty();
+	}
+
+	/** Brings the arrival forward (a gravity assist, a crew asleep), never past now. */
+	public void shorten(long ticks, long now) {
+		if (target.isEmpty() || ticks <= 0) {
+			return;
+		}
+		arrival = Math.max(now + 20, arrival - ticks);
+		setDirty();
+	}
+
+	public String fault() {
+		return fault;
+	}
+
+	/** Breaks something aboard (a fault from {@code coolant}, {@code power}, {@code air}) unless one is already open. */
+	public void breakDown(MinecraftServer server, String what) {
+		if (!fault.isEmpty()) {
+			return;
+		}
+		fault = what;
+		setDirty();
+		broadcast(server, Component.translatable("mothership.intersolarsystem.fault_new",
+				Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.RED));
 	}
 
 	/** When it arrives (overworld game time). */
@@ -526,11 +574,13 @@ public final class Mothership extends SavedData {
 			return;
 		}
 		if (!target.isEmpty()) {
-			hu.kriwdi.intersolarsystem.core.ConsolePanel.of(Component.translatable("mothership.intersolarsystem.helm.title"))
+			var panel = hu.kriwdi.intersolarsystem.core.ConsolePanel.of(
+					Component.translatable("mothership.intersolarsystem.helm.title"))
 					.sub(Component.translatable("mothership.intersolarsystem.travelling",
 							Component.translatable("mothership.intersolarsystem.place." + target),
-							Math.max(0, (arrival - now) / 1200)))
-					.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
+							Math.max(0, (arrival - now) / 1200)));
+			Flyby.helmLines(level.getServer(), this, panel, player, now);
+			panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
 		}
 		// A drive kit in hand upgrades the engines (each kit is built from the one before it).
@@ -630,8 +680,13 @@ public final class Mothership extends SavedData {
 		long leg = legTicks(location, choice, now);
 		target = choice;
 		arrival = now + leg;
+		departed = now;
+		assistDone = false;
 		setDirty();
 		level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 0.5F);
+		hu.kriwdi.intersolarsystem.progress.ShipLog.record(level.getServer(), "depart",
+				"@mothership.intersolarsystem.place." + location, "@mothership.intersolarsystem.place." + target,
+				String.valueOf(Math.max(1, leg / 1200)));
 		broadcast(level.getServer(), Component.translatable("mothership.intersolarsystem.departing",
 				Component.translatable("mothership.intersolarsystem.place." + target), Math.max(1, leg / 1200)));
 	}
@@ -677,6 +732,8 @@ public final class Mothership extends SavedData {
 			}
 		}
 		if (left <= 0) {
+			hu.kriwdi.intersolarsystem.progress.ShipLog.record(server, "arrive",
+					"@mothership.intersolarsystem.place." + target);
 			location = target;
 			target = "";
 			setDirty();
@@ -685,7 +742,7 @@ public final class Mothership extends SavedData {
 		}
 	}
 
-	private static void broadcast(MinecraftServer server, Component message) {
+	static void broadcast(MinecraftServer server, Component message) {
 		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
 		if (space != null) {
 			space.players().forEach(p -> p.sendSystemMessage(message));
@@ -753,6 +810,8 @@ public final class Mothership extends SavedData {
 		m.fault = t.getStringOr("fault", "");
 		m.driveTier = t.getIntOr("driveTier", BASE_TIER);
 		m.layout = t.getIntOr("layout", 1);
+		m.departed = t.getLongOr("departed", 0L);
+		m.assistDone = t.getBooleanOr("assistDone", false);
 		return m;
 	}
 
@@ -766,6 +825,8 @@ public final class Mothership extends SavedData {
 		t.putString("fault", fault);
 		t.putInt("driveTier", driveTier);
 		t.putInt("layout", layout);
+		t.putLong("departed", departed);
+		t.putBoolean("assistDone", assistDone);
 		return t;
 	}
 }

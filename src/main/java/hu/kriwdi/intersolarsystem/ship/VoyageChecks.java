@@ -18,6 +18,27 @@ public final class VoyageChecks {
 
 	public static void check(MinecraftServer server, Logger log) {
 		checkLife(server, log);
+		checkFlyby(log);
+	}
+
+	/** Which legs offer a gravity assist, and that a matched pass saves time while a crash saves nothing. */
+	private static void checkFlyby(Logger log) {
+		var jupiter = hu.kriwdi.intersolarsystem.spaceport.Flyby.assistFor("earth_orbit", "saturn_orbit");
+		var sun = hu.kriwdi.intersolarsystem.spaceport.Flyby.assistFor("jupiter_orbit", "proxima_b_orbit");
+		var venus = hu.kriwdi.intersolarsystem.spaceport.Flyby.assistFor("earth_orbit", "mercury_orbit");
+		var none = hu.kriwdi.intersolarsystem.spaceport.Flyby.assistFor("earth_orbit", "mars_orbit");
+		var body = hu.kriwdi.intersolarsystem.spaceport.FlybyRules.Body.JUPITER;
+		double aim = hu.kriwdi.intersolarsystem.spaceport.FlybyRules.aimFor(body, 80);
+		var pass = hu.kriwdi.intersolarsystem.spaceport.FlybyRules.simulate(body, aim, new int[0]);
+		double saving = hu.kriwdi.intersolarsystem.spaceport.FlybyRules.saving(body, pass, 80);
+		if (jupiter != body || sun != hu.kriwdi.intersolarsystem.spaceport.FlybyRules.Body.SUN
+				|| venus != hu.kriwdi.intersolarsystem.spaceport.FlybyRules.Body.VENUS || none != null || saving < 0.08) {
+			log.error("[SMOKETEST-FAIL] flyby: earth->saturn {}, jupiter->proxima {}, earth->mercury {}, earth->mars {},"
+					+ " saving {}", jupiter, sun, venus, none, saving);
+		} else {
+			log.info("[SMOKETEST] flyby OK: assists by Jupiter, the Sun and Venus; an 80 degree pass at {} radii saves"
+					+ " {}%", String.format("%.2f", pass.periapsis()), Math.round(saving * 100));
+		}
 	}
 
 	/**

@@ -193,6 +193,12 @@ public final class ModItems {
 	/** Filter membrane for the ship's water recycler (four levels of the recycler). */
 	public static final Item RECYCLER_MEMBRANE = register("recycler_membrane", Item::new, new Item.Properties().stacksTo(16));
 
+	/** Scoops corona plasma on a Sun flyby (eight dives); the crystals it brings back fuel a reactor in full. */
+	public static final Item CORONA_SAMPLER = register("corona_sampler", Item::new, new Item.Properties().durability(8));
+
+	public static final Item SOLAR_PLASMA_CRYSTAL = register("solar_plasma_crystal", Item::new,
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE));
+
 	/** Lore: a handwritten note, a data tape (audio log) and a technical manual; the text id is in the custom data. */
 	public static final Item NOTE = register("note", Item::new, new Item.Properties().stacksTo(1));
 
