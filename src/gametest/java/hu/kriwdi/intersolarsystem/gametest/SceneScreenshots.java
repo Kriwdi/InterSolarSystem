@@ -235,12 +235,15 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ "@e[type=intersolarsystem:scout_rover,limit=1]");
 			game.getServer().runCommand("execute as @e[type=intersolarsystem:survivor,x=18,y=215,z=-3,dx=6,dy=10,dz=6] run "
 					+ "ride @s mount @e[type=intersolarsystem:hauler_rover,limit=1]");
-			game.getServer().runCommand("execute in minecraft:overworld run tp @a 15 225 -13 0 20");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 14.5 222.5 -6.5 0 18");
 			context.waitTicks(40);
 			context.takeScreenshot("06f4_rovers");
-			game.getServer().runCommand("execute in minecraft:overworld run tp @a 15 228 12 180 35");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 2.5 221.6 -1 -90 8");
 			context.waitTicks(20);
-			context.takeScreenshot("06f5_rovers_above");
+			context.takeScreenshot("06f5_scout_side");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 27.5 221.8 -1 90 8");
+			context.waitTicks(20);
+			context.takeScreenshot("06f6_hauler_side");
 			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=16]");
 			game.getServer().runCommand("gamemode creative @a");
 			// The salvage chain: diesel generator -> cable -> recycler (with a shredder) -> chest; four scrap metal in,
