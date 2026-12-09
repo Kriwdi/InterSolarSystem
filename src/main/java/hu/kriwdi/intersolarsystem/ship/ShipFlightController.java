@@ -218,6 +218,10 @@ public final class ShipFlightController {
 				ShipShell.remove(level, pos, level.getBlockState(pos).getValue(
 						hu.kriwdi.intersolarsystem.content.ShipFacingBlock.FACING));
 				level.removeBlock(pos, false);
+				if (level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
+					// The boarding bridge stays; its end is closed until the ship docks again.
+					hu.kriwdi.intersolarsystem.spaceport.Mothership.buildBridge(level, true);
+				}
 			}
 		});
 	}

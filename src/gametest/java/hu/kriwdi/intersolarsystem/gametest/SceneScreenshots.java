@@ -300,9 +300,16 @@ public class SceneScreenshots implements FabricClientGameTest {
 					server.getLevel(ShipDimensions.MOTHERSHIP)));
 			BlockPos port = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockingPort();
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (port.getX() + 30) + " "
-					+ (port.getY() + 14) + " " + (port.getZ() + 30) + " 135 20");
+					+ (port.getY() + 10) + " " + (port.getZ() - 2) + " facing " + port.getX() + " " + (port.getY() + 6)
+					+ " " + (port.getZ() - 2));
 			context.waitTicks(60);
 			context.takeScreenshot("06n_ship_docked_at_mothership");
+			// Walking out along the boarding bridge to the hatch.
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + port.getX() + " "
+					+ port.getY() + " " + (port.getZ() - hu.kriwdi.intersolarsystem.spaceport.Mothership.BRIDGE) + " facing "
+					+ port.getX() + " " + (port.getY() + 1) + " " + port.getZ());
+			context.waitTicks(30);
+			context.takeScreenshot("06n2_boarding_bridge");
 			// The research shuttle in its hangar berth, from the hangar console and from inside.
 			game.getServer().runOnServer(server -> {
 				var hangar = server.getLevel(ShipDimensions.MOTHERSHIP);
@@ -354,6 +361,15 @@ public class SceneScreenshots implements FabricClientGameTest {
 				game.getServer().runCommand("execute in intersolarsystem:ship_interior run tp @a 9.5 65 5.5 facing 15 65 13");
 				context.waitTicks(40);
 				context.takeScreenshot("06t2_ship_wing_" + wing);
+				// The wing's pod on the hull, seen from beside the boarding bridge.
+				game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.Mothership.dockShip(
+						server.getLevel(ShipDimensions.MOTHERSHIP)));
+				BlockPos dock = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockingPort();
+				game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (dock.getX() - 22) + " "
+						+ (dock.getY() + 12) + " " + (dock.getZ() + 18) + " facing " + dock.getX() + " " + (dock.getY() + 8)
+						+ " " + (dock.getZ() + 3));
+				context.waitTicks(40);
+				context.takeScreenshot("06t2_ship_pod_" + wing);
 			}
 			game.getServer().runCommand("execute in intersolarsystem:ship_interior run tp @a 4.5 65 9.5 facing 12 65.5 10");
 			context.waitTicks(30);

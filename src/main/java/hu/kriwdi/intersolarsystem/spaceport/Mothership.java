@@ -275,40 +275,105 @@ public final class Mothership extends SavedData {
 	/** Set while the mothership is saved data of a running server (the tank module shortens journeys). */
 	private transient MinecraftServer server;
 
+	/** Length of the boarding bridge between the ring's outer wall and the docked ship's hatch. */
+	public static final int BRIDGE = 9;
+
 	/**
-	 * The port where the small ship docks: outside the ring's outer wall at the gateway sector (south), on the main
-	 * deck's level, a short gangway through the wall.
+	 * The port where the small ship docks: off the gateway sector (south) on the main deck's level, at the end of a
+	 * glass boarding bridge that reaches out from the ring's outer wall, so the ship hangs free of the wheel.
 	 */
 	public static BlockPos dockingPort() {
-		return template(235, 36, 126);
+		return template(235, 36, 126 + BRIDGE);
 	}
 
-	/** Docks the small ship at the port (hull built around the hatch); returns the hatch. */
+	/** Docks the small ship at the port (the bridge out to it, hull built around the hatch); returns the hatch. */
 	public static BlockPos dockShip(ServerLevel space) {
 		BlockPos port = dockingPort();
-		net.minecraft.world.level.block.state.BlockState plating =
-				hu.kriwdi.intersolarsystem.content.ModBlocks.SHIP_PLATING.defaultBlockState();
-		// The gangway: a plated tube from inside the lower deck to the hatch.
-		for (int z = port.getZ() - 3; z < port.getZ(); z++) {
-			for (int dx = -1; dx <= 1; dx++) {
-				for (int dy = -1; dy <= 3; dy++) {
-					BlockPos p = new BlockPos(port.getX() + dx, port.getY() + dy, z);
-					space.getChunk(p.getX() >> 4, p.getZ() >> 4);
-					boolean inside = dx == 0 && (dy == 0 || dy == 1);
-					if (inside) {
-						space.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
-					} else if (space.getBlockState(p).isAir()) {
-						space.setBlock(p, plating, 2);
-					}
-				}
-			}
-		}
+		// A hull left at the port (an earlier docking, another class's pod) is taken away first.
+		hu.kriwdi.intersolarsystem.ship.ShipShell.remove(space, port, net.minecraft.core.Direction.NORTH);
+		buildBridge(space, false);
 		space.setBlock(port, hu.kriwdi.intersolarsystem.content.ModBlocks.SHIP_HATCH.defaultBlockState()
 				.setValue(hu.kriwdi.intersolarsystem.content.ShipFacingBlock.FACING, net.minecraft.core.Direction.NORTH),
 				net.minecraft.world.level.block.Block.UPDATE_ALL);
 		hu.kriwdi.intersolarsystem.ship.ShipShell.build(space, port, net.minecraft.core.Direction.NORTH,
 				hu.kriwdi.intersolarsystem.ship.ShipShell.Mode.DOCKED);
 		return port;
+	}
+
+	/**
+	 * The boarding bridge: a plated tube through the ring's outer wall, then a jet bridge out to the port, three wide
+	 * and three high inside, with a lit hull floor, glass walls and roof between frames, and trusses underneath. With
+	 * {@code capped} (no ship docked) its end is closed with glass; docking opens it onto the ship's hatch.
+	 */
+	public static void buildBridge(ServerLevel space, boolean capped) {
+		BlockPos port = dockingPort();
+		BlockPos wall = template(235, 36, 126);
+		var B = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+		var hull = hu.kriwdi.intersolarsystem.content.ModBlocks.STATION_HULL.defaultBlockState();
+		var glass = hu.kriwdi.intersolarsystem.content.ModBlocks.STATION_GLASS.defaultBlockState();
+		var light = hu.kriwdi.intersolarsystem.content.ModBlocks.STATION_LIGHT.defaultBlockState();
+		var truss = hu.kriwdi.intersolarsystem.content.ModBlocks.TRUSS.defaultBlockState();
+		// Through the wall: the old one-wide tube, plated where the wall has no blocks.
+		for (int z = wall.getZ() - 3; z < wall.getZ(); z++) {
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dy = -1; dy <= 3; dy++) {
+					BlockPos p = new BlockPos(port.getX() + dx, port.getY() + dy, z);
+					space.getChunk(p.getX() >> 4, p.getZ() >> 4);
+					boolean inside = dx == 0 && (dy == 0 || dy == 1);
+					if (inside) {
+						space.setBlock(p, B, 2);
+					} else if (space.getBlockState(p).isAir()
+							|| hu.kriwdi.intersolarsystem.ship.ShipShell.isHull(space.getBlockState(p))) {
+						space.setBlock(p, hull, 2);
+					}
+				}
+			}
+		}
+		// Out in space: the jet bridge, from the wall to the hatch.
+		for (int z = wall.getZ(); z < port.getZ(); z++) {
+			boolean frame = (z - wall.getZ()) % 3 == 0;
+			for (int dx = -2; dx <= 2; dx++) {
+				for (int dy = -2; dy <= 3; dy++) {
+					BlockPos p = new BlockPos(port.getX() + dx, port.getY() + dy, z);
+					space.getChunk(p.getX() >> 4, p.getZ() >> 4);
+					boolean side = Math.abs(dx) == 2;
+					net.minecraft.world.level.block.state.BlockState want;
+					if (dy == -2) {
+						want = dx == 0 || side && frame ? truss : null;
+					} else if (dy == -1) {
+						want = side ? hull : dx == 0 && frame ? light : hull;
+					} else if (dy == 3) {
+						want = side || frame ? hull : glass;
+					} else if (side) {
+						want = frame ? hull : glass;
+					} else {
+						want = B;
+					}
+					if (want != null) {
+						space.setBlock(p, want, 2);
+					}
+				}
+			}
+		}
+		// The end: open onto the ship (its hull closes it), or glass while no ship is there.
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dy = -1; dy <= 3; dy++) {
+				BlockPos p = new BlockPos(port.getX() + dx, port.getY() + dy, port.getZ());
+				boolean rim = Math.abs(dx) == 2 || dy == -1 || dy == 3;
+				var have = space.getBlockState(p);
+				if (rim) {
+					if (have.isAir()) {
+						space.setBlock(p, hull, 2);
+					}
+				} else if (capped) {
+					if (have.isAir()) {
+						space.setBlock(p, glass, 2);
+					}
+				} else if (have.is(hu.kriwdi.intersolarsystem.content.ModBlocks.STATION_GLASS)) {
+					space.setBlock(p, B, 2);
+				}
+			}
+		}
 	}
 
 	/** Launch from a spaceport: builds the ship in its dimension and takes everybody near the console aboard. */
@@ -330,6 +395,7 @@ public final class Mothership extends SavedData {
 			}
 			buildBlueprint(space, s.id());
 		}
+		buildBridge(space, true);
 		m.built = true;
 		m.layout = LAYOUT;
 		m.location = "earth_orbit";
@@ -360,6 +426,7 @@ public final class Mothership extends SavedData {
 					buildBlueprint(space, s.id());
 				}
 			}
+			buildBridge(space, true);
 			m.built = true;
 			m.layout = LAYOUT;
 			ResearchShip.ensureConsole(server);

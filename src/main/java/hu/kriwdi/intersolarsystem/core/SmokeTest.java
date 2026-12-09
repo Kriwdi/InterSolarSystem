@@ -232,8 +232,34 @@ public final class SmokeTest {
 		if (blocked > 0 || space.getBlockState(berth.below()).isAir()) {
 			problems.add(blocked + " of the research ship's blocks are taken at the berth");
 		}
+		// The boarding bridge's space outside the wall is free (nothing of the wheel in the way).
+		BlockPos port = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockingPort();
+		BlockPos wall = hu.kriwdi.intersolarsystem.spaceport.Mothership.template(235, 36, 126);
+		int inTheWay = 0;
+		for (int z = wall.getZ() + 1; z <= port.getZ() + 9; z++) {
+			for (int dx = -6; dx <= 6; dx++) {
+				for (int dy = -3; dy <= 25; dy++) {
+					var st = space.getBlockState(new BlockPos(port.getX() + dx, port.getY() + dy, z));
+					if (!st.isAir() && !hu.kriwdi.intersolarsystem.ship.ShipShell.isHull(st)
+							&& !st.is(ModBlocks.STATION_HULL) && !st.is(ModBlocks.STATION_GLASS)
+							&& !st.is(ModBlocks.STATION_LIGHT) && !st.is(ModBlocks.TRUSS)
+							&& !st.is(ModBlocks.SHIP_HATCH)) {
+						inTheWay++;
+					}
+				}
+			}
+		}
+		if (inTheWay > 0) {
+			problems.add(inTheWay + " blocks of the wheel are in the way of the boarding bridge and the docked ship");
+		}
 		BlockPos hatch = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockShip(space);
-		BlockPos inside = hatch.north(4);
+		BlockPos inside = hatch.north(hu.kriwdi.intersolarsystem.spaceport.Mothership.BRIDGE + 4);
+		for (int i = 1; i <= hu.kriwdi.intersolarsystem.spaceport.Mothership.BRIDGE + 3; i++) {
+			if (!space.getBlockState(hatch.north(i)).isAir() || !space.getBlockState(hatch.north(i).above()).isAir()) {
+				problems.add("the boarding bridge is blocked " + i + " blocks from the hatch");
+				break;
+			}
+		}
 		if (!space.getBlockState(inside).isAir() || !space.getBlockState(hatch.north(1)).isAir()
 				|| space.getBlockState(inside.below()).isAir()) {
 			problems.add("the docking gangway does not open into the gateway");

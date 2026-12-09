@@ -43,7 +43,7 @@ public final class ShipShell {
 
 	/** What a part is; the local directions of stairs are resolved against the hatch direction when building. */
 	public enum Kind {
-		PLATING, FILL, PORTHOLE, STRIPE, CANOPY, THRUSTER, LIGHT_RED, LIGHT_GREEN, HATCH_TOP,
+		PLATING, FILL, PORTHOLE, STRIPE, CANOPY, VIEWPORT, THRUSTER, LIGHT_RED, LIGHT_GREEN, HATCH_TOP,
 		/** Stairs: {@code facing} is a local direction (IN, OUT, FWD, BACK), {@code top} an upside-down stair. */
 		STAIRS, SLAB_BOTTOM, SLAB_TOP, LEG
 	}
@@ -174,6 +174,61 @@ public final class ShipShell {
 		return PARTS;
 	}
 
+	/**
+	 * The wing's pod on the starboard side, above the fin, so the ship's class shows from outside: a plated cargo
+	 * container with a stripe (cargo miner), a framed greenhouse of tinted glass (research vessel), a rounded glass
+	 * bubble (scout). Empty for a ship without a wing.
+	 */
+	public static List<Part> pod(ShipHullClass hull) {
+		List<Part> parts = new ArrayList<>();
+		if (hull != ShipHullClass.CARGO_MINER && hull != ShipHullClass.RESEARCH_VESSEL && hull != ShipHullClass.SCOUT) {
+			return parts;
+		}
+		int d0 = 1;
+		int d1 = 5;
+		int a0 = AXIS_D + 1;
+		int a1 = AXIS_D + 3;
+		int y0 = 6;
+		int y1 = 12;
+		for (int d = d0; d <= d1; d++) {
+			for (int a = a0; a <= a1; a++) {
+				for (int y = y0; y <= y1; y++) {
+					boolean faceD = d == d0 || d == d1;
+					boolean faceA = a == a1;
+					boolean faceY = y == y0 || y == y1;
+					int faces = (faceD ? 1 : 0) + (a == a0 || faceA ? 1 : 0) + (faceY ? 1 : 0);
+					boolean surface = faceD || faceA || faceY || a == a0;
+					switch (hull) {
+						case CARGO_MINER -> {
+							if (!surface) {
+								parts.add(new Part(d, a, y, Kind.FILL));
+							} else if (y == 9 && faces == 1 && !faceY) {
+								parts.add(new Part(d, a, y, Kind.STRIPE));
+							} else {
+								parts.add(new Part(d, a, y, Kind.PLATING));
+							}
+						}
+						case RESEARCH_VESSEL -> {
+							if (!surface) {
+								continue;
+							}
+							boolean edge = faces >= 2 || y == y0 || a == a0;
+							parts.add(new Part(d, a, y, edge ? Kind.PLATING : Kind.CANOPY));
+						}
+						default -> {
+							// The bubble: corners cut off, a plated base, glass all round.
+							if (faces == 3 || faceD && faceY && a == a1 || !surface) {
+								continue;
+							}
+							parts.add(new Part(d, a, y, y == y0 || a == a0 ? Kind.PLATING : Kind.VIEWPORT));
+						}
+					}
+				}
+			}
+		}
+		return parts;
+	}
+
 	// ---- Building.
 
 	static BlockPos at(BlockPos hatch, Direction out, int d, int a, int y) {
@@ -197,6 +252,7 @@ public final class ShipShell {
 			case THRUSTER -> ModBlocks.SHIP_THRUSTER.defaultBlockState();
 			case STRIPE -> ModBlocks.SHIP_STRIPE.defaultBlockState();
 			case CANOPY -> ModBlocks.SHIP_WINDOW.defaultBlockState();
+			case VIEWPORT -> ModBlocks.SHIP_VIEWPORT.defaultBlockState();
 			case LIGHT_RED -> ModBlocks.SHIP_LIGHT_RED.defaultBlockState();
 			case LIGHT_GREEN -> ModBlocks.SHIP_LIGHT_GREEN.defaultBlockState();
 			case HATCH_TOP -> ModBlocks.SHIP_HATCH_TOP.defaultBlockState().setValue(ShipFacingBlock.FACING, out);
@@ -228,7 +284,12 @@ public final class ShipShell {
 	 * only air is replaced (the station stays as it is) and there are no legs.
 	 */
 	public static void build(ServerLevel level, BlockPos hatch, Direction out, Mode mode) {
-		for (Part part : PARTS) {
+		List<Part> parts = new ArrayList<>(PARTS);
+		ShipState state = ShipStateAccess.get(level.getServer());
+		if (state != null) {
+			parts.addAll(pod(state.hullClass()));
+		}
+		for (Part part : parts) {
 			BlockPos pos = at(hatch, out, part.d(), part.a(), part.y());
 			level.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
 			if (part.kind() == Kind.LEG) {

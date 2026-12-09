@@ -133,6 +133,10 @@ public final class ShipWing {
 		build(interior, kind, true);
 		state.setHullClass(kind.hull());
 		ShipInteriorBuilder.paintSpace(interior);
+		// The wing's pod shows on the hull outside.
+		if (state.phase() == ShipFlightPhase.LANDED) {
+			ShipShell.ensureBuilt(interior.getServer());
+		}
 		return null;
 	}
 
