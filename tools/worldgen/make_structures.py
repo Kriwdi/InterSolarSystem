@@ -141,6 +141,9 @@ class Build:
 
     # -- output
     def save(self, rel):
+        import furnish
+        if rel in furnish.FURNISH:
+            print(f"  furnished {rel}: {furnish.furnish(self, rel)} pieces")
         xs = [p[0] for p in self.blocks]
         ys = [p[1] for p in self.blocks]
         zs = [p[2] for p in self.blocks]

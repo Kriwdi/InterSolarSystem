@@ -188,7 +188,7 @@ public final class UmbraCityFeature implements Feature {
 		d -= 4;
 		switch (kind) {
 			case TOWER -> tower(p, seed, x, z, lu, lv, w, d, h, r);
-			case HABITAT -> habitat(p, x, z, lu, lv, w, d, h);
+			case HABITAT -> habitat(p, seed, x, z, lu, lv, w, d, h);
 			case PARK -> park(p, seed, x, z, lu, lv, w, d, cx, cz);
 			case DATA -> dataCentre(p, x, z, lu, lv, w, d, h);
 			case PADS -> pads(p, x, z, lu, lv, w, d);
@@ -330,6 +330,11 @@ public final class UmbraCityFeature implements Feature {
 			} else if (y % 4 == 3 && bu % 6 == 3 && bv % 6 == 3) {
 				s = VaelBlocks.VAEL_LIGHT.defaultBlockState();
 			} else {
+				if ((y % 4 == 1 || y % 4 == 2) && Math.abs(bu - mu) > 1 && Math.abs(bv - mv) > 1) {
+					int inset = in;
+					furnish(p, seed, x, DECK + y, z, bu, bv, y / 4, h < 0.5 ? Use.OFFICE : Use.MIXED,
+							(a, b) -> Math.min(Math.min(a, b), Math.min(fw - 1 - a, fd - 1 - b)) > inset);
+				}
 				continue;
 			}
 			p.set(x, DECK + y, z, s);
@@ -371,9 +376,149 @@ public final class UmbraCityFeature implements Feature {
 		}
 	}
 
+	// ------------------------------------------------------------------ interiors
+
+	/** What the rooms of a building are mostly used for. */
+	enum Use {
+		OFFICE, MIXED, HOME
+	}
+
+	/** Whether a column (in the building's own coordinates) is open floor, not wall or out of the building. */
+	interface Inside {
+		boolean test(int bu, int bv);
+	}
+
+	private static final DyeColor[] CARPETS = {DyeColor.CYAN, DyeColor.PURPLE, DyeColor.LIGHT_BLUE, DyeColor.GRAY,
+			DyeColor.MAGENTA, DyeColor.BLUE, DyeColor.WHITE, DyeColor.GREEN};
+	private static final net.minecraft.world.level.block.Block[] POTS = {Blocks.POTTED_FERN, Blocks.POTTED_AZALEA,
+			Blocks.POTTED_FLOWERING_AZALEA, Blocks.POTTED_BLUE_ORCHID, Blocks.POTTED_ALLIUM, Blocks.POTTED_BAMBOO,
+			Blocks.POTTED_CACTUS, Blocks.POTTED_LILY_OF_THE_VALLEY};
+
+	/**
+	 * Furniture for one column of an interior floor, {@code y} the block over the floor or the one above that. The
+	 * floor is cut into 6 x 6 rooms (a corridor of one block round each); each room is, by its hash, an apartment (a
+	 * bed, a chest, a barrel, a workbench, plants, a rug), an office (a desk and chair, bookshelves, a lectern, a
+	 * filing chest), a lounge (sofas round a rug, plants), a lab (a brewing stand, a cauldron, benches, a chest of
+	 * samples) or a storeroom (barrels and chests). Chests are filled from the city's loot tables.
+	 */
+	private static void furnish(Placer p, long seed, int x, int y, int z, int bu, int bv, int floor, Use use,
+			Inside inside) {
+		int a = Math.floorMod(bu, 6);
+		int b = Math.floorMod(bv, 6);
+		if (a == 0 || a == 5 || b == 0 || b == 5) {
+			return;
+		}
+		int ci = Math.floorDiv(bu, 6);
+		int cj = Math.floorDiv(bv, 6);
+		// The whole room must be inside, or it stays empty (no beds half in a wall).
+		if (!inside.test(ci * 6 + 1, cj * 6 + 1) || !inside.test(ci * 6 + 4, cj * 6 + 4)
+				|| !inside.test(ci * 6 + 1, cj * 6 + 4) || !inside.test(ci * 6 + 4, cj * 6 + 1)) {
+			return;
+		}
+		long room = seed ^ (floor * 0x9E3779B97F4A7C15L);
+		double h = LunarTerrain.hash(room, ci + (x - bu) * 7L, cj + (z - bv) * 13L);
+		int kind = switch (use) {
+			case OFFICE -> h < 0.45 ? 1 : h < 0.6 ? 2 : h < 0.75 ? 3 : h < 0.88 ? 0 : 4;
+			case MIXED -> h < 0.4 ? 0 : h < 0.6 ? 1 : h < 0.75 ? 2 : h < 0.88 ? 3 : 4;
+			case HOME -> h < 0.65 ? 0 : h < 0.82 ? 2 : h < 0.92 ? 4 : 3;
+		};
+		boolean low = (y - DECK) % 4 == 1;
+		DyeColor colour = CARPETS[(int) (h * 1000) % CARPETS.length];
+		BlockState pot = POTS[(int) (h * 7919) % POTS.length].defaultBlockState();
+		switch (kind) {
+			case 0 -> { // apartment
+				if (low) {
+					if (a == 1 && (b == 1 || b == 2)) {
+						p.set(x, y, z, Blocks.BED.pick(colour).defaultBlockState()
+								.setValue(net.minecraft.world.level.block.BedBlock.FACING, Direction.NORTH)
+								.setValue(net.minecraft.world.level.block.BedBlock.PART, b == 1
+										? net.minecraft.world.level.block.state.properties.BedPart.HEAD
+										: net.minecraft.world.level.block.state.properties.BedPart.FOOT));
+					} else if (a == 4 && b == 1) {
+						p.chest(x, y, z, Direction.SOUTH, "umbra_apartment", room ^ bu ^ ((long) bv << 20));
+					} else if (a == 4 && b == 2) {
+						p.set(x, y, z, Blocks.BARREL.defaultBlockState());
+					} else if (a == 1 && b == 4) {
+						p.set(x, y, z, Blocks.CRAFTING_TABLE.defaultBlockState());
+					} else if (a == 4 && b == 4) {
+						p.set(x, y, z, Blocks.SMOKER.defaultBlockState());
+					} else if ((a == 2 || a == 3) && (b == 3 || b == 4)) {
+						p.set(x, y, z, Blocks.CARPET.pick(colour).defaultBlockState());
+					}
+				} else if (a == 4 && b == 2) {
+					p.set(x, y, z, pot);
+				}
+			}
+			case 1 -> { // office
+				if (low) {
+					if ((a == 2 || a == 3) && b == 2) {
+						p.set(x, y, z, Blocks.POLISHED_DEEPSLATE_SLAB.defaultBlockState().setValue(
+								net.minecraft.world.level.block.SlabBlock.TYPE,
+								net.minecraft.world.level.block.state.properties.SlabType.TOP));
+					} else if ((a == 2 || a == 3) && b == 3) {
+						p.set(x, y, z, Blocks.QUARTZ_STAIRS.defaultBlockState().setValue(
+								net.minecraft.world.level.block.StairBlock.FACING, Direction.SOUTH));
+					} else if (b == 4 && a <= 3) {
+						p.set(x, y, z, Blocks.BOOKSHELF.defaultBlockState());
+					} else if (a == 4 && b == 4) {
+						p.chest(x, y, z, Direction.NORTH, "umbra_office", room ^ bu ^ ((long) bv << 20));
+					} else if (a == 4 && b == 1) {
+						p.set(x, y, z, Blocks.LECTERN.defaultBlockState());
+					}
+				} else if (b == 4 && a <= 3) {
+					p.set(x, y, z, a == 2 ? pot : Blocks.BOOKSHELF.defaultBlockState());
+				} else if (a == 3 && b == 2) {
+					p.set(x, y, z, Blocks.CANDLE.defaultBlockState()
+							.setValue(net.minecraft.world.level.block.CandleBlock.LIT, true));
+				}
+			}
+			case 2 -> { // lounge
+				if (low) {
+					if (a == 1 && b >= 2 && b <= 3) {
+						p.set(x, y, z, Blocks.WARPED_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.WEST));
+					} else if (a == 4 && b >= 2 && b <= 3) {
+						p.set(x, y, z, Blocks.WARPED_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.EAST));
+					} else if ((a == 2 || a == 3) && (b == 2 || b == 3)) {
+						p.set(x, y, z, Blocks.CARPET.pick(colour).defaultBlockState());
+					} else if ((a == 1 || a == 4) && (b == 1 || b == 4)) {
+						p.set(x, y, z, Blocks.FLOWERING_AZALEA.defaultBlockState());
+					}
+				}
+			}
+			case 3 -> { // lab
+				if (low) {
+					if (b == 1 && a <= 3) {
+						p.set(x, y, z, Blocks.CONCRETE.pick(DyeColor.WHITE).defaultBlockState());
+					} else if (a == 4 && b == 1) {
+						p.chest(x, y, z, Direction.SOUTH, "umbra_lab", room ^ bu ^ ((long) bv << 20));
+					} else if (a == 1 && b == 4) {
+						p.set(x, y, z, Blocks.CAULDRON.defaultBlockState());
+					} else if (a == 4 && b == 4) {
+						p.set(x, y, z, Blocks.SMITHING_TABLE.defaultBlockState());
+					}
+				} else if (b == 1 && a == 2) {
+					p.set(x, y, z, Blocks.BREWING_STAND.defaultBlockState());
+				} else if (b == 1 && a == 1) {
+					p.set(x, y, z, VaelBlocks.FLARE_CRYSTAL.defaultBlockState());
+				} else if (b == 1 && a == 3) {
+					p.set(x, y, z, pot);
+				}
+			}
+			default -> { // storeroom
+				if ((a + b) % 2 == 0 && (low || a == b)) {
+					if (low && (a == 1 && b == 1 || a == 4 && b == 4)) {
+						p.chest(x, y, z, Direction.EAST, "umbra_storage", room ^ bu ^ ((long) bv << 20));
+					} else {
+						p.set(x, y, z, Blocks.BARREL.defaultBlockState());
+					}
+				}
+			}
+		}
+	}
+
 	// ------------------------------------------------------------------ habitats
 
-	private static void habitat(Placer p, int x, int z, int u, int v, int w, int d, double h) {
+	private static void habitat(Placer p, long seed, int x, int z, int u, int v, int w, int d, double h) {
 		plaza(p, x, z, u, v);
 		int m = 4;
 		int bu = u - m;
@@ -416,14 +561,24 @@ public final class UmbraCityFeature implements Feature {
 				int along = (bu == 0 || bu == fw - 1 || bu == 7 || bu == fw - 8) ? bv : bu;
 				s = door ? Blocks.AIR.defaultBlockState() : y % 4 == 0 ? wallBlock
 						: (y % 4 == 2 || y % 4 == 3) && along % 3 != 0 ? Blocks.GLASS.defaultBlockState() : wallBlock;
+			} else if (bu == 2 && bv == 2) {
+				s = y % 4 == 0 ? Blocks.AIR.defaultBlockState()
+						: Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH);
 			} else if (y % 4 == 0) {
 				s = VaelBlocks.VAEL_FLOOR.defaultBlockState();
 			} else if (y % 4 == 3 && (bu + bv) % 5 == 0) {
 				s = VaelBlocks.VAEL_LIGHT.defaultBlockState();
-			} else if (bu == 2 && bv == 2) {
-				s = y % 4 == 0 ? Blocks.AIR.defaultBlockState()
-						: Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH);
 			} else {
+				if ((y % 4 == 1 || y % 4 == 2) && (bu > 3 || bv > 3) && Math.abs(bu - mu) > 0
+						&& Math.abs(bv - fd / 2) > 0) {
+					int w0 = fw;
+					int d0 = fd;
+					furnish(p, seed ^ 0x77L, x, DECK + y, z, bu, bv, y / 4, Use.HOME, (a, b) -> {
+						int ee = Math.min(Math.min(a, b), Math.min(w0 - 1 - a, d0 - 1 - b));
+						boolean courtyard = a >= 7 && b >= 7 && a < w0 - 7 && b < d0 - 7;
+						return ee > 0 && !courtyard && a != 7 && b != 7 && a != w0 - 8 && b != d0 - 8;
+					});
+				}
 				continue;
 			}
 			p.set(x, DECK + y, z, s);
@@ -531,6 +686,10 @@ public final class UmbraCityFeature implements Feature {
 				s = door ? Blocks.AIR.defaultBlockState() : y % 4 == 2 && (bu + bv) % 2 == 0
 						? Blocks.STAINED_GLASS.pick(DyeColor.GRAY).defaultBlockState() : y == height ? VaelBlocks.VAEL_TRIM.defaultBlockState()
 						: Blocks.CONCRETE.pick(DyeColor.GRAY).defaultBlockState();
+			} else if (bu % 4 == 2 && bv == 2 && y == 1) {
+				// At each rack row's end a locker of spares.
+				p.chest(x, DECK + y, z, Direction.NORTH, "umbra_datacentre", (long) (h * 1e9) + bu);
+				continue;
 			} else if (bu % 4 == 2 && bv > 2 && bv < fd - 3 && y <= 4) {
 				// Rows of server racks, their lights blinking blue and green.
 				s = y == 4 ? Blocks.CONCRETE.pick(DyeColor.BLACK).defaultBlockState()
@@ -586,6 +745,9 @@ public final class UmbraCityFeature implements Feature {
 				}
 			}
 			p.set(x, DECK + 12, z, VaelBlocks.VAEL_FLOOR.defaultBlockState());
+			if (du == 1 && v - d / 2 == -1) {
+				p.chest(x, DECK + 1, z, Direction.SOUTH, "umbra_hangar", (long) x * 31 + z);
+			}
 			p.set(x, DECK + 17, z, du == 0 && dv == 0 ? VaelBlocks.VAEL_LIGHT.defaultBlockState()
 					: VaelBlocks.VAEL_TRIM.defaultBlockState());
 		}
@@ -652,7 +814,11 @@ public final class UmbraCityFeature implements Feature {
 		int sv = Math.floorMod(bv - 3, 9);
 		if (!end && !side && su < 4 && sv < 4 && bv > 2 && bv < fd - 3 && bu > 2 && bu < fw - 3) {
 			boolean counter = su == 0 || su == 3 || sv == 0 || sv == 3;
-			if (counter) {
+			if (counter && su == 1 && sv == 0) {
+				// The stall's stock, behind the counter.
+				p.set(x, DECK + 1, z, Blocks.BARREL.defaultBlockState());
+				p.loot(x, DECK + 1, z, "umbra_market", (long) (h * 1e9) + bu * 31L + bv);
+			} else if (counter) {
 				p.set(x, DECK + 1, z, VaelBlocks.VAEL_PANEL.defaultBlockState());
 				if ((su == 0 || su == 3) && (sv == 0 || sv == 3)) {
 					p.set(x, DECK + 2, z, VaelBlocks.VAEL_PILLAR.defaultBlockState());
@@ -702,6 +868,24 @@ public final class UmbraCityFeature implements Feature {
 	private record Placer(WorldGenLevel level) {
 		void set(int x, int y, int z, BlockState s) {
 			level.setBlock(new BlockPos(x, y, z), s, 2);
+		}
+
+		/** Loot for the container already standing here. */
+		void loot(int x, int y, int z, String loot, long seed) {
+			net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(seed),
+					new BlockPos(x, y, z), net.minecraft.resources.ResourceKey.create(
+							net.minecraft.core.registries.Registries.LOOT_TABLE,
+							hu.kriwdi.intersolarsystem.core.ModIds.id("chests/" + loot)));
+		}
+
+		/** A chest filled from {@code chests/<loot>} when first opened. */
+		void chest(int x, int y, int z, Direction facing, String loot, long seed) {
+			BlockPos pos = new BlockPos(x, y, z);
+			level.setBlock(pos, Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING,
+					facing), 2);
+			net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(seed), pos,
+					net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+							hu.kriwdi.intersolarsystem.core.ModIds.id("chests/" + loot)));
 		}
 
 		BlockState get(int x, int y, int z) {
