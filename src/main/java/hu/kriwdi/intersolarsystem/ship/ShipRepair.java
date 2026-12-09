@@ -98,23 +98,34 @@ public final class ShipRepair {
 	/** Using the station without a kit: says what a kit would fix first (an active incident before wear). */
 	public static void showNeedsKit(MinecraftServer server, ServerPlayer player) {
 		ShipState state = ShipStateAccess.get(server);
+		Map<ShipSubsystem, Integer> conditions = conditions(state);
 		ShipRepairRules.Choice choice = ShipRepairRules.choose(state.hazards().incidents(),
-				state.diagnostics().faults(), conditions(state));
-		switch (choice.kind()) {
-			case FAULT -> player.sendSystemMessage(Component.translatable(
-					"message.intersolarsystem.ship.station_needs_kit_fault",
-					Component.translatable(ShipCommands.subsystemKey(choice.subsystem().orElseThrow()))));
+				state.diagnostics().faults(), conditions);
+		hu.kriwdi.intersolarsystem.core.ConsolePanel panel = hu.kriwdi.intersolarsystem.core.ConsolePanel.of(
+				Component.translatable("block.intersolarsystem.repair_station"))
+				.sub(Component.translatable("message.intersolarsystem.ship.panel.condition"));
+		for (Map.Entry<ShipSubsystem, Integer> e : conditions.entrySet()) {
+			panel.bar(Component.translatable(ShipCommands.subsystemKey(e.getKey())), e.getValue(), 100);
+		}
+		Component next = switch (choice.kind()) {
+			case FAULT -> Component.translatable("message.intersolarsystem.ship.station_needs_kit_fault",
+					Component.translatable(ShipCommands.subsystemKey(choice.subsystem().orElseThrow())));
 			case INCIDENT -> {
 				ShipIncident incident = choice.incident().orElseThrow();
-				player.sendSystemMessage(Component.translatable("message.intersolarsystem.ship.station_needs_kit_incident",
+				yield Component.translatable("message.intersolarsystem.ship.station_needs_kit_incident",
 						Component.translatable(ShipCommands.incidentKey(incident.type())),
-						Component.translatable(ShipCommands.subsystemKey(incident.subsystem()))));
+						Component.translatable(ShipCommands.subsystemKey(incident.subsystem())));
 			}
-			case SUBSYSTEM -> player.sendSystemMessage(Component.translatable(
-					"message.intersolarsystem.ship.station_needs_kit",
-					Component.translatable(ShipCommands.subsystemKey(choice.subsystem().orElseThrow()))));
-			case NOTHING -> player.sendSystemMessage(Component.translatable("message.intersolarsystem.ship.repair_nothing"));
-		}
+			case SUBSYSTEM -> Component.translatable("message.intersolarsystem.ship.station_needs_kit",
+					Component.translatable(ShipCommands.subsystemKey(choice.subsystem().orElseThrow())));
+			case NOTHING -> Component.translatable("message.intersolarsystem.ship.repair_nothing");
+		};
+		panel.gap().line(choice.kind() == ShipRepairRules.Kind.NOTHING
+				? hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.GOOD : hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.WARN,
+				next)
+				.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.HINT,
+						Component.translatable("message.intersolarsystem.ship.panel.station_hint"))
+				.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}
 
 	/** A multitool held in the off hand makes repairs easier. */

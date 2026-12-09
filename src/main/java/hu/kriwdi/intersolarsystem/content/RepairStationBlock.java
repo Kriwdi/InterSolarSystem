@@ -68,6 +68,7 @@ public class RepairStationBlock extends ShipFacingBlock {
 	}
 
 	private static boolean isInsideShip(Level level) {
-		return level.dimension().equals(ShipDimensions.INTERIOR);
+		// Aboard the ship, or aboard the mothership where it docks: the station is wired to the ship either way.
+		return level.dimension().equals(ShipDimensions.INTERIOR) || level.dimension().equals(ShipDimensions.MOTHERSHIP);
 	}
 }

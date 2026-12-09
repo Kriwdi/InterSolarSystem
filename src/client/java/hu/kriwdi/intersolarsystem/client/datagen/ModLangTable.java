@@ -299,9 +299,9 @@ public final class ModLangTable {
 				"Benutze hier ein Reparaturset. Dringend: %s bei %s",
 				"Használj itt javítókészletet. Sürgős: %s itt: %s");
 		add(rows, "message.intersolarsystem.ship.station_outside",
-				"The repair station only works inside the ship",
-				"Die Reparaturstation funktioniert nur im Schiff",
-				"A javítóállomás csak a hajó belsejében működik");
+				"The repair station only works aboard the ship or the mothership",
+				"Die Reparaturstation funktioniert nur im Schiff oder im Mutterschiff",
+				"A javítóállomás csak a hajón vagy az anyahajón működik");
 		add(rows, "block.intersolarsystem.diagnostic_console",
 				"Diagnostic Console",
 				"Diagnosekonsole",
@@ -5566,6 +5566,198 @@ public final class ModLangTable {
 				"Install it on the ship's navigation console: engine tier 3, shorter journeys still.",
 				"Auf der Navigationskonsole des Schiffs einbauen: Antriebsstufe 3, noch kürzere Reisen.",
 				"A hajó navigációs konzolján építsd be: 3-as hajtómű-szint, még rövidebb utak.");
+		add(rows, "panel.intersolarsystem.close",
+				"Close",
+				"Schließen",
+				"Bezárás");
+		add(rows, "spaceport.intersolarsystem.panel.status",
+				"Ship's systems",
+				"Schiffssysteme",
+				"Hajórendszerek");
+		add(rows, "spaceport.intersolarsystem.panel.nominal",
+				"All systems nominal",
+				"Alle Systeme normal",
+				"Minden rendszer rendben");
+		add(rows, "spaceport.intersolarsystem.panel.location",
+				"Location: %s",
+				"Position: %s",
+				"Hely: %s");
+		add(rows, "spaceport.intersolarsystem.panel.drive",
+				"Engines: tier %s",
+				"Triebwerke: Stufe %s",
+				"Hajtómű: %s. szint");
+		add(rows, "spaceport.intersolarsystem.panel.modules",
+				"Crane modules",
+				"Kranmodule",
+				"Darumodulok");
+		add(rows, "spaceport.intersolarsystem.panel.modules_hint",
+				"The space crane console in the hangar builds the rest.",
+				"Die Raumkran-Konsole im Hangar baut den Rest.",
+				"A többit a hangár űrdaru-konzolja építi meg.");
+		add(rows, "spaceport.intersolarsystem.panel.checklist",
+				"Restoration checklist",
+				"Wiederherstellungs-Checkliste",
+				"Helyreállítási ellenőrzőlista");
+		add(rows, "spaceport.intersolarsystem.panel.materials",
+				"Materials (hold one and right click the cabinet)",
+				"Materialien (in der Hand halten und Schrank rechtsklicken)",
+				"Anyagok (vedd kézbe, és jobb klikk a szekrényre)");
+		add(rows, "spaceport.intersolarsystem.panel.ready",
+				"Everything is in place: the facility can be calibrated.",
+				"Alles bereit: die Anlage kann kalibriert werden.",
+				"Minden a helyén: a létesítmény kalibrálható.");
+		add(rows, "spaceport.intersolarsystem.panel.not_ready",
+				"Calibration unlocks once every line above is ticked.",
+				"Die Kalibrierung wird frei, sobald alles oben abgehakt ist.",
+				"A kalibrálás akkor indítható, ha minden fenti sor ki van pipálva.");
+		add(rows, "spaceport.intersolarsystem.panel.calibrate",
+				"Calibrate",
+				"Kalibrieren",
+				"Kalibrálás");
+		add(rows, "spaceport.intersolarsystem.panel.online",
+				"Online",
+				"In Betrieb",
+				"Üzemel");
+		add(rows, "spaceport.intersolarsystem.panel.offline",
+				"Offline",
+				"Außer Betrieb",
+				"Nem üzemel");
+		add(rows, "spaceport.intersolarsystem.panel.reactor_fuel",
+				"Reactor fuel (minutes)",
+				"Reaktorbrennstoff (Minuten)",
+				"Reaktorüzemanyag (perc)");
+		add(rows, "spaceport.intersolarsystem.panel.reactor_hint",
+				"Uranium fuel rods top it up; a fault takes a repair kit.",
+				"Uran-Brennstäbe füllen nach; eine Störung braucht ein Reparaturset.",
+				"Urán fűtőelemmel tölthető; hibánál javítókészlet kell.");
+		add(rows, "spaceport.intersolarsystem.panel.propellant",
+				"Propellant (launch needs %s)",
+				"Treibstoff (Start braucht %s)",
+				"Hajtóanyag (indításhoz %s kell)");
+		add(rows, "spaceport.intersolarsystem.panel.propellant_hint",
+				"Refined fuel +8, helium-3 regolith +12, bitumen +2 at the fuel depot cabinet.",
+				"Raffinierter Treibstoff +8, Helium-3-Regolith +12, Bitumen +2 am Tanklager-Schrank.",
+				"Finomított üzemanyag +8, hélium-3 regolit +12, bitumen +2 az üzemanyagraktár szekrényénél.");
+		add(rows, "spaceport.intersolarsystem.panel.next",
+				"Next step",
+				"Nächster Schritt",
+				"Következő lépés");
+		add(rows, "spaceport.intersolarsystem.panel.fabricator",
+				"Fabricator",
+				"Fertiger",
+				"Gyártó");
+		add(rows, "spaceport.intersolarsystem.panel.crane_needs",
+				"The crane needs this section next.",
+				"Der Kran braucht diese Sektion als Nächstes.",
+				"A darunak most ez a szekció kell.");
+		add(rows, "spaceport.intersolarsystem.panel.fabricator_hint",
+				"Hold a material and right click the fabricator to load it.",
+				"Material in die Hand nehmen und den Fertiger rechtsklicken.",
+				"Vedd kézbe az anyagot, és jobb klikkel töltsd a gyártóba.");
+		add(rows, "spaceport.intersolarsystem.panel.next_recipe",
+				"Next recipe",
+				"Nächstes Rezept",
+				"Következő recept");
+		add(rows, "spaceport.intersolarsystem.panel.crane",
+				"Crane console",
+				"Kran-Konsole",
+				"Darukonzol");
+		add(rows, "spaceport.intersolarsystem.panel.sections",
+				"Mothership sections",
+				"Mutterschiff-Sektionen",
+				"Anyahajó-szekciók");
+		add(rows, "spaceport.intersolarsystem.panel.crane_hint",
+				"Right click the console holding this kit to start building.",
+				"Mit diesem Bausatz in der Hand die Konsole rechtsklicken, um zu bauen.",
+				"Ezzel a készlettel a kezedben kattints a konzolra az építéshez.");
+		add(rows, "spaceport.intersolarsystem.panel.complete",
+				"The mothership is complete",
+				"Das Mutterschiff ist fertig",
+				"Az anyahajó elkészült");
+		add(rows, "spaceport.intersolarsystem.panel.launched",
+				"The mothership has launched.",
+				"Das Mutterschiff ist gestartet.",
+				"Az anyahajó elindult.");
+		add(rows, "spaceport.intersolarsystem.panel.launch_ready",
+				"Propellant is loaded: ready for launch.",
+				"Treibstoff geladen: startbereit.",
+				"A hajtóanyag betöltve: indításra kész.");
+		add(rows, "spaceport.intersolarsystem.panel.launch",
+				"Launch",
+				"Starten",
+				"Indítás");
+		add(rows, "space_crane.intersolarsystem.panel.title",
+				"Space crane",
+				"Raumkran",
+				"Űrdaru");
+		add(rows, "space_crane.intersolarsystem.panel.next_module",
+				"Next module",
+				"Nächstes Modul",
+				"Következő modul");
+		add(rows, "space_crane.intersolarsystem.scope.title",
+				"Telescope",
+				"Teleskop",
+				"Távcső");
+		add(rows, "research_ship.intersolarsystem.panel.hangar",
+				"Research ship hangar",
+				"Forschungsschiff-Hangar",
+				"Kutatóhajó-hangár");
+		add(rows, "research_ship.intersolarsystem.panel.empty_berth",
+				"The berth is empty",
+				"Der Liegeplatz ist leer",
+				"A dokkhely üres");
+		add(rows, "research_ship.intersolarsystem.panel.docked",
+				"Docked in the hangar",
+				"Im Hangar angedockt",
+				"A hangárban dokkol");
+		add(rows, "research_ship.intersolarsystem.panel.destinations",
+				"Destinations within reach: %s",
+				"Erreichbare Ziele: %s",
+				"Elérhető célpontok: %s");
+		add(rows, "research_ship.intersolarsystem.panel.away",
+				"Away from the hangar",
+				"Nicht im Hangar",
+				"Távol a hangártól");
+		add(rows, "research_ship.intersolarsystem.panel.recall",
+				"Recall",
+				"Zurückrufen",
+				"Visszahívás");
+		add(rows, "research_ship.intersolarsystem.panel.helm",
+				"Research ship helm",
+				"Steuer des Forschungsschiffs",
+				"Kutatóhajó kormánya");
+		add(rows, "research_ship.intersolarsystem.panel.helm_hint",
+				"Lift off counts down; everyone in the cabin goes along.",
+				"Der Start zählt herunter; alle in der Kabine fliegen mit.",
+				"Felszállás előtt visszaszámlálás; aki a kabinban van, vele megy.");
+		add(rows, "research_ship.intersolarsystem.panel.next_course",
+				"Next course",
+				"Nächster Kurs",
+				"Következő irány");
+		add(rows, "research_ship.intersolarsystem.panel.lift_off",
+				"Lift off",
+				"Abheben",
+				"Felszállás");
+		add(rows, "research_ship.intersolarsystem.panel.scanner",
+				"Survey scanner",
+				"Vermessungsscanner",
+				"Felmérő szkenner");
+		add(rows, "message.intersolarsystem.ship.panel.condition",
+				"Condition of the ship's systems",
+				"Zustand der Schiffssysteme",
+				"A hajórendszerek állapota");
+		add(rows, "message.intersolarsystem.ship.panel.station_hint",
+				"Use a repair kit here to repair, refined fuel to refuel.",
+				"Hier ein Reparaturset zum Reparieren, raffinierten Treibstoff zum Tanken benutzen.",
+				"Javítókészlettel itt javíthatsz, finomított üzemanyaggal tankolhatsz.");
+		add(rows, "message.intersolarsystem.ship.panel.no_faults",
+				"No hidden faults found",
+				"Keine versteckten Fehler gefunden",
+				"Nincs rejtett hiba");
+		add(rows, "message.intersolarsystem.ship.panel.scan_hint",
+				"Fix the faults at the repair station before a long flight.",
+				"Fehler vor einem langen Flug an der Reparaturstation beheben.",
+				"Hosszú út előtt javítsd ki a hibákat a javítóállomásnál.");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -40,13 +40,22 @@ public final class ShipDiagnosticScan {
 		state.recordScan(after, now);
 		List<ShipLatentFault> known = state.diagnostics().revealed();
 		long fresh = known.size() - before.stream().filter(ShipLatentFault::revealed).count();
-		player.sendSystemMessage(Component.translatable("message.intersolarsystem.ship.scan_done", known.size(), fresh));
+		int estimate = ShipFaultRules.percent(ShipFaultRules.launchRisk(ShipRepair.conditions(state), after, true, false));
+		var panel = hu.kriwdi.intersolarsystem.core.ConsolePanel.of(
+				Component.translatable("block.intersolarsystem.diagnostic_console"))
+				.sub(Component.translatable("message.intersolarsystem.ship.scan_done", known.size(), fresh));
+		if (known.isEmpty()) {
+			panel.check(true, Component.translatable("message.intersolarsystem.ship.panel.no_faults"));
+		}
 		for (ShipLatentFault fault : known) {
-			player.sendSystemMessage(Component.translatable("message.intersolarsystem.ship.scan_fault_line",
+			panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.BAD, Component.translatable(
+					"message.intersolarsystem.ship.scan_fault_line",
 					Component.translatable(ShipCommands.subsystemKey(fault.subsystem()))));
 		}
-		int estimate = ShipFaultRules.percent(ShipFaultRules.launchRisk(ShipRepair.conditions(state), after, true, false));
-		player.sendSystemMessage(Component.translatable("message.intersolarsystem.ship.scan_risk", estimate));
+		panel.gap().bar(Component.translatable("message.intersolarsystem.ship.scan_risk", estimate), estimate, 100)
+				.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.HINT,
+						Component.translatable("message.intersolarsystem.ship.panel.scan_hint"))
+				.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}
 
 	/** First call asks for confirmation; a second call within the window starts the test hop. */

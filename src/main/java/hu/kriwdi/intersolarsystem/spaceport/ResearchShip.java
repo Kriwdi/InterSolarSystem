@@ -43,6 +43,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import hu.kriwdi.intersolarsystem.core.ConsolePanel;
 import hu.kriwdi.intersolarsystem.content.ModBlocks;
 import hu.kriwdi.intersolarsystem.content.ModItems;
 import hu.kriwdi.intersolarsystem.content.ShipFacingBlock;
@@ -269,8 +270,12 @@ public final class ResearchShip extends SavedData {
 		switch (phase) {
 			case NONE -> {
 				if (!held.is(ModItems.RESEARCH_SHIP_KIT)) {
-					player.sendSystemMessage(Component.translatable("research_ship.intersolarsystem.hangar.need_kit")
-							.withStyle(ChatFormatting.GOLD));
+					ConsolePanel.of(Component.translatable("research_ship.intersolarsystem.panel.hangar"))
+							.sub(Component.translatable("research_ship.intersolarsystem.panel.empty_berth"))
+							.bar(ModItems.RESEARCH_SHIP_KIT.getDefaultInstance().getHoverName(), 0, 1,
+									"intersolarsystem:research_ship_kit")
+							.line(ConsolePanel.Tone.HINT, Component.translatable("research_ship.intersolarsystem.hangar.need_kit"))
+							.button(close(), () -> {}).open(player);
 					return;
 				}
 				held.shrink(1);
@@ -286,13 +291,42 @@ public final class ResearchShip extends SavedData {
 			}
 			case BUILDING -> player.sendOverlayMessage(Component.translatable("research_ship.intersolarsystem.hangar.building",
 					buildIndex * 100 / PARTS.size()));
-			case DOCKED -> player.sendOverlayMessage(Component.translatable("research_ship.intersolarsystem.hangar.docked"));
+			case DOCKED -> ConsolePanel.of(Component.translatable("research_ship.intersolarsystem.panel.hangar"))
+					.sub(Component.translatable("research_ship.intersolarsystem.panel.docked"))
+					.check(true, Component.translatable("research_ship.intersolarsystem.hangar.docked"))
+					.line(ConsolePanel.Tone.INFO, Component.translatable("research_ship.intersolarsystem.panel.destinations",
+							destinations(level.getServer()).size()))
+					.button(close(), () -> {}).open(player);
 			case LANDED -> {
 				if (!player.isShiftKeyDown() || !held.isEmpty()) {
-					player.sendSystemMessage(Component.translatable("research_ship.intersolarsystem.hangar.away",
-							describe(level.getServer(), place)).withStyle(ChatFormatting.GOLD));
+					ConsolePanel panel = ConsolePanel.of(Component.translatable("research_ship.intersolarsystem.panel.hangar"))
+							.sub(Component.translatable("research_ship.intersolarsystem.panel.away"))
+							.line(ConsolePanel.Tone.WARN, Component.translatable("research_ship.intersolarsystem.hangar.away",
+									describe(level.getServer(), place)));
+					if (flightTarget.isEmpty()) {
+						panel.primary(Component.translatable("research_ship.intersolarsystem.panel.recall"),
+								() -> recall(level, pos, player));
+					} else {
+						panel.line(ConsolePanel.Tone.INFO, Component.translatable("research_ship.intersolarsystem.helm.busy"));
+					}
+					panel.button(close(), () -> {}).open(player);
 					return;
 				}
+				recall(level, pos, player);
+			}
+		}
+	}
+
+	private static Component close() {
+		return Component.translatable("panel.intersolarsystem.close");
+	}
+
+	/** Calls the landed ship back to its berth (not with anyone aboard). */
+	private void recall(ServerLevel level, BlockPos pos, ServerPlayer player) {
+		if (phase != Phase.LANDED) {
+			return;
+		}
+		{
 				if (!flightTarget.isEmpty()) {
 					player.sendOverlayMessage(Component.translatable("research_ship.intersolarsystem.helm.busy"));
 					return;
@@ -308,7 +342,6 @@ public final class ResearchShip extends SavedData {
 				setDirty();
 				player.sendSystemMessage(Component.translatable("research_ship.intersolarsystem.hangar.recalled")
 						.withStyle(ChatFormatting.AQUA));
-			}
 		}
 	}
 
@@ -337,7 +370,48 @@ public final class ResearchShip extends SavedData {
 					all.get(selected).name(), selected + 1, all.size()));
 			return;
 		}
-		Destination choice = all.get(Math.floorMod(selected, all.size()));
+		helmPanel(level, pos, player);
+	}
+
+	/** The helm's panel: every destination, the chosen one ticked, with buttons to change course and lift off. */
+	private void helmPanel(ServerLevel level, BlockPos pos, ServerPlayer player) {
+		List<Destination> all = destinations(level.getServer());
+		if (all.isEmpty() || !flightTarget.isEmpty()) {
+			return;
+		}
+		int chosen = Math.floorMod(selected, all.size());
+		ConsolePanel panel = ConsolePanel.of(Component.translatable("research_ship.intersolarsystem.panel.helm"))
+				.sub(Component.translatable("research_ship.intersolarsystem.helm.course", all.get(chosen).name(), chosen + 1,
+						all.size()));
+		for (int i = 0; i < all.size(); i++) {
+			if (i == chosen) {
+				panel.check(true, all.get(i).name());
+			} else {
+				panel.line(ConsolePanel.Tone.TEXT, all.get(i).name());
+			}
+		}
+		panel.gap().line(ConsolePanel.Tone.HINT, Component.translatable("research_ship.intersolarsystem.panel.helm_hint"));
+		if (all.size() > 1) {
+			panel.button(Component.translatable("research_ship.intersolarsystem.panel.next_course"), () -> {
+				selected = Math.floorMod(chosen + 1, all.size());
+				setDirty();
+				helmPanel(level, pos, player);
+			});
+		}
+		panel.primary(Component.translatable("research_ship.intersolarsystem.panel.lift_off"),
+				() -> liftOff(level, player, all.get(chosen).id()))
+				.button(close(), () -> {}).open(player);
+	}
+
+	private void liftOff(ServerLevel level, ServerPlayer player, String id) {
+		if ((phase != Phase.DOCKED && phase != Phase.LANDED) || !flightTarget.isEmpty()) {
+			return;
+		}
+		MinecraftServer server = level.getServer();
+		Destination choice = destinations(server).stream().filter(d -> d.id().equals(id)).findFirst().orElse(null);
+		if (choice == null) {
+			return;
+		}
 		flightTarget = choice.id();
 		liftOff = server.overworld().getGameTime() + COUNTDOWN;
 		setDirty();
@@ -783,28 +857,31 @@ public final class ResearchShip extends SavedData {
 		if (body == null) {
 			ResearchShip ship = get(server);
 			String station = Mothership.get(server).station();
-			player.sendSystemMessage(Component.translatable("research_ship.intersolarsystem.scan.aboard",
-					station.isEmpty() ? Component.translatable("research_ship.intersolarsystem.scan.in_transit")
-							: Component.translatable("mothership.intersolarsystem.place." + station),
-					ship.destinations(server).size()).withStyle(ChatFormatting.AQUA));
+			ConsolePanel.of(Component.translatable("research_ship.intersolarsystem.panel.scanner"))
+					.text(Component.translatable("research_ship.intersolarsystem.scan.aboard",
+							station.isEmpty() ? Component.translatable("research_ship.intersolarsystem.scan.in_transit")
+									: Component.translatable("mothership.intersolarsystem.place." + station),
+							ship.destinations(server).size()))
+					.button(close(), () -> {}).open(player);
 			return;
 		}
 		level.playSound(null, pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.6F);
-		player.sendSystemMessage(Component.translatable("research_ship.intersolarsystem.scan.title",
-				Component.translatable("body.intersolarsystem." + body), String.format(java.util.Locale.ROOT, "%.2f",
-						gravity(body))).withStyle(ChatFormatting.GOLD));
+		ConsolePanel panel = ConsolePanel.of(Component.translatable("research_ship.intersolarsystem.panel.scanner"))
+				.sub(Component.translatable("research_ship.intersolarsystem.scan.title",
+						Component.translatable("body.intersolarsystem." + body), String.format(java.util.Locale.ROOT, "%.2f",
+								gravity(body))));
 		List<SurveySite> sites = new ArrayList<>(SurveySite.on(body));
 		sites.sort(Comparator.comparingDouble(s -> s.distance(pos)));
 		if (sites.isEmpty()) {
-			player.sendSystemMessage(Component.translatable("research_ship.intersolarsystem.scan.none"));
+			panel.line(ConsolePanel.Tone.HINT, Component.translatable("research_ship.intersolarsystem.scan.none"));
 		}
 		for (SurveySite s : sites.subList(0, Math.min(10, sites.size()))) {
 			int dx = s.x() - pos.getX();
 			int dz = s.z() - pos.getZ();
-			player.sendSystemMessage(Component.literal(" • ").withStyle(ChatFormatting.GRAY).append(
-					Component.translatable("research_ship.intersolarsystem.scan.line", s.name(), (int) s.distance(pos),
-							Component.translatable("research_ship.intersolarsystem.dir." + compass(dx, dz)))));
+			panel.line(ConsolePanel.Tone.TEXT, Component.translatable("research_ship.intersolarsystem.scan.line", s.name(),
+					(int) s.distance(pos), Component.translatable("research_ship.intersolarsystem.dir." + compass(dx, dz))));
 		}
+		panel.button(close(), () -> {}).open(player);
 	}
 
 	/** The body whose world this is (null aboard the mothership and in Earth orbit). */

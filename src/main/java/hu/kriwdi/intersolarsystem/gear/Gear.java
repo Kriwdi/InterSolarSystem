@@ -34,9 +34,12 @@ public final class Gear {
 			.rarity(Rarity.UNCOMMON));
 	public static final Item BACKPACK = register("backpack", BackpackItem::new, new Item.Properties().stacksTo(1));
 
-	/** The backpack worn in the backpack slot; kept through death like the codex. */
+	/** The backpack worn in the backpack slot; kept through death like the codex, and shown on the back. */
 	public static final AttachmentType<ItemStack> WORN_BACKPACK = AttachmentRegistry.create(ModIds.id("backpack"),
-			b -> b.persistent(ItemStack.OPTIONAL_CODEC).copyOnDeath().initializer(() -> ItemStack.EMPTY));
+			b -> b.persistent(ItemStack.OPTIONAL_CODEC).copyOnDeath().initializer(() -> ItemStack.EMPTY)
+					// Synced to everyone: the worn backpack is drawn on the player's back.
+					.syncWith(ItemStack.OPTIONAL_STREAM_CODEC,
+							net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.all()));
 
 	/** The inventory menu's slot numbers of the codex and the backpack, after the offhand (45). */
 	public static final int CODEX_SLOT = 46;

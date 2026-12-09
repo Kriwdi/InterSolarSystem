@@ -33,6 +33,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
 				hu.kriwdi.intersolarsystem.content.ModEntities.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		hu.kriwdi.intersolarsystem.client.creature.CreatureClient.register();
+		hu.kriwdi.intersolarsystem.client.gear.BackpackLayer.register();
 		// The server is the only source of truth: the client just stores the last status and draws it.
 		ClientPlayNetworking.registerGlobalReceiver(ShipStatusPayload.TYPE, (payload, context) -> {
 			Minecraft minecraft = context.client();
@@ -56,6 +57,9 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				case PRESSURE -> new PressureScreen(payload.seed(), payload.size());
 			}));
 		});
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.core.ConsolePanel.Show.TYPE,
+				(payload, context) -> context.client().execute(() -> context.client().setScreenAndShow(
+						new hu.kriwdi.intersolarsystem.client.ui.ConsolePanelScreen(payload))));
 		ClientPlayNetworking.registerGlobalReceiver(NavigationPayloads.Open.TYPE, (payload, context) -> {
 			Minecraft minecraft = context.client();
 			hu.kriwdi.intersolarsystem.travel.SolarSystem.setDiscovered(payload.discovered());

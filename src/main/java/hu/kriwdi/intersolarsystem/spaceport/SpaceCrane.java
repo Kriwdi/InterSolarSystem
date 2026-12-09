@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
+import hu.kriwdi.intersolarsystem.core.ConsolePanel;
 import hu.kriwdi.intersolarsystem.content.ShipFacingBlock;
 import hu.kriwdi.intersolarsystem.content.UrbanBlocks;
 import hu.kriwdi.intersolarsystem.core.ModIds;
@@ -172,8 +173,13 @@ public final class SpaceCrane extends SavedData {
 			return;
 		}
 		if (built.size() == Module.values().length) {
-			player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.all_built")
-					.withStyle(ChatFormatting.GREEN));
+			ConsolePanel panel = ConsolePanel.of(Component.translatable("space_crane.intersolarsystem.panel.title"))
+					.sub(Component.translatable("space_crane.intersolarsystem.all_built"));
+			for (Module m : Module.values()) {
+				panel.check(true, m.title()).line(ConsolePanel.Tone.HINT,
+						Component.translatable("space_crane.intersolarsystem.effect." + m.id()));
+			}
+			panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
 		}
 		Module[] all = Module.values();
@@ -195,23 +201,20 @@ public final class SpaceCrane extends SavedData {
 					held.shrink(take);
 					have.put(id, got + take);
 					setDirty();
+					player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.delivered",
+							held.getItem().getDefaultInstance().getHoverName(), got + take, need.count()));
 					break;
 				}
 			}
 		}
-		player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.header", module.title(),
-				built.size(), all.length).withStyle(ChatFormatting.GOLD));
-		player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.effect." + module.id())
-				.withStyle(ChatFormatting.GRAY));
 		boolean done = true;
 		for (Need need : module.needs()) {
-			int got = have.getOrDefault(need.item(), 0);
-			done &= got >= need.count();
-			Spaceports.line(player, got >= need.count(), Spaceports.material(need, got));
+			done &= have.getOrDefault(need.item(), 0) >= need.count();
 		}
 		if (!done) {
-			player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.hint")
-					.withStyle(ChatFormatting.DARK_AQUA));
+			if (held.isEmpty()) {
+				panel(level, pos, player);
+			}
 			return;
 		}
 		delivered.remove(module);
@@ -221,6 +224,32 @@ public final class SpaceCrane extends SavedData {
 		level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 0.7F);
 		broadcast(level.getServer(), Component.translatable("space_crane.intersolarsystem.started", module.title(),
 				Component.translatable("space_crane.intersolarsystem.where." + module.id())).withStyle(ChatFormatting.AQUA));
+	}
+
+	/** The console's panel: the selected module, what it does, its materials, and a button to pick another one. */
+	private void panel(ServerLevel level, BlockPos pos, ServerPlayer player) {
+		Module[] all = Module.values();
+		Module module = all[Math.floorMod(selected, all.length)];
+		ConsolePanel panel = ConsolePanel.of(Component.translatable("space_crane.intersolarsystem.panel.title"))
+				.sub(Component.translatable("space_crane.intersolarsystem.header", module.title(), built.size(), all.length))
+				.line(ConsolePanel.Tone.INFO, Component.translatable("space_crane.intersolarsystem.effect." + module.id()));
+		for (Module m : all) {
+			if (built.contains(m)) {
+				panel.check(true, m.title());
+			}
+		}
+		Spaceports.materials(panel, module.needs(), delivered.computeIfAbsent(module, k -> new HashMap<>()));
+		panel.gap().line(ConsolePanel.Tone.HINT, Component.translatable("space_crane.intersolarsystem.hint"));
+		if (built.size() < all.length - 1) {
+			panel.button(Component.translatable("space_crane.intersolarsystem.panel.next_module"), () -> {
+				if (building < 0 && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 64) {
+					selected = next(selected);
+					setDirty();
+					panel(level, pos, player);
+				}
+			});
+		}
+		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}
 
 	/** The next module not built yet after {@code from}. */
@@ -285,36 +314,39 @@ public final class SpaceCrane extends SavedData {
 			return;
 		}
 		level.playSound(null, pos, SoundEvents.SPYGLASS_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+		ConsolePanel panel = ConsolePanel.of(Component.translatable("space_crane.intersolarsystem.scope.title"));
 		if (!m.target().isEmpty()) {
-			player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.scope.travelling",
+			panel.sub(Component.translatable("space_crane.intersolarsystem.scope.travelling",
 					Component.translatable("mothership.intersolarsystem.place." + m.target()),
-					Math.max(0, (m.arrival() - now) / 1200)).withStyle(ChatFormatting.GOLD));
+					Math.max(0, (m.arrival() - now) / 1200)))
+					.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
 		}
 		String station = m.station();
-		player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.scope.header",
-				Component.translatable("mothership.intersolarsystem.place." + station)).withStyle(ChatFormatting.GOLD));
+		panel.sub(Component.translatable("space_crane.intersolarsystem.scope.header",
+				Component.translatable("mothership.intersolarsystem.place." + station)));
 		for (String body : bodiesAround(station)) {
-			player.sendSystemMessage(Component.literal(" • ").withStyle(ChatFormatting.GRAY)
-					.append(Component.translatable("space_crane.intersolarsystem.scope.body",
-							Component.translatable("body.intersolarsystem." + body),
-							String.format(java.util.Locale.ROOT, "%.2f", ResearchShip.gravity(body)),
-							SurveySite.on(body).size())));
+			panel.line(ConsolePanel.Tone.TEXT, Component.translatable("space_crane.intersolarsystem.scope.body",
+					Component.translatable("body.intersolarsystem." + body),
+					String.format(java.util.Locale.ROOT, "%.2f", ResearchShip.gravity(body)), SurveySite.on(body).size()));
 		}
-		player.sendSystemMessage(Component.translatable("space_crane.intersolarsystem.scope.routes")
-				.withStyle(ChatFormatting.GOLD));
+		panel.gap().header(Component.translatable("space_crane.intersolarsystem.scope.routes"));
 		for (String dest : Mothership.destinations()) {
 			if (dest.equals(station)) {
 				continue;
 			}
 			int tier = Mothership.tierFor(dest);
 			boolean ok = tier <= m.driveTier();
-			player.sendSystemMessage(Component.literal(ok ? " ✔ " : " ✘ ").withStyle(ok ? ChatFormatting.GREEN : ChatFormatting.RED)
-					.append(Component.translatable("space_crane.intersolarsystem.scope.route",
-							Component.translatable("mothership.intersolarsystem.place." + dest),
-							hu.kriwdi.intersolarsystem.travel.TravelMath.formatDuration(m.legTicks(station, dest, now)), tier)
-							.withStyle(ok ? ChatFormatting.WHITE : ChatFormatting.GRAY)));
+			Component route = Component.translatable("space_crane.intersolarsystem.scope.route",
+					Component.translatable("mothership.intersolarsystem.place." + dest),
+					hu.kriwdi.intersolarsystem.travel.TravelMath.formatDuration(m.legTicks(station, dest, now)), tier);
+			if (ok) {
+				panel.check(true, route);
+			} else {
+				panel.line(ConsolePanel.Tone.BAD, route);
+			}
 		}
+		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}
 
 	/** Every body at a station, gas giants and fields included. */

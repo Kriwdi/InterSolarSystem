@@ -54,6 +54,7 @@ public final class SmokeTest {
 			checkDrone(server);
 			checkWing(server);
 			checkRefinery(server);
+			checkGrowLights(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -114,6 +115,34 @@ public final class SmokeTest {
 	}
 
 	/** A recycler with a refinery module turns bitumen into fuel and plastic, into the chest beside it. */
+	/** Wheat sown in the dark aboard the mothership stays (grow lights); in the dark on Earth it would pop off. */
+	private static void checkGrowLights(MinecraftServer server) {
+		var space = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP);
+		var earth = server.overworld();
+		var wheat = net.minecraft.world.level.block.Blocks.WHEAT.defaultBlockState();
+		var pos = new BlockPos(4200, 40, 4000);
+		boolean aboard = false;
+		boolean dark = true;
+		if (space != null) {
+			space.getChunk(pos);
+			space.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState(), 3);
+			for (BlockPos p : new BlockPos[] {pos.above(), pos.north(), pos.south(), pos.east(), pos.west()}) {
+				space.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+			}
+			aboard = wheat.canSurvive(space, pos);
+		}
+		earth.getChunk(pos);
+		BlockPos deep = new BlockPos(4200, -50, 4000);
+		earth.setBlock(deep.below(), net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState(), 3);
+		earth.setBlock(deep, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+		dark = !wheat.canSurvive(earth, deep);
+		if (!aboard || !dark) {
+			LOGGER.error("[SMOKETEST-FAIL] grow lights: wheat aboard {}, popped in the dark on Earth {}", aboard, dark);
+		} else {
+			LOGGER.info("[SMOKETEST] grow lights OK: wheat stays in the dark aboard the mothership");
+		}
+	}
+
 	private static void checkRefinery(MinecraftServer server) {
 		var level = server.overworld();
 		var pos = new BlockPos(4100, 200, 4000);

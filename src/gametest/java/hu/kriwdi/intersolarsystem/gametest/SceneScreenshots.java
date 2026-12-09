@@ -257,6 +257,17 @@ public class SceneScreenshots implements FabricClientGameTest {
 
 			showcase(game, context);
 
+			// A backpack worn in the backpack slot shows on the player's back (third person, from behind).
+			game.getServer().runCommand("gamemode creative @a");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 60 175 76 facing 60 175 60");
+			game.getServer().runOnServer(server -> server.getPlayerList().getPlayers().get(0).setAttached(
+					hu.kriwdi.intersolarsystem.gear.Gear.WORN_BACKPACK,
+					new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.gear.Gear.BACKPACK)));
+			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+			context.waitTicks(40);
+			context.takeScreenshot("06g9_backpack_worn");
+			context.runOnClient(client -> client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+
 			// The spaceport's crane builds the mothership's keel (facilities restored by hand here), then the finished
 			// ship launches into its own dimension.
 			game.getServer().runCommand("gamemode spectator @a");
@@ -281,6 +292,13 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("06h_crane_building_keel");
 			context.waitTicks(700);
 			context.takeScreenshot("06i_keel_built");
+			// The crane console's panel: sections built, the next kit, where the fabricator is.
+			game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.Spaceports.crane(server.overworld(),
+					new BlockPos(60, 170, 60), server.getPlayerList().getPlayers().get(0),
+					net.minecraft.world.item.ItemStack.EMPTY));
+			context.waitTicks(20);
+			context.takeScreenshot("06i2_crane_panel");
+			context.setScreen(() -> null);
 			game.getServer().runOnServer(server -> {
 				net.minecraft.server.level.ServerLevel earth = server.overworld();
 				var site = hu.kriwdi.intersolarsystem.spaceport.SpaceportState.get(server).site(

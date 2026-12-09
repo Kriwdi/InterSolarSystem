@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 
 import hu.kriwdi.intersolarsystem.content.ModBlocks;
+import hu.kriwdi.intersolarsystem.core.ConsolePanel;
 import hu.kriwdi.intersolarsystem.content.ModItems;
 import hu.kriwdi.intersolarsystem.content.ShipFacingBlock;
 import hu.kriwdi.intersolarsystem.lore.LoreItems;
@@ -88,10 +89,18 @@ public final class Spaceports {
 			// Aboard, the cabinets are the ship's own systems: they report, they take nothing.
 			Mothership m = Mothership.get(level.getServer());
 			String station = m.station();
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.aboard_status",
-					station.isEmpty() ? Component.translatable("research_ship.intersolarsystem.scan.in_transit")
-							: Component.translatable("mothership.intersolarsystem.place." + station), m.driveTier(),
-					SpaceCrane.get(level.getServer()).built().size(), SpaceCrane.Module.values().length));
+			ConsolePanel.of(Component.translatable("spaceport.intersolarsystem.panel.status"))
+					.sub(Component.translatable("spaceport.intersolarsystem.facility." + facility.id()))
+					.check(true, Component.translatable("spaceport.intersolarsystem.panel.nominal"))
+					.line(ConsolePanel.Tone.INFO, Component.translatable("spaceport.intersolarsystem.panel.location",
+							station.isEmpty() ? Component.translatable("research_ship.intersolarsystem.scan.in_transit")
+									: Component.translatable("mothership.intersolarsystem.place." + station)))
+					.bar(Component.translatable("spaceport.intersolarsystem.panel.drive", m.driveTier()), m.driveTier(), 3)
+					.bar(Component.translatable("spaceport.intersolarsystem.panel.modules"),
+							SpaceCrane.get(level.getServer()).built().size(), SpaceCrane.Module.values().length)
+					.line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.panel.modules_hint"))
+					.button(close(), () -> {})
+					.open(player);
 			return;
 		}
 		if (SpaceportGuide.frame(level, pos).isEmpty() && !SpaceportState.get(level.getServer()).hasSite(
@@ -132,42 +141,68 @@ public final class Spaceports {
 		}
 		boolean previousOk = previous == null || site.working(previous);
 		int debris = debris(level, pos);
-		boolean materials = true;
-		player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.checklist", title)
-				.withStyle(ChatFormatting.GOLD));
+		ConsolePanel panel = ConsolePanel.of(title)
+				.sub(Component.translatable("spaceport.intersolarsystem.panel.checklist"));
 		if (previous != null) {
-			line(player, previousOk, withWhere(level, pos, previousOk, Component.translatable(
+			panel.check(previousOk, withWhere(level, pos, previousOk, Component.translatable(
 					"spaceport.intersolarsystem.needs_previous",
 					Component.translatable("spaceport.intersolarsystem.facility." + previous.id())), previous));
 		}
-		line(player, debris == 0, Component.translatable("spaceport.intersolarsystem.debris", debris, DEBRIS_RADIUS));
-		for (Need need : facility.needs()) {
-			int have = state.delivered.getOrDefault(need.item(), 0);
-			materials &= have >= need.count();
-			line(player, have >= need.count(), material(need, have));
-		}
+		panel.check(debris == 0, Component.translatable("spaceport.intersolarsystem.debris", debris, DEBRIS_RADIUS));
+		boolean materials = materials(panel, facility.needs(), state.delivered);
 		boolean ready = previousOk && debris == 0 && materials;
-		line(player, false, Component.translatable(ready ? "spaceport.intersolarsystem.calibrate_now"
-				: "spaceport.intersolarsystem.calibrate_later"));
+		panel.gap().line(ready ? ConsolePanel.Tone.GOOD : ConsolePanel.Tone.HINT, Component.translatable(ready
+				? "spaceport.intersolarsystem.panel.ready" : "spaceport.intersolarsystem.panel.not_ready"));
 		if (ready) {
-			ShipRepairBoards.openExternal(level.getServer(), player, facility.calibration(), facility.boardSize(), solved -> {
-				if (solved) {
-					state.calibrated = true;
-					if (facility == Facility.POWER && site.reactorFuel <= 0) {
-						site.reactorFuel = FUEL_ROD_TICKS * 2;
-					}
-					site.nextFaultCheck = level.getGameTime() + 24000;
-					changed(level);
-					level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.0F);
-					player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.online", title)
-							.withStyle(ChatFormatting.GREEN));
-				} else {
-					level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8F, 1.0F);
-					player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.calibration_failed")
-							.withStyle(ChatFormatting.RED));
-				}
-			});
+			panel.primary(Component.translatable("spaceport.intersolarsystem.panel.calibrate"),
+					() -> calibrate(level, pos, player, facility, site, state, title));
 		}
+		panel.button(close(), () -> {}).open(player);
+	}
+
+	private static Component close() {
+		return Component.translatable("panel.intersolarsystem.close");
+	}
+
+	/** Material bars with icons, and where the missing ones come from; true when everything is delivered. */
+	static boolean materials(ConsolePanel panel, List<Need> needs, java.util.Map<String, Integer> delivered) {
+		boolean all = true;
+		panel.header(Component.translatable("spaceport.intersolarsystem.panel.materials"));
+		for (Need need : needs) {
+			int have = delivered.getOrDefault(need.item(), 0);
+			all &= have >= need.count();
+			panel.bar(name(need.item()), have, need.count(), need.item());
+			if (have < need.count() && SOURCES.contains(need.item())) {
+				panel.line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.source."
+						+ need.item().substring(need.item().indexOf(':') + 1)));
+			}
+		}
+		return all;
+	}
+
+	/** The calibration board: run again from the panel's button, so the state is checked once more. */
+	private static void calibrate(ServerLevel level, BlockPos pos, ServerPlayer player, Facility facility, Site site,
+			FacilityState state, Component title) {
+		if (state.calibrated || player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) > 64) {
+			return;
+		}
+		ShipRepairBoards.openExternal(level.getServer(), player, facility.calibration(), facility.boardSize(), solved -> {
+			if (solved) {
+				state.calibrated = true;
+				if (facility == Facility.POWER && site.reactorFuel <= 0) {
+					site.reactorFuel = FUEL_ROD_TICKS * 2;
+				}
+				site.nextFaultCheck = level.getGameTime() + 24000;
+				changed(level);
+				level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.0F);
+				player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.online", title)
+						.withStyle(ChatFormatting.GREEN));
+			} else {
+				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8F, 1.0F);
+				player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.calibration_failed")
+						.withStyle(ChatFormatting.RED));
+			}
+		});
 	}
 
 	static void line(ServerPlayer player, boolean ok, Component text) {
@@ -212,20 +247,17 @@ public final class Spaceports {
 	}
 
 	/** The next thing to do at this spaceport, and where: the first facility not restored, or the fabricator. */
-	private static void nextStep(ServerLevel level, BlockPos pos, ServerPlayer player, Site site) {
+	private static Component nextStep(ServerLevel level, BlockPos pos, Site site) {
 		for (Facility f : Facility.values()) {
 			if (!site.facility(f).calibrated) {
 				Component where = SpaceportGuide.whereCabinet(level, pos, f).orElse(Component.empty());
-				player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.next_facility",
-						Component.translatable("spaceport.intersolarsystem.facility." + f.id()), where)
-						.withStyle(ChatFormatting.AQUA));
-				return;
+				return Component.translatable("spaceport.intersolarsystem.next_facility",
+						Component.translatable("spaceport.intersolarsystem.facility." + f.id()), where);
 			}
 		}
 		Component fab = SpaceportGuide.where(level, pos, SpaceportGuide.FABRICATOR).orElse(Component.empty());
 		Component crane = SpaceportGuide.where(level, pos, SpaceportGuide.CRANE_CONSOLE).orElse(Component.empty());
-		player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.next_build", fab, crane)
-				.withStyle(ChatFormatting.AQUA));
+		return Component.translatable("spaceport.intersolarsystem.next_build", fab, crane);
 	}
 
 	/** Rubble and broken concrete left near the cabinet. */
@@ -244,9 +276,6 @@ public final class Spaceports {
 	/** A restored facility: status, and what it still takes (fuel rods, propellant, repairs). */
 	private static void running(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack held, Facility facility,
 			Site site, Component title) {
-		if (held.isEmpty()) {
-			nextStep(level, pos, player, site);
-		}
 		if (facility == Facility.POWER) {
 			if (held.getItem() == ModItems.URANIUM_FUEL_ROD) {
 				held.shrink(1);
@@ -266,9 +295,11 @@ public final class Spaceports {
 						});
 				return;
 			}
-			player.sendOverlayMessage(Component.translatable(site.reactorFault ? "spaceport.intersolarsystem.reactor_fault"
-					: "spaceport.intersolarsystem.reactor_status", site.reactorFuel / 1200));
-			return;
+			if (!held.isEmpty()) {
+				player.sendOverlayMessage(Component.translatable(site.reactorFault ? "spaceport.intersolarsystem.reactor_fault"
+						: "spaceport.intersolarsystem.reactor_status", site.reactorFuel / 1200));
+				return;
+			}
 		}
 		if (facility == Facility.FUEL) {
 			int add = held.getItem() == ModItems.BITUMEN ? 2 : held.getItem() == ModItems.REFINED_FUEL ? 8
@@ -280,12 +311,39 @@ public final class Spaceports {
 				changed(level);
 				level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 0.7F);
 			}
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.propellant", site.propellant,
-					PROPELLANT_MAX, PROPELLANT_TO_LAUNCH));
+			if (!held.isEmpty()) {
+				player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.propellant", site.propellant,
+						PROPELLANT_MAX, PROPELLANT_TO_LAUNCH));
+				return;
+			}
+		}
+		if (!held.isEmpty()) {
+			player.sendOverlayMessage(Component.translatable(site.working(facility) ? "spaceport.intersolarsystem.working"
+					: "spaceport.intersolarsystem.no_power", title));
 			return;
 		}
-		player.sendOverlayMessage(Component.translatable(site.working(facility) ? "spaceport.intersolarsystem.working"
+		boolean working = site.working(facility);
+		ConsolePanel panel = ConsolePanel.of(title).sub(Component.translatable(working
+				? "spaceport.intersolarsystem.panel.online" : "spaceport.intersolarsystem.panel.offline"));
+		panel.check(working, Component.translatable(working ? "spaceport.intersolarsystem.working"
 				: "spaceport.intersolarsystem.no_power", title));
+		if (facility == Facility.POWER) {
+			if (site.reactorFault) {
+				panel.line(ConsolePanel.Tone.BAD, Component.translatable("spaceport.intersolarsystem.reactor_fault"));
+			}
+			int minutes = (int) (site.reactorFuel / 1200);
+			panel.bar(Component.translatable("spaceport.intersolarsystem.panel.reactor_fuel"), minutes,
+					Math.max(minutes, (int) (FUEL_ROD_TICKS * 2 / 1200)), "intersolarsystem:uranium_fuel_rod")
+					.line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.panel.reactor_hint"));
+		}
+		if (facility == Facility.FUEL) {
+			panel.bar(Component.translatable("spaceport.intersolarsystem.panel.propellant", PROPELLANT_TO_LAUNCH),
+					site.propellant, PROPELLANT_MAX, "intersolarsystem:refined_fuel")
+					.line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.panel.propellant_hint"));
+		}
+		panel.gap().header(Component.translatable("spaceport.intersolarsystem.panel.next"))
+				.line(ConsolePanel.Tone.INFO, nextStep(level, pos, site))
+				.button(close(), () -> {}).open(player);
 	}
 
 	// ---------------------------------------------------------------- fabricator
@@ -305,6 +363,7 @@ public final class Spaceports {
 			changed(level);
 			recipe = all[site.recipe];
 		}
+		boolean loaded = false;
 		if (!held.isEmpty()) {
 			String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
 			for (Need need : recipe.needs()) {
@@ -314,21 +373,23 @@ public final class Spaceports {
 					held.shrink(take);
 					site.fabricatorDelivered.put(id, have + take);
 					changed(level);
+					player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.delivered", name(id),
+							have + take, need.count()));
+					loaded = true;
 					break;
 				}
 			}
+			if (!loaded) {
+				player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.not_needed",
+						name(recipe.kit())));
+			}
 		}
 		boolean done = true;
-		Component header = Component.translatable("spaceport.intersolarsystem.recipe", name(recipe.kit()));
-		if (recipe.mothership() && site.sectionsDone < Section.mothershipSections()
-				&& Section.values()[site.sectionsDone] == recipe) {
-			header = header.copy().append(Component.translatable("spaceport.intersolarsystem.recipe_next_for_crane"));
-		}
-		player.sendSystemMessage(header.copy().withStyle(ChatFormatting.GOLD));
 		for (Need need : recipe.needs()) {
-			int have = site.fabricatorDelivered.getOrDefault(need.item(), 0);
-			done &= have >= need.count();
-			line(player, have >= need.count(), material(need, have));
+			done &= site.fabricatorDelivered.getOrDefault(need.item(), 0) >= need.count();
+		}
+		if (held.isEmpty() && !done) {
+			fabricatorPanel(level, pos, player, site, recipe);
 		}
 		if (done) {
 			site.fabricatorDelivered.clear();
@@ -341,6 +402,28 @@ public final class Spaceports {
 			player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.made", name(recipe.kit()))
 					.withStyle(ChatFormatting.GREEN));
 		}
+	}
+
+	private static void fabricatorPanel(ServerLevel level, BlockPos pos, ServerPlayer player, Site site, Section recipe) {
+		ConsolePanel panel = ConsolePanel.of(Component.translatable("spaceport.intersolarsystem.panel.fabricator"))
+				.sub(Component.translatable("spaceport.intersolarsystem.recipe", name(recipe.kit())));
+		if (recipe.mothership() && site.sectionsDone < Section.mothershipSections()
+				&& Section.values()[site.sectionsDone] == recipe) {
+			panel.line(ConsolePanel.Tone.GOOD, Component.translatable("spaceport.intersolarsystem.panel.crane_needs"));
+		}
+		materials(panel, recipe.needs(), site.fabricatorDelivered);
+		panel.gap().line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.panel.fabricator_hint"))
+				.button(Component.translatable("spaceport.intersolarsystem.panel.next_recipe"), () -> {
+					if (player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) > 64) {
+						return;
+					}
+					Section[] all = Section.values();
+					site.recipe = (site.recipe + 1) % all.length;
+					site.fabricatorDelivered.clear();
+					changed(level);
+					fabricatorPanel(level, pos, player, site, all[site.recipe]);
+				})
+				.button(close(), () -> {}).open(player);
 	}
 
 	// ---------------------------------------------------------------- crane
@@ -369,16 +452,47 @@ public final class Spaceports {
 				}
 				return;
 			}
-			player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.mothership_complete", site.propellant,
-					PROPELLANT_TO_LAUNCH));
+			if (!held.isEmpty()) {
+				player.sendOverlayMessage(Component.translatable("spaceport.intersolarsystem.mothership_complete",
+						site.propellant, PROPELLANT_TO_LAUNCH));
+				return;
+			}
+			ConsolePanel panel = ConsolePanel.of(Component.translatable("spaceport.intersolarsystem.panel.crane"))
+					.sub(Component.translatable("spaceport.intersolarsystem.panel.complete"))
+					.bar(Component.translatable("spaceport.intersolarsystem.panel.sections"), total, total)
+					.bar(Component.translatable("spaceport.intersolarsystem.panel.propellant", PROPELLANT_TO_LAUNCH),
+							site.propellant, PROPELLANT_TO_LAUNCH, "intersolarsystem:refined_fuel");
+			if (site.launched) {
+				panel.line(ConsolePanel.Tone.INFO, Component.translatable("spaceport.intersolarsystem.panel.launched"));
+			} else if (site.propellant >= PROPELLANT_TO_LAUNCH) {
+				panel.line(ConsolePanel.Tone.GOOD, Component.translatable("spaceport.intersolarsystem.panel.launch_ready"))
+						.primary(Component.translatable("spaceport.intersolarsystem.panel.launch"), () -> {
+							if (!site.launched && site.propellant >= PROPELLANT_TO_LAUNCH
+									&& player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 64 && Mothership.launch(level, pos, player)) {
+								site.launched = true;
+								site.clearing = 0L;
+								site.propellant -= PROPELLANT_TO_LAUNCH;
+								changed(level);
+							}
+						});
+			} else {
+				panel.line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.panel.propellant_hint"));
+			}
+			panel.button(close(), () -> {}).open(player);
 			return;
 		}
 		Section next = Section.values()[site.sectionsDone];
 		if (held.isEmpty() || !held.is(item(next.kit()))) {
-			player.sendSystemMessage(Component.translatable("spaceport.intersolarsystem.crane_next", site.sectionsDone, total,
-					name(next.kit())).withStyle(ChatFormatting.GOLD));
-			SpaceportGuide.where(level, pos, SpaceportGuide.FABRICATOR).ifPresent(w -> player.sendSystemMessage(
-					Component.translatable("spaceport.intersolarsystem.crane_next_where", w).withStyle(ChatFormatting.AQUA)));
+			ConsolePanel panel = ConsolePanel.of(Component.translatable("spaceport.intersolarsystem.panel.crane"))
+					.sub(Component.translatable("spaceport.intersolarsystem.crane_next", site.sectionsDone, total,
+							name(next.kit())))
+					.bar(Component.translatable("spaceport.intersolarsystem.panel.sections"), site.sectionsDone, total)
+					.header(Component.translatable("spaceport.intersolarsystem.panel.next"))
+					.bar(name(next.kit()), 0, 1, next.kit())
+					.line(ConsolePanel.Tone.HINT, Component.translatable("spaceport.intersolarsystem.panel.crane_hint"));
+			SpaceportGuide.where(level, pos, SpaceportGuide.FABRICATOR).ifPresent(w -> panel.line(ConsolePanel.Tone.INFO,
+					Component.translatable("spaceport.intersolarsystem.crane_next_where", w)));
+			panel.button(close(), () -> {}).open(player);
 			return;
 		}
 		held.shrink(1);
