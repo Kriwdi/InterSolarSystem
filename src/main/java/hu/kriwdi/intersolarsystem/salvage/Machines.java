@@ -54,6 +54,7 @@ public final class Machines {
 	}
 
 	public static void register() {
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> POWERED.clear());
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % INTERVAL == 0) {
 				tick(server);
@@ -155,7 +156,7 @@ public final class Machines {
 	/** Whether a consumer got power within the last second, and how much of what it asked for (0..1). */
 	public static float supplied(ServerLevel level, BlockPos pos) {
 		Long at = POWERED.get(MachineStore.key(level.dimension(), pos));
-		if (at == null || level.getGameTime() - at > 2 * INTERVAL + 1) {
+		if (at == null || at > level.getGameTime() || level.getGameTime() - at > 2 * INTERVAL + 1) {
 			return 0.0F;
 		}
 		MachineStore.Machine m = MachineStore.get(level.getServer()).peek(level.dimension(), pos);
