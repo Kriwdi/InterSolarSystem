@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:white_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "intersolarsystem:splint",
+    "count": 1
+  }
+}

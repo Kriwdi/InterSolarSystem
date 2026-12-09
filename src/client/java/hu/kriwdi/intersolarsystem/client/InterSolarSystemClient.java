@@ -87,9 +87,20 @@ public class InterSolarSystemClient implements ClientModInitializer {
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.NITROGEN_TANK ? "nitrogen_tank"
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.OXYGEN_CANISTER ? "oxygen_canister"
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core" : null;
+			if (item instanceof hu.kriwdi.intersolarsystem.body.MedicalItems.MedicalItem medical) {
+				key = medical.kind().id();
+			} else if (item == hu.kriwdi.intersolarsystem.body.MedicalItems.DOSIMETER) {
+				key = "dosimeter";
+			}
 			if (key != null) {
 				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.intersolarsystem." + key)
 						.withStyle(net.minecraft.ChatFormatting.GRAY));
+			}
+			if (item == hu.kriwdi.intersolarsystem.content.ModItems.SPACE_SUIT) {
+				float integrity = hu.kriwdi.intersolarsystem.body.SuitWear.integrity(stack);
+				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.intersolarsystem.suit_integrity",
+						Math.round(integrity * 100)).withStyle(integrity < hu.kriwdi.intersolarsystem.body.SuitWear.FAILING
+								? net.minecraft.ChatFormatting.RED : net.minecraft.ChatFormatting.GRAY));
 			}
 		});
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.space.EvaPayloads.Tether.TYPE,
@@ -123,6 +134,9 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				ObjectivesHud::cardLive);
 		HudLayout.add("objective_banner", ModIds.id("objective_banner"), new ObjectivesHud.Banner(),
 				ObjectivesHud::bannerBox, () -> ClientObjectives.banner() != null);
+		HudLayout.add("body", ModIds.id("body"), new hu.kriwdi.intersolarsystem.client.body.BodyHudElement(),
+				hu.kriwdi.intersolarsystem.client.body.BodyHudElement::box,
+				hu.kriwdi.intersolarsystem.client.body.BodyHudElement::live);
 		HudLayout.registerVanilla();
 		HudLayout.load();
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.TYPE,

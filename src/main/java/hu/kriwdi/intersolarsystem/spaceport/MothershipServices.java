@@ -101,13 +101,20 @@ public final class MothershipServices {
 
 	/** The hospital bed: full health, no poison or wither; the cabinet: a dressing (+6 health) and no poison. */
 	private static void heal(ServerLevel level, ServerPlayer player, BlockPos pos, boolean bed) {
-		if (player.getHealth() >= player.getMaxHealth() && player.getActiveEffects().stream()
+		hu.kriwdi.intersolarsystem.body.BodyState body = hu.kriwdi.intersolarsystem.body.Body.get(player);
+		boolean bodyNeeds = body.fracture() > 0 && !body.splinted() || Math.abs(body.temp() - 37.0F) > 0.5F
+				|| bed && (body.dose() > 50.0F || body.zeroG() > 0 || body.fracture() > 0);
+		if (!bodyNeeds && player.getHealth() >= player.getMaxHealth() && player.getActiveEffects().stream()
 				.noneMatch(e -> !e.getEffect().value().isBeneficial())) {
 			player.sendOverlayMessage(Component.translatable("mothership.intersolarsystem.service.healthy"));
 			return;
 		}
 		if (!ready(level, player, bed ? "bed" : "cabinet", bed ? BED_COOLDOWN : CABINET_COOLDOWN)) {
 			return;
+		}
+		if (hu.kriwdi.intersolarsystem.body.Body.treat(player, bed)) {
+			player.sendSystemMessage(Component.translatable(bed ? "body.intersolarsystem.treated.bed"
+					: "body.intersolarsystem.treated.cabinet").withStyle(ChatFormatting.AQUA));
 		}
 		player.heal(bed ? player.getMaxHealth() : 6.0F);
 		if (bed) {

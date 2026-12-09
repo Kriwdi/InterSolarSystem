@@ -167,6 +167,30 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "intersolarsystem:medkit",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "intersolarsystem:splint"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "intersolarsystem:scrap_metal",
           "modifier": {
             "type": "minecraft:set_count",

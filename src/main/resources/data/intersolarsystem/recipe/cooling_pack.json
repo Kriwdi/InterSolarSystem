@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:bone_meal",
+    "minecraft:bone_meal",
+    "minecraft:paper",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "intersolarsystem:cooling_pack",
+    "count": 2
+  }
+}

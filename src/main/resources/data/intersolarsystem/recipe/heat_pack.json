@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:charcoal",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "intersolarsystem:heat_pack",
+    "count": 2
+  }
+}

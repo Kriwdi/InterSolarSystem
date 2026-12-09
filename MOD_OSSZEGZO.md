@@ -6,19 +6,19 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 
 | | |
 |---|---|
-| Itemek és blokk-itemek | ~410 |
+| Itemek és blokk-itemek | ~420 |
 | Blokkok | ~300 |
 | Dimenziók (világok) | 32: 24 bejárható égitest, plusz pálya, hajóbelső, anyahajó és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
 | Generált struktúrák a Földön | 30 fajta (135 építmény-darab) |
 | Fix helyszínek a bolygókon | ISS, holdbázis, Mars-helyszínek, Umbra-állomás és -város, Redwell falu stb. |
-| Receptek | ~130 |
+| Receptek | ~142 |
 | Loot táblák | ~210 |
 | Advancementek | 51 |
 | Célok (objectives) | 47 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes), saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~1530 szöveg) |
+| Nyelvek | angol, német, magyar (~1625 szöveg) |
 | Kód | ~45 000 sor Java |
 
 ## Tartalom röviden
@@ -36,6 +36,17 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
 - Szennyezett víz és levegő, sugárzás.
 - Szkafander modulokkal (hő, nyomás, sugárzás), sisak-HUD, oxigén, szivárgás, dekompresszió.
 - Biztonsági kötél és MMU-hátizsák űrsétához.
+- Testállapot, saját HUD-panellel:
+  - **Sugárdózis (mSv)**, ami összeadódik. Források: napszél a belső bolygókon nappal, kozmikus sugárzás, Jupiter-övek, napkitörés, radioaktív por. 1 Sv-tól sugárbetegség, 6 Sv halálos.
+  - **Testhő**: biomonként és napszakonként más a hőmérséklet. Hűl és túlmelegszik a test; tűz, menedék, bőrruha és a szkafander hőpajzsa segít.
+  - **Súlytalanság**: leépülnek az izmok, gravitációban lassú és gyenge leszel, könnyebben törik a csont.
+  - **Lábtörés** esésből.
+  - **Szkafander-kopás**: 30% alatt magától kilyukad, a modulok akadoznak.
+- Orvosi rendszer:
+  - elsősegélycsomag, sín, jódtabletta, berlini kék, autoinjektor, antibiotikum
+  - melegítő- és hűtőtasak, erősítő gumiszalag, doziméter
+  - a hajóban kórházi ágy és gyógyszeres szekrény
+- A nehézség mindezt skálázza.
 
 **A hajó.**
 - Javítás minijátékokkal (vezetékezés, szelep, nyomás).

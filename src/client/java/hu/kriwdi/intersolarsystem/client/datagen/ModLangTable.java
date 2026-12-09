@@ -6206,6 +6206,350 @@ public final class ModLangTable {
 				"InterSolarSystem: Life & Civilisations",
 				"InterSolarSystem: Leben & Zivilisationen",
 				"InterSolarSystem: Élet és civilizációk");
+		add(rows, "item.intersolarsystem.medkit",
+				"First Aid Kit",
+				"Erste-Hilfe-Set",
+				"Elsősegélycsomag");
+		add(rows, "item.intersolarsystem.splint",
+				"Splint",
+				"Schiene",
+				"Sín");
+		add(rows, "item.intersolarsystem.iodine_tablets",
+				"Iodine Tablets",
+				"Jodtabletten",
+				"Jódtabletta");
+		add(rows, "item.intersolarsystem.prussian_blue",
+				"Prussian Blue Capsules",
+				"Berliner-Blau-Kapseln",
+				"Berlini kék kapszula");
+		add(rows, "item.intersolarsystem.rad_injector",
+				"Anti-Radiation Auto-Injector",
+				"Strahlenschutz-Autoinjektor",
+				"Sugárvédő autoinjektor");
+		add(rows, "item.intersolarsystem.antibiotics",
+				"Antibiotics",
+				"Antibiotika",
+				"Antibiotikum");
+		add(rows, "item.intersolarsystem.heat_pack",
+				"Heat Pack",
+				"Wärmepad",
+				"Melegítőtasak");
+		add(rows, "item.intersolarsystem.cooling_pack",
+				"Cooling Pack",
+				"Kühlpad",
+				"Hűtőtasak");
+		add(rows, "item.intersolarsystem.exercise_band",
+				"Resistance Band",
+				"Trainingsband",
+				"Erősítő gumiszalag");
+		add(rows, "item.intersolarsystem.dosimeter",
+				"Dosimeter",
+				"Dosimeter",
+				"Doziméter");
+		add(rows, "tooltip.intersolarsystem.medkit",
+				"Heals and keeps healing. Helmet off.",
+				"Heilt und heilt weiter. Helm ab.",
+				"Gyógyít, és még egy ideig gyógyít. Sisak le.");
+		add(rows, "tooltip.intersolarsystem.splint",
+				"Holds a broken leg: walk again, heal four times as fast. Works through the suit.",
+				"Stützt ein gebrochenes Bein: wieder gehen, viermal so schnell heilen. Wirkt durch den Anzug.",
+				"Megtartja a törött lábat: újra lehet járni, négyszer gyorsabban gyógyul. Ruhán át is.");
+		add(rows, "tooltip.intersolarsystem.iodine_tablets",
+				"10 minutes: half the radiation is taken up. Helmet off.",
+				"10 Minuten: nur die Hälfte der Strahlung wird aufgenommen. Helm ab.",
+				"10 percig: a sugárzásnak csak a fele épül be. Sisak le.");
+		add(rows, "tooltip.intersolarsystem.prussian_blue",
+				"Flushes the dose out of the body (90 s, about 2.2 Sv). Helmet off.",
+				"Spült die Dosis aus dem Körper (90 s, etwa 2,2 Sv). Helm ab.",
+				"Kimossa a dózist a szervezetből (90 mp, kb. 2,2 Sv). Sisak le.");
+		add(rows, "tooltip.intersolarsystem.rad_injector",
+				"Emergency: a short flush and 3 minutes of cover. Through the suit port.",
+				"Notfall: kurze Ausleitung und 3 Minuten Schutz. Über den Anzugport.",
+				"Vészhelyzetre: rövid kimosás és 3 perc védelem. A ruha portján át.");
+		add(rows, "tooltip.intersolarsystem.antibiotics",
+				"Clears poison, nausea and food sickness. Helmet off.",
+				"Gegen Gift, Übelkeit und Lebensmittelvergiftung. Helm ab.",
+				"Méreg, hányinger és ételmérgezés ellen. Sisak le.");
+		add(rows, "tooltip.intersolarsystem.heat_pack",
+				"Two minutes of warmth, inside the suit too.",
+				"Zwei Minuten Wärme, auch im Anzug.",
+				"Két perc meleg, a ruhában is.");
+		add(rows, "tooltip.intersolarsystem.cooling_pack",
+				"Two minutes of cool, inside the suit too.",
+				"Zwei Minuten Kühle, auch im Anzug.",
+				"Két perc hűsítés, a ruhában is.");
+		add(rows, "tooltip.intersolarsystem.exercise_band",
+				"A hard workout: for 20 minutes weightlessness wastes the body four times slower.",
+				"Hartes Training: 20 Minuten lang zehrt die Schwerelosigkeit viermal langsamer.",
+				"Kemény edzés: 20 percig a súlytalanság négyszer lassabban sorvaszt.");
+		add(rows, "tooltip.intersolarsystem.dosimeter",
+				"Carried: the exact dose and rate on the body panel. Right click: full reading.",
+				"Dabei: genaue Dosis und Rate in der Körperanzeige. Rechtsklick: volle Messung.",
+				"Ha nálad van: pontos dózis és dózisteljesítmény a testpanelen. Jobb klikk: teljes mérés.");
+		add(rows, "tooltip.intersolarsystem.suit_integrity",
+				"Integrity: %s%%",
+				"Zustand: %s%%",
+				"Épség: %s%%");
+		add(rows, "body.intersolarsystem.source.none",
+				"nothing",
+				"nichts",
+				"semmi");
+		add(rows, "body.intersolarsystem.source.solar_wind",
+				"Solar wind",
+				"Sonnenwind",
+				"Napszél");
+		add(rows, "body.intersolarsystem.source.cosmic",
+				"Cosmic rays",
+				"Kosmische Strahlung",
+				"Kozmikus sugárzás");
+		add(rows, "body.intersolarsystem.source.belts",
+				"Radiation belts",
+				"Strahlungsgürtel",
+				"Sugárzási öv");
+		add(rows, "body.intersolarsystem.source.flare",
+				"Solar flare",
+				"Sonneneruption",
+				"Napkitörés");
+		add(rows, "body.intersolarsystem.source.fallout",
+				"Fallout",
+				"Fallout",
+				"Radioaktív por");
+		add(rows, "body.intersolarsystem.stage.0",
+				"normal",
+				"normal",
+				"normál");
+		add(rows, "body.intersolarsystem.stage.1",
+				"elevated",
+				"erhöht",
+				"emelkedett");
+		add(rows, "body.intersolarsystem.stage.2",
+				"high",
+				"hoch",
+				"magas");
+		add(rows, "body.intersolarsystem.stage.3",
+				"severe",
+				"schwer",
+				"súlyos");
+		add(rows, "body.intersolarsystem.stage.4",
+				"lethal",
+				"tödlich",
+				"halálos");
+		add(rows, "body.intersolarsystem.dose.1",
+				"Your skin tingles and food turns your stomach: radiation sickness (over 1 Sv). Get under a roof.",
+				"Die Haut kribbelt, Essen dreht dir den Magen um: Strahlenkrankheit (über 1 Sv). Unter ein Dach!",
+				"Bizsereg a bőröd, az étel felfordítja a gyomrod: sugárbetegség (1 Sv fölött). Menj fedél alá!");
+		add(rows, "body.intersolarsystem.dose.2",
+				"Your hands shake and your strength is going: serious radiation sickness (over 2.5 Sv).",
+				"Die Hände zittern, die Kraft schwindet: schwere Strahlenkrankheit (über 2,5 Sv).",
+				"Remeg a kezed, fogy az erőd: komoly sugárbetegség (2,5 Sv fölött).");
+		add(rows, "body.intersolarsystem.dose.3",
+				"Your body is breaking down (over 4 Sv). Prussian blue or the infirmary, now.",
+				"Dein Körper versagt (über 4 Sv). Berliner Blau oder die Krankenstation, sofort.",
+				"A szervezeted összeomlik (4 Sv fölött). Berlini kék vagy a gyengélkedő, azonnal!");
+		add(rows, "body.intersolarsystem.dose.4",
+				"A lethal dose (over 6 Sv).",
+				"Eine tödliche Dosis (über 6 Sv).",
+				"Halálos dózis (6 Sv fölött).");
+		add(rows, "body.intersolarsystem.dose.over",
+				"The radiation sickness is passing.",
+				"Die Strahlenkrankheit klingt ab.",
+				"Múlik a sugárbetegség.");
+		add(rows, "body.intersolarsystem.cold.1",
+				"You are shivering: hypothermia (below 35 °C). Find warmth: a fire, shelter, clothes.",
+				"Du zitterst: Unterkühlung (unter 35 °C). Wärme suchen: Feuer, Unterschlupf, Kleidung.",
+				"Reszketsz: kihűlés (35 °C alatt). Keress meleget: tűz, menedék, ruha.");
+		add(rows, "body.intersolarsystem.cold.2",
+				"Your fingers will not work any more (below 33 °C).",
+				"Die Finger gehorchen nicht mehr (unter 33 °C).",
+				"Nem engedelmeskednek az ujjaid (33 °C alatt).");
+		add(rows, "body.intersolarsystem.cold.3",
+				"You are freezing to death (below 31 °C).",
+				"Du erfrierst (unter 31 °C).",
+				"Halálra fagysz (31 °C alatt).");
+		add(rows, "body.intersolarsystem.cold.4",
+				"Your heart stumbles in the cold (below 28 °C).",
+				"Dein Herz stolpert in der Kälte (unter 28 °C).",
+				"Kihagy a szíved a hidegben (28 °C alatt).");
+		add(rows, "body.intersolarsystem.cold.over",
+				"The warmth is coming back.",
+				"Die Wärme kehrt zurück.",
+				"Visszatér a meleg.");
+		add(rows, "body.intersolarsystem.hot.1",
+				"You are sweating it out (above 38.5 °C): you get hungry and thirsty faster. Find shade or water.",
+				"Du schwitzt (über 38,5 °C): schneller hungrig und durstig. Schatten oder Wasser suchen.",
+				"Ömlik rólad a víz (38,5 °C fölött): gyorsabban éhezel és szomjazol. Keress árnyékot vagy vizet.");
+		add(rows, "body.intersolarsystem.hot.2",
+				"Heat exhaustion (above 39.5 °C): weak and dizzy.",
+				"Hitzeerschöpfung (über 39,5 °C): schwach und schwindlig.",
+				"Hőkimerülés (39,5 °C fölött): gyengeség, szédülés.");
+		add(rows, "body.intersolarsystem.hot.3",
+				"Heat stroke (above 41 °C).",
+				"Hitzschlag (über 41 °C).",
+				"Hőguta (41 °C fölött).");
+		add(rows, "body.intersolarsystem.hot.4",
+				"Your body is cooking (above 43 °C).",
+				"Dein Körper kocht (über 43 °C).",
+				"Fő a tested (43 °C fölött).");
+		add(rows, "body.intersolarsystem.hot.over",
+				"You have cooled down.",
+				"Du hast dich abgekühlt.",
+				"Lehűltél.");
+		add(rows, "body.intersolarsystem.atrophy.1",
+				"Gravity drags at you: your muscles wasted while weightless. It wears off three times as fast as it came.",
+				"Die Schwerkraft zerrt an dir: deine Muskeln sind in der Schwerelosigkeit geschwunden. Es vergeht dreimal so schnell, wie es kam.",
+				"Húz a gravitáció: a súlytalanságban leépültek az izmaid. Háromszor gyorsabban múlik el, mint ahogy jött.");
+		add(rows, "body.intersolarsystem.atrophy.2",
+				"Weeks afloat: weak, slow, and the bones are brittle. Take it easy.",
+				"Wochen im Schweben: schwach, langsam, die Knochen spröde. Langsam angehen.",
+				"Hetek lebegés után: gyenge, lassú vagy, a csontjaid törékenyek. Óvatosan!");
+		add(rows, "body.intersolarsystem.atrophy.over",
+				"Your body is used to gravity again.",
+				"Dein Körper hat sich wieder an die Schwerkraft gewöhnt.",
+				"A tested újra hozzászokott a gravitációhoz.");
+		add(rows, "body.intersolarsystem.fracture",
+				"Something cracked: a broken leg. A splint helps; the infirmary sets it.",
+				"Etwas hat geknackt: ein gebrochenes Bein. Eine Schiene hilft, die Krankenstation richtet es.",
+				"Valami reccsent: eltört a lábad. Sín segít, a gyengélkedőn helyre teszik.");
+		add(rows, "body.intersolarsystem.suit_failing",
+				"The suit's seams are giving: below 30% integrity it springs leaks and its modules falter. Repair kit (right click while wearing it).",
+				"Die Nähte des Anzugs geben nach: unter 30 % Zustand bekommt er Lecks und die Module versagen. Reparaturset (Rechtsklick, während du ihn trägst).",
+				"Engednek a ruha varratai: 30% épség alatt magától lyukad ki, és a modulok akadoznak. Javítókészlet (jobb klikk, miközben viseled).");
+		add(rows, "body.intersolarsystem.suit_repaired",
+				"Suit patched up: %s%%",
+				"Anzug geflickt: %s%%",
+				"Ruha megfoltozva: %s%%");
+		add(rows, "body.intersolarsystem.helmet_blocks_medicine",
+				"Not through a sealed helmet.",
+				"Nicht durch einen versiegelten Helm.",
+				"Lezárt sisakon át nem lehet.");
+		add(rows, "body.intersolarsystem.no_need.medkit",
+				"You are not hurt.",
+				"Du bist nicht verletzt.",
+				"Nem vagy sérült.");
+		add(rows, "body.intersolarsystem.no_need.splint",
+				"Nothing to splint.",
+				"Nichts zu schienen.",
+				"Nincs mit sínbe tenni.");
+		add(rows, "body.intersolarsystem.no_need.antibiotics",
+				"Nothing to treat.",
+				"Nichts zu behandeln.",
+				"Nincs mit kezelni.");
+		add(rows, "body.intersolarsystem.used.medkit",
+				"Wound dressed.",
+				"Wunde versorgt.",
+				"Seb ellátva.");
+		add(rows, "body.intersolarsystem.used.splint",
+				"Leg splinted.",
+				"Bein geschient.",
+				"Láb sínbe téve.");
+		add(rows, "body.intersolarsystem.used.iodine_tablets",
+				"Iodine taken: 10 minutes of cover.",
+				"Jod genommen: 10 Minuten Schutz.",
+				"Jód bevéve: 10 perc védelem.");
+		add(rows, "body.intersolarsystem.used.prussian_blue",
+				"Prussian blue taken: the dose is being flushed.",
+				"Berliner Blau genommen: die Dosis wird ausgeleitet.",
+				"Berlini kék bevéve: ürül a dózis.");
+		add(rows, "body.intersolarsystem.used.rad_injector",
+				"Injected: flushing, and 3 minutes of cover.",
+				"Injiziert: Ausleitung und 3 Minuten Schutz.",
+				"Beadva: kimosás és 3 perc védelem.");
+		add(rows, "body.intersolarsystem.used.antibiotics",
+				"Antibiotics taken.",
+				"Antibiotika genommen.",
+				"Antibiotikum bevéve.");
+		add(rows, "body.intersolarsystem.used.heat_pack",
+				"The heat pack warms up.",
+				"Das Wärmepad wird warm.",
+				"Melegszik a tasak.");
+		add(rows, "body.intersolarsystem.used.cooling_pack",
+				"The cooling pack goes cold.",
+				"Das Kühlpad wird kalt.",
+				"Lehűl a tasak.");
+		add(rows, "body.intersolarsystem.used.exercise_band",
+				"Workout done: 20 minutes of protection against weightlessness.",
+				"Training geschafft: 20 Minuten Schutz vor der Schwerelosigkeit.",
+				"Edzés kész: 20 perc védelem a súlytalanság ellen.");
+		add(rows, "body.intersolarsystem.dosimeter",
+				"Dosimeter: %s mSv total, %s mSv/s now (%s). Condition: %s.",
+				"Dosimeter: %s mSv gesamt, %s mSv/s jetzt (%s). Zustand: %s.",
+				"Doziméter: összesen %s mSv, most %s mSv/s (%s). Állapot: %s.");
+		add(rows, "body.intersolarsystem.treated.bed",
+				"The infirmary takes you in: a decorporation course is flushing the dose, the leg is set, the weightless months are worked out of your body.",
+				"Die Krankenstation nimmt dich auf: eine Ausleitungskur läuft, das Bein ist gerichtet, die schwerelosen Monate sind aus dem Körper trainiert.",
+				"A gyengélkedő ellát: kimosó kúra üríti a dózist, a lábad helyre téve, a súlytalan hónapokat kitornáztatták belőled.");
+		add(rows, "body.intersolarsystem.treated.cabinet",
+				"Treated: temperature back to normal, any break splinted.",
+				"Behandelt: Temperatur normal, Brüche geschient.",
+				"Ellátva: testhő rendben, a törés sínben.");
+		add(rows, "hud.intersolarsystem.slot.body",
+				"Body",
+				"Körper",
+				"Test");
+		add(rows, "hud.intersolarsystem.body.dose_exact",
+				"☢ %s mSv  %s/s",
+				"☢ %s mSv  %s/s",
+				"☢ %s mSv  %s/s");
+		add(rows, "hud.intersolarsystem.body.dose_rough",
+				"☢ Dose: %s %s",
+				"☢ Dosis: %s %s",
+				"☢ Dózis: %s %s");
+		add(rows, "hud.intersolarsystem.body.wind",
+				"%s (%s)",
+				"%s (%s)",
+				"%s (%s)");
+		add(rows, "hud.intersolarsystem.body.wind.strong",
+				"strong",
+				"stark",
+				"erős");
+		add(rows, "hud.intersolarsystem.body.wind.moderate",
+				"moderate",
+				"mäßig",
+				"mérsékelt");
+		add(rows, "hud.intersolarsystem.body.wind.calm",
+				"calm",
+				"ruhig",
+				"gyenge");
+		add(rows, "hud.intersolarsystem.body.temp",
+				"Core %s °C %s  (feels %s °C)",
+				"Kern %s °C %s  (gefühlt %s °C)",
+				"Testhő %s °C %s  (érzet %s °C)");
+		add(rows, "hud.intersolarsystem.body.zero_g",
+				"Weightless %s min %s",
+				"Schwerelos %s min %s",
+				"Súlytalan %s perc %s");
+		add(rows, "hud.intersolarsystem.body.trained",
+				"trained %s",
+				"trainiert %s",
+				"edzett %s");
+		add(rows, "hud.intersolarsystem.body.fracture",
+				"Broken leg %s",
+				"Gebrochenes Bein %s",
+				"Törött láb %s");
+		add(rows, "hud.intersolarsystem.body.splinted",
+				"Splinted leg %s",
+				"Geschientes Bein %s",
+				"Sínezett láb %s");
+		add(rows, "hud.intersolarsystem.body.blocker",
+				"KI %s",
+				"KI %s",
+				"KI %s");
+		add(rows, "hud.intersolarsystem.body.purge",
+				"Flush %s",
+				"Ausleitung %s",
+				"Kimosás %s");
+		add(rows, "hud.intersolarsystem.body.heat_pack",
+				"Heat %s",
+				"Wärme %s",
+				"Meleg %s");
+		add(rows, "hud.intersolarsystem.body.cool_pack",
+				"Cool %s",
+				"Kühle %s",
+				"Hűtés %s");
+		add(rows, "hud.intersolarsystem.body.suit",
+				"Suit integrity %s%%",
+				"Anzugzustand %s%%",
+				"Ruha épsége %s%%");
 		check(rows);
 		return List.copyOf(rows);
 	}

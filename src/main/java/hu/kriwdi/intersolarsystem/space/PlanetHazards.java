@@ -222,15 +222,28 @@ public final class PlanetHazards {
 			}
 			return;
 		}
-		// Io's belts kill in under a minute, Europa's in two; the rest strike every second.
-		int interval = zone == Zone.RADIATION ? ("io".equals(world.body()) ? 40 : 80) : 20;
-		if (now % interval != 0) {
+		if (now % 20 != 0) {
+			return;
+		}
+		boolean pressureHeld = full && SuitModules.has(suit, SuitModules.PRESSURE);
+		boolean slow = switch (zone) {
+			// Radiation adds to the dose and the heat and cold work on the body's temperature (see body.Body): they
+			// kill over time, not at once. The furnaces below Venus's clouds and Jupiter's water deck still crush
+			// a suit without the pressure shell.
+			case FLARE, RADIATION, SUN_HEAT, NIGHT_COLD, CRYO_COLD, EXTREME_COLD -> true;
+			case VENUS_SURFACE, JUPITER_HEAT -> pressureHeld;
+			default -> false;
+		};
+		if (slow) {
+			if (now % 60 == 0) {
+				player.sendOverlayMessage(Component.translatable(zone.key()));
+			}
 			return;
 		}
 		ResourceKey<DamageType> kind = switch (zone) {
 			case FLARE, RADIATION -> RADIATION;
 			case CRYO_COLD, EXTREME_COLD -> FROSTBITE;
-			case VENUS_SURFACE, JUPITER_PRESSURE, JUPITER_DEATH, RING_STORM -> CRUSHING;
+			case VENUS_SURFACE, JUPITER_HEAT, JUPITER_PRESSURE, JUPITER_DEATH, RING_STORM -> CRUSHING;
 			default -> HEAT;
 		};
 		float amount = switch (zone) {

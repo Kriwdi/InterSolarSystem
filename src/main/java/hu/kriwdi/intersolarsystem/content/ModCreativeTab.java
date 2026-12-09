@@ -54,7 +54,9 @@ public final class ModCreativeTab {
 			"soldering_iron", "cutting_torch", "spray_can", "scrap_sensor", "fire_extinguisher", "air_filter",
 			"water_canister", "clean_water_canister", "polluted_water_canister", "oxygen_canister", "nitrogen_tank",
 			"safety_tether", "tether_spool", "mmu_pack", "thermal_module", "pressure_module", "radiation_module",
-			"scout_rover", "hauler_rover", "space_helmet", "space_suit", "space_pants", "space_boots");
+			"scout_rover", "hauler_rover", "space_helmet", "space_suit", "space_pants", "space_boots", "medkit", "splint",
+			"iodine_tablets", "prussian_blue", "rad_injector", "antibiotics", "heat_pack", "cooling_pack", "exercise_band",
+			"dosimeter", "hospital_bed", "medical_cabinet");
 	private static final Set<String> SHIP = Set.of("astronaut_seat", "flight_panel", "throttle", "reactor", "rtg",
 			"life_support_unit", "coolant_tank", "battery_bank", "solar_panel", "cable", "pipe", "truss", "recycler",
 			"fabricator", "cryo_pod", "specimen_tank", "lab_bench", "fume_hood", "deck_sign", "repair_station",
@@ -62,7 +64,7 @@ public final class ModCreativeTab {
 			"radiation_shielding", "manual_printer", "data_terminal", "ceiling_light", "metal_grating", "blast_door",
 			"lander_engine", "rover_wheel", "antenna_dish", "radio_set", "tank_module");
 	/** Ruin furniture whose name sounds like ship equipment. */
-	private static final Set<String> EARTH = Set.of("filing_cabinet", "medical_cabinet", "graffiti");
+	private static final Set<String> EARTH = Set.of("filing_cabinet", "graffiti");
 	/** Words in the id of a block from another world than the Earth. */
 	private static final List<String> WORLD_WORDS = List.of("cloud", "ice", "frost", "regolith", "haze", "wisp",
 			"hail", "geyser", "tholin", "sulfur", "sulfide", "io_", "mars_", "venus_", "mercury_", "lunar_", "mare_",

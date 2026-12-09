@@ -51,6 +51,7 @@ public final class SmokeTest {
 			checkSpaceCrane(server);
 			checkTestCommands(server);
 			checkGear(server);
+			hu.kriwdi.intersolarsystem.body.BodyChecks.check(server, LOGGER);
 			checkDrone(server);
 			checkWing(server);
 			checkRefinery(server);

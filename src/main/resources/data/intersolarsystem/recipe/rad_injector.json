@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "intersolarsystem:prussian_blue",
+    "intersolarsystem:iodine_tablets",
+    "intersolarsystem:plastic",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "intersolarsystem:rad_injector",
+    "count": 1
+  }
+}

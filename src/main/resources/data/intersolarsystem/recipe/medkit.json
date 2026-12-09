@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:white_wool",
+    "minecraft:honey_bottle",
+    "intersolarsystem:plastic"
+  ],
+  "result": {
+    "id": "intersolarsystem:medkit",
+    "count": 1
+  }
+}

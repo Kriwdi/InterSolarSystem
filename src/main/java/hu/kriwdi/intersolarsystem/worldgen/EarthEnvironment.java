@@ -23,7 +23,7 @@ import hu.kriwdi.intersolarsystem.content.ModArmor;
 /**
  * The dead Earth's rules: nothing from the old world wanders in (no patrols, traders or phantoms; the biomes spawn no
  * animals or monsters), the Nether stays shut, the acid swamp's water burns and the fallout zone irradiates anyone
- * without a sealed space suit.
+ * without a sealed space suit (the dose adds up, see body.Exposure).
  */
 public final class EarthEnvironment {
 	private static final long WARNING_INTERVAL = 200;
@@ -61,9 +61,8 @@ public final class EarthEnvironment {
 				player.hurtServer(level, player.damageSources().generic(), 2.0F);
 				player.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
 				warn(player, now, "message.intersolarsystem.hazard.acid");
-			} else if (biome.is(DeadEarth.IRRADIATED_CRATER) && now % 60 == 0) {
-				player.hurtServer(level, player.damageSources().generic(), 1.0F);
-				player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 120, 0));
+			} else if (biome.is(DeadEarth.IRRADIATED_CRATER)) {
+				// The fallout adds to the radiation dose (body.Exposure); here only the warning.
 				warn(player, now, "message.intersolarsystem.hazard.radiation");
 			}
 		}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "M": "intersolarsystem:medkit"
+  },
+  "pattern": [
+    "IGI",
+    "IMI",
+    "III"
+  ],
+  "result": {
+    "id": "intersolarsystem:medical_cabinet",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:lapis_lazuli",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "intersolarsystem:prussian_blue",
+    "count": 2
+  }
+}

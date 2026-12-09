@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "intersolarsystem:salvaged_circuit",
+    "R": "minecraft:redstone",
+    "P": "intersolarsystem:plastic"
+  },
+  "pattern": [
+    " G ",
+    "CRC",
+    " P "
+  ],
+  "result": {
+    "id": "intersolarsystem:dosimeter",
+    "count": 1
+  }
+}

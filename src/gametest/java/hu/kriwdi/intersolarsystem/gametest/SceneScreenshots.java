@@ -245,6 +245,29 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("06f6_hauler_side");
 			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=16]");
+			// The body panel: a dose of radiation sickness (read on a dosimeter), a chill, a splinted leg, weeks
+			// afloat, iodine working, and a worn-out suit.
+			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runOnServer(server -> {
+				for (var p : server.getPlayerList().getPlayers()) {
+					p.getInventory().add(new net.minecraft.world.item.ItemStack(
+							hu.kriwdi.intersolarsystem.body.MedicalItems.DOSIMETER));
+					var suit = new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.content.ModItems.SPACE_SUIT);
+					hu.kriwdi.intersolarsystem.body.SuitWear.set(suit, 0.24F);
+					p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, suit);
+					hu.kriwdi.intersolarsystem.body.Body.set(p, new hu.kriwdi.intersolarsystem.body.BodyState(1840.0F,
+							34.6F, 2700, 640, true, 420, 0, 0, 90, 0.0F, (byte) 0, -0.01F, -12.0F));
+				}
+			});
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 14.5 221 -9 0 10");
+			context.waitTicks(30);
+			context.takeScreenshot("06f7_body_panel");
+			game.getServer().runOnServer(server -> {
+				for (var p : server.getPlayerList().getPlayers()) {
+					hu.kriwdi.intersolarsystem.body.Body.set(p, hu.kriwdi.intersolarsystem.body.BodyState.DEFAULT);
+					p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.ItemStack.EMPTY);
+				}
+			});
 			game.getServer().runCommand("gamemode creative @a");
 			// The salvage chain: diesel generator -> cable -> recycler (with a shredder) -> chest; four scrap metal in,
 			// iron nuggets out.

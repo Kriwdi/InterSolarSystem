@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "intersolarsystem:rubber_scrap",
+    "intersolarsystem:rubber_scrap",
+    "intersolarsystem:rubber_scrap",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "intersolarsystem:exercise_band",
+    "count": 1
+  }
+}
