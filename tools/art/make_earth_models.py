@@ -2,6 +2,8 @@
 
     python3 tools/art/make_earth_models.py
 """
+import json
+
 from make_models import ASSETS, NS, box, facing_blockstate, item_from_block, model, write
 
 CUBES = ["ash", "cinder_rock", "dried_silt", "salt_crust", "salt_block", "lithium_brine_crust", "irradiated_soil",
@@ -96,9 +98,18 @@ def props():
         box((5, 2, 1), (11, 7, 4), "d"),
         box((6.5, 3.5, 0), (9.5, 5.5, 1), "d"),
     ])
+    # Working (repaired and charged), the drone's mast lamp glows green: mining_drone_on is the same model with it.
+    on = json.loads((ASSETS / "models/block/mining_drone.json").read_text())
+    on["textures"]["g"] = NS + "block/prop_lamp_green"
+    for el in on["elements"]:
+        if el["from"] == [4.5, 13, 8.5]:
+            for face in el["faces"].values():
+                face["texture"] = "#g"
+    write(ASSETS / "models/block/mining_drone_on.json", on)
     # The drone also has its repair and charge (content/MiningDroneBlock): every state uses the same model.
     write(ASSETS / "blockstates/mining_drone.json", {"variants": {
-        f"charge={c},facing={f},repaired={r}": dict({"model": NS + "block/mining_drone"}, **({"y": y} if y else {}))
+        f"charge={c},facing={f},repaired={r}": dict({"model": NS + "block/mining_drone" + ("_on" if r == "true" and c else "")},
+                                                    **({"y": y} if y else {}))
         for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
         for r in ("false", "true") for c in range(9)}})
     item_from_block("mining_drone", "block/mining_drone")

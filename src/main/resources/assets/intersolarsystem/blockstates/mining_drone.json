@@ -31,28 +31,28 @@
       "model": "intersolarsystem:block/mining_drone"
     },
     "charge=1,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=2,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=3,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=4,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=5,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=6,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=7,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=8,facing=north,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone"
+      "model": "intersolarsystem:block/mining_drone_on"
     },
     "charge=0,facing=east,repaired=false": {
       "model": "intersolarsystem:block/mining_drone",
@@ -95,35 +95,35 @@
       "y": 90
     },
     "charge=1,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=2,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=3,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=4,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=5,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=6,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=7,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=8,facing=east,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 90
     },
     "charge=0,facing=south,repaired=false": {
@@ -167,35 +167,35 @@
       "y": 180
     },
     "charge=1,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=2,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=3,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=4,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=5,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=6,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=7,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=8,facing=south,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 180
     },
     "charge=0,facing=west,repaired=false": {
@@ -239,35 +239,35 @@
       "y": 270
     },
     "charge=1,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=2,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=3,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=4,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=5,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=6,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=7,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     },
     "charge=8,facing=west,repaired=true": {
-      "model": "intersolarsystem:block/mining_drone",
+      "model": "intersolarsystem:block/mining_drone_on",
       "y": 270
     }
   }
