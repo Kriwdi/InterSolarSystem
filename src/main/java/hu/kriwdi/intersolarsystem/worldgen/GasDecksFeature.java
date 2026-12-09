@@ -32,6 +32,11 @@ import net.minecraft.world.level.levelgen.feature.Feature;
  * from a palette band by band (zones and belts, their edges wavy), deck tops billow, small vortices dot the bands,
  * thunderheads tower up from the water clouds through every deck with lightning glowing inside and an anvil on top,
  * and thin wisps of haze drift high above.
+ *
+ * <p>{@code volume} fills the sky between the decks ({@link #billows}): heaps of cumulus rising off each deck, fall
+ * streaks hanging under them, in the colours of the height they float at, so the air is full rather than three flat
+ * sheets. {@code deep}: the murky haze below the water clouds, thicker the deeper you go, with the underside
+ * crystals grown in its lumps.
  */
 public record GasDecksFeature(BlockState high, BlockState middle, BlockState low, BlockState stormBlock,
 		BlockState underside, int undersideRarity, int stormX, int stormZ, int stormRx, int stormRz, boolean hexagon,
@@ -44,7 +49,8 @@ public record GasDecksFeature(BlockState high, BlockState middle, BlockState low
 	 */
 	public record Weather(List<BlockState> belts, Optional<BlockState> highAlt, Optional<BlockState> vortex,
 			Optional<BlockState> vortexRim, double vortexChance, Optional<BlockState> tower,
-			Optional<BlockState> lightning, double towerChance, Optional<BlockState> haze, int calm) {
+			Optional<BlockState> lightning, double towerChance, Optional<BlockState> haze, int calm, boolean volume,
+			Optional<BlockState> deep) {
 		public static final Codec<Weather> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				BlockState.CODEC.listOf().fieldOf("belts").forGetter(Weather::belts),
 				BlockState.CODEC.optionalFieldOf("high_alt").forGetter(Weather::highAlt),
@@ -55,7 +61,9 @@ public record GasDecksFeature(BlockState high, BlockState middle, BlockState low
 				BlockState.CODEC.optionalFieldOf("lightning").forGetter(Weather::lightning),
 				Codec.doubleRange(0.0, 1.0).optionalFieldOf("tower_chance", 0.0).forGetter(Weather::towerChance),
 				BlockState.CODEC.optionalFieldOf("haze").forGetter(Weather::haze),
-				Codec.intRange(0, 10_000).optionalFieldOf("calm", 320).forGetter(Weather::calm)
+				Codec.intRange(0, 10_000).optionalFieldOf("calm", 320).forGetter(Weather::calm),
+				Codec.BOOL.optionalFieldOf("volume", false).forGetter(Weather::volume),
+				BlockState.CODEC.optionalFieldOf("deep").forGetter(Weather::deep)
 		).apply(instance, Weather::new));
 	}
 
@@ -144,9 +152,19 @@ public record GasDecksFeature(BlockState high, BlockState middle, BlockState low
 				double wavy = z + 40.0 * (CloudDeckFeature.noise(seed ^ 0x99L, x, z, 120.0) - 0.5)
 						+ 14.0 * Math.sin(x / 60.0 + z / 300.0);
 				int index = Math.floorMod((int) Math.floor(wavy / (bands * Math.PI / 2)), w.belts().size());
+				double phase = wavy / (bands * Math.PI / 2) - Math.floor(wavy / (bands * Math.PI / 2));
+				BlockState belt = w.belts().get(index);
+				if (w.volume()) {
+					// Festoons: near a band's edge, tongues of the neighbouring band reach in.
+					double edge = Math.min(phase, 1 - phase);
+					double tongue = CloudDeckFeature.noise(seed ^ 0x5EL, x, z * 3, 18.0);
+					if (edge < 0.18 && tongue > 0.45 + edge * 2.2) {
+						belt = w.belts().get(Math.floorMod(index + (phase < 0.5 ? -1 : 1), w.belts().size()));
+					}
+				}
 				deck(level, pos, x, z, CloudDeckFeature.SULFIDE_Y + lift,
-						CloudDeckFeature.noise(seed ^ 0x51L, x, z, 55.0), 0.34 - 0.1 * (1 - band), 9,
-						w.belts().get(index), null, random);
+						CloudDeckFeature.noise(seed ^ 0x51L, x, z, 55.0), (w.volume() ? 0.22 : 0.34) - 0.1 * (1 - band),
+						w.volume() ? 12 : 9, belt, null, random);
 				deck(level, pos, x, z, CloudDeckFeature.WATER_Y + lift / 2,
 						CloudDeckFeature.noise(seed ^ 0xA7L, x, z, 45.0), 0.32, 8, low, underside, random);
 				if (w.haze().isPresent()) {
@@ -155,6 +173,12 @@ public record GasDecksFeature(BlockState high, BlockState middle, BlockState low
 						pos.set(x, CloudDeckFeature.AMMONIA_Y + 18 + (int) ((wisp - 0.78) * 30), z);
 						level.setBlock(pos, w.haze().get(), 2);
 					}
+				}
+				if (w.volume()) {
+					billows(level, pos, x, z, seed, belt, w);
+				}
+				if (w.deep().isPresent()) {
+					deep(level, pos, x, z, seed, w.deep().get(), random);
 				}
 				if (Math.abs(x) < w.calm() && Math.abs(z) < w.calm()) {
 					continue;
@@ -227,6 +251,105 @@ public record GasDecksFeature(BlockState high, BlockState middle, BlockState low
 				level.setBlock(pos, core ? w.lightning().get() : w.tower().get(), 2);
 			}
 		}
+	}
+
+	/**
+	 * Cumulus heaps between the decks: 3D noise, strongest just above each deck so the heaps grow off it and thin out
+	 * upward, plus fall streaks (virga) hanging a few blocks under the decks. Kept off the aerostat's open air.
+	 */
+	private void billows(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, long seed, BlockState belt,
+			Weather w) {
+		if (Math.abs(x) < 48 && Math.abs(z) < 48) {
+			return;
+		}
+		// Where the heaps gather: a slow horizontal field, so some regions boil and others are clear.
+		double field = CloudDeckFeature.noise(seed ^ 0xE1L, x, z, 140.0);
+		if (field < 0.35) {
+			return;
+		}
+		double lean = (field - 0.35) / 0.65;
+		int top = CloudDeckFeature.AMMONIA_Y + 26;
+		for (int y = CloudDeckFeature.WATER_Y + 6; y < top; y++) {
+			double profile = Math.max(rise(y - CloudDeckFeature.WATER_Y, 46), Math.max(
+					rise(y - CloudDeckFeature.SULFIDE_Y, 52), rise(y - CloudDeckFeature.AMMONIA_Y, 24)));
+			if (profile <= 0.05) {
+				continue;
+			}
+			double n = noise3(seed ^ 0xE2L, x / 19.0, y / 11.0, z / 19.0) * 0.72
+					+ noise3(seed ^ 0xE3L, x / 6.5, y / 5.0, z / 6.5) * 0.28;
+			if (n * profile * (0.55 + 0.6 * lean) < 0.42) {
+				continue;
+			}
+			pos.set(x, y, z);
+			if (!level.getBlockState(pos).isAir()) {
+				continue;
+			}
+			BlockState cloud = y >= CloudDeckFeature.AMMONIA_Y - 12 ? w.highAlt().orElse(high)
+					: y >= CloudDeckFeature.SULFIDE_Y - 6 ? (n > 0.8 ? w.highAlt().orElse(high) : belt) : low;
+			level.setBlock(pos, cloud, 2);
+		}
+		// Fall streaks: thin curtains hanging under the middle deck where it is thick.
+		double streak = CloudDeckFeature.noise(seed ^ 0xE4L, x, z / 4, 6.0);
+		if (streak > 0.74) {
+			int len = 3 + (int) ((streak - 0.74) * 60);
+			for (int y = CloudDeckFeature.SULFIDE_Y - 8; y > CloudDeckFeature.SULFIDE_Y - 8 - len; y--) {
+				pos.set(x, y, z);
+				if (level.getBlockState(pos).isAir()) {
+					level.setBlock(pos, w.haze().orElse(belt), 2);
+				}
+			}
+		}
+	}
+
+	/** 0 under the deck, 1 just above it, fading to 0 by {@code height} blocks above. */
+	private static double rise(int above, int height) {
+		if (above < 2 || above > height) {
+			return 0.0;
+		}
+		return 1.0 - (above - 2) / (double) (height - 2);
+	}
+
+	/** The murk under the water clouds: lumpy haze, denser with depth, crystals grown inside the lumps. */
+	private void deep(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, long seed, BlockState murk,
+			RandomSource random) {
+		int ceiling = CloudDeckFeature.WATER_Y - 14;
+		for (int y = 22; y < ceiling; y++) {
+			double depth = (ceiling - y) / (double) (ceiling - 22);
+			double n = noise3(seed ^ 0xF1L, x / 24.0, y / 9.0, z / 24.0);
+			if (n < 0.66 - 0.28 * depth) {
+				continue;
+			}
+			pos.set(x, y, z);
+			boolean crystal = n > 0.86 && random.nextInt(14) == 0;
+			level.setBlock(pos, crystal ? underside : murk, 2);
+		}
+	}
+
+	/** Smooth 3D value noise, 0..1. */
+	static double noise3(long seed, double x, double y, double z) {
+		long ix = (long) Math.floor(x);
+		long iy = (long) Math.floor(y);
+		long iz = (long) Math.floor(z);
+		double fx = smooth(x - ix);
+		double fy = smooth(y - iy);
+		double fz = smooth(z - iz);
+		double c0 = lerp(fz, lerp(fx, h3(seed, ix, iy, iz), h3(seed, ix + 1, iy, iz)),
+				lerp(fx, h3(seed, ix, iy, iz + 1), h3(seed, ix + 1, iy, iz + 1)));
+		double c1 = lerp(fz, lerp(fx, h3(seed, ix, iy + 1, iz), h3(seed, ix + 1, iy + 1, iz)),
+				lerp(fx, h3(seed, ix, iy + 1, iz + 1), h3(seed, ix + 1, iy + 1, iz + 1)));
+		return lerp(fy, c0, c1);
+	}
+
+	private static double smooth(double t) {
+		return t * t * (3 - 2 * t);
+	}
+
+	private static double lerp(double t, double a, double b) {
+		return a + (b - a) * t;
+	}
+
+	private static double h3(long seed, long x, long y, long z) {
+		return LunarTerrain.hash(seed + y * 0x632BE59BD9B4E019L, x, z);
 	}
 
 	/** Distance in the hexagon's own metric (a regular hexagon of "radius" r is the set where this equals r). */

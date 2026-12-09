@@ -23,10 +23,12 @@
     "high_alt": "intersolarsystem:white_oval_cloud",
     "vortex": "intersolarsystem:white_oval_cloud",
     "vortex_rim": "intersolarsystem:brown_barge_cloud",
-    "vortex_chance": 0.35,
+    "vortex_chance": 0.5,
     "tower": "intersolarsystem:thunderhead_cloud",
     "lightning": "intersolarsystem:lightning_cloud",
-    "tower_chance": 0.22,
-    "haze": "intersolarsystem:haze_wisp"
+    "tower_chance": 0.3,
+    "haze": "intersolarsystem:haze_wisp",
+    "volume": true,
+    "deep": "intersolarsystem:deep_sulfide_cloud"
   }
 }

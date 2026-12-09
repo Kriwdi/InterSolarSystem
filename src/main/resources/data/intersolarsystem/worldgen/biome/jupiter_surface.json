@@ -24,7 +24,7 @@
           "particle": {
             "type": "minecraft:white_ash"
           },
-          "probability": 0.006
+          "probability": 0.012
         }
       ],
       "modifier": "append"
