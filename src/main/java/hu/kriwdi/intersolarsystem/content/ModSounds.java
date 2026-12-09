@@ -24,6 +24,10 @@ public final class ModSounds {
 	 * name. The list comes from intersolarsystem/ambience.txt, written by the same script.
 	 */
 	public static final java.util.List<SoundEvent> AMBIENCE = registerAmbience();
+	/** The worlds' music (tools/audio/make_music.py); the dimension types and the dead Earth's biomes name them. */
+	public static final java.util.List<SoundEvent> MUSIC = java.util.stream.Stream.of("dead_earth", "orbit", "moon",
+			"mars", "inner", "belt", "giants", "icy_moons", "edge", "proxima_b", "proxima", "umbra")
+			.map(w -> register("music." + w)).toList();
 
 	private ModSounds() {
 	}

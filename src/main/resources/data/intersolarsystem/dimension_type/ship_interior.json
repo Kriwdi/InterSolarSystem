@@ -16,7 +16,19 @@
     "minecraft:visual/fog_color": "#000000",
     "minecraft:visual/sky_color": "#000000",
     "minecraft:visual/sky_light_color": "#000000",
-    "minecraft:visual/sky_light_factor": 0.0
+    "minecraft:visual/sky_light_factor": 0.0,
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "intersolarsystem:music.orbit",
+        "min_delay": 3600,
+        "max_delay": 9600
+      },
+      "creative": {
+        "sound": "intersolarsystem:music.orbit",
+        "min_delay": 3600,
+        "max_delay": 9600
+      }
+    }
   },
   "coordinate_scale": 1.0,
   "default_clock": "minecraft:the_end",

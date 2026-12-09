@@ -1255,6 +1255,43 @@ A vaelek nem bíznak meg egy idegenben. Amit adnak, amit mondanak, és amit egy�
 - Mindhárom helyszín után jár a **missziós felvarró**, és kinyitható a menedék ládája (gravitonchip, akkuk, gyógyszer, ritka anyagok; expedíciónként más).
 - Advancement: *Még ad* az első transzponderért, expedíciónként egy, és *Senkit sem hagyunk hátra* mind az ötért (a *Felderítők* fülön).
 
+## 13s. Zene és kommunikációs késés
+
+**Zene világonként.** Minden világnak saját zenéje van, a mod generálta (nincs benne idegen felvétel). A *Zene* hangerő-csúszkán szabályozható, és nem szól folyamatosan: 3–8 percenként jön egy szám, mint a vanillában.
+
+| Szám | Hol szól | Hangulat |
+|---|---|---|
+| *Hamuhullás*, *Ami megmaradt* | a halott Föld minden biomjában | moll zongora és vonós a szél fölött |
+| *Alacsony pálya* | pályán, a hajóban, az anyahajón | fényes líd pad, harangarpeggio |
+| *Nyugalom tengere* | Hold | üvegszerű, ritka harangok, hosszú zengés |
+| *Rozsda* | Mars | fríg pengetés, mély dúdolás, porvihar, halk dob |
+| *Kohó* | Vénusz, Merkúr | feszült, remegő, sötét bordúk |
+| *Sodródás* | kisbolygóöv, Ceres | pulzáló pengetős ostinato |
+| *Viharsávok* | a négy óriásbolygó, a gyűrűk | hatalmas mély padek, kórus, vonós dallam |
+| *A jég alatt* | az óriások holdjai (Io, Európa, Titan…) | harangok és üveghangok egészhangú-líd színben |
+| *Helioszféra* | Plútó, Kharón, Kuiper-öv, Oort-felhő | szinte semmi: egy-egy zongorahang, hosszú csend |
+| *Redwell* | Proxima b (a földi erdőkben, réteken a földi dallamok is) | 3/4-es népies pengetős dal dobbal |
+| *Vörös törpe* | Proxima c és d | reményteli, idegen mixolíd |
+| *Vael'eth* | Umbra | tiszta hangolású akkordok 7. és 11. felhanggal, csúszó üveghangok, az állomás lélegzése |
+
+**Kommunikációs késés.** A fény is időbe telik.
+- Ha a társad másik világon van, a chatüzeneted a köztetek lévő **fénytávolsággal** késik. A bolygók a pályájukon haladnak (a játék utazási órájával), így a késés változik: a Mars hol közel van, hol a Nap túloldalán.
+- A valódi késés (Mars 4–21 perc, Proxima 4,2 év) tömörítve van, hogy beszélgetni még lehessen: 4 másodpercig valós, fölötte logaritmikus.
+
+| Honnan → hová | Valódi fényidő | Érzett késés |
+|---|---|---|
+| Föld → Hold | 1,3 mp | 1,3 mp |
+| Jupiter holdjai egymás közt | 1–6 mp | 1–5 mp |
+| Föld → Mars | 4–21 perc | 55–75 mp |
+| Föld → Jupiter | 35–52 perc | 80–85 mp |
+| Föld → Neptunusz | ~4 óra | ~105 mp |
+| Naprendszer → Proxima | 4,2 év | ~3,5 perc |
+
+- Ugyanazon a világon (vagy ugyanabban a hajóban) azonnal halljátok egymást. A hajó belsejéből ott beszélsz, ahol a hajó leszállt, az anyahajóról pedig ott, ahol parkol.
+- Küldéskor megkapod, kihez mennyi idő alatt ér el az üzeneted. A címzettnél az üzenet a feladó helyével és a késéssel jelenik meg, egy halk csipogással.
+- `/iss comms`: honnan adsz, mennyi a késés az egyes társakig, és néhány fő világig (érzett és valódi fényidő).
+- Csak a sima chat késik, a `/msg` és a parancsok nem.
+
 ## 13h. Űrruha-modulok
 
 Egy ruha, amit a világok egyre keményebb körülményeihez szerelsz fel. A modult **felvett űrruhában jobb klikkel** szereled be; végleg a ruhán marad (a ruha adataiban), és a visor a nyomásjelző alatt listázza.
@@ -1333,6 +1370,7 @@ A Föld–Hold rendszeren túl az **anyahajó hajtóműve** számít (alapból 3
 | `/iss vael stage <0-7>` | operátor | a nagy feladatok állása (1 magok, 3 kollektor, 5 Tessaral, 6 kész, 7 Rokon) |
 | `/iss vael wreck <0-5>` | operátor | elvisz egy roncshoz (5 a Tessaral); ha kell, előbb megépíti |
 | `/iss vael forget` | operátor | a vaelek elfelejtenek (hírnév, szavak, feladatok) |
+| `/iss comms` | mindenki | a kommunikációs késés a társaidig és a fő világokig |
 | `/iss survey chart <sugár>` | operátor | a holotérkép feltöltése körülötted (chunkban) |
 | `/iss survey expedition list` | operátor | az öt expedíció helyszínei, és mit találtál meg |
 | `/iss survey expedition goto <expedíció> <0-2>` | operátor | elvisz egy expedíciós helyszínhez (ha kell, megépíti) |

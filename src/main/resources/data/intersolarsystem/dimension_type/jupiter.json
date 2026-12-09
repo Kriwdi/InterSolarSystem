@@ -15,7 +15,19 @@
     "minecraft:visual/ambient_light_color": "#1a1610",
     "minecraft:visual/cloud_color": "#00ffffff",
     "minecraft:visual/fog_color": "#d8c49a",
-    "minecraft:visual/sky_color": "#7a92c0"
+    "minecraft:visual/sky_color": "#7a92c0",
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "intersolarsystem:music.giants",
+        "min_delay": 3600,
+        "max_delay": 9600
+      },
+      "creative": {
+        "sound": "intersolarsystem:music.giants",
+        "min_delay": 3600,
+        "max_delay": 9600
+      }
+    }
   },
   "coordinate_scale": 1.0,
   "default_clock": "minecraft:overworld",

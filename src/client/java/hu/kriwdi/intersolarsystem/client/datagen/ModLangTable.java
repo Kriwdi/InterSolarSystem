@@ -9370,6 +9370,50 @@ public final class ModLangTable {
 				"Five expeditions were lost before yours: on the Moon, Mars, Europa, Titan and Proxima d. Follow one from its wreck to its camp to its last shelter: a red plume marks each site, and a deep scanner's signal mode (crouch while scanning) hears the transponders.",
 				"Fünf Expeditionen gingen vor deiner verloren: auf dem Mond, dem Mars, Europa, Titan und Proxima d. Folge einer vom Wrack über das Lager bis zum letzten Unterschlupf: eine rote Rauchfahne markiert jeden Ort, und der Signalmodus des Tiefenscanners (beim Scannen schleichen) hört die Transponder.",
 				"Öt expedíció veszett oda a tiéd előtt: a Holdon, a Marson, az Európán, a Titanon és a Proxima d-n. Kövess egyet a roncstól a táborig, a végső menedékig: minden helyszínt vörös füstcsóva jelöl, a mélységi szkenner jelkereső módja (lopakodva szkennelj) pedig hallja a transzpondereket.");
+		add(rows, "comms.intersolarsystem.received",
+				"[%s · %s s]",
+				"[%s · %s s]",
+				"[%s · %s mp]");
+		add(rows, "comms.intersolarsystem.sent",
+				"Transmitting; light time to",
+				"Wird gesendet; Lichtlaufzeit zu",
+				"Adás; a fény ennyi idő alatt ér el:");
+		add(rows, "comms.intersolarsystem.leg",
+				"%s (%s): %s s",
+				"%s (%s): %s s",
+				"%s (%s): %s mp");
+		add(rows, "comms.intersolarsystem.here",
+				"Comms from %s. Delays to the crew (felt / real light time):",
+				"Funk von %s. Verzögerung zur Crew (gefühlt / echte Lichtlaufzeit):",
+				"Adás innen: %s. Késés a legénységig (érzett / valódi fényidő):");
+		add(rows, "comms.intersolarsystem.row",
+				"  %s on %s: %s s (light: %s)",
+				"  %s auf %s: %s s (Licht: %s)",
+				"  %s (%s): %s mp (fény: %s)");
+		add(rows, "comms.intersolarsystem.world",
+				"  %s: %s s (light: %s)",
+				"  %s: %s s (Licht: %s)",
+				"  %s: %s mp (fény: %s)");
+		add(rows, "comms.intersolarsystem.real_s",
+				"%s s",
+				"%s s",
+				"%s mp");
+		add(rows, "comms.intersolarsystem.real_m",
+				"%s min",
+				"%s min",
+				"%s perc");
+		add(rows, "comms.intersolarsystem.real_h",
+				"%s h",
+				"%s h",
+				"%s óra");
+		add(rows, "comms.intersolarsystem.real_d",
+				"%s days",
+				"%s Tage",
+				"%s nap");
+		add(rows, "comms.intersolarsystem.real_y",
+				"%s years",
+				"%s Jahre",
+				"%s év");
 		check(rows);
 		return List.copyOf(rows);
 	}

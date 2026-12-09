@@ -18,7 +18,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Célok (objectives) | 54 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~2330 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
+| Nyelvek | angol, német, magyar (~2340 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
 | Kód | ~47 000 sor Java |
 
 ## Tartalom röviden
@@ -142,6 +142,10 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
   - Mindegyik 3 helyszín: roncs, tábor, és egy 8 blokkal a felszín alá ásott menedék. Ezek 400–500, 260–360, majd 200–300 blokkonként követik egymást.
   - Minden helyszínt vörös füstcsóva jelöl. A transzponderből letöltöd a naplót (két írott, a menedékben egy hangszalag a rádióhoz), egy legénységi azonosítót, és a nyomot a következő helyszínhez.
   - A mélységi szkenner jelkereső módja (guggolva szkennelni) 4000 blokkról hallja az első helyszínt. A teljes expedíció jutalma a missziós felvarró és a menedék ládája.
+
+**Zene és fénykésés.**
+- 13 saját, generált zeneszám világonként: a halott Föld, a pálya, a Hold, a Mars, a belső bolygók, a kisbolygóöv, az óriások, a jeges holdak, a Naprendszer pereme, Redwell, a Proxima c–d, és a vaelek tiszta hangolású zenéje az Umbrán.
+- A más világon lévő társakhoz a chat a valódi fénytávolsággal késik, a bolygók aktuális helyzete szerint, tömörítve: a Hold 1,3 mp, a Mars kb. egy perc, a Proxima 3,5 perc. Az `/iss comms` megmutatja.
 
 **Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover, rádió.
 

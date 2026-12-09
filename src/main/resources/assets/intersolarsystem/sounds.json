@@ -527,5 +527,105 @@
       "intersolarsystem:creature/moth_flutter1",
       "intersolarsystem:creature/moth_flutter2"
     ]
+  },
+  "music.dead_earth": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/dead_earth_1",
+        "stream": true
+      },
+      {
+        "name": "intersolarsystem:music/dead_earth_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.orbit": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/orbit",
+        "stream": true
+      }
+    ]
+  },
+  "music.moon": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/moon",
+        "stream": true
+      }
+    ]
+  },
+  "music.mars": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/mars",
+        "stream": true
+      }
+    ]
+  },
+  "music.inner": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/inner",
+        "stream": true
+      }
+    ]
+  },
+  "music.belt": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/belt",
+        "stream": true
+      }
+    ]
+  },
+  "music.giants": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/giants",
+        "stream": true
+      }
+    ]
+  },
+  "music.icy_moons": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/icy_moons",
+        "stream": true
+      }
+    ]
+  },
+  "music.edge": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/edge",
+        "stream": true
+      }
+    ]
+  },
+  "music.proxima_b": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/proxima_b",
+        "stream": true
+      }
+    ]
+  },
+  "music.proxima": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/proxima",
+        "stream": true
+      }
+    ]
+  },
+  "music.umbra": {
+    "sounds": [
+      {
+        "name": "intersolarsystem:music/umbra",
+        "stream": true
+      }
+    ]
   }
 }

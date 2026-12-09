@@ -84,6 +84,18 @@
         }
       ],
       "modifier": "append"
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "intersolarsystem:music.dead_earth",
+        "min_delay": 3600,
+        "max_delay": 9600
+      },
+      "creative": {
+        "sound": "intersolarsystem:music.dead_earth",
+        "min_delay": 3600,
+        "max_delay": 9600
+      }
     }
   },
   "carvers": [
