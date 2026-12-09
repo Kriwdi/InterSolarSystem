@@ -1,9 +1,13 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "other_set": "intersolarsystem:earth_sites",
+      "chunk_count": 3
+    },
     "salt": 70026,
-    "separation": 12,
-    "spacing": 34
+    "separation": 10,
+    "spacing": 28
   },
   "structures": [
     {
