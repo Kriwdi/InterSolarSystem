@@ -117,18 +117,16 @@ public final class SurvivalRules {
 			return InteractionResult.PASS;
 		}
 		boolean oasis = level.getBiome(hit.getBlockPos()).is(ModIds.id("oasis"));
-		if (!oasis) {
-			tell(player, Component.translatable("message.intersolarsystem.water_polluted"));
-			return InteractionResult.FAIL;
-		}
 		if (!level.isClientSide()) {
 			stack.shrink(1);
-			ItemStack full = new ItemStack(ModItems.CLEAN_WATER_CANISTER);
+			// Anywhere else the water is polluted: it has to be boiled or filtered before it is any use.
+			ItemStack full = new ItemStack(oasis ? ModItems.CLEAN_WATER_CANISTER : ModItems.POLLUTED_WATER_CANISTER);
 			if (!player.getInventory().add(full)) {
 				level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, player.getX(), player.getY(),
 						player.getZ(), full));
 			}
-			tell(player, Component.translatable("message.intersolarsystem.water_filled"));
+			tell(player, Component.translatable(oasis ? "message.intersolarsystem.water_filled"
+					: "message.intersolarsystem.water_polluted"));
 			level.playSound(null, player.blockPosition(), SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 		return InteractionResult.SUCCESS;

@@ -51,6 +51,7 @@ public final class SmokeTest {
 			checkSpaceCrane(server);
 			checkTestCommands(server);
 			checkGear(server);
+			checkDrone(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -70,6 +71,40 @@ public final class SmokeTest {
 	 * research ship's berth clear, the consoles' places free on a floor, the boarding spot free, and the docking port's
 	 * gangway opening into the gateway sector.
 	 */
+	/** A repaired, charged mining drone digs an ore below it into the chest under it and spends a step of charge. */
+	private static void checkDrone(MinecraftServer server) {
+		var level = server.overworld();
+		var pos = new net.minecraft.core.BlockPos(4000, 200, 4000);
+		level.getChunk(pos);
+		var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+		for (int dx = -3; dx <= 3; dx++) {
+			for (int dz = -3; dz <= 3; dz++) {
+				for (int dy = -6; dy <= 0; dy++) {
+					level.setBlock(pos.offset(dx, dy, dz), stone, 2);
+				}
+			}
+		}
+		level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(), 3);
+		level.setBlock(pos.offset(1, -2, 1), net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState(), 3);
+		var drone = hu.kriwdi.intersolarsystem.content.ModBlocks.MINING_DRONE.defaultBlockState()
+				.setValue(hu.kriwdi.intersolarsystem.content.MiningDroneBlock.REPAIRED, true)
+				.setValue(hu.kriwdi.intersolarsystem.content.MiningDroneBlock.CHARGE, 3);
+		level.setBlock(pos, drone, 3);
+		boolean dug = false;
+		for (int i = 0; i < 200 && !dug; i++) {
+			dug = hu.kriwdi.intersolarsystem.content.MiningDroneBlock.dig(level.getBlockState(pos), level, pos,
+					level.getRandom());
+		}
+		var chest = (net.minecraft.world.Container) level.getBlockEntity(pos.below());
+		boolean inChest = chest != null && chest.countItem(net.minecraft.world.item.Items.RAW_IRON) > 0;
+		int charge = level.getBlockState(pos).getValue(hu.kriwdi.intersolarsystem.content.MiningDroneBlock.CHARGE);
+		if (!dug || !inChest || charge != 2) {
+			LOGGER.error("[SMOKETEST-FAIL] mining drone: dug {}, raw iron in chest {}, charge {}", dug, inChest, charge);
+		} else {
+			LOGGER.info("[SMOKETEST] mining drone OK: dug the iron ore into the chest, charge 3 -> 2");
+		}
+	}
+
 	/** The codex knows the mod's items, worlds and creatures and reads the recipes; a backpack keeps what goes in. */
 	private static void checkGear(MinecraftServer server) {
 		var keys = hu.kriwdi.intersolarsystem.gear.Codex.allKeys();

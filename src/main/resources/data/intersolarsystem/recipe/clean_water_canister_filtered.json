@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "intersolarsystem:polluted_water_canister",
+    "intersolarsystem:air_filter",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "intersolarsystem:clean_water_canister",
+    "count": 1
+  }
+}

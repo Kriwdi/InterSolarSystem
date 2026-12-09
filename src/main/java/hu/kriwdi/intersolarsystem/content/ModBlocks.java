@@ -213,7 +213,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.METAL).noOcclusion().lightLevel(state -> 4));
 
 	public static final Block MINING_DRONE = register("mining_drone",
-			p -> new ShipFacingBlock(p, new double[] {1, 0, 3, 15, 9, 15}, new double[] {5, 2, 0, 11, 7, 3}),
+			p -> new MiningDroneBlock(p, new double[] {1, 0, 3, 15, 9, 15}, new double[] {5, 2, 0, 11, 7, 3}),
 			BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block TAR_PUDDLE = register("tar_puddle",

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "intersolarsystem:polluted_water_canister",
+  "result": {
+    "id": "intersolarsystem:clean_water_canister"
+  }
+}

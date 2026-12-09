@@ -212,7 +212,8 @@ A Föld talaja halott: kapálni, vetni, ültetni csak a **hajó belsejében** le
 
 - **Élő talaj:** az oázisban az oázisfű és az alatta lévő föld ásóval kiásva élő talajt ad. A menedéktelep ládáiban is van.
 - **A hajóban** kapával az élő talajból termőföld lesz. Közönséges földet hiába viszel fel, az halott marad.
-- **Tiszta víz:** az üres **vizeskannát** (3 alumíniumrúd + 1 üveglap a mintában, 2 db) az oázis vizébe mártva tiszta vizes kanna lesz. Máshol a víz szennyezett.
+- **Tiszta víz:** az üres **vizeskannát** (3 alumíniumrúd + 1 üveglap a mintában, 2 db) az oázis vizébe mártva tiszta vizes kanna lesz. Máshol a víz **szennyezett**: a kanna **szennyezett vizes kanna** lesz, amit **fel kell forralni** (kemencében vagy tábortűzön), vagy **meg kell szűrni** (szennyezett kanna + légszűrő + faszén a barkácsasztalon).
+- **Bányászdrón:** a szeméthegyeken elromlott bányászdrónok hevernek. **Javítókészlettel** megjavíthatod, **akkumulátorcellával** feltöltheted (cellánként 4 egység, legfeljebb 8). Feltöltve időnként kibányász egy ércet a közelében (7×7 blokkos területen, 6 blokk mélyen), és a mellette vagy alatta lévő ládába (tölcsérbe, hordóba) teszi, ha nincs ilyen, a tetejére. Minden érc egy egységnyi töltésbe kerül. Üres kézzel jobb klikk: megmutatja a töltöttséget. Szétszedni csak akkor érdemes, ha nem kell.
 - **Menedéktelep:** minden oázisban áll egy kis telep: üvegházkupola terménnyel, víztisztító torony, lakómodul ágyakkal, ládákkal és terminállal, napelemek, és három sír. Itt éltek az utolsók, akik az oázist életben tartották.
 
 ---
@@ -1090,11 +1091,9 @@ Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszat
 
 ## 17. Ami még nincs kész
 
-- A **Kuiper-öv, az Oort-felhő és a Plútó**, aztán a **Proxima-rendszer**: a következő körök.
-- Az **űrdaru** az anyahajó bővítéséhez: készül.
-- A Jezero alatti fal és a rover „kulcsa”: a történet folytatása (a fal már él).
-- **Több hajóosztály** és bővíthető belső tér: most egy alap hajó van.
-- **Bányászdrónok megjavítása**, olajfinomítás üzemanyaggá, víz- és levegőszűrés.
+- **Több hajóosztály** és bővíthető belső tér: most egy alap hajó van (a nagy bővítés az anyahajó).
+- Olajfinomítás: a bitumen most csak tömítőanyaghoz kell.
+- Kézi próba után finomhangolás: nehézség, ritkaság, a struktúrák elhelyezése.
 
 A fejlesztés állapota a [`docs/roadmap.md`](docs/roadmap.md)-ben követhető.
 

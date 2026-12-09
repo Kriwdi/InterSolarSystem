@@ -96,7 +96,11 @@ def props():
         box((5, 2, 1), (11, 7, 4), "d"),
         box((6.5, 3.5, 0), (9.5, 5.5, 1), "d"),
     ])
-    facing_blockstate("mining_drone", "block/mining_drone")
+    # The drone also has its repair and charge (content/MiningDroneBlock): every state uses the same model.
+    write(ASSETS / "blockstates/mining_drone.json", {"variants": {
+        f"charge={c},facing={f},repaired={r}": dict({"model": NS + "block/mining_drone"}, **({"y": y} if y else {}))
+        for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+        for r in ("false", "true") for c in range(9)}})
     item_from_block("mining_drone", "block/mining_drone")
     # Tar puddle: a thin glossy sheet.
     model("block/tar_puddle", {"particle": "block/tar_puddle", "p": "block/tar_puddle"}, [

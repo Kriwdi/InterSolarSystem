@@ -1179,9 +1179,9 @@ public final class ModLangTable {
 				"Dieser Boden ist tot: die Schiffsfarm braucht lebendigen Boden aus einer Oase",
 				"Ez a talaj halott: a hajó farmjához élő talaj kell egy oázisból");
 		add(rows, "message.intersolarsystem.water_polluted",
-				"This water is polluted: clean water is found only at an oasis",
-				"Dieses Wasser ist verseucht: sauberes Wasser gibt es nur in einer Oase",
-				"Ez a víz szennyezett: tiszta víz csak az oázisban van");
+				"Polluted water: boil it (furnace, campfire) or filter it (air filter + charcoal); clean water only at an oasis",
+				"Verseuchtes Wasser: abkochen (Ofen, Lagerfeuer) oder filtern (Luftfilter + Holzkohle); sauberes Wasser nur in einer Oase",
+				"Szennyezett víz: forrald fel (kemence, tábortűz) vagy szűrd meg (légszűrő + faszén); tiszta víz csak az oázisban van");
 		add(rows, "message.intersolarsystem.water_filled",
 				"You fill the canister with clean water",
 				"Du füllst den Kanister mit sauberem Wasser",
@@ -5450,6 +5450,26 @@ public final class ModLangTable {
 				"Found, not made: no recipe uses it.",
 				"Gefunden, nicht hergestellt: kein Rezept verwendet es.",
 				"Találni kell, nem gyártani: egy recept sem használja.");
+		add(rows, "message.intersolarsystem.drone.broken",
+				"The mining drone is broken: a repair kit would put it right.",
+				"Die Bergbaudrohne ist kaputt: ein Reparaturset würde sie richten.",
+				"A bányászdrón rossz: egy javítókészlet rendbe hozná.");
+		add(rows, "message.intersolarsystem.drone.repaired",
+				"Mining drone repaired: charge it with battery cells.",
+				"Bergbaudrohne repariert: lade sie mit Batteriezellen.",
+				"Bányászdrón megjavítva: tölts bele akkumulátorcellát.");
+		add(rows, "message.intersolarsystem.drone.already_repaired",
+				"The drone is already working.",
+				"Die Drohne arbeitet schon.",
+				"A drón már működik.");
+		add(rows, "message.intersolarsystem.drone.status",
+				"Mining drone charge: %s/%s (it digs ores nearby into a chest beside or under it)",
+				"Ladung der Bergbaudrohne: %s/%s (sie gräbt Erze in der Nähe in eine Truhe neben oder unter ihr)",
+				"Bányászdrón töltöttsége: %s/%s (a közeli érceket kibányássza egy mellette vagy alatta lévő ládába)");
+		add(rows, "item.intersolarsystem.polluted_water_canister",
+				"Polluted Water Canister",
+				"Kanister mit verseuchtem Wasser",
+				"Szennyezett vizes kanna");
 		check(rows);
 		return List.copyOf(rows);
 	}

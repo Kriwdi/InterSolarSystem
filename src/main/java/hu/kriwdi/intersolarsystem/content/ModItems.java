@@ -159,6 +159,9 @@ public final class ModItems {
 
 	public static final Item CLEAN_WATER_CANISTER = register("clean_water_canister", Item::new,
 			new Item.Properties().stacksTo(16));
+	/** Water from anywhere but an oasis: boil it (furnace, campfire) or filter it (air filter and charcoal). */
+	public static final Item POLLUTED_WATER_CANISTER = register("polluted_water_canister", Item::new,
+			new Item.Properties().stacksTo(16));
 
 	/** Tools for fixing incidents on the spot: soldering iron (short circuits), sealant (leaks), extinguisher (fires). */
 	public static final Item SOLDERING_IRON = register("soldering_iron", Item::new, new Item.Properties().durability(32));
