@@ -314,6 +314,23 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 51 96 -24 facing 62 96 -18");
 			context.waitTicks(60);
 			context.takeScreenshot("06k_mothership_bridge");
+			// The hub's junction where the crew comes aboard: the floor lights and the BRIDGE sign over its spoke.
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 6 97 -20 facing 18 97 -20");
+			context.waitTicks(40);
+			context.takeScreenshot("06k1_mothership_hub_signs");
+			// The deck directory and the helm's course panel.
+			game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.MothershipServices.directory(
+					server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP),
+					server.getPlayerList().getPlayers().get(0)));
+			context.waitTicks(20);
+			context.takeScreenshot("06k2_deck_directory");
+			context.setScreen(() -> null);
+			game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.Mothership.get(server).helm(
+					server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP), new BlockPos(62, 95, -20),
+					server.getPlayerList().getPlayers().get(0)));
+			context.waitTicks(20);
+			context.takeScreenshot("06k3_helm_panel");
+			context.setScreen(() -> null);
 			context.runOnClient(client -> client.options.renderDistance().set(12));
 			// The server sends chunks only within its own view distance: widen it for the far shot.
 			game.getServer().runOnServer(server -> server.getPlayerList().setViewDistance(12));

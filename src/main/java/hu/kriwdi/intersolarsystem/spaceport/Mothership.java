@@ -47,10 +47,11 @@ public final class Mothership extends SavedData {
 	/** The crane console's place in the mothership dimension: the blueprints are laid out around it. */
 	public static final BlockPos ORIGIN = new BlockPos(5, 60, 48);
 	/**
-	 * The ship's layout: 1 the old tube hull (before the wheel), 2 the wheel. A mothership launched in the old layout
-	 * is rebuilt as the wheel at the next start ({@link #migrate}).
+	 * The ship's layout: 1 the old tube hull (before the wheel), 2 the wheel, 3 the wheel refitted (brighter decks,
+	 * signposts, the workshop, the library, irrigated farms). A mothership launched in the old layout is rebuilt as
+	 * the wheel at the next start, and a wheel of layout 2 is refitted in place ({@link #migrate}).
 	 */
-	public static final int LAYOUT = 2;
+	public static final int LAYOUT = 3;
 	/** A template position (the frame of the blueprints, tools/worldgen/wheel_ship.py) in the mothership dimension. */
 	public static BlockPos template(int x, int y, int z) {
 		return ORIGIN.offset(x - 235, y - 1, z - 132);
@@ -103,6 +104,12 @@ public final class Mothership extends SavedData {
 		}
 		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
 		if (space == null) {
+			return;
+		}
+		if (m.layout == 2) {
+			refit(server, space);
+			m.layout = LAYOUT;
+			m.setDirty();
 			return;
 		}
 		java.util.List<net.minecraft.world.item.ItemStack> stores = new java.util.ArrayList<>();
@@ -177,6 +184,32 @@ public final class Mothership extends SavedData {
 		m.setDirty();
 		hu.kriwdi.intersolarsystem.InterSolarSystem.LOGGER.info("Rebuilt the mothership as the wheel ({} stacks kept)",
 				stores.size());
+	}
+
+	/**
+	 * Lays the wheel's blueprints over the ship again: the new lights, signs and fittings appear, what the blueprints
+	 * do not touch stays (the crew's own blocks between the furniture, the chests' contents). The docked ship's
+	 * passage is cut again.
+	 */
+	static void refit(MinecraftServer server, ServerLevel space) {
+		for (Section s : Section.values()) {
+			if (s.mothership()) {
+				buildBlueprint(space, s.id());
+			}
+		}
+		for (SpaceCrane.Module module : SpaceCrane.get(server).built()) {
+			buildBlueprint(space, module.blueprint());
+		}
+		ResearchShip.ensureConsole(server);
+		SpaceCrane.ensureConsole(server);
+		var state = hu.kriwdi.intersolarsystem.ship.ShipStateAccess.get(server);
+		if (state.landingSite().map(site -> site.dimension().equals(ShipDimensions.MOTHERSHIP.identifier().toString()))
+				.orElse(false)) {
+			dockShip(space);
+		} else {
+			buildBridge(space, true);
+		}
+		hu.kriwdi.intersolarsystem.InterSolarSystem.LOGGER.info("Refitted the mothership (layout {})", LAYOUT);
 	}
 
 	/** Smoke test: pretends an old tube-hull mothership was launched ({@code on}) or forgets it again. */
@@ -493,8 +526,11 @@ public final class Mothership extends SavedData {
 			return;
 		}
 		if (!target.isEmpty()) {
-			player.sendOverlayMessage(Component.translatable("mothership.intersolarsystem.travelling",
-					Component.translatable("mothership.intersolarsystem.place." + target), Math.max(0, (arrival - now) / 1200)));
+			hu.kriwdi.intersolarsystem.core.ConsolePanel.of(Component.translatable("mothership.intersolarsystem.helm.title"))
+					.sub(Component.translatable("mothership.intersolarsystem.travelling",
+							Component.translatable("mothership.intersolarsystem.place." + target),
+							Math.max(0, (arrival - now) / 1200)))
+					.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
 		}
 		// A drive kit in hand upgrades the engines (each kit is built from the one before it).
@@ -513,14 +549,72 @@ public final class Mothership extends SavedData {
 			return;
 		}
 		List<String> all = destinations();
-		String choice = all.get(Math.floorMod(selected, all.size()));
 		if (player.isShiftKeyDown()) {
 			selected = Math.floorMod(selected + 1, all.size());
 			setDirty();
-			choice = all.get(selected);
+			String choice = all.get(selected);
 			player.sendOverlayMessage(Component.translatable("mothership.intersolarsystem.course_time",
 					Component.translatable("mothership.intersolarsystem.place." + choice),
 					hu.kriwdi.intersolarsystem.travel.TravelMath.formatDuration(legTicks(location, choice, now))));
+			return;
+		}
+		helmPanel(level, pos, player);
+	}
+
+	/** The helm's panel: every station with its trip time and engine tier, the chosen course, and the buttons. */
+	private void helmPanel(ServerLevel level, BlockPos pos, ServerPlayer player) {
+		long now = level.getServer().overworld().getGameTime();
+		List<String> all = destinations();
+		int chosen = Math.floorMod(selected, all.size());
+		var panel = hu.kriwdi.intersolarsystem.core.ConsolePanel.of(
+				Component.translatable("mothership.intersolarsystem.helm.title"))
+				.sub(Component.translatable("mothership.intersolarsystem.helm.status",
+						Component.translatable("mothership.intersolarsystem.place." + location), driveTier));
+		for (int i = 0; i < all.size(); i++) {
+			String dest = all.get(i);
+			Component name = Component.translatable("mothership.intersolarsystem.place." + dest);
+			Component row;
+			if (dest.equals(location)) {
+				row = Component.translatable("mothership.intersolarsystem.helm.row_here", name);
+			} else {
+				row = Component.translatable("mothership.intersolarsystem.helm.row", name,
+						hu.kriwdi.intersolarsystem.travel.TravelMath.formatDuration(legTicks(location, dest, now)),
+						tierFor(dest));
+			}
+			if (i == chosen) {
+				panel.check(true, Component.literal("▶ ").append(row));
+			} else if (tierFor(dest) > driveTier) {
+				panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.BAD, row);
+			} else if (dest.equals(location)) {
+				panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.HINT, row);
+			} else {
+				panel.text(row);
+			}
+		}
+		panel.gap().line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.HINT,
+				Component.translatable("mothership.intersolarsystem.helm.hint"));
+		panel.button(Component.translatable("mothership.intersolarsystem.helm.next"), () -> {
+			if (target.isEmpty()) {
+				selected = Math.floorMod(chosen + 1, all.size());
+				setDirty();
+				helmPanel(level, pos, player);
+			}
+		});
+		panel.button(Component.translatable("mothership.intersolarsystem.helm.previous"), () -> {
+			if (target.isEmpty()) {
+				selected = Math.floorMod(chosen - 1, all.size());
+				setDirty();
+				helmPanel(level, pos, player);
+			}
+		});
+		panel.primary(Component.translatable("mothership.intersolarsystem.helm.engage"),
+				() -> engage(level, pos, player, all.get(chosen)));
+		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
+	}
+
+	private void engage(ServerLevel level, BlockPos pos, ServerPlayer player, String choice) {
+		long now = level.getServer().overworld().getGameTime();
+		if (!target.isEmpty() || !fault.isEmpty()) {
 			return;
 		}
 		if (tierFor(choice) > driveTier) {

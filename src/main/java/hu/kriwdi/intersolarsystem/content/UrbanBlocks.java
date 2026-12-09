@@ -297,6 +297,17 @@ public final class UrbanBlocks {
 			p -> new ShipFacingBlock(p, new double[] {0, 0, 12, 16, 16, 16}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
+	/** A lit wayfinding sign (see {@link DeckSignBlock}); the mothership's decks are signposted with them. */
+	public static final Block DECK_SIGN = register("deck_sign", DeckSignBlock::new,
+			BlockBehaviour.Properties.of().strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion().noCollision()
+					.lightLevel(state -> 6));
+
+	public static final net.minecraft.world.level.block.entity.BlockEntityType<DeckSignBlockEntity> DECK_SIGN_ENTITY =
+			net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE,
+					hu.kriwdi.intersolarsystem.core.ModIds.id("deck_sign"),
+					new net.minecraft.world.level.block.entity.BlockEntityType<>(DeckSignBlockEntity::new,
+							java.util.Set.of(DECK_SIGN)));
+
 	private UrbanBlocks() {
 	}
 

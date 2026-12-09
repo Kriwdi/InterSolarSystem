@@ -262,13 +262,13 @@ def moon_blocks():
         box((4, 8, 6.9), (12, 14, 7), {"north": "screen"}, faces=("north",), uv={"north": (0, 0, 16, 16)},
             rotation={"origin": [8, 7, 9], "axis": "x", "angle": -22.5}, shade=False),
     ])
+    # Keyed by the facing alone: every log (DataTerminalBlock.LOGS grows with the story) has the same model.
     variants = {}
     for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-        for log in range(40):
-            v = {"model": NS + "block/data_terminal"}
-            if y:
-                v["y"] = y
-            variants["facing=" + facing + ",log=" + str(log)] = v
+        v = {"model": NS + "block/data_terminal"}
+        if y:
+            v["y"] = y
+        variants["facing=" + facing] = v
     write(ASSETS / "blockstates/data_terminal.json", {"variants": variants})
     item_from_block("data_terminal", "block/data_terminal")
 

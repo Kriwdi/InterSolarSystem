@@ -55,6 +55,7 @@ public final class SmokeTest {
 			checkWing(server);
 			checkRefinery(server);
 			checkGrowLights(server);
+			checkBlockstates();
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -115,6 +116,74 @@ public final class SmokeTest {
 	}
 
 	/** A recycler with a refinery module turns bitumen into fuel and plastic, into the chest beside it. */
+	/**
+	 * Every state of every block of the mod has a variant in its blockstate file (a state with none renders as the
+	 * missing-model cube: a property value added later, such as a new log number, without its variant).
+	 */
+	private static void checkBlockstates() {
+		int checked = 0;
+		java.util.List<String> missing = new java.util.ArrayList<>();
+		for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+			var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+			if (!id.getNamespace().equals(ModIds.MOD_ID)) {
+				continue;
+			}
+			var in = SmokeTest.class.getResourceAsStream("/assets/" + id.getNamespace() + "/blockstates/" + id.getPath()
+					+ ".json");
+			if (in == null) {
+				missing.add(id.getPath() + " (no file)");
+				continue;
+			}
+			com.google.gson.JsonObject json;
+			try (var reader = new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)) {
+				json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+			} catch (java.io.IOException e) {
+				missing.add(id.getPath() + " (unreadable)");
+				continue;
+			}
+			if (!json.has("variants")) {
+				continue;
+			}
+			var keys = json.getAsJsonObject("variants").keySet();
+			for (var state : block.getStateDefinition().getPossibleStates()) {
+				checked++;
+				boolean found = false;
+				for (String key : keys) {
+					boolean match = true;
+					if (!key.isEmpty()) {
+						for (String kv : key.split(",")) {
+							String[] pair = kv.split("=", 2);
+							var property = block.getStateDefinition().getProperty(pair[0]);
+							if (property == null || pair.length < 2 || !name(state, property).equals(pair[1])) {
+								match = false;
+								break;
+							}
+						}
+					}
+					if (match) {
+						found = true;
+						break;
+					}
+				}
+				if (!found) {
+					missing.add(state.toString());
+					break;
+				}
+			}
+		}
+		if (!missing.isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] blockstates: {} without a model, e.g. {}", missing.size(),
+					missing.subList(0, Math.min(5, missing.size())));
+		} else {
+			LOGGER.info("[SMOKETEST] blockstates OK: {} states have a model", checked);
+		}
+	}
+
+	private static <T extends Comparable<T>> String name(net.minecraft.world.level.block.state.BlockState state,
+			net.minecraft.world.level.block.state.properties.Property<T> property) {
+		return property.getName(state.getValue(property));
+	}
+
 	/** Wheat sown in the dark aboard the mothership stays (grow lights); in the dark on Earth it would pop off. */
 	private static void checkGrowLights(MinecraftServer server) {
 		var space = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP);

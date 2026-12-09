@@ -2247,9 +2247,9 @@ public final class ModLangTable {
 				"Diese Welt hat schon ein Mutterschiff",
 				"Ebben a világban már van anyahajó");
 		add(rows, "mothership.intersolarsystem.aboard",
-				"You are aboard the mothership",
-				"Du bist an Bord des Mutterschiffs",
-				"Az anyahajó fedélzetén vagy");
+				"You are aboard the mothership. The helm is on the bridge: follow the lights in the floor east; the boards here show every deck.",
+				"Du bist an Bord des Mutterschiffs. Das Steuer ist auf der Brücke: folge den Lichtern im Boden nach Osten; die Tafeln hier zeigen jedes Deck.",
+				"Az anyahajó fedélzetén vagy. A kormány a hídon van: kövesd a padló fényeit keletre; az itteni táblák minden szintet megmutatnak.");
 		add(rows, "mothership.intersolarsystem.place.earth_orbit",
 				"Earth orbit",
 				"Erdorbit",
@@ -5758,6 +5758,238 @@ public final class ModLangTable {
 				"Fix the faults at the repair station before a long flight.",
 				"Fehler vor einem langen Flug an der Reparaturstation beheben.",
 				"Hosszú út előtt javítsd ki a hibákat a javítóállomásnál.");
+		add(rows, "block.intersolarsystem.deck_sign",
+				"Deck Sign",
+				"Decksschild",
+				"Fedélzeti tábla");
+		add(rows, "sign.intersolarsystem.deck.bridge",
+				"BRIDGE · HELM",
+				"BRÜCKE · STEUER",
+				"HÍD · KORMÁNY");
+		add(rows, "sign.intersolarsystem.deck.quarters",
+				"QUARTERS",
+				"QUARTIERE",
+				"LAKÓTÉR");
+		add(rows, "sign.intersolarsystem.deck.observatory",
+				"OBSERVATORY",
+				"OBSERVATORIUM",
+				"OBSZERVATÓRIUM");
+		add(rows, "sign.intersolarsystem.deck.gateway",
+				"GATEWAY · AIRLOCK",
+				"SCHLEUSE · DOCK",
+				"ZSILIP · DOKK");
+		add(rows, "sign.intersolarsystem.deck.hydroponics",
+				"HYDROPONICS",
+				"HYDROPONIK",
+				"HIDROPÓNIA");
+		add(rows, "sign.intersolarsystem.deck.power",
+				"POWER",
+				"ENERGIE",
+				"ENERGIA");
+		add(rows, "sign.intersolarsystem.deck.life_support",
+				"LIFE SUPPORT",
+				"LEBENSERHALTUNG",
+				"ÉLETFENNTARTÁS");
+		add(rows, "sign.intersolarsystem.deck.reactor",
+				"REACTOR",
+				"REAKTOR",
+				"REAKTOR");
+		add(rows, "sign.intersolarsystem.deck.shelter",
+				"STORM SHELTER",
+				"STURMBUNKER",
+				"VIHAROVÓHELY");
+		add(rows, "sign.intersolarsystem.deck.hangar",
+				"HANGAR",
+				"HANGAR",
+				"HANGÁR");
+		add(rows, "sign.intersolarsystem.deck.laboratory",
+				"LABORATORY",
+				"LABOR",
+				"LABORATÓRIUM");
+		add(rows, "sign.intersolarsystem.deck.cargo",
+				"CARGO HOLD",
+				"FRACHTRAUM",
+				"RAKTÉR");
+		add(rows, "sign.intersolarsystem.deck.hub",
+				"HUB",
+				"NABE",
+				"KÖZPONT");
+		add(rows, "sign.intersolarsystem.deck.workshop",
+				"WORKSHOP",
+				"WERKSTATT",
+				"MŰHELY");
+		add(rows, "sign.intersolarsystem.deck.infirmary",
+				"INFIRMARY",
+				"KRANKENSTATION",
+				"GYENGÉLKEDŐ");
+		add(rows, "sign.intersolarsystem.deck.mess",
+				"MESS · GALLEY",
+				"MESSE · KOMBÜSE",
+				"ÉTKEZDE · KONYHA");
+		add(rows, "sign.intersolarsystem.deck.library",
+				"LIBRARY",
+				"BIBLIOTHEK",
+				"KÖNYVTÁR");
+		add(rows, "sign.intersolarsystem.deck.cabins",
+				"CABINS",
+				"KABINEN",
+				"KABINOK");
+		add(rows, "sign.intersolarsystem.deck.engines",
+				"ENGINE ROOM",
+				"MASCHINENRAUM",
+				"GÉPTÉR");
+		add(rows, "sign.intersolarsystem.deck.lounge",
+				"LOUNGE",
+				"LOUNGE",
+				"PIHENŐ");
+		add(rows, "sign.intersolarsystem.deck.stores",
+				"STORES",
+				"VORRÄTE",
+				"KÉSZLETEK");
+		add(rows, "mothership.intersolarsystem.service.bunk",
+				"Bunk claimed: you will wake up here.",
+				"Koje belegt: hier wachst du wieder auf.",
+				"Ágy lefoglalva: itt fogsz felébredni.");
+		add(rows, "mothership.intersolarsystem.service.wait",
+				"Not yet: ready again in %s s.",
+				"Noch nicht: wieder bereit in %s s.",
+				"Még nem: %s mp múlva újra használható.");
+		add(rows, "mothership.intersolarsystem.service.healthy",
+				"You are in good health: nothing to treat.",
+				"Du bist gesund: nichts zu behandeln.",
+				"Egészséges vagy: nincs mit kezelni.");
+		add(rows, "mothership.intersolarsystem.service.healed",
+				"The infirmary patched you up: full health, toxins flushed.",
+				"Die Krankenstation hat dich versorgt: volle Gesundheit, Gifte ausgespült.",
+				"A gyengélkedő rendbe hozott: teljes életerő, a mérgek kiürültek.");
+		add(rows, "mothership.intersolarsystem.service.dressed",
+				"Wounds dressed (+3 hearts).",
+				"Wunden verbunden (+3 Herzen).",
+				"Sebek bekötözve (+3 szív).");
+		add(rows, "mothership.intersolarsystem.service.vend",
+				"Today's rations: two loaves and two baked potatoes.",
+				"Heutige Rationen: zwei Brote und zwei Ofenkartoffeln.",
+				"A mai fejadag: két kenyér és két sült krumpli.");
+		add(rows, "mothership.intersolarsystem.service.vend_empty",
+				"You have had today's rations. Come back tomorrow.",
+				"Du hast deine Rationen für heute. Komm morgen wieder.",
+				"A mai fejadagodat már megkaptad. Gyere vissza holnap.");
+		add(rows, "mothership.intersolarsystem.service.locker",
+				"Personal locker",
+				"Persönlicher Spind",
+				"Személyes szekrény");
+		add(rows, "mothership.intersolarsystem.directory.title",
+				"Deck directory",
+				"Deckverzeichnis",
+				"Fedélzeti eligazító");
+		add(rows, "mothership.intersolarsystem.directory.here",
+				"You are here: %s",
+				"Du bist hier: %s",
+				"Itt vagy: %s");
+		add(rows, "mothership.intersolarsystem.directory.bridge_way",
+				"The helm is on the BRIDGE: from the hub follow the lights in the floor east.",
+				"Das Steuer ist auf der BRÜCKE: von der Nabe den Lichtern im Boden nach Osten folgen.",
+				"A kormány a HÍDON van: a központból kövesd a padló fényeit keletre.");
+		add(rows, "mothership.intersolarsystem.directory.ring",
+				"The ring (each sector has its own spoke from the hub)",
+				"Der Ring (jeder Sektor hat eine eigene Speiche zur Nabe)",
+				"A gyűrű (minden szektorhoz saját küllő vezet a központból)");
+		add(rows, "mothership.intersolarsystem.directory.sector",
+				"%s – %s: %s",
+				"%s – %s: %s",
+				"%s – %s: %s");
+		add(rows, "mothership.intersolarsystem.directory.not_built",
+				" (not built yet: the space crane adds it)",
+				" (noch nicht gebaut: der Raumkran fügt es hinzu)",
+				" (még nincs kész: az űrdaru építi meg)");
+		add(rows, "mothership.intersolarsystem.directory.hub",
+				"The hub (ladder up the axle)",
+				"Die Nabe (Leiter an der Achse)",
+				"A központ (létra a tengely mentén)");
+		add(rows, "mothership.intersolarsystem.directory.hub_decks",
+				"Lowest deck: engine room. Main deck: junction, boarding point. Upper deck: workshop and stores. Top deck: lounge under the glass roof.",
+				"Unterstes Deck: Maschinenraum. Hauptdeck: Kreuzung, Einstieg. Oberes Deck: Werkstatt und Vorräte. Oberstes Deck: Lounge unter dem Glasdach.",
+				"Legalsó szint: géptér. Fő szint: csomópont, beszállás. Felső szint: műhely és készletek. Legfelső szint: pihenő az üvegtető alatt.");
+		add(rows, "mothership.intersolarsystem.directory.has.bridge",
+				"helm, navigation, briefing room",
+				"Steuer, Navigation, Besprechungsraum",
+				"kormány, navigáció, eligazító");
+		add(rows, "mothership.intersolarsystem.directory.has.quarters",
+				"mess with rations, cabins with bunks",
+				"Messe mit Rationen, Kabinen mit Kojen",
+				"étkezde fejadaggal, kabinok ágyakkal");
+		add(rows, "mothership.intersolarsystem.directory.has.observatory",
+				"telescope",
+				"Teleskop",
+				"távcső");
+		add(rows, "mothership.intersolarsystem.directory.has.gateway",
+				"airlock to the docked ship, repair station, infirmary",
+				"Schleuse zum angedockten Schiff, Reparaturstation, Krankenstation",
+				"zsilip a dokkolt hajóhoz, javítóállomás, gyengélkedő");
+		add(rows, "mothership.intersolarsystem.directory.has.hydroponics",
+				"farm beds under grow lights",
+				"Beete unter Pflanzenlampen",
+				"ágyások növénylámpák alatt");
+		add(rows, "mothership.intersolarsystem.directory.has.power",
+				"solar wing, RTGs",
+				"Solarflügel, RTGs",
+				"napelemszárny, RTG-k");
+		add(rows, "mothership.intersolarsystem.directory.has.life_support",
+				"air and water plant",
+				"Luft- und Wasseranlage",
+				"levegő- és vízüzem");
+		add(rows, "mothership.intersolarsystem.directory.has.reactor",
+				"the reactor ring",
+				"der Reaktorring",
+				"a reaktorgyűrű");
+		add(rows, "mothership.intersolarsystem.directory.has.shelter",
+				"storm shelter, bunks, lockers",
+				"Sturmbunker, Kojen, Spinde",
+				"viharóvóhely, ágyak, szekrények");
+		add(rows, "mothership.intersolarsystem.directory.has.hangar",
+				"research ship, space crane, hangar lift down",
+				"Forschungsschiff, Raumkran, Hangarlift nach unten",
+				"kutatóhajó, űrdaru, hangárlift le");
+		add(rows, "mothership.intersolarsystem.directory.has.laboratory",
+				"lab benches, brewing, library with enchanting",
+				"Laborbänke, Brauen, Bibliothek mit Verzauberung",
+				"laborpultok, bájitalfőzés, könyvtár varázslással");
+		add(rows, "mothership.intersolarsystem.directory.has.cargo",
+				"cargo hold, propellant tanks",
+				"Frachtraum, Treibstofftanks",
+				"raktér, hajtóanyag-tartályok");
+		add(rows, "mothership.intersolarsystem.helm.title",
+				"Mothership helm",
+				"Steuer des Mutterschiffs",
+				"Anyahajó kormánya");
+		add(rows, "mothership.intersolarsystem.helm.status",
+				"In orbit: %s · engines tier %s",
+				"Im Orbit: %s · Triebwerke Stufe %s",
+				"Pályán: %s · hajtómű %s. szint");
+		add(rows, "mothership.intersolarsystem.helm.row",
+				"%s – %s (tier %s)",
+				"%s – %s (Stufe %s)",
+				"%s – %s (%s. szint)");
+		add(rows, "mothership.intersolarsystem.helm.row_here",
+				"%s – here",
+				"%s – hier",
+				"%s – itt vagyunk");
+		add(rows, "mothership.intersolarsystem.helm.hint",
+				"Red courses need stronger engines: hold a drive kit and right click the helm.",
+				"Rote Kurse brauchen stärkere Triebwerke: Antriebsbausatz halten und das Steuer rechtsklicken.",
+				"A piros célokhoz erősebb hajtómű kell: hajtómű-készlettel a kezedben kattints a kormányra.");
+		add(rows, "mothership.intersolarsystem.helm.next",
+				"Next ▼",
+				"Nächster ▼",
+				"Következő ▼");
+		add(rows, "mothership.intersolarsystem.helm.previous",
+				"Previous ▲",
+				"Vorheriger ▲",
+				"Előző ▲");
+		add(rows, "mothership.intersolarsystem.helm.engage",
+				"Engage",
+				"Los",
+				"Indulás");
 		check(rows);
 		return List.copyOf(rows);
 	}

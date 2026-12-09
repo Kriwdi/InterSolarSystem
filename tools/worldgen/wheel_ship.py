@@ -67,6 +67,16 @@ GRATING = st("metal_grating")
 TRUSS = st("truss")
 
 
+# The name on the signs of each sector (DeckSignBlock.Label).
+SECTOR_LABEL = {0: "bridge", 1: "quarters", 2: "observatory", 3: "gateway", 4: "hydroponics", 5: "power",
+                6: "life_support", 7: "reactor", 8: "shelter", 9: "hangar", 10: "laboratory", 11: "cargo"}
+
+
+def sign(label, facing, arrow="none"):
+    """A lit wayfinding plate on a wall (the text is drawn in the player's language)."""
+    return st("deck_sign", arrow=arrow, facing=facing, label=label)
+
+
 def ladder(facing):
     return st("minecraft:ladder", facing=facing, waterlogged="false")
 
@@ -135,7 +145,7 @@ def keel():
                 elif y in HUB_FLOORS:
                     p.put(x, y, z, GRATING if d < 2.5 else PLATING)
             # Ceiling lights on every deck.
-            if not wall and (x - CX) % 6 == 3 and (z - CZ) % 6 == 3:
+            if not wall and (x - CX) % 4 == 2 and (z - CZ) % 4 == 2:
                 for y in (34, 43, 52):
                     p.put(x, y, z, LIGHT)
     # The axle: a truss column through the hub, out above and below; the ladder up it.
@@ -160,6 +170,25 @@ def keel():
     for (dx, dz) in ((3, 2), (3, 3), (4, 2), (4, 3)):
         p.put(CX + dx, 36, CZ + dz, st("minecraft:light_blue_stained_glass"))
     p.put(CX + 3, 37, CZ + 2, st("minecraft:end_rod", facing="up"))
+    # The way to the bridge: lights in the floor from where the crew comes aboard to the bridge's spoke.
+    for x in range(CX + 3, CX + HUB_R, 2):
+        p.put(x, 35, CZ, LIGHT)
+    # The deck directory (right click: where everything is) by the boarding point, facing the junction.
+    p.put(CX + 7, 36, CZ - 3, st("departure_board"))
+    p.put(CX + 7, 36, CZ + 3, st("departure_board"))
+    # The workshop on the upper deck, round the axle: the benches, the furnaces, the recycler with its refinery.
+    tools = [st("minecraft:crafting_table"), st("minecraft:furnace", facing="north", lit="false"),
+             st("minecraft:blast_furnace", facing="north", lit="false"), st("minecraft:smithing_table"),
+             st("minecraft:anvil", facing="north"), st("minecraft:stonecutter", facing="north"),
+             st("minecraft:grindstone", face="floor", facing="north"), st("minecraft:loom", facing="north"),
+             st("recycler"), st("refinery_module"), st("minecraft:cartography_table"),
+             st("minecraft:smoker", facing="north", lit="false")]
+    for i, state in enumerate(tools):
+        a = math.radians(i * 30 + 15)
+        x, z = round(CX + 6 * math.cos(a)), round(CZ + 6 * math.sin(a))
+        if "facing=north" in state:
+            state = state.replace("facing=north", "facing=" + cardinal(x - CX, z - CZ))
+        p.put(x, 45, z, state)
     # Upper deck: the stores (chests and crates round the axle). Top deck: the lounge under the glass roof.
     for a in range(0, 360, 20):
         x, z = round(CX + 10 * math.cos(math.radians(a))), round(CZ + 10 * math.sin(math.radians(a)))
@@ -260,10 +289,11 @@ class Sector(Piece):
                     self.put(x, y, z, PLATING)
                 elif y == UPPER and not self.double:
                     self.put(x, y, z, PLATING)
-            if (x, z) in self.interior and x % 5 == 0 and z % 5 == 0:
+            if (x, z) in self.interior and x % 3 == 0 and z % 3 == 0:
                 for y in ((UPPER - 1, ROOF - 1) if not self.double else (ROOF - 1,)):
                     self.put(x, y, z, LIGHT)
         # Doorways in the bulkheads, on the corridor; to a module's gap the base wheel puts glass until it is built.
+        door_signs = {}
         for (x, z), other in neighbours.items():
             r = math.hypot(x - CX, z - CZ)
             if not CORRIDOR[0] <= r <= CORRIDOR[1]:
@@ -272,6 +302,11 @@ class Sector(Piece):
             decks = [36]
             if not self.double and SECTORS[other] not in DOUBLE:
                 decks.append(45)
+            # The sign over the door names the sector it leads to (from the doorway cell nearest the corridor's
+            # middle).
+            best = door_signs.get(other)
+            if best is None or abs(r - 53) < abs(best[0] - 53):
+                door_signs[other] = (r, x, z, decks)
             for y0 in decks:
                 for y in range(y0, y0 + 3):
                     self.put(x, y, z, GLASS if gap else AIR)
@@ -283,9 +318,16 @@ class Sector(Piece):
                         for y0 in decks:
                             for y in range(y0, y0 + 3):
                                 self.put(nx, y, nz, AIR)
+        for other, (_, x, z, decks) in door_signs.items():
+            for (dx, dz) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if (x + dx, z + dz) in self.interior:
+                    for y0 in decks:
+                        self.put(x + dx, y0 + 3, z + dz, sign(SECTOR_LABEL[other], cardinal(dx, dz)))
+                    break
         self.spoke()
         if not self.double:
             self.ladder_shaft()
+        self.signs()
 
     def spoke(self):
         """The spoke from the hub's wall to the ring's inner wall, at the main deck: a plated tube, 3 wide inside."""
@@ -303,12 +345,23 @@ class Sector(Piece):
                     elif HUB_R + 0.5 <= t <= R_IN - 0.5:
                         window = y == FLOOR + 2 and not inner and int(t) % 4 == 0
                         self.put(x, y, z, WINDOW if window else GRATING if (y == FLOOR and inner) else PLATING)
-                if inner and HUB_R + 2 <= t <= R_IN - 2 and int(round(t)) % 6 == 0:
+                if inner and HUB_R + 2 <= t <= R_IN - 2 and int(round(t)) % 3 == 0:
                     self.put(x, FLOOR + 4, z, LIGHT)
             # A truss over the spoke.
         for t in range(HUB_R + 1, R_IN):
             x, z = round(CX + t * c), round(CZ + t * s)
             self.put(x, FLOOR + 5, z, TRUSS)
+
+    def signs(self):
+        """This sector's name: over its spoke's mouth in the hub, and on the outer wall facing the spoke (both decks)."""
+        label = SECTOR_LABEL[self.k]
+        c, s = math.cos(self.theta), math.sin(self.theta)
+        x, z = round(CX + (HUB_R - 1) * c), round(CZ + (HUB_R - 1) * s)
+        self.put(x, FLOOR + 4, z, sign(label, cardinal(-c, -s)))
+        x, z = self.at(0, R_OUT - 1)
+        decks = (FLOOR + 4,) if self.double else (FLOOR + 4, UPPER + 4)
+        for y in decks:
+            self.put(x, y, z, sign(label, self.face(0, -1)))
 
     def ladder_shaft(self):
         """A ladder from the main deck up through the upper deck, on the corridor's inner side."""
@@ -397,14 +450,15 @@ def quarters():
     for v in (48, 49):
         for u in range(-10, 11):
             if abs(u) > 1:
-                s.place(u, v, y, st("smooth_stone_slab", type="top") if v == 49 else
+                s.place(u, v, y, st("minecraft:smooth_stone_slab", type="top", waterlogged="false") if v == 49 else
                         st("minecraft:spruce_stairs", facing=s.face(0, 1), half="bottom", shape="straight",
                            waterlogged="false"))
     for u in range(-10, 11, 2):
         s.place(u, 58, y, st("minecraft:smoker", facing=s.face(0, -1), lit="false") if u % 4 == 0
                 else st("minecraft:cauldron"))
         s.place(u + 1, 58, y, st("minecraft:barrel", facing="up", open="false"))
-    s.place(0, 56, y, st("vending_machine", facing=s.face(0, -1)))
+    for u in (-6, 0, 6):
+        s.place(u, 56, y, st("vending_machine", facing=s.face(0, -1)))
     # Cabins above: a bunk, a locker, a desk each, partitions between them.
     y = deck_y(True)
     for u in range(-10, 11, 4):
@@ -463,11 +517,15 @@ def hydroponics():
             r = math.hypot(x - CX, z - CZ)
             band = int(r)
             if band in (48, 49, 56, 57):
-                s.put(x, y - 1, z, st("living_soil"))
+                # Living soil, tilled and watered: the crops stand on farmland (wheat pops off anything else).
+                s.put(x, y - 1, z, st("minecraft:farmland", moisture=7))
                 s.put(x, y, z, crops[(x + z + band) % 4])
-            elif band in (50, 58) and (x + z) % 3 == 0:
-                s.put(x, y, z, st("minecraft:light_blue_stained_glass") if upper else st("minecraft:composter",
-                                                                                         level=0))
+            elif band in (50, 58):
+                if (x + z) % 3 == 0:
+                    s.put(x, y, z, st("minecraft:composter", level=0))
+                else:
+                    # The irrigation channel, sunk into the deck.
+                    s.put(x, y - 1, z, st("minecraft:water", level=0))
             if band in (48, 57) and (x + z) % 4 == 0:
                 s.put(x, y + 6 if not upper else y + 6, z, st("ceiling_light"))
         s.place(-10, 50, y, st("specimen_tank"))
@@ -588,6 +646,10 @@ def laboratory():
         s.place(u, 57, y, st("lab_bench", facing=s.face(0, -1)))
         s.place(u, 48, y, st("specimen_tank") if u < 0 else st("lab_bench", facing=s.face(0, 1)))
     s.place(-11, 56, y, st("cryo_pod", facing=s.face(1, 0)))
+    for u in (-10, -8, -6):
+        s.place(u, 50, y, st("minecraft:brewing_stand", has_bottle_0="false", has_bottle_1="false",
+                             has_bottle_2="false"))
+    s.place(-4, 50, y, st("minecraft:water_cauldron", level=3))
     s.place(0, 58, y, st("diagnostic_console", facing=s.face(0, -1)))
     s.place(1, 58, y, st("data_terminal", facing=s.face(0, -1), log=4))
     y = deck_y(True)
@@ -598,6 +660,7 @@ def laboratory():
     for u in range(2, 11):
         s.place(u, 58, y, st("minecraft:bookshelf"))
         s.place(u, 58, y + 1, st("minecraft:bookshelf"))
+    s.place(6, 56, y, st("minecraft:enchanting_table"))
     s.place(6, 49, y, st("office_desk", facing=s.face(0, 1)))
     s.place(6, 50, y, st("office_chair", facing=s.face(0, -1)))
     s.place(9, 48, y, st("filing_cabinet", facing=s.face(0, 1)))
