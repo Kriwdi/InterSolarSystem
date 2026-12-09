@@ -289,8 +289,10 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 51 96 -24 facing 62 96 -18");
 			context.waitTicks(60);
 			context.takeScreenshot("06k_mothership_bridge");
-			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 115 164 90 facing 5 94 -20");
-			context.waitTicks(80);
+			context.runOnClient(client -> client.options.renderDistance().set(12));
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 88 140 70 facing 5 94 -20");
+			// The whole wheel is a long way off: give the far chunks time to load and mesh.
+			context.waitTicks(200);
 			context.takeScreenshot("06l_mothership_outside");
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 8 96 -20 facing 40 96 -20");
 			context.waitTicks(40);

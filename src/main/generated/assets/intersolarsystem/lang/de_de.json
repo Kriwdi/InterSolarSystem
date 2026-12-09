@@ -715,7 +715,7 @@
   "machine.intersolarsystem.recycler.full": "Der Trichter des Recyclers ist voll",
   "machine.intersolarsystem.recycler.loaded": "Eingelegt (%s/%s)",
   "machine.intersolarsystem.recycler.no_power": "Kein Strom: Kabel von einem Generator, Solarpanel oder einer Batteriebank verlegen.",
-  "machine.intersolarsystem.recycler.status": "Recycler: Strom %1$s/%2$s kW, %3$s Teile in der Warteschlange, Ausbeute %4$s-%5$s%%, Module [%6$s] (S Schredder, M Schmelze, R Sortierer)",
+  "machine.intersolarsystem.recycler.status": "Recycler: Strom %1$s/%2$s kW, %3$s Teile in der Warteschlange, Ausbeute %4$s-%5$s%%, Module [%6$s] (S Schredder, M Schmelze, R Sortierer, F Raffinerie)",
   "message.intersolarsystem.barren_soil": "Der tote Boden ist unfruchtbar: Pflanzen wachsen nur in der Schiffsfarm",
   "message.intersolarsystem.checklist.cable_bridge": "das Stromkabel vom Reaktor zur Brücke verlegen",
   "message.intersolarsystem.checklist.course": "ein Ziel an der Navigationskonsole wählen",

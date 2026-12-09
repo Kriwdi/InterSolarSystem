@@ -715,7 +715,7 @@
   "machine.intersolarsystem.recycler.full": "The recycler's hopper is full",
   "machine.intersolarsystem.recycler.loaded": "Loaded (%s/%s)",
   "machine.intersolarsystem.recycler.no_power": "No power: run a cable from a generator, solar panel or battery bank.",
-  "machine.intersolarsystem.recycler.status": "Recycler: power %1$s/%2$s kW, %3$s items queued, yield %4$s-%5$s%%, modules [%6$s] (S shredder, M smelter, R sorter)",
+  "machine.intersolarsystem.recycler.status": "Recycler: power %1$s/%2$s kW, %3$s items queued, yield %4$s-%5$s%%, modules [%6$s] (S shredder, M smelter, R sorter, F refinery)",
   "message.intersolarsystem.barren_soil": "The dead soil is barren: plants only grow in a ship's farm",
   "message.intersolarsystem.checklist.cable_bridge": "lay the power cable from the reactor to the bridge",
   "message.intersolarsystem.checklist.course": "choose a destination at the navigation console",

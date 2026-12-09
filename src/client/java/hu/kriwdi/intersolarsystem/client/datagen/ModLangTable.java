@@ -1807,9 +1807,9 @@ public final class ModLangTable {
 				"Schneidbrenner",
 				"Vágópisztoly");
 		add(rows, "machine.intersolarsystem.recycler.status",
-				"Recycler: power %1$s/%2$s kW, %3$s items queued, yield %4$s-%5$s%%, modules [%6$s] (S shredder, M smelter, R sorter)",
-				"Recycler: Strom %1$s/%2$s kW, %3$s Teile in der Warteschlange, Ausbeute %4$s-%5$s%%, Module [%6$s] (S Schredder, M Schmelze, R Sortierer)",
-				"Bontógép: áram %1$s/%2$s kW, %3$s tárgy sorban, kihozatal %4$s-%5$s%%, modulok [%6$s] (S daráló, M olvasztó, R szétválogató)");
+				"Recycler: power %1$s/%2$s kW, %3$s items queued, yield %4$s-%5$s%%, modules [%6$s] (S shredder, M smelter, R sorter, F refinery)",
+				"Recycler: Strom %1$s/%2$s kW, %3$s Teile in der Warteschlange, Ausbeute %4$s-%5$s%%, Module [%6$s] (S Schredder, M Schmelze, R Sortierer, F Raffinerie)",
+				"Bontógép: áram %1$s/%2$s kW, %3$s tárgy sorban, kihozatal %4$s-%5$s%%, modulok [%6$s] (S daráló, M olvasztó, R szétválogató, F finomító)");
 		add(rows, "machine.intersolarsystem.recycler.no_power",
 				"No power: run a cable from a generator, solar panel or battery bank.",
 				"Kein Strom: Kabel von einem Generator, Solarpanel oder einer Batteriebank verlegen.",

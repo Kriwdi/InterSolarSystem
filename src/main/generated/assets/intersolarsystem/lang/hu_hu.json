@@ -715,7 +715,7 @@
   "machine.intersolarsystem.recycler.full": "A bontógép tölcsére tele van",
   "machine.intersolarsystem.recycler.loaded": "Betöltve (%s/%s)",
   "machine.intersolarsystem.recycler.no_power": "Nincs áram: vezess kábelt egy aggregátortól, napelemtől vagy akkumulátortelepről.",
-  "machine.intersolarsystem.recycler.status": "Bontógép: áram %1$s/%2$s kW, %3$s tárgy sorban, kihozatal %4$s-%5$s%%, modulok [%6$s] (S daráló, M olvasztó, R szétválogató)",
+  "machine.intersolarsystem.recycler.status": "Bontógép: áram %1$s/%2$s kW, %3$s tárgy sorban, kihozatal %4$s-%5$s%%, modulok [%6$s] (S daráló, M olvasztó, R szétválogató, F finomító)",
   "message.intersolarsystem.barren_soil": "A halott talaj terméketlen: növény csak a hajó farmján nő",
   "message.intersolarsystem.checklist.cable_bridge": "vezesd a tápkábelt a reaktortól a hídig",
   "message.intersolarsystem.checklist.course": "válassz célt a navigációs konzolon",

@@ -315,14 +315,15 @@ public final class Machines {
 			int items = m.queue.stream().mapToInt(ItemStack::getCount).sum();
 			player.sendSystemMessage(Component.translatable("machine.intersolarsystem.recycler.status",
 					String.format("%.0f", have), String.format("%.0f", need), items, yieldLow, yieldHigh,
-					(mods.shredder() ? "S" : "-") + (mods.smelter() ? "M" : "-") + (mods.sorter() ? "R" : "-")));
+					(mods.shredder() ? "S" : "-") + (mods.smelter() ? "M" : "-") + (mods.sorter() ? "R" : "-") + (mods.refinery() ? "F" : "-")));
 			if (have <= 0) {
 				player.sendSystemMessage(Component.translatable("machine.intersolarsystem.recycler.no_power"));
 			}
 			return;
 		}
 		String id = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
-		if (SalvageTable.get(id) == null) {
+		boolean refinable = refinedBitumen(held) > 0 && modules(level, pos).refinery();
+		if (SalvageTable.get(id) == null && !refinable) {
 			player.sendOverlayMessage(Component.translatable("machine.intersolarsystem.recycler.cannot", held.getHoverName()));
 			return;
 		}
