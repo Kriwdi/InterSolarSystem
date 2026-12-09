@@ -567,6 +567,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 					hu.kriwdi.intersolarsystem.space.ProximaCity.CITY);
 			if (city != null) {
 				String pb = "execute in intersolarsystem:proxima_b run tp @a ";
+				// By day: the long red-dwarf afternoon, not the violet night.
+				game.getServer().runCommand("time set 6000");
 				game.getServer().runCommand(pb + city.getX() + " " + (city.getY() + 80) + " " + (city.getZ() + 190)
 						+ " facing " + city.getX() + " " + city.getY() + " " + (city.getZ() - 10));
 				context.waitTicks(240);
@@ -583,8 +585,9 @@ public class SceneScreenshots implements FabricClientGameTest {
 						+ " facing " + city.getX() + " " + (city.getY() + 4) + " " + (city.getZ() - 98));
 				context.waitTicks(40);
 				context.takeScreenshot("19y_redwell_temple");
-				game.getServer().runCommand(pb + (city.getX() + 46) + " " + (city.getY() + 4) + " " + (city.getZ() + 12)
-						+ " facing " + (city.getX() + 60) + " " + (city.getY() + 2) + " " + city.getZ());
+				// From above the stalls' canopies, looking down on the market square and its well.
+				game.getServer().runCommand(pb + (city.getX() + 38) + " " + (city.getY() + 14) + " " + (city.getZ() + 22)
+						+ " facing " + (city.getX() + 58) + " " + city.getY() + " " + city.getZ());
 				context.waitTicks(40);
 				context.takeScreenshot("19y_redwell_market");
 				BlockPos hull = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("proxima_b/sower_hull");
