@@ -143,12 +143,32 @@ def charon(n=96):
 
 
 def red_dwarf(n=96):
-    """Proxima Centauri as its planets see it: a coal-red disc three times the Sun's width, darker at the limb, a few
-    starspots, and a soft glow round it (drawn additively, so black is nothing)."""
+    """Proxima Centauri as its planets see it: a coal-red disc three times the Sun's width, darker at the limb,
+    mottled with granulation, a few ragged starspot groups strung along the active latitudes (dark cores in grey
+    penumbrae, never neat round dots) with bright faculae beside them, and a soft glow round it (drawn additively, so
+    black is nothing)."""
     rnd = random.Random(4243)
     img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
     px = img.load()
-    spots = [(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0.06, 0.12)) for _ in range(4)]
+    # Spot groups: each a chain of blobs, elongated east-west, all in one hemisphere's active band and the other's.
+    blobs = []
+    for (lat, lon, count) in ((-0.30, 0.12, 6), (0.22, -0.72, 2)):
+        x, y = lon, lat
+        for i in range(count):
+            r = rnd.uniform(0.025, 0.075) * (1.4 if i == 0 else 1.0)
+            blobs.append((x, y, r * 1.6, r))
+            x += rnd.uniform(0.05, 0.11)
+            y += rnd.uniform(-0.035, 0.035)
+
+    # Granulation: random cells, blurred a little, so the disc is mottled rather than flat.
+    cells = [[rnd.uniform(-1, 1) for _ in range(n + 2)] for _ in range(n + 2)]
+
+    def grain(x, y):
+        x, y = int(x) % n, int(y) % n
+        return sum(cells[y + j][x + i] for i in range(3) for j in range(3)) / 4.5
+
+    specks = [(rnd.uniform(-0.75, 0.75), rnd.uniform(-0.6, 0.6)) for _ in range(5)]
+
     for y in range(n):
         for x in range(n):
             dx, dy = (x - n / 2 + 0.5) / (n * 0.3), (y - n / 2 + 0.5) / (n * 0.3)
@@ -156,9 +176,20 @@ def red_dwarf(n=96):
             if r <= 1:
                 mu = math.sqrt(1 - r * r)
                 c = mix(hexc("8a1a08"), hexc("ffb070"), mu ** 0.7)
-                for (sx, sy, sr) in spots:
-                    if (dx - sx) ** 2 + (dy - sy) ** 2 < sr * sr:
-                        c = shade(c, 0.55)
+                c = shade(c, 1.0 + 0.06 * grain(x, y))
+                spot = 0.0
+                for (sx, sy, ax, ay) in blobs:
+                    d = ((dx - sx) / ax) ** 2 + ((dy - sy) / ay) ** 2
+                    spot = max(spot, 1.0 - d)
+                for (sx, sy) in specks:
+                    if abs(dx - sx) < 0.03 and abs(dy - sy) < 0.03:
+                        spot = max(spot, 0.3)
+                if spot > 0.55:
+                    c = shade(c, 0.42)
+                elif spot > 0.0:
+                    c = shade(c, 0.78)
+                elif spot > -1.6 and grain(x + 7, y + 3) > 0.45:
+                    c = shade(c, 1.12)
                 px[x, y] = c
             else:
                 glow = max(0.0, 1 - (r - 1) / 0.65) ** 2

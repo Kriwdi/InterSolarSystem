@@ -667,7 +667,7 @@ def town_hall(b, plan):
     """West of the circle: a broad two-storey hall with a stone ground floor, a timber upper floor, the council table
     and the city bell on a turret."""
     x0, z0, x1, z1 = -58, -24, -32, -8
-    building(b, x0, z0, x1, z1, floors=2, ground_wall="stone_bricks", upper_wall="white_terracotta",
+    building(b, x0, z0, x1, z1, floors=2, ground_wall="stone_bricks", upper_wall="calcite",
              beam="dark_oak_log", roof="dark_oak_stairs", floor="dark_oak_planks", door_side="south")
     for x in range(x0 + 4, x1 - 3):
         b.set(x, 1, (z0 + z1) // 2, slab("dark_oak_slab", "top"))
@@ -882,16 +882,32 @@ def tree(b, x, z, kind, h=None):
 
 
 # ---------------------------------------------------------------- buildings and furniture
+WEATHERED = {"cobblestone": "mossy_cobblestone", "stone_bricks": "mossy_stone_bricks", "mud_bricks": "packed_mud",
+             "smooth_sandstone": "sandstone", "bricks": "granite"}
+ROOF_WEAR = {"dark_oak_stairs": "spruce_stairs", "spruce_stairs": "dark_oak_stairs", "brick_stairs": "granite_stairs",
+             "cobblestone_stairs": "mossy_cobblestone_stairs", "acacia_stairs": "jungle_stairs",
+             "oak_stairs": "spruce_stairs"}
+
+
+def wall_block(b, name):
+    """A wall block, now and then a weathered one of its kind (moss in the cobbles, a crumbling brick)."""
+    if name in WEATHERED and b.rnd.random() < 0.18:
+        return S(WEATHERED[name])
+    return S(name)
+
+
 def building(b, x0, z0, x1, z1, floors, ground_wall, upper_wall, beam, roof, floor, door_side, tall=None,
              door_name="spruce_door"):
     """A box with log corners and beams, a stone footing, windows; floors of 5 (ground) and 5 (upper) blocks; a gable
-    roof along the longer side; the door in the middle of door_side. Returns the roof's base height."""
+    roof along the longer side; the door in the middle of door_side. Town houses (two floors) are jettied: the upper
+    storey sticks out a block over the street side on a row of upside-down stairs. Windows get open shutters, the
+    gables a frame of beams and a small window, the door a canopy and a lantern. Returns the roof's base height."""
     h1 = tall or 5
     h = h1 + (5 if floors == 2 else 0)
     for x in range(x0 - 1, x1 + 2):
         for z in range(z0 - 1, z1 + 2):
             outside = x in (x0 - 1, x1 + 1) or z in (z0 - 1, z1 + 1)
-            b.set(x, 0, z, S("cobblestone") if outside else S(floor))
+            b.set(x, 0, z, wall_block(b, "cobblestone") if outside else S(floor))
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1):
             edge = x in (x0, x1) or z in (z0, z1)
@@ -904,22 +920,62 @@ def building(b, x0, z0, x1, z1, floors, ground_wall, upper_wall, beam, roof, flo
                     along = (x - x0) if z in (z0, z1) else (z - z0)
                     post = along % 4 == 0
                     win = y in (2, 3) or (upper and y in (h1 + 2, h1 + 3))
-                    if y == h1 and floors == 2:
+                    if (y == h1 and floors == 2) or (upper and y == h):
                         b.set(x, y, z, log(beam, "x" if z in (z0, z1) else "z"))
                     elif post:
                         b.set(x, y, z, log(beam))
                     elif win and along % 4 == 2:
                         b.set(x, y, z, pane())
                     else:
-                        b.set(x, y, z, S(upper_wall if upper else ground_wall) if y > 1 or upper
-                              else S("cobblestone") if ground_wall.endswith("planks") or ground_wall.endswith(
-                            "terracotta") else S(ground_wall))
+                        b.set(x, y, z, wall_block(b, upper_wall if upper else ground_wall) if y > 1 or upper
+                              else wall_block(b, "cobblestone") if ground_wall.endswith("planks")
+                              or ground_wall in ("calcite",) else wall_block(b, ground_wall))
                 else:
                     b.set(x, y, z, AIR)
             if floors == 2 and not edge:
                 b.set(x, h1, z, S(floor if floor.endswith("planks") else "spruce_planks"))
     ridge = "x" if (x1 - x0) >= (z1 - z0) else "z"
-    gable_roof(b, x0, z0, x1, z1, h + 1, roof, ridge=ridge, gable=S(upper_wall))
+    roof_y = h + 1
+    if floors == 2:
+        # The jetty: the upper walls' outer face hangs a block over the door side on a corbel of upside-down stairs.
+        ox, oz = STEP[door_side]
+        line = [(x, z1 if door_side == "south" else z0) for x in range(x0, x1 + 1)] if door_side in ("north", "south") \
+            else [(x1 if door_side == "east" else x0, z) for z in range(z0, z1 + 1)]
+        stair_name = roof if roof.endswith("_stairs") else "spruce_stairs"
+        corbel = beam.replace("stripped_", "").replace("_log", "_stairs") if beam.endswith("_log") else stair_name
+        for (x, z) in line:
+            b.set(x + ox, h1, z + oz, stairs(corbel, OPPOSITE[door_side], half="top"))
+            for y in range(h1 + 1, h + 1):
+                wall = b.get(x, y, z)
+                b.set(x + ox, y, z + oz, wall if wall is not None else S(upper_wall))
+                b.set(x, y, z, AIR if wall is not None and wall[0].endswith("_pane") else S(upper_wall))
+        # The floor reaches out over the corbel, and the inner line of the old wall is now room.
+        for (x, z) in line:
+            if b.get(x, h1, z) is not None and not b.get(x, h1, z)[0].endswith("_log"):
+                b.set(x, h1, z, S(floor if floor.endswith("planks") else "spruce_planks"))
+            for y in range(h1 + 1, h + 1):
+                if not (x in (x0, x1) and z in (z0, z1)):
+                    b.set(x, y, z, AIR)
+        if door_side == "north":
+            z0j, z1j = z0 - 1, z1
+        elif door_side == "south":
+            z0j, z1j = z0, z1 + 1
+        else:
+            z0j, z1j = z0, z1
+        x0j, x1j = (x0 - 1, x1) if door_side == "west" else (x0, x1 + 1) if door_side == "east" else (x0, x1)
+        ridge = "x" if (x1j - x0j) >= (z1j - z0j) else "z"
+        gable_roof(b, x0j, z0j, x1j, z1j, roof_y, roof, ridge=ridge, gable=S(upper_wall))
+        gx0, gz0, gx1, gz1 = x0j, z0j, x1j, z1j
+    else:
+        gable_roof(b, x0, z0, x1, z1, roof_y, roof, ridge=ridge, gable=S(upper_wall))
+        gx0, gz0, gx1, gz1 = x0, z0, x1, z1
+    shutters = "dark_oak_trapdoor" if "dark" in beam else "spruce_trapdoor"
+    add_shutters(b, x0, z0, x1, z1, 1, h1, shutters)
+    if floors == 2:
+        add_shutters(b, gx0, gz0, gx1, gz1, h1 + 1, h, shutters)
+    weather_roof(b, gx0, gz0, gx1, gz1, roof_y, roof)
+    gable_frame(b, gx0, gz0, gx1, gz1, roof_y, ridge, beam)
+    cap_gables(b, gx0, gz0, gx1, gz1, roof_y, roof)
     mx, mz = (x0 + x1) // 2, (z0 + z1) // 2
     dx, dz = {"north": (mx, z0), "south": (mx, z1), "west": (x0, mz), "east": (x1, mz)}[door_side]
     door(b, dx, dz, door_name, OPPOSITE[door_side])
@@ -928,8 +984,92 @@ def building(b, x0, z0, x1, z1, floors, ground_wall, upper_wall, beam, roof, flo
         lx, lz, f = inner_corner(x0, z0, x1, z1, door_side)
         for y in range(1, h1 + 1):
             b.set(lx, y, lz, S("ladder", facing=f, waterlogged="false"))
-    b.set(dx, 3, dz, S(ground_wall))
+    b.set(dx, 3, dz, S(ground_wall if ground_wall != "calcite" else upper_wall))
+    # A canopy of slabs over the door, a lantern beside it (single-storey houses; the jetty shelters the others).
+    ox, oz = STEP[door_side]
+    if floors == 1:
+        slab_name = roof.replace("_stairs", "_slab")
+        for k in (-1, 0, 1):
+            cx, cz = (dx + k, dz + oz) if door_side in ("north", "south") else (dx + ox, dz + k)
+            if b.get(cx, 4, cz) in (None, AIR):
+                b.set(cx, 4, cz, slab(slab_name, "top"))
+    lx, lz = (dx + 2, dz + oz) if door_side in ("north", "south") else (dx + ox, dz + 2)
+    if b.get(lx, 3, lz) in (None, AIR):
+        b.set(lx, 3, lz, S("lantern", hanging="false", waterlogged="false"))
+        if b.get(lx, 2, lz) in (None, AIR):
+            b.set(lx, 2, lz, fence("spruce_fence"))
+            b.set(lx, 1, lz, fence("spruce_fence"))
     return h + 1
+
+
+def add_shutters(b, x0, z0, x1, z1, ya, yb, name):
+    """Open shutters flat against the outside wall on both sides of every window in the rectangle's walls."""
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            if not (x in (x0, x1) or z in (z0, z1)) or (x in (x0, x1) and z in (z0, z1)):
+                continue
+            out = "north" if z == z0 else "south" if z == z1 else "west" if x == x0 else "east"
+            ox, oz = STEP[out]
+            for y in range(ya, yb + 1):
+                if b.get(x, y, z) != pane():
+                    continue
+                for k in (-1, 1):
+                    sx, sz = (x + k, z) if z in (z0, z1) else (x, z + k)
+                    if b.get(sx, y, sz) == pane():
+                        continue
+                    if b.get(sx + ox, y, sz + oz) in (None, AIR):
+                        b.set(sx + ox, y, sz + oz, trapdoor(name, out, open_=True))
+
+
+def cap_gables(b, x0, z0, x1, z1, y, roof):
+    """Where a gable's top block pokes out of the roof (odd spans), a roof slab on it."""
+    top = y + max(x1 - x0, z1 - z0) // 2 + 2
+    for x in range(x0 - 1, x1 + 2):
+        for z in range(z0 - 1, z1 + 2):
+            for yy in range(top, y - 1, -1):
+                st = b.get(x, yy, z)
+                if st is None or st == AIR:
+                    continue
+                if not st[0].endswith(("_stairs", "_slab", "campfire", "bricks", "cobblestone", "_log")) and b.get(x, yy + 1, z) in (None, AIR):
+                    b.set(x, yy + 1, z, slab(roof.replace("_stairs", "_slab")))
+                break
+
+
+def weather_roof(b, x0, z0, x1, z1, y, roof):
+    """Swap a few of the roof's stairs for a weathered kind, same facing, so the roof is not one flat colour."""
+    worn = ROOF_WEAR.get(roof)
+    if not worn:
+        return
+    for x in range(x0 - 1, x1 + 2):
+        for z in range(z0 - 1, z1 + 2):
+            for yy in range(y, y + max(x1 - x0, z1 - z0) // 2 + 2):
+                st = b.get(x, yy, z)
+                if st is not None and st[0].endswith(roof) and b.rnd.random() < 0.14:
+                    b.set(x, yy, z, (st[0].replace(roof, worn), st[1]))
+
+
+def gable_frame(b, x0, z0, x1, z1, y, ridge, beam):
+    """Timber in each gable: a king post up the middle and a small window in it, half-way up."""
+    if ridge == "x":
+        mid = (z0 + z1) // 2
+        for x in (x0, x1):
+            for yy in range(y, y + (z1 - z0) // 2 + 1):
+                if b.get(x, yy, mid) is not None and not b.get(x, yy, mid)[0].endswith("_stairs"):
+                    b.set(x, yy, mid, log(beam))
+            if (z1 - z0) >= 6:
+                for zz in (mid - 1, mid + 1):
+                    if b.get(x, y + 1, zz) is not None and not b.get(x, y + 1, zz)[0].endswith("_stairs"):
+                        b.set(x, y + 1, zz, pane())
+    else:
+        mid = (x0 + x1) // 2
+        for z in (z0, z1):
+            for yy in range(y, y + (x1 - x0) // 2 + 1):
+                if b.get(mid, yy, z) is not None and not b.get(mid, yy, z)[0].endswith("_stairs"):
+                    b.set(mid, yy, z, log(beam))
+            if (x1 - x0) >= 6:
+                for xx in (mid - 1, mid + 1):
+                    if b.get(xx, y + 1, z) is not None and not b.get(xx, y + 1, z)[0].endswith("_stairs"):
+                        b.set(xx, y + 1, z, pane())
 
 
 def inner_corner(x0, z0, x1, z1, door_side):
@@ -996,7 +1136,7 @@ def furnish_upper(b, x0, z0, x1, z1, y, n, beds=2):
 # ---------------------------------------------------------------- houses
 STYLES = [
     # ground floor, upper floor (timber framing), beams, roof, floor, door
-    dict(ground="cobblestone", upper="white_terracotta", beam="dark_oak_log", roof="dark_oak_stairs",
+    dict(ground="cobblestone", upper="calcite", beam="dark_oak_log", roof="dark_oak_stairs",
          floor="spruce_planks", door="dark_oak_door"),
     dict(ground="stone_bricks", upper="oak_planks", beam="spruce_log", roof="spruce_stairs", floor="oak_planks",
          door="spruce_door"),
@@ -1004,7 +1144,7 @@ STYLES = [
          floor="birch_planks", door="birch_door"),
     dict(ground="cobblestone", upper="spruce_planks", beam="spruce_log", roof="cobblestone_stairs",
          floor="spruce_planks", door="spruce_door"),
-    dict(ground="smooth_sandstone", upper="white_terracotta", beam="acacia_log", roof="acacia_stairs",
+    dict(ground="smooth_sandstone", upper="calcite", beam="acacia_log", roof="acacia_stairs",
          floor="acacia_planks", door="acacia_door"),
 ]
 STATIONS = [
@@ -1234,3 +1374,9 @@ def redwell():
     clear_sky(b)
     print("  houses:", count)
     return b
+
+
+def preview_houses(b):
+    """For tools/art/preview_build.py: one house of each style in a row, town houses and cottages."""
+    for i in range(len(STYLES)):
+        house(b, i * 18, 0, 11 if i % 2 == 0 else 8, 9 if i % 2 == 0 else 7, i, "south", i * 2)
