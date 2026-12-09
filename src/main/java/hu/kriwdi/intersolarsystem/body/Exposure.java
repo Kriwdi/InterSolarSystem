@@ -78,10 +78,9 @@ public final class Exposure {
 			return day ? new Reading(0.22F * wind, Source.SOLAR_WIND) : new Reading(0.08F, Source.COSMIC);
 		}
 		if (dim.equals(Level.OVERWORLD)) {
-			if (level.getBiome(pos).is(DeadEarth.IRRADIATED_CRATER)) {
-				return new Reading(open ? 4.0F : 2.0F, Source.FALLOUT);
-			}
-			return Reading.NONE;
+			float ground = level.getBiome(pos).is(DeadEarth.IRRADIATED_CRATER) ? open ? 4.0F : 2.0F : 0.0F;
+			float cloud = hu.kriwdi.intersolarsystem.weather.EarthWeather.fallout(level, pos, open);
+			return ground + cloud > 0.0F ? new Reading(ground + cloud, Source.FALLOUT) : Reading.NONE;
 		}
 		var far = Worlds.byDimension(dim);
 		if (far.isEmpty() || Worlds.breathable(far.get())) {

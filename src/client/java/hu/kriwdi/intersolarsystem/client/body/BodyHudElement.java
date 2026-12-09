@@ -18,10 +18,14 @@ import net.minecraft.world.item.ItemStack;
 import hu.kriwdi.intersolarsystem.body.Body;
 import hu.kriwdi.intersolarsystem.body.BodyState;
 import hu.kriwdi.intersolarsystem.body.Exposure;
+import hu.kriwdi.intersolarsystem.body.Infection;
 import hu.kriwdi.intersolarsystem.body.MedicalItems;
 import hu.kriwdi.intersolarsystem.body.SuitWear;
 import hu.kriwdi.intersolarsystem.client.hud.HudLayout;
+import hu.kriwdi.intersolarsystem.client.weather.WeatherClient;
 import hu.kriwdi.intersolarsystem.content.ModItems;
+import hu.kriwdi.intersolarsystem.weather.EarthWeather;
+import hu.kriwdi.intersolarsystem.weather.Front;
 
 /**
  * The body panel beside the hotbar: radiation dose (exact with a dosimeter, otherwise a rough reading and the clicks
@@ -60,6 +64,26 @@ public final class BodyHudElement implements HudElement {
 		BodyState s = Body.get(player);
 		List<Row> rows = new ArrayList<>();
 		long time = player.level().getGameTime();
+		// The weather outside (Earth).
+		Front front = WeatherClient.front();
+		if (front != Front.CLEAR) {
+			EarthWeather.Feel feel = player.getAttachedOrElse(EarthWeather.FEEL, EarthWeather.Feel.NONE);
+			rows.add(new Row(Component.translatable("hud.intersolarsystem.body.weather",
+					Component.translatable(front.key("name")),
+					Component.translatable(feel.open() ? "hud.intersolarsystem.body.weather.open"
+							: "hud.intersolarsystem.body.weather.sheltered")),
+					feel.open() ? WARN : DIM, WeatherClient.strength(), feel.open() ? WARN : DIM));
+		}
+		// An infection, once it shows.
+		int sick = s.infectionStage();
+		if (sick >= 1) {
+			Infection.Germ germ = Infection.Germ.of(s.germ());
+			int colour = sick >= 3 ? BAD : WARN;
+			rows.add(new Row(Component.translatable("hud.intersolarsystem.body.infection",
+					Component.translatable("body.intersolarsystem.germ." + germ.id()),
+					Component.translatable("hud.intersolarsystem.body.infection." + sick)), colour,
+					s.infection() / 100.0F, colour));
+		}
 		// Radiation.
 		if (s.dose() >= 20.0F || s.rate() > 0.0F) {
 			int stage = s.doseStage();
@@ -125,6 +149,9 @@ public final class BodyHudElement implements HudElement {
 		}
 		if (s.purge() > 0) {
 			cures.add(Component.translatable("hud.intersolarsystem.body.purge", clock(s.purge())));
+		}
+		if (s.cure() > 0) {
+			cures.add(Component.translatable("hud.intersolarsystem.body.antibiotics", clock(s.cure())));
 		}
 		if (s.warmth() != 0) {
 			cures.add(Component.translatable(s.warmth() > 0 ? "hud.intersolarsystem.body.heat_pack"

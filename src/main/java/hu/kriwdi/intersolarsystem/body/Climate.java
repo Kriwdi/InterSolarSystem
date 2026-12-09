@@ -189,6 +189,10 @@ public final class Climate {
 		boolean open = level.canSeeSky(pos.above());
 		float ambient = surroundings(level, pos, open, now);
 		float conductance = 1.0F;
+		if (level.dimension().equals(Level.OVERWORLD)) {
+			ambient += hu.kriwdi.intersolarsystem.weather.EarthWeather.chill(level, pos, open);
+			conductance *= hu.kriwdi.intersolarsystem.weather.EarthWeather.wind(level, pos, open);
+		}
 		boolean vacuum = !level.dimension().equals(Level.OVERWORLD) && !level.dimension().equals(ShipDimensions.INTERIOR)
 				&& !level.dimension().equals(ShipDimensions.MOTHERSHIP)
 				&& Worlds.byDimension(level.dimension()).map(w -> !Worlds.breathable(w)).orElse(true);

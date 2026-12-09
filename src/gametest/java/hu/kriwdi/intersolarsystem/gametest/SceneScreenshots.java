@@ -267,7 +267,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 					hu.kriwdi.intersolarsystem.body.SuitWear.set(suit, 0.24F);
 					p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, suit);
 					hu.kriwdi.intersolarsystem.body.Body.set(p, new hu.kriwdi.intersolarsystem.body.BodyState(1840.0F,
-							34.6F, 2700, 640, true, 420, 0, 0, 90, 0.0F, (byte) 0, -0.01F, -12.0F));
+							34.6F, 2700, 640, true, 420, 0, 0, 90, 0.0F, (byte) 0, -0.01F, -12.0F, 52.0F,
+							(byte) hu.kriwdi.intersolarsystem.body.Infection.Germ.ASHLUNG.ordinal(), 0));
 				}
 			});
 			game.getServer().runCommand("execute in minecraft:overworld run tp @a 14.5 221 -9 0 10");
@@ -279,6 +280,12 @@ public class SceneScreenshots implements FabricClientGameTest {
 					p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.ItemStack.EMPTY);
 				}
 			});
+			// A blizzard up on the heights: the fog closes in white, the snow drives sideways.
+			game.getServer().runCommand("iss weather blizzard 5");
+			context.waitTicks(160);
+			context.takeScreenshot("06f9_blizzard");
+			game.getServer().runCommand("iss weather clear");
+			context.waitTicks(120);
 			game.getServer().runCommand("gamemode creative @a");
 			// The salvage chain: diesel generator -> cable -> recycler (with a shredder) -> chest; four scrap metal in,
 			// iron nuggets out.

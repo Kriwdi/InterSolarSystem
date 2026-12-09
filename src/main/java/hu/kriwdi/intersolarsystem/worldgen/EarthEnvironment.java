@@ -23,7 +23,8 @@ import hu.kriwdi.intersolarsystem.content.ModArmor;
 /**
  * The dead Earth's rules: nothing from the old world wanders in (no patrols, traders or phantoms; the biomes spawn no
  * animals or monsters), the Nether stays shut, the acid swamp's water burns and the fallout zone irradiates anyone
- * without a sealed space suit (the dose adds up, see body.Exposure).
+ * without a sealed space suit (the dose adds up, see body.Exposure); the swamp's air carries ashlung spores
+ * (body.Infection). The weather is weather.EarthWeather.
  */
 public final class EarthEnvironment {
 	private static final long WARNING_INTERVAL = 200;
@@ -57,6 +58,10 @@ public final class EarthEnvironment {
 			}
 			ServerLevel level = (ServerLevel) player.level();
 			Holder<Biome> biome = level.getBiome(player.blockPosition());
+			if (biome.is(DeadEarth.ACID_SWAMP)) {
+				// The swamp's rotting air is thick with spores.
+				hu.kriwdi.intersolarsystem.body.Infection.breathe(player, 0.0005F);
+			}
 			if (biome.is(DeadEarth.ACID_SWAMP) && player.isInWater()) {
 				player.hurtServer(level, player.damageSources().generic(), 2.0F);
 				player.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));

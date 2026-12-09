@@ -42,8 +42,15 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
   - **Súlytalanság**: leépülnek az izmok, gravitációban lassú és gyenge leszel, könnyebben törik a csont.
   - **Lábtörés** esésből.
   - **Szkafander-kopás**: 30% alatt magától kilyukad, a modulok akadoznak.
+  - **Fertőzés**: a hamutüdő (spórák hamuviharban, a savas mocsárban, vagy köhögő társtól) és a sebláz (rothadt kutya harapása). Lappangás, aztán köhögés, láz, gyengeség, végül halálos. Antibiotikum-kúra, kórházi ágy; légzőmaszk vagy szkafander véd.
+- **Földi időjárás** (negyed-fél óránként egy front, 5-10 percig, egy perccel előtte jel az égen, az időjárás-állomás percre pontosan előre jelzi):
+  - **Savas eső**: marja a páncélt és a bőrt, kiirtja a vetést, a füvet és a lombot, oxidálja a rezet. Tető alatt biztonságos.
+  - **Hamuvihar**: pár blokk látótáv, a szkafander kopik, a spórák hamutüdőt okozhatnak.
+  - **Hóvihar**: a szél 20+ fokkal hűti a hőérzetet és kétszer gyorsabban viszi a test hőjét.
+  - **Sugárzó porfelhő**: a kráterből sodródik, szabad ég alatt gyorsan nő a dózis.
+  - Mind köddel, részecskékkel és hanggal; a rendszer figyeli, van-e tető a fejed felett.
 - Orvosi rendszer:
-  - elsősegélycsomag, sín, jódtabletta, berlini kék, autoinjektor, antibiotikum
+  - elsősegélycsomag, sín, jódtabletta, berlini kék, autoinjektor, antibiotikum, légzőmaszk
   - melegítő- és hűtőtasak, erősítő gumiszalag, doziméter
   - a hajóban kórházi ágy és gyógyszeres szekrény
 - A nehézség mindezt skálázza.

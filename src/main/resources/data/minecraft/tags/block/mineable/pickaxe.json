@@ -92,6 +92,7 @@
     "intersolarsystem:cryo_pearl_ice",
     "intersolarsystem:habitat_console",
     "intersolarsystem:garage_door",
-    "intersolarsystem:rover_charger"
+    "intersolarsystem:rover_charger",
+    "intersolarsystem:weather_station"
   ]
 }

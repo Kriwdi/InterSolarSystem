@@ -6267,9 +6267,9 @@ public final class ModLangTable {
 				"Notfall: kurze Ausleitung und 3 Minuten Schutz. Über den Anzugport.",
 				"Vészhelyzetre: rövid kimosás és 3 perc védelem. A ruha portján át.");
 		add(rows, "tooltip.intersolarsystem.antibiotics",
-				"Clears poison, nausea and food sickness. Helmet off.",
-				"Gegen Gift, Übelkeit und Lebensmittelvergiftung. Helm ab.",
-				"Méreg, hányinger és ételmérgezés ellen. Sisak le.");
+				"A 5-minute course against infections (ashlung, wound fever); clears poison and nausea. Helmet off.",
+				"5-Minuten-Kur gegen Infektionen (Aschenlunge, Wundfieber); gegen Gift und Übelkeit. Helm ab.",
+				"5 perces kúra fertőzések (hamutüdő, sebláz) ellen; méreg és hányinger ellen is. Sisak le.");
 		add(rows, "tooltip.intersolarsystem.heat_pack",
 				"Two minutes of warmth, inside the suit too.",
 				"Zwei Minuten Wärme, auch im Anzug.",
@@ -6698,6 +6698,202 @@ public final class ModLangTable {
 				"4 seats, 27-slot cargo bed, solar roof. Parked by the ship, it flies along.",
 				"4 Sitze, 27 Fächer, Solardach. Neben dem Schiff geparkt, fliegt er mit.",
 				"4 ülés, 27 helyes plató, napelemes tető. A hajó mellett parkolva vele repül.");
+		add(rows, "weather.intersolarsystem.acid_rain.name",
+				"Acid rain",
+				"Saurer Regen",
+				"Savas eső");
+		add(rows, "weather.intersolarsystem.acid_rain.omen",
+				"Yellow-green clouds are piling up over the oil fields. Acid rain within the minute: get under a roof.",
+				"Gelbgrüne Wolken türmen sich über den Ölfeldern. Saurer Regen in einer Minute: unter ein Dach.",
+				"Sárgászöld felhők tornyosulnak az olajmezők felett. Egy percen belül savas eső: menj fedél alá!");
+		add(rows, "weather.intersolarsystem.acid_rain.start",
+				"Acid rain. It eats armour, skin, crops and copper. A roof is enough.",
+				"Saurer Regen. Er frisst Rüstung, Haut, Pflanzen und Kupfer. Ein Dach genügt.",
+				"Savas eső. Marja a páncélt, a bőrt, a növényeket és a rezet. Egy tető elég.");
+		add(rows, "weather.intersolarsystem.acid_rain.over",
+				"The acid rain has passed.",
+				"Der saure Regen ist vorbei.",
+				"Elvonult a savas eső.");
+		add(rows, "weather.intersolarsystem.ash_storm.name",
+				"Ash storm",
+				"Aschesturm",
+				"Hamuvihar");
+		add(rows, "weather.intersolarsystem.ash_storm.omen",
+				"A brown wall is rising on the horizon. An ash storm is coming: mask on.",
+				"Am Horizont steigt eine braune Wand auf. Ein Aschesturm kommt: Maske auf.",
+				"Barna fal emelkedik a láthatáron. Hamuvihar közeleg: maszkot fel!");
+		add(rows, "weather.intersolarsystem.ash_storm.start",
+				"Ash storm. A few blocks of sight, and every unfiltered breath may carry the ashlung spores.",
+				"Aschesturm. Ein paar Blöcke Sicht, und jeder ungefilterte Atemzug kann Aschenlungen-Sporen tragen.",
+				"Hamuvihar. Pár blokk látótáv, és minden szűretlen lélegzettel hamutüdő-spórák juthatnak be.");
+		add(rows, "weather.intersolarsystem.ash_storm.over",
+				"The ash storm has blown over.",
+				"Der Aschesturm hat sich gelegt.",
+				"Elült a hamuvihar.");
+		add(rows, "weather.intersolarsystem.blizzard.name",
+				"Blizzard",
+				"Schneesturm",
+				"Hóvihar");
+		add(rows, "weather.intersolarsystem.blizzard.omen",
+				"The wind turns icy and the sky goes white. A blizzard is coming: find shelter or a fire.",
+				"Der Wind wird eisig, der Himmel weiß. Ein Schneesturm kommt: Unterschlupf oder Feuer suchen.",
+				"Jeges lesz a szél, kifehéredik az ég. Hóvihar közeleg: keress menedéket vagy tüzet!");
+		add(rows, "weather.intersolarsystem.blizzard.start",
+				"Blizzard. The wind chill drains body heat twice as fast.",
+				"Schneesturm. Der Wind entzieht dem Körper doppelt so schnell Wärme.",
+				"Hóvihar. A szél kétszer olyan gyorsan szívja el a test hőjét.");
+		add(rows, "weather.intersolarsystem.blizzard.over",
+				"The blizzard has died down.",
+				"Der Schneesturm hat nachgelassen.",
+				"Alábbhagyott a hóvihar.");
+		add(rows, "weather.intersolarsystem.fallout.name",
+				"Fallout cloud",
+				"Fallout-Wolke",
+				"Sugárzó porfelhő");
+		add(rows, "weather.intersolarsystem.fallout.omen",
+				"The wind has turned: it blows from the crater now. A fallout cloud within the minute.",
+				"Der Wind hat gedreht: er weht jetzt vom Krater. Eine Fallout-Wolke in einer Minute.",
+				"Megfordult a szél: most a kráter felől fúj. Egy percen belül sugárzó porfelhő.");
+		add(rows, "weather.intersolarsystem.fallout.start",
+				"Fallout cloud. Radioactive dust settles over everything: stay inside, or suit up with a radiation shield.",
+				"Fallout-Wolke. Radioaktiver Staub legt sich über alles: drinnen bleiben oder Anzug mit Strahlenschutz.",
+				"Sugárzó porfelhő. Radioaktív por ül le mindenre: maradj bent, vagy vegyél sugárvédős ruhát!");
+		add(rows, "weather.intersolarsystem.fallout.over",
+				"The fallout cloud has drifted on.",
+				"Die Fallout-Wolke ist weitergezogen.",
+				"Továbbsodródott a sugárzó porfelhő.");
+		add(rows, "weather.intersolarsystem.forecast.clear",
+				"Now: calm.",
+				"Jetzt: ruhig.",
+				"Most: nyugodt idő.");
+		add(rows, "weather.intersolarsystem.forecast.now",
+				"Now: %s, %s%% strength, ~%s min left.",
+				"Jetzt: %s, %s%% Stärke, noch ~%s Min.",
+				"Most: %s, %s%% erősségű, még ~%s perc.");
+		add(rows, "weather.intersolarsystem.forecast.next",
+				"Next: %s in ~%s min.",
+				"Als Nächstes: %s in ~%s Min.",
+				"Következő: %s ~%s perc múlva.");
+		add(rows, "weather.intersolarsystem.forecast.after",
+				"Next: no front on the charts until this one has passed.",
+				"Als Nächstes: keine Front auf der Karte, bis diese vorbei ist.",
+				"Következő: amíg ez el nem vonul, nincs új front a térképen.");
+		add(rows, "weather.intersolarsystem.forecast.no_feed",
+				"No satellite feed for this world.",
+				"Kein Satellitensignal für diese Welt.",
+				"Ehhez a világhoz nincs műholdas adat.");
+		add(rows, "block.intersolarsystem.weather_station",
+				"Weather Station",
+				"Wetterstation",
+				"Időjárás-állomás");
+		add(rows, "item.intersolarsystem.respirator",
+				"Respirator",
+				"Atemschutzmaske",
+				"Légzőmaszk");
+		add(rows, "tooltip.intersolarsystem.weather_station",
+				"Right click: the weather now and the next front, to the minute.",
+				"Rechtsklick: das Wetter jetzt und die nächste Front, auf die Minute.",
+				"Jobb klikk: a mostani idő és a következő front, percre pontosan.");
+		add(rows, "tooltip.intersolarsystem.respirator",
+				"Worn on the head: filters the ashlung spores. The filter clogs; charcoal renews it.",
+				"Auf dem Kopf getragen: filtert Aschenlungen-Sporen. Der Filter setzt sich zu; Holzkohle erneuert ihn.",
+				"Fejre véve kiszűri a hamutüdő spóráit. A szűrő eltömődik; faszénnel cserélhető.");
+		add(rows, "body.intersolarsystem.germ.ashlung",
+				"Ashlung",
+				"Aschenlunge",
+				"Hamutüdő");
+		add(rows, "body.intersolarsystem.germ.wound",
+				"Wound fever",
+				"Wundfieber",
+				"Sebláz");
+		add(rows, "body.intersolarsystem.ashlung.1",
+				"A dry cough that will not stop. The spores have taken hold: ashlung. Antibiotics, rest and food.",
+				"Ein trockener Husten, der nicht aufhört. Die Sporen haben sich festgesetzt: Aschenlunge. Antibiotika, Ruhe und Essen.",
+				"Száraz köhögés, ami nem múlik. Megtelepedtek a spórák: hamutüdő. Antibiotikum, pihenés és étel kell.");
+		add(rows, "body.intersolarsystem.ashlung.2",
+				"Every breath is short. No running now.",
+				"Jeder Atemzug ist kurz. Rennen geht nicht mehr.",
+				"Minden lélegzet kurta. Futni már nem megy.");
+		add(rows, "body.intersolarsystem.ashlung.3",
+				"The lungs are filling up. Without antibiotics this ends badly.",
+				"Die Lunge füllt sich. Ohne Antibiotika endet das schlimm.",
+				"Telik a tüdő. Antibiotikum nélkül ennek rossz vége lesz.");
+		add(rows, "body.intersolarsystem.ashlung.4",
+				"You are drowning on dry land.",
+				"Du ertrinkst an Land.",
+				"Szárazon fulladsz.");
+		add(rows, "body.intersolarsystem.wound.1",
+				"The bite is red, hot and swollen: wound fever. Antibiotics.",
+				"Der Biss ist rot, heiß und geschwollen: Wundfieber. Antibiotika.",
+				"A harapás piros, forró és duzzadt: sebláz. Antibiotikum kell.");
+		add(rows, "body.intersolarsystem.wound.2",
+				"The fever is climbing. Chills, weakness.",
+				"Das Fieber steigt. Schüttelfrost, Schwäche.",
+				"Emelkedik a láz. Hidegrázás, gyengeség.");
+		add(rows, "body.intersolarsystem.wound.3",
+				"Red streaks run from the wound: the blood is poisoned.",
+				"Rote Streifen ziehen von der Wunde: Blutvergiftung.",
+				"Vörös csíkok futnak a sebtől: vérmérgezés.");
+		add(rows, "body.intersolarsystem.wound.4",
+				"Sepsis. The body is shutting down.",
+				"Sepsis. Der Körper macht dicht.",
+				"Szepszis. A test leáll.");
+		add(rows, "body.intersolarsystem.infection.over",
+				"The infection is gone.",
+				"Die Infektion ist überstanden.",
+				"Elmúlt a fertőzés.");
+		add(rows, "hud.intersolarsystem.body.weather",
+				"%s · %s",
+				"%s · %s",
+				"%s · %s");
+		add(rows, "hud.intersolarsystem.body.weather.open",
+				"in the open",
+				"im Freien",
+				"szabad ég alatt");
+		add(rows, "hud.intersolarsystem.body.weather.sheltered",
+				"sheltered",
+				"geschützt",
+				"fedezékben");
+		add(rows, "hud.intersolarsystem.body.infection",
+				"%s: %s",
+				"%s: %s",
+				"%s: %s");
+		add(rows, "hud.intersolarsystem.body.infection.1",
+				"symptoms",
+				"Symptome",
+				"tünetek");
+		add(rows, "hud.intersolarsystem.body.infection.2",
+				"ill",
+				"krank",
+				"beteg");
+		add(rows, "hud.intersolarsystem.body.infection.3",
+				"serious",
+				"ernst",
+				"súlyos");
+		add(rows, "hud.intersolarsystem.body.infection.4",
+				"critical",
+				"kritisch",
+				"kritikus");
+		add(rows, "hud.intersolarsystem.body.antibiotics",
+				"Antibiotics %s",
+				"Antibiotika %s",
+				"Antibiotikum %s");
+		add(rows, "death.attack.intersolarsystem.acid_rain",
+				"%1$s dissolved in the acid rain",
+				"%1$s löste sich im sauren Regen auf",
+				"%1$s feloldódott a savas esőben");
+		add(rows, "death.attack.intersolarsystem.acid_rain.player",
+				"%1$s dissolved in the acid rain whilst fighting %2$s",
+				"%1$s löste sich im Kampf mit %2$s im sauren Regen auf",
+				"%1$s feloldódott a savas esőben, miközben %2$s ellen harcolt");
+		add(rows, "death.attack.intersolarsystem.infection",
+				"%1$s succumbed to an infection",
+				"%1$s erlag einer Infektion",
+				"%1$s belehalt egy fertőzésbe");
+		add(rows, "death.attack.intersolarsystem.infection.player",
+				"%1$s succumbed to an infection whilst fighting %2$s",
+				"%1$s erlag im Kampf mit %2$s einer Infektion",
+				"%1$s belehalt egy fertőzésbe, miközben %2$s ellen harcolt");
 		check(rows);
 		return List.copyOf(rows);
 	}

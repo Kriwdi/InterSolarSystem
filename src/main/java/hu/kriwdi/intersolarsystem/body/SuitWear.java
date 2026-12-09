@@ -55,7 +55,7 @@ public final class SuitWear {
 	}
 
 	/** Adds wear to the worn suit (written to the item once enough has piled up). */
-	static void wear(ServerPlayer player, float amount) {
+	public static void wear(ServerPlayer player, float amount) {
 		ItemStack suit = player.getItemBySlot(EquipmentSlot.CHEST);
 		if (suit.getItem() != ModItems.SPACE_SUIT || amount <= 0.0F) {
 			return;

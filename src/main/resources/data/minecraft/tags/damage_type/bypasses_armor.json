@@ -6,6 +6,8 @@
     "intersolarsystem:heat",
     "intersolarsystem:crushing",
     "intersolarsystem:radiation",
-    "intersolarsystem:frostbite"
+    "intersolarsystem:frostbite",
+    "intersolarsystem:acid_rain",
+    "intersolarsystem:infection"
   ]
 }

@@ -87,6 +87,8 @@ public class InterSolarSystemClient implements ClientModInitializer {
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.NITROGEN_TANK ? "nitrogen_tank"
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.OXYGEN_CANISTER ? "oxygen_canister"
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core"
+					: item == hu.kriwdi.intersolarsystem.body.MedicalItems.RESPIRATOR ? "respirator"
+					: item == hu.kriwdi.intersolarsystem.weather.WeatherStation.BLOCK.asItem() ? "weather_station"
 					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.ROVER_DRILL ? "rover_drill"
 					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.ROVER_WINCH ? "rover_winch"
 					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.SCOUT_ROVER_ITEM ? "scout_rover"
@@ -155,6 +157,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				InputConstants.KEY_H, category));
 		hu.kriwdi.intersolarsystem.client.gear.GearClient.initialize(category);
 		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.keys(category);
+		hu.kriwdi.intersolarsystem.client.weather.WeatherClient.register();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (journal.consumeClick()) {
 				if (client.gui.screen() == null && client.player != null) {

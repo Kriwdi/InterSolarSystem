@@ -41,7 +41,10 @@ public final class MedicalItems {
 		PRUSSIAN_BLUE(32, ItemUseAnimation.EAT, false),
 		/** Emergency auto-injector through the suit port: a short flush and a short cover at once. */
 		RAD_INJECTOR(16, ItemUseAnimation.BOW, true),
-		/** Antibiotics: clears poison, nausea and the sickness from bad food and dirty water. */
+		/**
+		 * Antibiotics: clears poison, nausea and the sickness from bad food and dirty water, and a five-minute course
+		 * drives back an infection (and keeps a new one off meanwhile).
+		 */
 		ANTIBIOTICS(32, ItemUseAnimation.EAT, false),
 		/** Iron powder that rusts: two minutes of warmth inside the suit. */
 		HEAT_PACK(30, ItemUseAnimation.BRUSH, true),
@@ -75,6 +78,14 @@ public final class MedicalItems {
 	public static final Item HEAT_PACK = register(Kind.HEAT_PACK, new Item.Properties().stacksTo(16));
 	public static final Item COOLING_PACK = register(Kind.COOLING_PACK, new Item.Properties().stacksTo(16));
 	public static final Item EXERCISE_BAND = register(Kind.EXERCISE_BAND, new Item.Properties().durability(64));
+	/**
+	 * A half-mask with a spore filter, worn on the head: keeps ashlung out while the filter lasts (one point a second
+	 * of breathing spores, about a quarter of an hour of storm).
+	 */
+	public static final Item RESPIRATOR = registerPlain("respirator", Item::new, new Item.Properties().durability(900)
+			.component(net.minecraft.core.component.DataComponents.EQUIPPABLE,
+					net.minecraft.world.item.equipment.Equippable.builder(net.minecraft.world.entity.EquipmentSlot.HEAD)
+							.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).build()));
 	/** Shows the exact dose and dose rate on the body panel while carried; right click for a full reading. */
 	public static final Item DOSIMETER = registerPlain("dosimeter", DosimeterItem::new, new Item.Properties().stacksTo(1));
 
@@ -148,7 +159,7 @@ public final class MedicalItems {
 			return switch (kind) {
 				case MEDKIT -> player.getHealth() < player.getMaxHealth() || player.hasEffect(MobEffects.POISON);
 				case SPLINT -> s.fracture() > 0 && !s.splinted();
-				case ANTIBIOTICS -> player.hasEffect(MobEffects.POISON) || player.hasEffect(MobEffects.NAUSEA)
+				case ANTIBIOTICS -> s.germ() != 0 || player.hasEffect(MobEffects.POISON) || player.hasEffect(MobEffects.NAUSEA)
 						|| player.hasEffect(MobEffects.HUNGER) || player.hasEffect(MobEffects.WITHER);
 				default -> true;
 			};
@@ -190,6 +201,7 @@ public final class MedicalItems {
 					player.removeEffect(MobEffects.NAUSEA);
 					player.removeEffect(MobEffects.HUNGER);
 					player.removeEffect(MobEffects.WITHER);
+					Infection.treat(player, Infection.COURSE);
 					sound = SoundEvents.GENERIC_EAT.value();
 				}
 				case HEAT_PACK -> Body.warmth(player, 120);

@@ -10,7 +10,8 @@
     "InventoryGearMixin",
     "AbstractContainerScreenAccessor",
     "CreativeGearMixin",
-    "CreativeScreenInvoker"
+    "CreativeScreenInvoker",
+    "FogRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

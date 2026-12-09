@@ -83,6 +83,7 @@ public final class Body {
 	private static final Identifier HEALTH_ID = ModIds.id("radiation_sickness");
 	private static final Identifier JUMP_ID = ModIds.id("broken_leg");
 	private static final Identifier ATROPHY_ID = ModIds.id("muscle_atrophy");
+	private static final Identifier SEPSIS_ID = ModIds.id("infection");
 	/** The worst stage each player has been told about (dose, cold, heat, weightlessness, so a warning comes once). */
 	private static final Map<UUID, int[]> TOLD = new HashMap<>();
 
@@ -112,6 +113,10 @@ public final class Body {
 			if (source.is(DamageTypeTags.IS_FALL) && damageTaken >= 4.0F && player.isAlive()) {
 				fall(player, damageTaken);
 			}
+			if (source.getEntity() instanceof hu.kriwdi.intersolarsystem.creature.RotHound && damageTaken >= 1.0F
+					&& player.isAlive()) {
+				Infection.bitten(player);
+			}
 		});
 	}
 
@@ -124,7 +129,7 @@ public final class Body {
 		player.setAttached(STATE, state);
 	}
 
-	static Difficulty difficulty(MinecraftServer server) {
+	public static Difficulty difficulty(MinecraftServer server) {
 		return ModSettings.get(server).difficulty();
 	}
 
@@ -199,10 +204,22 @@ public final class Body {
 		BodyState next = new BodyState(dose, heat[0], zeroG, fracture, fracture > 0 && s.splinted(),
 				Math.max(0, s.blocker() - 1), Math.max(0, s.purge() - 1), Math.max(0, s.trained() - 1),
 				s.warmth() > 0 ? s.warmth() - 1 : s.warmth() < 0 ? s.warmth() + 1 : 0, rate,
-				(byte) reading.source().ordinal(), heat[1], feel.ambient());
+				(byte) reading.source().ordinal(), heat[1], feel.ambient(), s.infection(), s.germ(), s.cure());
 		set(player, next);
 
-		effects(player, level, next, gravity, diff, now);
+		// Infection (and its fever).
+		float fever = Infection.second(player, level, next, diff, now);
+		if (fever > 0.0F) {
+			BodyState sick = get(player);
+			if (sick.temp() < 40.5F) {
+				set(player, new BodyState(sick.dose(), Math.min(40.5F, sick.temp() + fever), sick.zeroG(),
+						sick.fracture(), sick.splinted(), sick.blocker(), sick.purge(), sick.trained(), sick.warmth(),
+						sick.rate(), sick.source(), sick.trend() + fever, sick.ambient(), sick.infection(), sick.germ(),
+						sick.cure()));
+			}
+		}
+
+		effects(player, level, get(player), gravity, diff, now);
 
 		// The suit.
 		boolean vacuum = inVacuum(dim);
@@ -231,7 +248,7 @@ public final class Body {
 
 	private static void effects(ServerPlayer player, ServerLevel level, BodyState s, double gravity, Difficulty diff,
 			long now) {
-		int[] told = TOLD.computeIfAbsent(player.getUUID(), k -> new int[4]);
+		int[] told = TOLD.computeIfAbsent(player.getUUID(), k -> new int[5]);
 
 		// Radiation sickness.
 		int stage = s.doseStage();
@@ -308,6 +325,16 @@ public final class Body {
 		modifier(player, Attributes.JUMP_STRENGTH, ATROPHY_ID, decon >= 2 ? -0.25 : decon >= 1 ? -0.12 : 0.0,
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
+		// Infection: told when it shows and as it worsens.
+		int sick = s.infectionStage();
+		if (sick > told[4] && sick > 0) {
+			player.sendSystemMessage(Component.translatable("body.intersolarsystem."
+					+ Infection.Germ.of(s.germ()).id() + "." + sick)
+					.withStyle(sick >= 3 ? ChatFormatting.RED : ChatFormatting.GOLD));
+		}
+		told[4] = sick;
+		modifier(player, Attributes.MAX_HEALTH, SEPSIS_ID, sick >= 4 ? -6.0 : 0.0, AttributeModifier.Operation.ADD_VALUE);
+
 		// A broken leg.
 		if (s.fracture() > 0 && !s.splinted()) {
 			effect(player, MobEffects.SLOWNESS, 1);
@@ -332,7 +359,7 @@ public final class Body {
 			return;
 		}
 		set(player, new BodyState(s.dose(), s.temp(), s.zeroG(), FRACTURE_TIME, false, s.blocker(), s.purge(),
-				s.trained(), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient()));
+				s.trained(), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient(), s.infection(), s.germ(), s.cure()));
 		player.level().playSound(null, player.blockPosition(), SoundEvents.SKELETON_HURT, SoundSource.PLAYERS, 1.0F, 0.6F);
 		player.sendSystemMessage(Component.translatable("body.intersolarsystem.fracture").withStyle(ChatFormatting.RED));
 	}
@@ -344,7 +371,7 @@ public final class Body {
 			return false;
 		}
 		set(player, new BodyState(s.dose(), s.temp(), s.zeroG(), s.fracture(), true, s.blocker(), s.purge(),
-				s.trained(), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient()));
+				s.trained(), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient(), s.infection(), s.germ(), s.cure()));
 		return true;
 	}
 
@@ -353,21 +380,21 @@ public final class Body {
 		BodyState s = get(player);
 		set(player, new BodyState(s.dose(), s.temp(), s.zeroG(), s.fracture(), s.splinted(),
 				Math.max(s.blocker(), blocker), Math.max(s.purge(), purge), s.trained(), s.warmth(), s.rate(), s.source(),
-				s.trend(), s.ambient()));
+				s.trend(), s.ambient(), s.infection(), s.germ(), s.cure()));
 	}
 
 	/** A heat pack (positive seconds) or cooling pack (negative). */
 	public static void warmth(ServerPlayer player, int seconds) {
 		BodyState s = get(player);
 		set(player, new BodyState(s.dose(), s.temp(), s.zeroG(), s.fracture(), s.splinted(), s.blocker(), s.purge(),
-				s.trained(), seconds, s.rate(), s.source(), s.trend(), s.ambient()));
+				s.trained(), seconds, s.rate(), s.source(), s.trend(), s.ambient(), s.infection(), s.germ(), s.cure()));
 	}
 
 	/** An exercise session: weightlessness wears the body down at a quarter of the rate for a while. */
 	public static void trained(ServerPlayer player, int seconds) {
 		BodyState s = get(player);
 		set(player, new BodyState(s.dose(), s.temp(), s.zeroG(), s.fracture(), s.splinted(), s.blocker(), s.purge(),
-				Math.max(s.trained(), seconds), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient()));
+				Math.max(s.trained(), seconds), s.warmth(), s.rate(), s.source(), s.trend(), s.ambient(), s.infection(), s.germ(), s.cure()));
 	}
 
 	/**
@@ -377,13 +404,15 @@ public final class Body {
 	public static boolean treat(ServerPlayer player, boolean full) {
 		BodyState s = get(player);
 		boolean any = s.fracture() > 0 && !s.splinted() || Math.abs(s.temp() - BodyState.NORMAL_TEMP) > 0.5F
-				|| full && (s.dose() > 50.0F || s.zeroG() > 0 || s.fracture() > 0);
+				|| s.germ() != 0 && s.cure() <= 0 || full && (s.dose() > 50.0F || s.zeroG() > 0 || s.fracture() > 0
+						|| s.germ() != 0);
 		if (!any) {
 			return false;
 		}
 		set(player, new BodyState(s.dose(), BodyState.NORMAL_TEMP, full ? 0 : s.zeroG(),
 				full ? 0 : s.fracture(), s.fracture() > 0, s.blocker(), full ? Math.max(s.purge(), 160) : s.purge(),
-				s.trained(), 0, s.rate(), s.source(), 0.0F, s.ambient()));
+				s.trained(), 0, s.rate(), s.source(), 0.0F, s.ambient(), full ? 0.0F : s.infection(),
+				full ? 0 : s.germ(), full ? 0 : s.germ() != 0 ? Math.max(s.cure(), Infection.COURSE) : s.cure()));
 		return true;
 	}
 
@@ -398,7 +427,7 @@ public final class Body {
 		return now;
 	}
 
-	private static void effect(ServerPlayer player, Holder<MobEffect> effect, int amplifier) {
+	public static void effect(ServerPlayer player, Holder<MobEffect> effect, int amplifier) {
 		MobEffectInstance current = player.getEffect(effect);
 		if (current != null && (current.getAmplifier() > amplifier || current.getDuration() > 60
 				&& current.getAmplifier() == amplifier)) {
