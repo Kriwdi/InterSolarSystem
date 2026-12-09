@@ -149,12 +149,16 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("advancement grant @a through intersolarsystem:vael/root");
 			game.getServer().runCommand("advancement grant @a only intersolarsystem:vael/chips");
 			context.waitTicks(20);
+			context.waitTicks(100);
+			context.runOnClient(client -> client.gui.toastManager().clear());
+			context.setScreen(() -> new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(
+					net.minecraft.client.Minecraft.getInstance().getConnection().getAdvancements()));
+			context.waitTicks(10);
 			for (String tab : new String[] {"story", "redwell", "vael"}) {
+				// The open screen listens: selecting a tab now switches it.
 				context.runOnClient(client -> client.getConnection().getAdvancements().setSelectedTab(
 						client.getConnection().getAdvancements().get(
 								hu.kriwdi.intersolarsystem.core.ModIds.id(tab + "/root")), false));
-				context.setScreen(() -> new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(
-						net.minecraft.client.Minecraft.getInstance().getConnection().getAdvancements()));
 				context.waitTicks(10);
 				context.takeScreenshot("06y_advancements_" + tab);
 			}
@@ -631,7 +635,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 						+ (hy + 2) + " " + hz);
 				context.waitTicks(40);
 				context.takeScreenshot("19v_halo_garden");
-				game.getServer().runCommand(um + hx + " " + (hy + 2) + " " + (hz - 58) + " 180 -25");
+				// Above the station's north rim, looking north and up at the black hole.
+				game.getServer().runCommand(um + hx + " " + (hy + 30) + " " + (hz - 70) + " 180 -40");
 				context.waitTicks(40);
 				context.takeScreenshot("19v_umbra_black_hole");
 			}

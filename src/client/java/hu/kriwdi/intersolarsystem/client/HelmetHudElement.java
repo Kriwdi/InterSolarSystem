@@ -135,6 +135,25 @@ public class HelmetHudElement implements HudElement {
 	}
 
 	/** The suit's fitted modules, under the pressure readout. */
+	/**
+	 * Where the visor's readouts on the right (pressure, then the suit's modules) end, so the objective card can sit
+	 * under them; 0 without a helmet.
+	 */
+	public static int readoutBottom(int w, int h) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null || player.getItemBySlot(EquipmentSlot.HEAD).getItem() != ModItems.SPACE_HELMET) {
+			return 0;
+		}
+		int radius = (int) (Math.min(w, h) * 0.44);
+		int ty = h / 2 - (int) (radius * Math.sin(Math.toRadians(30))) - 12;
+		net.minecraft.world.item.ItemStack suit = player.getItemBySlot(EquipmentSlot.CHEST);
+		int n = 0;
+		for (String m : hu.kriwdi.intersolarsystem.space.SuitModules.ALL) {
+			n += hu.kriwdi.intersolarsystem.space.SuitModules.has(suit, m) ? 1 : 0;
+		}
+		return ty + 12 + n * 9 + 4;
+	}
+
 	private static void modules(GuiGraphicsExtractor g, Minecraft mc, LocalPlayer player, int x, int y) {
 		net.minecraft.world.item.ItemStack suit = player.getItemBySlot(EquipmentSlot.CHEST);
 		int i = 0;

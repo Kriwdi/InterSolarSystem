@@ -32,7 +32,9 @@ public final class ObjectivesHud {
 	}
 
 	public static HudLayout.Box cardBox(int w, int h) {
-		return new HudLayout.Box(w - WIDTH - 6, 56, WIDTH, lastHeight);
+		// Under the helmet's readouts when a helmet is worn (they sit on the right of the visor).
+		int y = Math.max(56, hu.kriwdi.intersolarsystem.client.HelmetHudElement.readoutBottom(w, h));
+		return new HudLayout.Box(w - WIDTH - 6, Math.min(y, Math.max(4, h - lastHeight - 60)), WIDTH, lastHeight);
 	}
 
 	public static HudLayout.Box bannerBox(int w, int h) {
