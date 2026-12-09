@@ -245,7 +245,7 @@ for b in BLOCKS:
     write(DATA / NS / f"loot_table/blocks/{b}.json",
           {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item",
                                                                            "name": f"{NS}:{b}"}],
-                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+                                                  "condition": {"type": "minecraft:survives_explosion"}}]})
 
 
 def add_tag(path, values):

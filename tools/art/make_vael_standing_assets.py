@@ -126,7 +126,7 @@ for b in ("memory_socket", "vael_lift", "singularity_cell"):
 write(DATA / NS / "loot_table/blocks/singularity_cell.json",
       {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item",
                                                                        "name": f"{NS}:singularity_cell"}],
-                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+                                              "condition": {"type": "minecraft:survives_explosion"}}]})
 
 
 def add_tag(path, values):

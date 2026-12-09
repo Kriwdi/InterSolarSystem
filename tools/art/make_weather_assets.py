@@ -83,7 +83,7 @@ write(ASSETS / "items/weather_station.json",
 write(DATA / NS / "loot_table/blocks/weather_station.json",
       {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item",
                                                                        "name": f"{NS}:weather_station"}],
-                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+                                              "condition": {"type": "minecraft:survives_explosion"}}]})
 tag = DATA / "minecraft/tags/block/mineable/pickaxe.json"
 t = json.loads(tag.read_text())
 if f"{NS}:weather_station" not in t["values"]:

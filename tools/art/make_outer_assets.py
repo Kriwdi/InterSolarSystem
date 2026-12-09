@@ -299,6 +299,7 @@ B = {
                          "Deep Glacier Ice", "Tiefes Gletschereis", "Mélygleccserjég"),
 }
 
+SILK_SELF = {"diamond_hail"}
 DROPS = {"vent_colony": ("biosample", 1, 2), "diamond_hail": ("minecraft:diamond", 1, 2)}
 
 # Special blocks: (Java factory, en, de, hu)
@@ -448,6 +449,13 @@ def loot(name, drop=None):
         ref["pools"][0]["entries"] = [{"type": "minecraft:item", "name": item if ":" in item else NS + item,
                                        "modifier": {"type": "minecraft:set_count", "count": {
                                            "type": "minecraft:uniform", "min": lo, "max": hi}}}]
+        if name in SILK_SELF:
+            # Silk touch keeps the block itself (the Vael ask for diamond hail); otherwise the drop.
+            pool = ref["pools"][0]
+            pool["entries"] = [{"type": "minecraft:alternatives", "children": [
+                {"type": "minecraft:item", "name": NS + name, "condition": "minecraft:tool/can_silk_touch"},
+                dict(pool["entries"][0], condition={"type": "minecraft:survives_explosion"})]}]
+            pool.pop("condition", None)
         text = json.dumps(ref, indent=2).replace("lunar_rock", name)
     else:
         text = json.dumps(ref, indent=2).replace("lunar_rock", name)

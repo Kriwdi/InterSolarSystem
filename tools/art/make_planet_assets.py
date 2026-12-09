@@ -209,8 +209,7 @@ def main():
         variants = [{"model": NS + "block/" + name}] + [{"model": NS + "block/" + name, "y": r} for r in (90, 180, 270)]
         write(ASSETS / "blockstates" / (name + ".json"), {"variants": {"": variants}})
         item_from_block(name, "block/" + name)
-        loot = {"type": "minecraft:block", "pools": [{"bonus_rolls": 0.0, "conditions": [
-            {"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": NS + name}],
+        loot = {"type": "minecraft:block", "pools": [{"bonus_rolls": 0.0, "condition": {"type": "minecraft:survives_explosion"}, "entries": [{"type": "minecraft:item", "name": NS + name}],
             "rolls": 1.0}], "random_sequence": NS + "blocks/" + name}
         ref = json.loads((LOOT / "lunar_rock.json").read_text())
         (LOOT / (name + ".json")).write_text(json.dumps(ref, indent=2).replace("lunar_rock", name))

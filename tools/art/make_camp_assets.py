@@ -88,7 +88,7 @@ write(ASSETS / "items/camp_board.json", {"model": {"type": "minecraft:model", "m
 write(DATA / NS / "loot_table/blocks/camp_board.json",
       {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item",
                                                                        "name": f"{NS}:camp_board"}],
-                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+                                              "condition": {"type": "minecraft:survives_explosion"}}]})
 tag = DATA / "minecraft/tags/block/mineable/axe.json"
 t = json.loads(tag.read_text()) if tag.exists() else {"replace": False, "values": []}
 if f"{NS}:camp_board" not in t["values"]:

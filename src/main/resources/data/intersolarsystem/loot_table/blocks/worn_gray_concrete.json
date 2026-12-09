@@ -9,11 +9,9 @@
           "name": "intersolarsystem:worn_gray_concrete"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "intersolarsystem:blocks/worn_gray_concrete"

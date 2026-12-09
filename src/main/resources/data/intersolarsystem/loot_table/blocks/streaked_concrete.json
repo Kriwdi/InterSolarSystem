@@ -9,11 +9,9 @@
           "name": "intersolarsystem:streaked_concrete"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "intersolarsystem:blocks/streaked_concrete"

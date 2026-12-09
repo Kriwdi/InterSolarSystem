@@ -53,6 +53,7 @@ public final class SmokeTest {
 			checkGear(server);
 			checkStartKit(server);
 			checkChestLoot(server);
+			checkBlockDrops(server);
 			hu.kriwdi.intersolarsystem.body.BodyChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.vehicle.RoverChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.weather.WeatherChecks.check(server, LOGGER);
@@ -356,6 +357,18 @@ public final class SmokeTest {
 				if (got == 0) {
 					bad.add(h.key().identifier().getPath() + " empty");
 				}
+				// Tables with counts (the 26.3 "modifier" form) give a stack of more than one now and then.
+				String path = h.key().identifier().getPath();
+				if (path.equals("chests/redwell_house") || path.equals("chests/umbra_market")
+						|| path.equals("chests/kuiper_depot")) {
+					boolean more = false;
+					for (long seed = 1; seed <= 8 && !more; seed++) {
+						more = h.value().getRandomItems(params, seed).stream().anyMatch(i -> i.getCount() > 1);
+					}
+					if (!more) {
+						bad.add(path + " never more than one of a kind");
+					}
+				}
 				stacks += got;
 			} catch (RuntimeException e) {
 				bad.add(h.key().identifier().getPath() + " " + e);
@@ -365,6 +378,44 @@ public final class SmokeTest {
 			LOGGER.error("[SMOKETEST-FAIL] chest loot: {} tables, problems {}", tables.size(), bad);
 		} else {
 			LOGGER.info("[SMOKETEST] chest loot: {} tables roll, {} stacks in 4 rolls each", tables.size(), stacks);
+		}
+	}
+
+	/** Block tables in the 26.3 form: silk touch and explosions are read (an old "conditions" list is ignored). */
+	private static void checkBlockDrops(MinecraftServer server) {
+		var level = server.overworld();
+		var pick = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE);
+		var silk = pick.copy();
+		silk.enchant(server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+				.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH), 1);
+		java.util.function.BiFunction<net.minecraft.world.level.block.Block, net.minecraft.world.item.ItemStack,
+				java.util.List<net.minecraft.world.item.ItemStack>> drops = (block, tool) -> block.defaultBlockState()
+						.getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+								.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+										net.minecraft.world.phys.Vec3.ZERO)
+								.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, tool));
+		var glass = hu.kriwdi.intersolarsystem.content.WeatheredBlocks.DUSTY_GLASS;
+		var hail = hu.kriwdi.intersolarsystem.content.OuterBlocks.DIAMOND_HAIL;
+		var concrete = hu.kriwdi.intersolarsystem.content.WeatheredBlocks.WEATHERED_CONCRETE;
+		boolean glassBare = drops.apply(glass, pick).isEmpty();
+		boolean glassSilk = drops.apply(glass, silk).stream().anyMatch(i -> i.is(glass.asItem()));
+		boolean hailSilk = drops.apply(hail, silk).stream().anyMatch(i -> i.is(hail.asItem()));
+		boolean hailBare = drops.apply(hail, pick).stream().anyMatch(i -> i.is(net.minecraft.world.item.Items.DIAMOND));
+		int blasted = 0;
+		for (int i = 0; i < 20; i++) {
+			blasted += concrete.defaultBlockState().getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+					.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+							net.minecraft.world.phys.Vec3.ZERO)
+					.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL,
+							net.minecraft.world.item.ItemStack.EMPTY)
+					.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.EXPLOSION_RADIUS,
+							1_000_000.0F)).size();
+		}
+		if (!glassBare || !glassSilk || !hailSilk || !hailBare || blasted > 0) {
+			LOGGER.error("[SMOKETEST-FAIL] block drops: dusty glass bare {} silk {}, diamond hail silk {} bare {},"
+					+ " concrete through 20 huge blasts {}", glassBare, glassSilk, hailSilk, hailBare, blasted);
+		} else {
+			LOGGER.info("[SMOKETEST] block drops: silk touch and blast conditions read");
 		}
 	}
 

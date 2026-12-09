@@ -541,7 +541,7 @@ ALL = [harvester, array, halo_station]
 def pool(rolls, entries):
     return {"rolls": {"type": "minecraft:uniform", "min": rolls[0], "max": rolls[1]},
             "entries": [{"type": "minecraft:item", "name": (i if ":" in i else "intersolarsystem:" + i), "weight": w,
-                         "functions": [{"function": "minecraft:set_count",
+                         "modifier": [{"type": "minecraft:set_count",
                                         "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
                         for (i, w, lo, hi) in entries]}
 

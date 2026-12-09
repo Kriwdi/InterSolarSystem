@@ -349,12 +349,10 @@ def new_blocks():
         write(ASSETS / "blockstates" / (block + ".json"), {"variants": {"": entries if len(entries) > 1 else entries[0]}})
         write(ASSETS / "items" / (block + ".json"), {"model": {"type": "minecraft:model", "model": NS + "block/" + texs[0]}})
         loot = {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": NS + block}],
-                                                       "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+                                                       "condition": {"type": "minecraft:survives_explosion"}}],
                 "random_sequence": NS + "blocks/" + block}
         if translucent:
-            loot["pools"][0]["conditions"] = [{"condition": "minecraft:match_tool", "predicate": {
-                "predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch",
-                                                            "levels": {"min": 1}}]}}}]
+            loot["pools"][0]["condition"] = "minecraft:tool/can_silk_touch"
         write(DATA / "loot_table/blocks" / (block + ".json"), loot)
         rows.append(f"block.intersolarsystem.{block}|{en}|{de}|{hu}")
     return rows

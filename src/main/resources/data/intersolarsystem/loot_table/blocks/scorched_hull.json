@@ -9,11 +9,9 @@
           "name": "intersolarsystem:scorched_hull"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "intersolarsystem:blocks/scorched_hull"
