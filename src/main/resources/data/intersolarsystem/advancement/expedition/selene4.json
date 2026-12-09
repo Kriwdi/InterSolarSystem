@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:expedition/first",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:mission_patch"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.expedition.selene4"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.expedition.selene4.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:survey/scanner",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:deep_scanner"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.signal"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.signal.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

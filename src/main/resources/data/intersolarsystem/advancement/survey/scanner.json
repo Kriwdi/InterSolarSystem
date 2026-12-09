@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:survey/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:resource_scanner"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.scanner"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.scanner.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

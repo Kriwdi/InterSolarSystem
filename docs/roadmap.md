@@ -14,7 +14,7 @@ Az eredeti ütemterv a 0–12. fázisra, az aktuális állapottal (frissítve: 2
 | 7. A halott Föld világgen | saját chunk generator, biome-ok (legalább 10), struktúrák, kezdő élmény | 8–14 hét | **első változat kész** (12 biome, vanilla mob/érc/Nether/End nélkül, 7 űrérc, alkatrészek, hajtómű-készletek, titán szerszámok, 26 struktúra + holt város + metró, kezdőhely). Spec: `specs/2026-11-03-phase7-design.md`. Azóta: saját élőlények, olajfinomítás, bányászdrón, víztisztítás, testállapot (dózis, hő, súlytalanság, törés), rover, földi időjárás és fertőzés, túlélőtáborok és rádió, lakómodulok (valódi zárt tér, nyomás, sérülés) és áramhálózat (RTG, töltőállomás). Hátra: finomhangolás kézi próba után |
 | 8. Mars és a külső rendszer kapuja | Mars, meghibásodott rover mint kulcs | 6–10 hét | **kész**: Mars, Kármán-űrkikötő, űrdaru, anyahajó (kerék, körcikkek, 4 modul, beszállóhíd), kutatókomp |
 | 9. Aszteroidaöv, üstökösök, megújuló források | generált célpontok, drónok, bányaállomások | 4–7 hét | **kész**: kisbolygóöv, Ceres, bányászdrón |
-| 10. Külső bolygók | Jupiter, Szaturnusz/Titán, Uránusz, Neptunusz (és Vénusz, Merkúr) | bolygónként 3–6 hét | **kész**, és azon túl: Plútó, Kuiper-öv, Oort-felhő, Proxima-rendszer, Umbra (fekete lyuk), a vael hírnév és nyelv (6 szint, 61 szavas nyelv, roncsok, Tessaral, Tanács, penthouse, vael technológia) |
+| 10. Külső bolygók | Jupiter, Szaturnusz/Titán, Uránusz, Neptunusz (és Vénusz, Merkúr) | bolygónként 3–6 hét | **kész**, és azon túl: Plútó, Kuiper-öv, Oort-felhő, Proxima-rendszer, Umbra (fekete lyuk), a vael hírnév és nyelv (6 szint, 61 szavas nyelv, roncsok, Tessaral, Tanács, penthouse, vael technológia), felderítés (holotérkép, két szkenner, öt eltűnt expedíció) |
 | 11. Multiplayer finomítás, balansz, polish | | 6–10 hét | nincs elkezdve |
 | 12. Kiadás és fenntartás | | | nincs elkezdve |
 
@@ -28,6 +28,6 @@ Az eredeti ütemterv a 0–12. fázisra, az aktuális állapottal (frissítve: 2
 1. **Kézi próba** egy új világban, a teljes ívre: kezdőhely, halott Föld, hajó, Hold, Mars, anyahajó, külső bolygók, Proxima. A tesztparancsok (`/iss goto`, `/iss mothership summon`, `/iss kit`, `/iss wing`; TUTORIAL 15. fejezet) gyorsítják.
 2. **Finomhangolás a próba alapján:** nehézség, ritkaság, a struktúrák elhelyezése.
 3. **11. fázis:** multiplayer finomítás és balansz.
-4. **Folyamatban lévő bővítések** (sorrendben): ~~Vael-hírnév és nyelvtanulás~~ (kész), holotérkép, nyersanyag-szkenner és eltűnt expedíciók, zene világonként és kommunikációs késés, struktúra-textúrák, hibavadászat.
+4. **Folyamatban lévő bővítések** (sorrendben): ~~Vael-hírnév és nyelvtanulás~~ (kész), ~~holotérkép, nyersanyag-szkenner és eltűnt expedíciók~~ (kész), zene világonként és kommunikációs késés, struktúra-textúrák, hibavadászat.
 
 A 2026-11-02-i munka összefoglalója: `docs/status/2026-11-02-helyzetjelentes.md`.

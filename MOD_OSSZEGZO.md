@@ -6,19 +6,19 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 
 | | |
 |---|---|
-| Itemek és blokk-itemek | ~430 |
-| Blokkok | ~303 |
+| Itemek és blokk-itemek | ~436 |
+| Blokkok | ~304 |
 | Dimenziók (világok) | 32: 24 bejárható égitest, plusz pálya, hajóbelső, anyahajó és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
 | Generált struktúrák a Földön | 31 fajta (136 építmény-darab), köztük lakott túlélőtáborok |
 | Fix helyszínek a bolygókon | ISS, holdbázis, Mars-helyszínek, Umbra-állomás és -város, Redwell falu stb. |
-| Receptek | ~142 |
+| Receptek | ~147 |
 | Loot táblák | ~210 |
-| Advancementek | 61 |
-| Célok (objectives) | 51 (4 sávban: fő, anyahajó, felszerelés, Vael) |
+| Advancementek | 75 |
+| Célok (objectives) | 54 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~2160 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
+| Nyelvek | angol, német, magyar (~2330 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
 | Kód | ~47 000 sor Java |
 
 ## Tartalom röviden
@@ -123,6 +123,26 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
 - **Rokonság:** 260 hírnév és a három feladat után egy archivista vagy portás a **Tanács** elé visz. Eskü, ünnepség, és **penthouse** egy torony tetején: üvegfalak, kert, ágy, lift az előcsarnokból.
 - **Kitaszítva** senki nem kereskedik veled, és **őrök** jönnek érted (kettesével, amíg a Halón vagy). Vezekléssel (16 zseton, vagy 8 lángszilánk és 4 krioperla) újra Idegen leszel.
 
+**Felderítés: holotérkép, szkenner, eltűnt expedíciók.**
+- **Holotérkép** (item, **M** gomb): a bejárt talajt térképezi, chunkonként 4×4 mintával, lejtős árnyékolással és vízmélységgel.
+  - Felszínen járva 2 chunk sugárban rajzol. A leszállt hajó körül is rajzol, a szkenner-impulzus 3 chunkot fed le.
+  - Világonként és játékosonként megmarad, a csapat közösen rajzolja.
+  - A teljes képernyős nézetben a térkép húzással mozgatható, görgővel nagyítható (5 fokozat).
+  - Jelölők: te és a legénység, a hajó, a lelőhelyek, a táborok (ha ismernek), a vael roncsok, a halálod helye, a talált lelőhelyek és az expedíciós jelek.
+  - Jobb klikkel útpontot raksz le (A–L, világonként 12), újabb jobb klikkel törlöd, ⇧+jobb klikkel követed.
+  - A jobb alsó sarokban **minitérkép** van, felül iránytűsáv a követett célhoz, távolsággal és mélységgel.
+  - Pályán és a hajó belsejében nem működik.
+- **Nyersanyag-szkenner** (16 blokk, 40 impulzus) és **mélységi szkenner** (32 blokk, pontos darabszám, 64 impulzus).
+  - Egy másodpercig nyomva tartva impulzust küld, ami kiolvassa a kőzetet. Az egymáshoz közeli, azonos fajta érceket egy lelőhellyé vonja össze.
+  - Panelen listázza a lelőhelyeket iránnyal és mélységgel, a választotthoz pedig irányt mutat.
+  - Akkucellával újratölthető.
+  - **Hangos:** a sugara kétszeresén belül minden ellenséges lény 50% eséllyel rád indul.
+- **Öt eltűnt expedíció**:
+  - SELENE-4 a Holdon, ARES-7 a Marson, VEGA az Európán, KRAKEN a Titanon, LONGNIGHT a Proxima d-n.
+  - Mindegyik 3 helyszín: roncs, tábor, és egy 8 blokkal a felszín alá ásott menedék. Ezek 400–500, 260–360, majd 200–300 blokkonként követik egymást.
+  - Minden helyszínt vörös füstcsóva jelöl. A transzponderből letöltöd a naplót (két írott, a menedékben egy hangszalag a rádióhoz), egy legénységi azonosítót, és a nyomot a következő helyszínhez.
+  - A mélységi szkenner jelkereső módja (guggolva szkennelni) 4000 blokkról hallja az első helyszínt. A teljes expedíció jutalma a missziós felvarró és a menedék ládája.
+
 **Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover, rádió.
 
 ## Várható játékidő
@@ -138,8 +158,8 @@ A becslés átlagos tempót feltételez, túlélő módban, normál nehézségen
 | A Naprendszer pereme (Plútó, Oort, turbóhajtás) | 4–6 ó | 3–4 ó | 2–3 ó |
 | Proxima és Umbra (Vael-szál a Vendég szintig) | 6–9 ó | 4–6 ó | 3–5 ó |
 | **Fő szál összesen** | **≈ 42–57 ó** | **≈ 27–39 ó** | **≈ 20–30 ó** |
-| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), 61 advancement | +38–58 ó | +23–36 ó | +16–25 ó |
-| **Teljes kijátszás (100%)** | **≈ 80–115 ó** | **≈ 50–75 ó** | **≈ 36–55 ó** |
+| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), öt eltűnt expedíció, 75 advancement | +44–66 ó | +27–41 ó | +19–29 ó |
+| **Teljes kijátszás (100%)** | **≈ 86–123 ó** | **≈ 54–80 ó** | **≈ 39–59 ó** |
 
 Miért nem osztódik egyenesen a létszámmal:
 - A hajó és az anyahajó állapota a szerveren közös.
@@ -156,4 +176,5 @@ Miért nem osztódik egyenesen a létszámmal:
 - Az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (max. 2), leszálláskor a hajó mellé gurulnak.
 - A **túlélőtábor** jó első cél: víz, gyógyszer és csere. A hirdetőtábla feladataiból gyorsan lesz hírneved, és a **kézi rádió** (Megbízható szinten cserébe, vagy receptből) a 96.8-on megmutatja a közeli táborokat.
 - A **Holdon** egy lakómodul a legjobb bázis: két RTG az áramportra, egy kanna víz a generátorba, és bent levehető a sisak. A generátor panelje (jobb klikk) megmutatja a nyomást, a vizet, az áramot és a szivárgást.
+- A **holotérkép** az első napoktól hasznos: titánlemezből, üvegből, áramkörből és akkucellából készül, és az M gombbal nyílik. A **nyersanyag-szkennerrel** ne pulzálj barlangban éjjel: amit felébreszt, odajön.
 - Az **Umbrán** jobb klikkel beszélj a vaelekkel. Az első napokban vigyél nekik ajándékot (a mesternek lángszilánkot, az archivistának könyvet), és teljesítsd a napi kéréseket. Az archivista leckéje és a vael szótár gyorsítja a nyelvet. Soha ne törj fel ládát, ha vael van a közelben.

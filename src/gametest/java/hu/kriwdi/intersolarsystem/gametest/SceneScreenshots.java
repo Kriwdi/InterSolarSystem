@@ -330,6 +330,80 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ " " + (hab[2] - 3.5) + " facing " + (hab[0] - 2) + " " + (hab[1] + 1.5) + " " + (hab[2] - 7));
 			context.waitTicks(60);
 			context.takeScreenshot("06h2_habitat_inside");
+			// SELENE-4, the lost expedition on the Moon: the crashed rover, then down in the shelter; the holomap with
+			// its markers, the scanner's pulse panel, and the minimap in the corner.
+			int[][] exp = game.getServer().computeOnServer(server -> {
+				var moon = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOON);
+				var selene = hu.kriwdi.intersolarsystem.survey.Expeditions.ALL.get(0);
+				int[][] out = new int[4][];
+				for (int s = 0; s < 3; s++) {
+					BlockPos b = hu.kriwdi.intersolarsystem.survey.Expeditions.ensure(moon, selene, s);
+					out[s] = new int[] {b.getX(), b.getY(), b.getZ()};
+				}
+				// In the shelter: the open floor furthest from the transponder, inside the room.
+				BlockPos b = new BlockPos(out[2][0], out[2][1], out[2][2]);
+				BlockPos eye = b;
+				for (BlockPos q : BlockPos.betweenClosed(b.offset(-7, 0, -7), b.offset(7, 0, 7))) {
+					if (moon.getBlockState(q).isAir() && moon.getBlockState(q.above()).isAir()
+							&& !moon.getBlockState(q.below()).isAir() && q.distSqr(b) <= 49 && q.distSqr(b) > eye.distSqr(b)
+							&& !moon.getBlockState(q.above(2)).isAir()) {
+						eye = q.immutable();
+					}
+				}
+				out[3] = new int[] {eye.getX(), eye.getY(), eye.getZ()};
+				return out;
+			});
+			game.getServer().runCommand("gamemode spectator @a");
+			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (exp[0][0] + 9) + " " + (exp[0][1] + 6)
+					+ " " + (exp[0][2] + 9) + " facing " + exp[0][0] + " " + exp[0][1] + " " + exp[0][2]);
+			context.waitTicks(100);
+			context.takeScreenshot("06h3_expedition_crash");
+			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (exp[1][0] + 8) + " " + (exp[1][1] + 5)
+					+ " " + (exp[1][2] - 8) + " facing " + exp[1][0] + " " + exp[1][1] + " " + exp[1][2]);
+			context.waitTicks(80);
+			context.takeScreenshot("06h4_expedition_camp");
+			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (exp[3][0] + 0.5) + " " + exp[3][1]
+					+ " " + (exp[3][2] + 0.5) + " facing " + (exp[2][0] + 0.5) + " " + (exp[2][1] + 0.5) + " "
+					+ (exp[2][2] + 0.5));
+			game.getServer().runCommand("effect give @a minecraft:night_vision 60 0 true");
+			context.waitTicks(60);
+			context.takeScreenshot("06h5_expedition_shelter");
+			game.getServer().runCommand("gamemode creative @a");
+			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (exp[0][0] + 30) + " " + (exp[0][1] + 2)
+					+ " " + (exp[0][2] + 30));
+			game.getServer().runCommand("give @a intersolarsystem:holomap");
+			game.getServer().runCommand("give @a intersolarsystem:resource_scanner");
+			context.waitTicks(40);
+			game.getServer().runOnServer(server -> {
+				var moon = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOON);
+				for (var p : server.getPlayerList().getPlayers()) {
+					hu.kriwdi.intersolarsystem.survey.Charts.chartAround(moon, p.blockPosition(), 24);
+					var marks = hu.kriwdi.intersolarsystem.survey.SurveyMarks.of(p);
+					marks.waypoints.add(new hu.kriwdi.intersolarsystem.survey.SurveyMarks.Waypoint("moon",
+							p.getBlockX() - 120, p.getBlockZ() + 60, marks.freeLetter("moon")));
+					hu.kriwdi.intersolarsystem.survey.HoloMap.open(p);
+				}
+			});
+			context.waitTicks(40);
+			context.takeScreenshot("06h6_holomap");
+			context.setScreen(() -> null);
+			context.waitTicks(10);
+			game.getServer().runOnServer(server -> {
+				for (var p : server.getPlayerList().getPlayers()) {
+					p.getInventory().setSelectedSlot(0);
+					p.getInventory().setItem(0, new net.minecraft.world.item.ItemStack(
+							hu.kriwdi.intersolarsystem.survey.Survey.RESOURCE_SCANNER));
+					var stack = p.getMainHandItem();
+					hu.kriwdi.intersolarsystem.survey.Scanner.pulse(p, stack,
+							(hu.kriwdi.intersolarsystem.survey.Scanner.Device) stack.getItem());
+				}
+			});
+			context.waitTicks(30);
+			context.takeScreenshot("06h7_scanner_panel");
+			context.setScreen(() -> null);
+			context.waitTicks(30);
+			context.takeScreenshot("06h8_minimap");
 			game.getServer().runCommand("gamemode creative @a");
 			game.getServer().runCommand("execute in minecraft:overworld run tp @a 14.5 221 -9 0 10");
 			context.waitTicks(40);

@@ -298,6 +298,70 @@ def vael():
         lang(f"vael/{name}", en, de, hu, den, dde, dhu)
 
 
+# ------------------------------------------------------------------------------------------------ survey
+def survey():
+    write("survey/root", None, "holomap", {
+        "map": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": f"{NS}:holomap"}]}},
+        "scanner": {"trigger": "minecraft:inventory_changed", "conditions": {
+            "items": [{"items": f"{NS}:resource_scanner"}]}}},
+        frame="goal", background=f"{NS}:block/expedition_transponder", requirements=[["map", "scanner"]])
+    lang("survey/root", "Pathfinders", "Pfadfinder", "Felderítők",
+         "Make a holomap or a resource scanner: find your way, and what is out there",
+         "Baue eine Holokarte oder einen Ressourcenscanner: finde deinen Weg und was da draußen ist",
+         "Készíts holotérképet vagy nyersanyag-szkennert: találd meg az utad, és ami odakint van")
+    rows = [
+        ("survey/holomap", "survey/root", "holomap", "Here Be Dragons", "Hier seien Drachen", "Itt sárkányok laknak",
+         "Open the holomap", "Öffne die Holokarte", "Nyisd meg a holotérképet"),
+        ("survey/cartographer", "survey/holomap", "holomap", "Cartographer", "Kartograf", "Térképész",
+         "Chart 256 chunks of ground", "Kartiere 256 Chunks Boden", "Térképezz fel 256 chunknyi területet"),
+        ("survey/atlas", "survey/cartographer", "holomap", "World Atlas", "Weltatlas", "Világatlasz",
+         "Chart 2048 chunks of ground", "Kartiere 2048 Chunks Boden", "Térképezz fel 2048 chunknyi területet"),
+        ("survey/scanner", "survey/root", "resource_scanner", "Ping", "Ping", "Ping",
+         "Send out a scanner pulse", "Sende einen Scannerimpuls aus", "Küldj ki egy szkennerimpulzust"),
+        ("survey/rich_vein", "survey/scanner", "titanium_ore", "Mother Lode", "Hauptader", "Főér",
+         "Find a deposit of sixteen blocks or more", "Finde eine Lagerstätte aus sechzehn oder mehr Blöcken",
+         "Találj legalább tizenhat blokkos lelőhelyet"),
+        ("survey/signal", "survey/scanner", "deep_scanner", "Is Anyone Out There?", "Ist da draußen jemand?",
+         "Van ott valaki?",
+         "Hear a lost expedition's transponder with the deep scanner",
+         "Höre mit dem Tiefenscanner den Transponder einer verschollenen Expedition",
+         "Fogd egy eltűnt expedíció jeladóját a mélységi szkennerrel"),
+        ("expedition/first", "survey/signal", "crew_tag", "Still Transmitting", "Sendet noch", "Még ad",
+         "Download a lost expedition's transponder", "Lade den Transponder einer verschollenen Expedition herunter",
+         "Töltsd le egy eltűnt expedíció jeladóját"),
+        ("expedition/selene4", "expedition/first", "mission_patch", "The Ice Is Real", "Das Eis ist echt",
+         "A jég valódi",
+         "Find all three sites of SELENE-4 on the Moon", "Finde alle drei Orte von SELENE-4 auf dem Mond",
+         "Találd meg a SELENE-4 mindhárom helyszínét a Holdon"),
+        ("expedition/ares7", "expedition/first", "mission_patch", "Never Dead", "Niemals tot", "Sosem volt halott",
+         "Find all three sites of ARES-7 on Mars", "Finde alle drei Orte von ARES-7 auf dem Mars",
+         "Találd meg az ARES-7 mindhárom helyszínét a Marson"),
+        ("expedition/vega", "expedition/first", "mission_patch", "Someone Down There", "Jemand dort unten",
+         "Valaki odalent",
+         "Find all three sites of Cryobot Vega on Europa", "Finde alle drei Orte von Cryobot Vega auf Europa",
+         "Találd meg a Cryobot Vega mindhárom helyszínét az Európán"),
+        ("expedition/kraken", "expedition/first", "mission_patch", "Titan Keeps Everything",
+         "Titan bewahrt alles", "A Titán mindent megőriz",
+         "Find all three sites of Kraken Shore on Titan", "Finde alle drei Orte von Kraken Shore auf Titan",
+         "Találd meg a Kraken-part mindhárom helyszínét a Titánon"),
+        ("expedition/longnight", "expedition/first", "mission_patch", "Sha Ren", "Sha Ren", "Sha ren",
+         "Find all three sites of Long Night on Proxima d", "Finde alle drei Orte von Long Night auf Proxima d",
+         "Találd meg a Hosszú Éj mindhárom helyszínét a Proxima d-n"),
+        ("expedition/all", "expedition/first", "mission_patch", "No One Left Behind", "Niemand bleibt zurück",
+         "Senkit sem hagyunk hátra",
+         "Bring home the story of all five lost expeditions",
+         "Bringe die Geschichte aller fünf verschollenen Expeditionen heim",
+         "Hozd haza mind az öt eltűnt expedíció történetét"),
+    ]
+    for path, parent, icon, en, de, hu, den, dde, dhu in rows:
+        name = path.split("/")[1]
+        frame = "challenge" if name in ("all", "atlas") else "goal" if path.startswith("expedition/") \
+            and name != "first" else "task"
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame,
+              xp=200 if name == "all" else 60 if frame == "goal" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
 def hide_vanilla():
     """Vanilla's tabs go: every displayed advancement becomes an impossible one with no display (recipes stay)."""
     with zipfile.ZipFile(MC_JAR) as jar:
@@ -314,6 +378,7 @@ if __name__ == "__main__":
     story()
     redwell()
     vael()
+    survey()
     n = hide_vanilla()
     (Path(__file__).parent / "rows.txt").write_text("\n".join(ROWS) + "\n", encoding="utf-8")
     print(f"advancements written; {n} vanilla hidden; {len(ROWS)} lang rows in rows.txt")

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "T": "intersolarsystem:titanium_plate",
+    "C": "intersolarsystem:salvaged_circuit",
+    "B": "intersolarsystem:battery_cell"
+  },
+  "pattern": [
+    " A ",
+    "TCT",
+    "TBT"
+  ],
+  "result": {
+    "id": "intersolarsystem:resource_scanner",
+    "count": 1
+  }
+}

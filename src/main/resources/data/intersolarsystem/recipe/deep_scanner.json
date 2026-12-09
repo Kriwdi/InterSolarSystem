@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": "minecraft:lightning_rod",
+    "M": "intersolarsystem:rare_earth_magnet",
+    "C": "intersolarsystem:salvaged_circuit",
+    "S": "intersolarsystem:resource_scanner",
+    "B": "intersolarsystem:battery_cell"
+  },
+  "pattern": [
+    "RMR",
+    "CSC",
+    " B "
+  ],
+  "result": {
+    "id": "intersolarsystem:deep_scanner",
+    "count": 1
+  }
+}

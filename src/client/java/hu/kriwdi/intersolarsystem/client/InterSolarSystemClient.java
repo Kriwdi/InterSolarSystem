@@ -89,6 +89,10 @@ public class InterSolarSystemClient implements ClientModInitializer {
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core"
 					: item == hu.kriwdi.intersolarsystem.body.MedicalItems.RESPIRATOR ? "respirator"
 					: item == hu.kriwdi.intersolarsystem.camp.CampItems.FIELD_RADIO ? "field_radio"
+					: item == hu.kriwdi.intersolarsystem.survey.Survey.HOLOMAP ? "holomap"
+					: item == hu.kriwdi.intersolarsystem.survey.Survey.RESOURCE_SCANNER ? "resource_scanner"
+					: item == hu.kriwdi.intersolarsystem.survey.Survey.SURVEY_SCANNER ? "deep_scanner"
+					: item == hu.kriwdi.intersolarsystem.survey.Survey.TRANSPONDER.asItem() ? "expedition_transponder"
 					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.DATA_CORE ? "data_core"
 					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.FLIGHT_RECORDER ? "flight_recorder"
 					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.PRIMER ? "vael_primer"
@@ -168,6 +172,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		HudLayout.add("rover", ModIds.id("rover"), new hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement(),
 				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::box,
 				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::live);
+		hu.kriwdi.intersolarsystem.client.survey.SurveyClient.hud();
 		HudLayout.registerVanilla();
 		HudLayout.load();
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.TYPE,
@@ -179,6 +184,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				InputConstants.KEY_H, category));
 		hu.kriwdi.intersolarsystem.client.gear.GearClient.initialize(category);
 		hu.kriwdi.intersolarsystem.client.vael.VaelClient.initialize();
+		hu.kriwdi.intersolarsystem.client.survey.SurveyClient.initialize(category);
 		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.keys(category);
 		hu.kriwdi.intersolarsystem.client.weather.WeatherClient.register();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {

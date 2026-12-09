@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "intersolarsystem:deep_scanner",
+    "intersolarsystem:battery_cell"
+  ],
+  "result": {
+    "id": "intersolarsystem:deep_scanner",
+    "count": 1
+  }
+}

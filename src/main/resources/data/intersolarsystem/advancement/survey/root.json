@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "map": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "intersolarsystem:holomap"
+          }
+        ]
+      }
+    },
+    "scanner": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "intersolarsystem:resource_scanner"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:holomap"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.root"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.root.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "intersolarsystem:block/expedition_transponder"
+  },
+  "requirements": [
+    [
+      "map",
+      "scanner"
+    ]
+  ]
+}

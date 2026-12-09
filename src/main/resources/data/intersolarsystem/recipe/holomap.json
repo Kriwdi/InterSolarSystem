@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "G": "minecraft:glass_pane",
+    "C": "intersolarsystem:salvaged_circuit",
+    "R": "minecraft:redstone",
+    "B": "intersolarsystem:battery_cell"
+  },
+  "pattern": [
+    "TGT",
+    "CRC",
+    "TBT"
+  ],
+  "result": {
+    "id": "intersolarsystem:holomap",
+    "count": 1
+  }
+}

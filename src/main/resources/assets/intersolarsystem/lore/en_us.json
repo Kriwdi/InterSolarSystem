@@ -170,6 +170,96 @@
     "The soldiers at the gate are kind. They bring us water. They are also under orders to shoot anyone who climbs the wire.",
     "I have the cough now. I will keep writing the colours until I cannot hold the pen."
    ]
+  },
+  "exp_selene4_0": {
+   "title": "SELENE-4 - mission log, day 3",
+   "subtitle": "Cmdr. Ilse Brandt",
+   "pages": [
+    "Landed 0412 UTC on the rim, as planned. Then the ground gave. The left rear leg went through a crust over a lava-tube skylight nobody had mapped. We are tipped fourteen degrees and the ascent stage will not arm on a slope like this.",
+    "Aurora control has been silent for thirty-one hours. Nkem says the relay is fine; they are simply not answering. The Exodus launches have priority, they told us before we left. I did not think it meant this.",
+    "The robotic precursor set up a drill camp four hundred metres on, with a pressurised tent and an oxygen cache. We walk there tomorrow. I am leaving this log and the transponder running in the lander, so whoever comes will know which way we went."
+   ]
+  },
+  "exp_selene4_1": {
+   "title": "SELENE-4 - core 17",
+   "subtitle": "Tomás Ortega, geologist",
+   "pages": [
+    "Nine metres down the drill hit ice. Clean water ice, metres of it, more than the orbital radar ever promised. A whole lake frozen under the regolith. We did it. The Moon can be lived on.",
+    "Two things I cannot explain. The cores come up warm, a few degrees above what the rock should be. And every forty minutes the ground hums, a low steady note through the drill string, like a machine somewhere below. Nkem says it is thermal cycling. Nkem does not believe that either.",
+    "The cache held two oxygen bottles of six. Someone was here before us and took the rest. There is an older Aurora shelter down in the lava tube, on the survey. We are going down to it."
+   ]
+  },
+  "exp_ares7_0": {
+   "title": "ARES-7 - scout log, sol 212",
+   "subtitle": "Cmdr. Yusuf Kaya",
+   "pages": [
+    "Ark-2 sent us out to scout the delta for a second settlement. Nine sols ago the colony stopped answering. Not a fault message, not a beacon. Nothing.",
+    "Then the storm caught us in the dunes. A gust lifted the rover's nose and put it on its back. Rafael has a cut on his visor seal; Mei glued it. The rover will not right itself and the batteries are under the sand.",
+    "There is a weather station and a supply cache three hundred metres on, on the old Jezero survey. We walk at first light, if there is light. Transponder left running."
+   ]
+  },
+  "exp_ares7_1": {
+   "title": "ARES-7 - medical notes",
+   "subtitle": "Dr. Mei Lin",
+   "pages": [
+    "Rafael's leak is holding with tape and stubbornness. The station's barometer says the storm will last forty sols. The cache has oxygen candles, food for two weeks, and a radio that hears only Ark-2's carrier tone. No voices.",
+    "Before the storm, in a seep at the foot of the canyon wall, I sampled dark mats on the wet rock. Under the field scope they divide. I have been careful. I do not think they are ours.",
+    "The old survey marks a dry cave in the canyon wall, sheltered from the wind. We will wait out the storm there. If Ark-2 calls, we will hear it from the ridge."
+   ]
+  },
+  "exp_vega_0": {
+   "title": "CRYOBOT VEGA - surface log",
+   "subtitle": "Dr. Anja Petrova, principal investigator",
+   "pages": [
+    "The melt probe is away. Three kilometres of ice above the ocean, a fibre tether behind it, and a hydrophone in its nose. At the current rate it reaches liquid water in eleven days.",
+    "Jupiter fills half the sky here. The radiation clicks in the dosimeters all day; we sleep behind the water tanks. Hana keeps the uplink to the relay at Ganymede. Kofi talks to the winch like a horse.",
+    "Beacon running. If the camp is empty when you come, we are at the borehole."
+   ]
+  },
+  "exp_vega_1": {
+   "title": "CRYOBOT VEGA - borehole notes",
+   "subtitle": "Kofi Mensah, drill engineer",
+   "pages": [
+    "Day 11: through. The probe is in the ocean. Pressure and salt exactly as predicted. Then the hydrophone. Clicks. Rhythmic, falling and rising, not ice cracking, not vents.",
+    "Day 12: Anja pinged with the probe's sonar. Three pings. Something answered with three clicks. We did it again with five. Five came back.",
+    "Day 13: the tether snapped at nine hundred metres. Not worn. Cut clean. The probe's emergency buoy should melt up through the thin ice in the cave to the south. Hana says we go and get it. We go."
+   ]
+  },
+  "exp_kraken_0": {
+   "title": "KRAKEN SHORE - aerostat log",
+   "subtitle": "Jun Park, balloonist",
+   "pages": [
+    "The aerostat was the safest way to cross Titan, they said. Lift is easy in air four times thicker than Earth's. Then a methane squall tore the envelope from the bow and we came down like a leaf.",
+    "The gondola is broken but the hull held. Lars got the heaters running on the backup cell. Amara got her sample nets out before I could stop her.",
+    "Kraken Mare is close; the shore camp the lander dropped is within walking distance. We take the boat kit and the heaters. Transponder left on."
+   ]
+  },
+  "exp_kraken_1": {
+   "title": "KRAKEN SHORE - chemistry notes",
+   "subtitle": "Dr. Amara Okafor",
+   "pages": [
+    "The sea fizzes. Nitrogen comes out of the methane as it warms by a fraction of a degree; whole patches of the surface boil and vanish. The 'magic islands' from the old radar. We sailed through one.",
+    "In the nets: films. Membranes, but not of fat. Acrylonitrile, I think, curled into hollow spheres the size of bacteria. The models said life here would look like this. The models were right.",
+    "The boat capsized in the second squall. Most of the samples are safe. The hill to the west has a pre-dropped shelter. We go there and keep warm."
+   ]
+  },
+  "exp_longnight_0": {
+   "title": "LONG NIGHT - pod log",
+   "subtitle": "Cmdr. Odile Marchand",
+   "pages": [
+    "We came out on the Sower's scout pod, three of us, a decade before the Sower itself. Proxima d is locked: one face to the star, this one to the dark. The skid broke on landing. The pod will not fly.",
+    "On the horizon there are lights. Not stars. A machine the size of a city crawls along the terminator, cutting the rock and taking it in. It does not notice us.",
+    "Ravi wants to get closer. I want to get closer. We take the survey kit. Transponder on."
+   ]
+  },
+  "exp_longnight_1": {
+   "title": "LONG NIGHT - observation notes",
+   "subtitle": "Dr. Ravi Iyer, linguist",
+   "pages": [
+    "The harvester's lights are not random. They repeat in groups. I have written eighteen of them down as shapes; some recur often enough to be words.",
+    "One group always comes when the machine turns toward our camp. I have started calling it by how it looks: two hooks and a bar. Senna says it sounds like 'sha'. I do not know how she can hear a light.",
+    "Last night something walked past the camp. Tall. Quiet. It looked at the notebook in my hands for a long time. We are moving to the shelter in the ridge."
+   ]
   }
  },
  "tapes": {
@@ -351,6 +441,286 @@
      "at": 420,
      "who": "",
      "text": "[end of tape]"
+    }
+   ]
+  },
+  "exp_selene4_2": {
+   "title": "Tape: SELENE-4, the tube shelter",
+   "subtitle": "Last recording",
+   "lines": [
+    {
+     "at": 0,
+     "who": "",
+     "text": "[the hiss of a sealed room; a fan]"
+    },
+    {
+     "at": 40,
+     "who": "Brandt",
+     "text": "Tube shelter, day nine. The RTG still runs. Someone stocked this place and left."
+    },
+    {
+     "at": 130,
+     "who": "Adeyemi",
+     "text": "Earth broadcast came through the surface relay. The lunar programme is cancelled."
+    },
+    {
+     "at": 220,
+     "who": "Adeyemi",
+     "text": "Cancelled. Like a train."
+    },
+    {
+     "at": 300,
+     "who": "Ortega",
+     "text": "Then nobody is coming. We have air for thirty days if we sleep most of it."
+    },
+    {
+     "at": 390,
+     "who": "Brandt",
+     "text": "We seal the door and we wait. Someone will come back for the ice. They have to."
+    },
+    {
+     "at": 480,
+     "who": "Ortega",
+     "text": "Whoever hears this: the ice is real. Tell them the ice is real."
+    },
+    {
+     "at": 570,
+     "who": "",
+     "text": "[a long, low hum through the walls]"
+    },
+    {
+     "at": 660,
+     "who": "Adeyemi",
+     "text": "...There. Forty minutes. It is closer this time."
+    },
+    {
+     "at": 750,
+     "who": "Brandt",
+     "text": "Log off. Save the battery."
+    },
+    {
+     "at": 820,
+     "who": "",
+     "text": "[static]"
+    }
+   ]
+  },
+  "exp_ares7_2": {
+   "title": "Tape: ARES-7, the canyon cave",
+   "subtitle": "Last recording",
+   "lines": [
+    {
+     "at": 0,
+     "who": "",
+     "text": "[wind, far off, through rock]"
+    },
+    {
+     "at": 40,
+     "who": "Duarte",
+     "text": "Got something. Ark-2 frequency. It is a recording."
+    },
+    {
+     "at": 120,
+     "who": "Ark-2 (automated)",
+     "text": "Ark-2 is under quarantine. Do not return. Do not approach. Ark-2 is under"
+    },
+    {
+     "at": 210,
+     "who": "Kaya",
+     "text": "Turn it off."
+    },
+    {
+     "at": 270,
+     "who": "Lin",
+     "text": "Quarantine. From what? We have no pathogen on Mars. We had none."
+    },
+    {
+     "at": 360,
+     "who": "Lin",
+     "text": "Unless something here was waiting for us to bring it warmth and water."
+    },
+    {
+     "at": 450,
+     "who": "Kaya",
+     "text": "We stay. We do not carry it back to anyone. That is the decision."
+    },
+    {
+     "at": 540,
+     "who": "Lin",
+     "text": "Whoever finds this: my samples are in the case. Keep them sealed."
+    },
+    {
+     "at": 620,
+     "who": "Lin",
+     "text": "The mats are not ours. Mars was never dead. It was only waiting."
+    },
+    {
+     "at": 720,
+     "who": "",
+     "text": "[static]"
+    }
+   ]
+  },
+  "exp_vega_2": {
+   "title": "Tape: VEGA, the ice cave",
+   "subtitle": "Last recording",
+   "lines": [
+    {
+     "at": 0,
+     "who": "",
+     "text": "[clicks, slow, under the ice]"
+    },
+    {
+     "at": 50,
+     "who": "Sato",
+     "text": "Buoy's here. It is still recording. Playing back the last hour."
+    },
+    {
+     "at": 140,
+     "who": "",
+     "text": "[clicks: one, two, three... answered: one, two, three]"
+    },
+    {
+     "at": 230,
+     "who": "Petrova",
+     "text": "It is repeating our pings. It is learning them."
+    },
+    {
+     "at": 320,
+     "who": "Mensah",
+     "text": "The ice is groaning. The cave was not this narrow yesterday."
+    },
+    {
+     "at": 410,
+     "who": "Sato",
+     "text": "Relay window in forty minutes. I can send everything."
+    },
+    {
+     "at": 500,
+     "who": "Petrova",
+     "text": "Send it. Send all of it. Someone has to know there is someone down there."
+    },
+    {
+     "at": 590,
+     "who": "",
+     "text": "[a deep crack; ice shifting]"
+    },
+    {
+     "at": 650,
+     "who": "Petrova",
+     "text": "We stay and listen. It is the best thing we have ever heard."
+    },
+    {
+     "at": 740,
+     "who": "",
+     "text": "[clicks, closer. Then nothing.]"
+    }
+   ]
+  },
+  "exp_kraken_2": {
+   "title": "Tape: KRAKEN SHORE, the hill shelter",
+   "subtitle": "Last recording",
+   "lines": [
+    {
+     "at": 0,
+     "who": "",
+     "text": "[a heater's tick; wind, thick and slow]"
+    },
+    {
+     "at": 40,
+     "who": "Ekdahl",
+     "text": "Cell is at twelve percent. The heaters will last four days."
+    },
+    {
+     "at": 120,
+     "who": "Okafor",
+     "text": "Then we put the samples outside. In the cold they keep forever."
+    },
+    {
+     "at": 200,
+     "who": "Park",
+     "text": "Titan keeps everything. Ice, rain, us."
+    },
+    {
+     "at": 290,
+     "who": "Okafor",
+     "text": "Whoever finds the case: do not warm it. They live at minus one hundred and eighty."
+    },
+    {
+     "at": 380,
+     "who": "Ekdahl",
+     "text": "Jun, play that song again. The one about the sea."
+    },
+    {
+     "at": 450,
+     "who": "Park",
+     "text": "[humming]"
+    },
+    {
+     "at": 560,
+     "who": "Ekdahl",
+     "text": "Log the time. Log that we were here. Log that it was beautiful."
+    },
+    {
+     "at": 650,
+     "who": "",
+     "text": "[static]"
+    }
+   ]
+  },
+  "exp_longnight_2": {
+   "title": "Tape: LONG NIGHT, the ridge shelter",
+   "subtitle": "Last recording",
+   "lines": [
+    {
+     "at": 0,
+     "who": "",
+     "text": "[a soft, rising tone, not human]"
+    },
+    {
+     "at": 40,
+     "who": "Holt",
+     "text": "They came in. Three of them. They are taller than the door."
+    },
+    {
+     "at": 120,
+     "who": "Iyer",
+     "text": "Sha ren. Sha ren. I think it means... hello. Well met."
+    },
+    {
+     "at": 210,
+     "who": "",
+     "text": "[the tone again: 'sha ren']"
+    },
+    {
+     "at": 290,
+     "who": "Iyer",
+     "text": "It took my notebook. It gave me this: a sphere, warm, full of light."
+    },
+    {
+     "at": 380,
+     "who": "Marchand",
+     "text": "They are pointing up. Out. Toward the black star at the edge."
+    },
+    {
+     "at": 460,
+     "who": "Holt",
+     "text": "They want us to come with them."
+    },
+    {
+     "at": 540,
+     "who": "Marchand",
+     "text": "Log this. Contact made, Proxima d. Crew going willingly."
+    },
+    {
+     "at": 620,
+     "who": "Iyer",
+     "text": "Whoever follows: learn the words. They listen to those who learn the words."
+    },
+    {
+     "at": 720,
+     "who": "",
+     "text": "[the tone, fading]"
     }
    ]
   }

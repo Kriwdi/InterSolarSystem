@@ -34,6 +34,7 @@ public class InterSolarSystem implements ModInitializer {
 		hu.kriwdi.intersolarsystem.camp.Camps.register();
 		hu.kriwdi.intersolarsystem.habitat.Habitats.register();
 		hu.kriwdi.intersolarsystem.vael.VaelRelations.register();
+		hu.kriwdi.intersolarsystem.survey.Survey.register();
 		hu.kriwdi.intersolarsystem.content.ModSounds.initialize();
 		hu.kriwdi.intersolarsystem.survival.SurvivalRules.register();
 		hu.kriwdi.intersolarsystem.content.ModCreativeTab.initialize();

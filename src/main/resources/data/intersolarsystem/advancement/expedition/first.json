@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:survey/signal",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:crew_tag"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.expedition.first"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.expedition.first.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

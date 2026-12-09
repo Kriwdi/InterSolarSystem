@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:expedition/first",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:mission_patch"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.expedition.all"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.expedition.all.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

@@ -3587,7 +3587,7 @@ public final class ModLangTable {
 				"Steuer der Forschungsfähre",
 				"Kutatókomp-kormány");
 		add(rows, "block.intersolarsystem.survey_scanner",
-				"Survey Scanner",
+				"Deep Scanner",
 				"Vermessungsscanner",
 				"Felderítő szkenner");
 		add(rows, "research_ship.intersolarsystem.hangar.no_mothership",
@@ -8698,6 +8698,678 @@ public final class ModLangTable {
 				"With 260 standing and the three tasks done, an archivist or concierge takes you before the Council. Kin get a penthouse.",
 				"Mit 260 Ansehen und den drei Aufgaben bringt dich ein Archivar oder Concierge vor den Rat. Verwandte bekommen ein Penthouse.",
 				"260 hírnévvel és a három feladattal egy archivista vagy portás a Tanács elé vezet. A rokonok penthouse-t kapnak.");
+		add(rows, "advancement.intersolarsystem.survey.root",
+				"Pathfinders",
+				"Pfadfinder",
+				"Felderítők");
+		add(rows, "advancement.intersolarsystem.survey.root.desc",
+				"Make a holomap or a resource scanner: find your way, and what is out there",
+				"Baue eine Holokarte oder einen Ressourcenscanner: finde deinen Weg und was da draußen ist",
+				"Készíts holotérképet vagy nyersanyag-szkennert: találd meg az utad, és ami odakint van");
+		add(rows, "advancement.intersolarsystem.survey.holomap",
+				"Here Be Dragons",
+				"Hier seien Drachen",
+				"Itt sárkányok laknak");
+		add(rows, "advancement.intersolarsystem.survey.holomap.desc",
+				"Open the holomap",
+				"Öffne die Holokarte",
+				"Nyisd meg a holotérképet");
+		add(rows, "advancement.intersolarsystem.survey.cartographer",
+				"Cartographer",
+				"Kartograf",
+				"Térképész");
+		add(rows, "advancement.intersolarsystem.survey.cartographer.desc",
+				"Chart 256 chunks of ground",
+				"Kartiere 256 Chunks Boden",
+				"Térképezz fel 256 chunknyi területet");
+		add(rows, "advancement.intersolarsystem.survey.atlas",
+				"World Atlas",
+				"Weltatlas",
+				"Világatlasz");
+		add(rows, "advancement.intersolarsystem.survey.atlas.desc",
+				"Chart 2048 chunks of ground",
+				"Kartiere 2048 Chunks Boden",
+				"Térképezz fel 2048 chunknyi területet");
+		add(rows, "advancement.intersolarsystem.survey.scanner",
+				"Ping",
+				"Ping",
+				"Ping");
+		add(rows, "advancement.intersolarsystem.survey.scanner.desc",
+				"Send out a scanner pulse",
+				"Sende einen Scannerimpuls aus",
+				"Küldj ki egy szkennerimpulzust");
+		add(rows, "advancement.intersolarsystem.survey.rich_vein",
+				"Mother Lode",
+				"Hauptader",
+				"Főér");
+		add(rows, "advancement.intersolarsystem.survey.rich_vein.desc",
+				"Find a deposit of sixteen blocks or more",
+				"Finde eine Lagerstätte aus sechzehn oder mehr Blöcken",
+				"Találj legalább tizenhat blokkos lelőhelyet");
+		add(rows, "advancement.intersolarsystem.survey.signal",
+				"Is Anyone Out There?",
+				"Ist da draußen jemand?",
+				"Van ott valaki?");
+		add(rows, "advancement.intersolarsystem.survey.signal.desc",
+				"Hear a lost expedition's transponder with the deep scanner",
+				"Höre mit dem Tiefenscanner den Transponder einer verschollenen Expedition",
+				"Fogd egy eltűnt expedíció jeladóját a mélységi szkennerrel");
+		add(rows, "advancement.intersolarsystem.expedition.first",
+				"Still Transmitting",
+				"Sendet noch",
+				"Még ad");
+		add(rows, "advancement.intersolarsystem.expedition.first.desc",
+				"Download a lost expedition's transponder",
+				"Lade den Transponder einer verschollenen Expedition herunter",
+				"Töltsd le egy eltűnt expedíció jeladóját");
+		add(rows, "advancement.intersolarsystem.expedition.selene4",
+				"The Ice Is Real",
+				"Das Eis ist echt",
+				"A jég valódi");
+		add(rows, "advancement.intersolarsystem.expedition.selene4.desc",
+				"Find all three sites of SELENE-4 on the Moon",
+				"Finde alle drei Orte von SELENE-4 auf dem Mond",
+				"Találd meg a SELENE-4 mindhárom helyszínét a Holdon");
+		add(rows, "advancement.intersolarsystem.expedition.ares7",
+				"Never Dead",
+				"Niemals tot",
+				"Sosem volt halott");
+		add(rows, "advancement.intersolarsystem.expedition.ares7.desc",
+				"Find all three sites of ARES-7 on Mars",
+				"Finde alle drei Orte von ARES-7 auf dem Mars",
+				"Találd meg az ARES-7 mindhárom helyszínét a Marson");
+		add(rows, "advancement.intersolarsystem.expedition.vega",
+				"Someone Down There",
+				"Jemand dort unten",
+				"Valaki odalent");
+		add(rows, "advancement.intersolarsystem.expedition.vega.desc",
+				"Find all three sites of Cryobot Vega on Europa",
+				"Finde alle drei Orte von Cryobot Vega auf Europa",
+				"Találd meg a Cryobot Vega mindhárom helyszínét az Európán");
+		add(rows, "advancement.intersolarsystem.expedition.kraken",
+				"Titan Keeps Everything",
+				"Titan bewahrt alles",
+				"A Titán mindent megőriz");
+		add(rows, "advancement.intersolarsystem.expedition.kraken.desc",
+				"Find all three sites of Kraken Shore on Titan",
+				"Finde alle drei Orte von Kraken Shore auf Titan",
+				"Találd meg a Kraken-part mindhárom helyszínét a Titánon");
+		add(rows, "advancement.intersolarsystem.expedition.longnight",
+				"Sha Ren",
+				"Sha Ren",
+				"Sha ren");
+		add(rows, "advancement.intersolarsystem.expedition.longnight.desc",
+				"Find all three sites of Long Night on Proxima d",
+				"Finde alle drei Orte von Long Night auf Proxima d",
+				"Találd meg a Hosszú Éj mindhárom helyszínét a Proxima d-n");
+		add(rows, "advancement.intersolarsystem.expedition.all",
+				"No One Left Behind",
+				"Niemand bleibt zurück",
+				"Senkit sem hagyunk hátra");
+		add(rows, "advancement.intersolarsystem.expedition.all.desc",
+				"Bring home the story of all five lost expeditions",
+				"Bringe die Geschichte aller fünf verschollenen Expeditionen heim",
+				"Hozd haza mind az öt eltűnt expedíció történetét");
+		add(rows, "item.intersolarsystem.holomap",
+				"Holomap",
+				"Holokarte",
+				"Holotérkép");
+		add(rows, "item.intersolarsystem.resource_scanner",
+				"Resource Scanner",
+				"Ressourcenscanner",
+				"Nyersanyag-szkenner");
+		add(rows, "item.intersolarsystem.deep_scanner",
+				"Deep Scanner",
+				"Tiefenscanner",
+				"Mélységi szkenner");
+		add(rows, "item.intersolarsystem.crew_tag",
+				"Crew ID Tag",
+				"Crew-Erkennungsmarke",
+				"Legénységi azonosító");
+		add(rows, "item.intersolarsystem.mission_patch",
+				"Mission Patch",
+				"Missionsabzeichen",
+				"Küldetésjelvény");
+		add(rows, "item.intersolarsystem.crew_tag.named",
+				"ID tag: %s",
+				"Erkennungsmarke: %s",
+				"Azonosító: %s");
+		add(rows, "item.intersolarsystem.mission_patch.named",
+				"Mission patch: %s",
+				"Missionsabzeichen: %s",
+				"Küldetésjelvény: %s");
+		add(rows, "block.intersolarsystem.expedition_transponder",
+				"Expedition Transponder",
+				"Expeditionstransponder",
+				"Expedíciós jeladó");
+		add(rows, "key.intersolarsystem.holomap",
+				"Holomap",
+				"Holokarte",
+				"Holotérkép");
+		add(rows, "hud.intersolarsystem.slot.minimap",
+				"Minimap",
+				"Minikarte",
+				"Minitérkép");
+		add(rows, "hud.intersolarsystem.slot.scanner_guide",
+				"Scanner guide",
+				"Scannerführung",
+				"Szkenner-iránytű");
+		add(rows, "hud.intersolarsystem.minimap",
+				"%s, %s",
+				"%s, %s",
+				"%s, %s");
+		add(rows, "hud.intersolarsystem.guide",
+				"%s · %s m · %s",
+				"%s · %s m · %s",
+				"%s · %s m · %s");
+		add(rows, "hud.intersolarsystem.guide_rough",
+				"%s · ~%s m · %s",
+				"%s · ~%s m · %s",
+				"%s · ~%s m · %s");
+		add(rows, "holomap.intersolarsystem.no_ground",
+				"No ground here to chart.",
+				"Hier gibt es keinen Boden zum Kartieren.",
+				"Itt nincs feltérképezhető talaj.");
+		add(rows, "holomap.intersolarsystem.none",
+				"You carry no holomap.",
+				"Du trägst keine Holokarte bei dir.",
+				"Nincs nálad holotérkép.");
+		add(rows, "holomap.intersolarsystem.crew",
+				"Crew member",
+				"Crewmitglied",
+				"Legénységi tag");
+		add(rows, "holomap.intersolarsystem.ship",
+				"Your ship",
+				"Dein Schiff",
+				"A hajód");
+		add(rows, "holomap.intersolarsystem.ship_detail",
+				"Landed here",
+				"Hier gelandet",
+				"Itt szállt le");
+		add(rows, "holomap.intersolarsystem.site",
+				"On the research ship's file",
+				"In der Akte des Forschungsschiffs",
+				"A kutatóhajó nyilvántartásában");
+		add(rows, "holomap.intersolarsystem.camp",
+				"Survivor camp · standing %s",
+				"Überlebendenlager · Ansehen %s",
+				"Túlélőtábor · megítélés: %s");
+		add(rows, "holomap.intersolarsystem.wreck",
+				"Vael shuttle wreck",
+				"Vael-Shuttlewrack",
+				"Vael siklóroncs");
+		add(rows, "holomap.intersolarsystem.tessaral",
+				"The Tessaral",
+				"Die Tessaral",
+				"A Tessaral");
+		add(rows, "holomap.intersolarsystem.wreck_detail",
+				"Its memory drawn",
+				"Ihr Gedächtnis ausgelesen",
+				"Az emlékezete kiolvasva");
+		add(rows, "holomap.intersolarsystem.deposit",
+				"Deposit: %s blocks, around y %s",
+				"Lagerstätte: %s Blöcke, um y %s",
+				"Lelőhely: %s blokk, y %s körül");
+		add(rows, "holomap.intersolarsystem.death",
+				"Where you fell",
+				"Wo du gefallen bist",
+				"Ahol elestél");
+		add(rows, "holomap.intersolarsystem.death_detail",
+				"Your last death in this world (y %s)",
+				"Dein letzter Tod in dieser Welt (y %s)",
+				"Utolsó halálod ezen a világon (y %s)");
+		add(rows, "holomap.intersolarsystem.waypoint",
+				"Waypoint %s",
+				"Wegpunkt %s",
+				"%s útpont");
+		add(rows, "holomap.intersolarsystem.waypoint_detail",
+				"Right click: remove · Shift + right click: guide",
+				"Rechtsklick: entfernen · Umschalt + Rechtsklick: Führung",
+				"Jobb klikk: törlés · Shift + jobb klikk: iránytű");
+		add(rows, "holomap.intersolarsystem.waypoints_full",
+				"At most %s waypoints in a world.",
+				"Höchstens %s Wegpunkte pro Welt.",
+				"Egy világon legfeljebb %s útpont lehet.");
+		add(rows, "screen.intersolarsystem.holomap",
+				"Holomap",
+				"Holokarte",
+				"Holotérkép");
+		add(rows, "screen.intersolarsystem.holomap.title",
+				"Holomap · %s",
+				"Holokarte · %s",
+				"Holotérkép · %s");
+		add(rows, "screen.intersolarsystem.holomap.hint",
+				"Drag: pan · Scroll: zoom · Right click: waypoint",
+				"Ziehen: verschieben · Mausrad: Zoom · Rechtsklick: Wegpunkt",
+				"Húzás: mozgatás · Görgő: nagyítás · Jobb klikk: útpont");
+		add(rows, "screen.intersolarsystem.holomap.north",
+				"N",
+				"N",
+				"É");
+		add(rows, "screen.intersolarsystem.holomap.distance",
+				"%s blocks away",
+				"%s Blöcke entfernt",
+				"%s blokkra");
+		add(rows, "screen.intersolarsystem.holomap.charted",
+				"Charted: %s chunks",
+				"Kartiert: %s Chunks",
+				"Feltérképezve: %s chunk");
+		add(rows, "screen.intersolarsystem.holomap.you",
+				"You: %s, %s",
+				"Du: %s, %s",
+				"Te: %s, %s");
+		add(rows, "screen.intersolarsystem.holomap.cursor",
+				"Cursor: %s, %s",
+				"Zeiger: %s, %s",
+				"Kurzor: %s, %s");
+		add(rows, "screen.intersolarsystem.holomap.scale",
+				"64 px = %s blocks",
+				"64 px = %s Blöcke",
+				"64 px = %s blokk");
+		add(rows, "screen.intersolarsystem.holomap.legend",
+				"On the map",
+				"Auf der Karte",
+				"A térképen");
+		add(rows, "screen.intersolarsystem.holomap.kind.1",
+				"Crew (%s)",
+				"Crew (%s)",
+				"Legénység (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.2",
+				"Ship (%s)",
+				"Schiff (%s)",
+				"Hajó (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.3",
+				"Known sites (%s)",
+				"Bekannte Orte (%s)",
+				"Ismert helyszínek (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.4",
+				"Camps (%s)",
+				"Lager (%s)",
+				"Táborok (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.5",
+				"Waypoints (%s)",
+				"Wegpunkte (%s)",
+				"Útpontok (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.6",
+				"Deposits (%s)",
+				"Lagerstätten (%s)",
+				"Lelőhelyek (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.7",
+				"Signals (%s)",
+				"Signale (%s)",
+				"Jelek (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.8",
+				"Expedition sites (%s)",
+				"Expeditionsorte (%s)",
+				"Expedíciós helyszínek (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.9",
+				"Where you fell (%s)",
+				"Wo du gefallen bist (%s)",
+				"Ahol elestél (%s)");
+		add(rows, "screen.intersolarsystem.holomap.kind.10",
+				"Vael wrecks (%s)",
+				"Vael-Wracks (%s)",
+				"Vael roncsok (%s)");
+		add(rows, "screen.intersolarsystem.holomap.terrain",
+				"Terrain",
+				"Gelände",
+				"Terep");
+		add(rows, "screen.intersolarsystem.holomap.holo",
+				"Hologram",
+				"Hologramm",
+				"Hologram");
+		add(rows, "screen.intersolarsystem.holomap.centre",
+				"Centre",
+				"Zentrieren",
+				"Középre");
+		add(rows, "screen.intersolarsystem.holomap.zoom_in",
+				"Zoom +",
+				"Zoom +",
+				"Nagyítás +");
+		add(rows, "screen.intersolarsystem.holomap.zoom_out",
+				"Zoom -",
+				"Zoom -",
+				"Kicsinyítés -");
+		add(rows, "scanner.intersolarsystem.flat",
+				"The scanner is flat: charge it with a battery cell at a crafting table.",
+				"Der Scanner ist leer: lade ihn an einer Werkbank mit einer Batteriezelle.",
+				"A szkenner lemerült: töltsd fel egy akkucellával a barkácsasztalnál.");
+		add(rows, "scanner.intersolarsystem.count",
+				"%s blocks",
+				"%s Blöcke",
+				"%s blokk");
+		add(rows, "scanner.intersolarsystem.trace",
+				"traces",
+				"Spuren",
+				"nyomokban");
+		add(rows, "scanner.intersolarsystem.vein",
+				"a vein",
+				"eine Ader",
+				"egy ér");
+		add(rows, "scanner.intersolarsystem.rich",
+				"a rich vein",
+				"eine reiche Ader",
+				"egy gazdag ér");
+		add(rows, "scanner.intersolarsystem.level",
+				"level with you",
+				"auf deiner Höhe",
+				"veled egy szinten");
+		add(rows, "scanner.intersolarsystem.below",
+				"%s below",
+				"%s tiefer",
+				"%s blokkal lejjebb");
+		add(rows, "scanner.intersolarsystem.above",
+				"%s above",
+				"%s höher",
+				"%s blokkal feljebb");
+		add(rows, "scanner.intersolarsystem.no_antenna",
+				"This scanner has no antenna for signals: the deep scanner does.",
+				"Dieser Scanner hat keine Antenne für Signale: der Tiefenscanner schon.",
+				"Ennek a szkennernek nincs antennája jelekhez: a mélységi szkennernek van.");
+		add(rows, "scanner.intersolarsystem.heard",
+				"Something out there heard the pulse.",
+				"Irgendetwas da draußen hat den Impuls gehört.",
+				"Valami odakint meghallotta az impulzust.");
+		add(rows, "scanner.intersolarsystem.title",
+				"Resource scanner",
+				"Ressourcenscanner",
+				"Nyersanyag-szkenner");
+		add(rows, "scanner.intersolarsystem.title_survey",
+				"Deep scanner · deep pulse",
+				"Tiefenscanner · Tiefenimpuls",
+				"Mélységi szkenner · mélyimpulzus");
+		add(rows, "scanner.intersolarsystem.sub",
+				"Range %s blocks · %s deposits",
+				"Reichweite %s Blöcke · %s Lagerstätten",
+				"Hatótáv %s blokk · %s lelőhely");
+		add(rows, "scanner.intersolarsystem.nothing",
+				"Nothing but rock.",
+				"Nichts als Gestein.",
+				"Csak kőzet.");
+		add(rows, "scanner.intersolarsystem.line",
+				"%s. %s: %s · ~%s m %s · %s",
+				"%s. %s: %s · ~%s m %s · %s",
+				"%s. %s: %s · ~%s m %s · %s");
+		add(rows, "scanner.intersolarsystem.line_exact",
+				"%s. %s: %s · %s m %s · %s",
+				"%s. %s: %s · %s m %s · %s",
+				"%s. %s: %s · %s m %s · %s");
+		add(rows, "scanner.intersolarsystem.more",
+				"...and %s more further out",
+				"...und %s weitere weiter draußen",
+				"...és még %s távolabb");
+		add(rows, "scanner.intersolarsystem.charge",
+				"Charge left: %s pulses",
+				"Verbleibende Ladung: %s Impulse",
+				"Maradék töltés: %s impulzus");
+		add(rows, "scanner.intersolarsystem.basic_hint",
+				"Rough amounts and distances; the deep scanner counts exactly.",
+				"Grobe Mengen und Entfernungen; der Tiefenscanner zählt genau.",
+				"Durva mennyiségek és távolságok; a mélységi szkenner pontosan számol.");
+		add(rows, "scanner.intersolarsystem.follow",
+				"Guide %s",
+				"Führe %s",
+				"%s követése");
+		add(rows, "scanner.intersolarsystem.map",
+				"Holomap",
+				"Holokarte",
+				"Holotérkép");
+		add(rows, "scanner.intersolarsystem.following",
+				"Guide set: %s",
+				"Führung gesetzt: %s",
+				"Iránytű beállítva: %s");
+		add(rows, "scanner.intersolarsystem.signal_title",
+				"Deep scanner · signal mode",
+				"Tiefenscanner · Signalmodus",
+				"Mélységi szkenner · jelkereső mód");
+		add(rows, "scanner.intersolarsystem.signal_sub",
+				"Transponders heard: %s",
+				"Gehörte Transponder: %s",
+				"Fogott jeladók: %s");
+		add(rows, "scanner.intersolarsystem.static",
+				"Only static. No transponder in range on this world.",
+				"Nur Rauschen. Kein Transponder in Reichweite auf dieser Welt.",
+				"Csak zaj. Ezen a világon nincs jeladó hatótávon belül.");
+		add(rows, "scanner.intersolarsystem.signal_far",
+				"faint, bearing %s",
+				"schwach, Richtung %s",
+				"gyenge, irány: %s");
+		add(rows, "scanner.intersolarsystem.signal_near",
+				"%s m to the %s",
+				"%s m Richtung %s",
+				"%s m, irány: %s");
+		add(rows, "scanner.intersolarsystem.signal_line",
+				"%s · %s: %s",
+				"%s · %s: %s",
+				"%s · %s: %s");
+		add(rows, "expedition.intersolarsystem.selene4",
+				"SELENE-4",
+				"SELENE-4",
+				"SELENE-4");
+		add(rows, "expedition.intersolarsystem.ares7",
+				"ARES-7",
+				"ARES-7",
+				"ARES-7");
+		add(rows, "expedition.intersolarsystem.vega",
+				"Cryobot Vega",
+				"Cryobot Vega",
+				"Cryobot Vega");
+		add(rows, "expedition.intersolarsystem.kraken",
+				"Kraken Shore",
+				"Kraken-Ufer",
+				"Kraken-part");
+		add(rows, "expedition.intersolarsystem.longnight",
+				"Long Night",
+				"Lange Nacht",
+				"Hosszú Éj");
+		add(rows, "expedition.intersolarsystem.selene4.site.0",
+				"SELENE-4 lander",
+				"SELENE-4-Lander",
+				"A SELENE-4 leszállóegysége");
+		add(rows, "expedition.intersolarsystem.selene4.site.1",
+				"SELENE-4 drill camp",
+				"SELENE-4-Bohrlager",
+				"A SELENE-4 fúrótábora");
+		add(rows, "expedition.intersolarsystem.selene4.site.2",
+				"SELENE-4 tube shelter",
+				"SELENE-4-Röhrenunterkunft",
+				"A SELENE-4 csőbeli menedéke");
+		add(rows, "expedition.intersolarsystem.ares7.site.0",
+				"ARES-7 rover",
+				"ARES-7-Rover",
+				"Az ARES-7 rovere");
+		add(rows, "expedition.intersolarsystem.ares7.site.1",
+				"ARES-7 weather station",
+				"ARES-7-Wetterstation",
+				"Az ARES-7 meteorológiai állomása");
+		add(rows, "expedition.intersolarsystem.ares7.site.2",
+				"ARES-7 canyon cave",
+				"ARES-7-Schluchthöhle",
+				"Az ARES-7 kanyonbarlangja");
+		add(rows, "expedition.intersolarsystem.vega.site.0",
+				"Vega surface camp",
+				"Vega-Oberflächenlager",
+				"A Vega felszíni tábora");
+		add(rows, "expedition.intersolarsystem.vega.site.1",
+				"Vega borehole",
+				"Vega-Bohrloch",
+				"A Vega fúrólyuka");
+		add(rows, "expedition.intersolarsystem.vega.site.2",
+				"Vega ice cave",
+				"Vega-Eishöhle",
+				"A Vega jégbarlangja");
+		add(rows, "expedition.intersolarsystem.kraken.site.0",
+				"Kraken aerostat gondola",
+				"Kraken-Aerostatgondel",
+				"A Kraken léghajógondolája");
+		add(rows, "expedition.intersolarsystem.kraken.site.1",
+				"Kraken shore camp",
+				"Kraken-Uferlager",
+				"A Kraken parti tábora");
+		add(rows, "expedition.intersolarsystem.kraken.site.2",
+				"Kraken hill shelter",
+				"Kraken-Hügelunterkunft",
+				"A Kraken dombi menedéke");
+		add(rows, "expedition.intersolarsystem.longnight.site.0",
+				"Long Night pod",
+				"Lange-Nacht-Kapsel",
+				"A Hosszú Éj kapszulája");
+		add(rows, "expedition.intersolarsystem.longnight.site.1",
+				"Long Night watch post",
+				"Lange-Nacht-Beobachtungsposten",
+				"A Hosszú Éj figyelőállása");
+		add(rows, "expedition.intersolarsystem.longnight.site.2",
+				"Long Night ridge shelter",
+				"Lange-Nacht-Gratunterkunft",
+				"A Hosszú Éj gerincbeli menedéke");
+		add(rows, "expedition.intersolarsystem.selene4.motto",
+				"\"Tell them the ice is real.\"",
+				"„Sagt ihnen, das Eis ist echt.“",
+				"„Mondd meg nekik, hogy a jég valódi.”");
+		add(rows, "expedition.intersolarsystem.ares7.motto",
+				"\"Mars was never dead.\"",
+				"„Der Mars war nie tot.“",
+				"„A Mars sosem volt halott.”");
+		add(rows, "expedition.intersolarsystem.vega.motto",
+				"\"There is someone down there.\"",
+				"„Dort unten ist jemand.“",
+				"„Van ott lent valaki.”");
+		add(rows, "expedition.intersolarsystem.kraken.motto",
+				"\"Titan keeps everything.\"",
+				"„Titan bewahrt alles.“",
+				"„A Titán mindent megőriz.”");
+		add(rows, "expedition.intersolarsystem.longnight.motto",
+				"\"Learn the words.\"",
+				"„Lernt die Worte.“",
+				"„Tanuld meg a szavakat.”");
+		add(rows, "expedition.intersolarsystem.role.commander",
+				"Commander",
+				"Kommandantin",
+				"Parancsnok");
+		add(rows, "expedition.intersolarsystem.role.geologist",
+				"Geologist",
+				"Geologe",
+				"Geológus");
+		add(rows, "expedition.intersolarsystem.role.engineer",
+				"Engineer",
+				"Ingenieur",
+				"Mérnök");
+		add(rows, "expedition.intersolarsystem.role.medic",
+				"Medic and biologist",
+				"Ärztin und Biologin",
+				"Orvos és biológus");
+		add(rows, "expedition.intersolarsystem.role.pilot",
+				"Pilot",
+				"Pilot",
+				"Pilóta");
+		add(rows, "expedition.intersolarsystem.role.investigator",
+				"Principal investigator",
+				"Leitende Forscherin",
+				"Vezető kutató");
+		add(rows, "expedition.intersolarsystem.role.driller",
+				"Drill engineer",
+				"Bohringenieur",
+				"Fúrómérnök");
+		add(rows, "expedition.intersolarsystem.role.comms",
+				"Communications",
+				"Kommunikation",
+				"Hírközlés");
+		add(rows, "expedition.intersolarsystem.role.captain",
+				"Captain",
+				"Kapitän",
+				"Kapitány");
+		add(rows, "expedition.intersolarsystem.role.chemist",
+				"Chemist",
+				"Chemikerin",
+				"Vegyész");
+		add(rows, "expedition.intersolarsystem.role.balloonist",
+				"Balloonist",
+				"Ballonfahrer",
+				"Léggömbös");
+		add(rows, "expedition.intersolarsystem.role.linguist",
+				"Linguist",
+				"Linguist",
+				"Nyelvész");
+		add(rows, "expedition.intersolarsystem.dead_beacon",
+				"The transponder is dead: nothing on its memory.",
+				"Der Transponder ist tot: nichts in seinem Speicher.",
+				"A jeladó halott: semmi sincs a memóriájában.");
+		add(rows, "expedition.intersolarsystem.downloaded",
+				"You already downloaded this transponder.",
+				"Diesen Transponder hast du schon heruntergeladen.",
+				"Ezt a jeladót már letöltötted.");
+		add(rows, "expedition.intersolarsystem.found",
+				"%s · %s: transponder downloaded. The log and %s's ID tag are yours.",
+				"%s · %s: Transponder heruntergeladen. Das Logbuch und die Erkennungsmarke von %s gehören dir.",
+				"%s · %s: jeladó letöltve. A napló és %s azonosítója nálad van.");
+		add(rows, "expedition.intersolarsystem.lead",
+				"The log names the %s: about %s m to the %s. It is marked on your holomap.",
+				"Das Logbuch nennt den Ort %s: etwa %s m Richtung %s. Er ist auf deiner Holokarte markiert.",
+				"A napló megnevezi: %s, nagyjából %s m-re, irány: %s. Bejelölve a holotérképeden.");
+		add(rows, "expedition.intersolarsystem.tape_hint",
+				"Play the last recording in the radio set beside the transponder.",
+				"Spiele die letzte Aufnahme im Funkgerät neben dem Transponder ab.",
+				"Játszd le az utolsó felvételt a jeladó melletti rádióban.");
+		add(rows, "expedition.intersolarsystem.complete",
+				"All three sites of %s found. Their story is yours to carry home.",
+				"Alle drei Orte von %s gefunden. Ihre Geschichte trägst nun du heim.",
+				"Megvan a(z) %s mindhárom helyszíne. A történetüket most te viszed haza.");
+		add(rows, "expedition.intersolarsystem.marker_found",
+				"%s · found (%s)",
+				"%s · gefunden (%s)",
+				"%s · megtalálva (%s)");
+		add(rows, "expedition.intersolarsystem.signal",
+				"Faint distress signal",
+				"Schwaches Notsignal",
+				"Gyenge vészjel");
+		add(rows, "expedition.intersolarsystem.signal_detail",
+				"A transponder somewhere in this circle (%s?). The deep scanner's signal mode gives its bearing.",
+				"Ein Transponder irgendwo in diesem Kreis (%s?). Der Signalmodus des Tiefenscanners gibt die Richtung.",
+				"Egy jeladó valahol ebben a körben (%s?). A mélységi szkenner jelkereső módja megadja az irányát.");
+		add(rows, "expedition.intersolarsystem.lead_detail",
+				"Where the %s log points",
+				"Wohin das Logbuch von %s weist",
+				"Ahová a(z) %s naplója mutat");
+		add(rows, "tooltip.intersolarsystem.holomap",
+				"Charts the ground round you as you go (shared with your crew). Use it or press M for the map; right click on the map sets a waypoint. Carried, it shows a minimap.",
+				"Kartiert unterwegs den Boden um dich (mit deiner Crew geteilt). Benutzen oder M drücken für die Karte; Rechtsklick auf der Karte setzt einen Wegpunkt. Mitgeführt zeigt sie eine Minikarte.",
+				"Útközben feltérképezi körülötted a talajt (a legénységgel közösen). Használd, vagy nyomd meg az M-et a térképhez; jobb klikk a térképen útpontot tesz le. Ha nálad van, minitérképet mutat.");
+		add(rows, "tooltip.intersolarsystem.resource_scanner",
+				"Hold use for a second: a pulse reads the rock 16 blocks round and lists the deposits. Loud: hunters come to look. 40 pulses; recharge with a battery cell.",
+				"Benutzen gedrückt halten: ein Impuls liest das Gestein 16 Blöcke im Umkreis und listet die Lagerstätten. Laut: Jäger kommen nachsehen. 40 Impulse; mit einer Batteriezelle aufladen.",
+				"Tartsd lenyomva egy másodpercig: az impulzus 16 blokkos körben kiolvassa a kőzetet és listázza a lelőhelyeket. Hangos: a vadászok odajönnek. 40 impulzus; akkucellával tölthető.");
+		add(rows, "tooltip.intersolarsystem.deep_scanner",
+				"Reaches 32 blocks and counts exactly. Crouch while scanning: signal mode, listening for lost expeditions' transponders. 64 pulses.",
+				"Reicht 32 Blöcke weit und zählt genau. Beim Scannen schleichen: Signalmodus, lauscht nach Transpondern verschollener Expeditionen. 64 Impulse.",
+				"32 blokkig lát és pontosan számol. Guggolva szkennelve jelkereső mód: eltűnt expedíciók jeladóit keresi. 64 impulzus.");
+		add(rows, "tooltip.intersolarsystem.expedition_transponder",
+				"Still sending, years on. Use it to download the crew's log.",
+				"Sendet noch, Jahre später. Benutzen, um das Logbuch der Crew herunterzuladen.",
+				"Évek múltán is ad. Használd, hogy letöltsd a legénység naplóját.");
+		add(rows, "objective.intersolarsystem.holomap",
+				"A map of what you have walked",
+				"Eine Karte von dem, was du abgelaufen bist",
+				"Térkép arról, amit bejártál");
+		add(rows, "objective.intersolarsystem.holomap.desc",
+				"Build a holomap (titanium plates, glass panes, salvaged circuits, redstone, a battery cell). It charts the ground as you walk, shows your ship, the crew, sites and camps; M opens it. Right-click on the map sets a waypoint.",
+				"Baue eine Holokarte (Titanplatten, Glasscheiben, geborgene Schaltkreise, Redstone, Batteriezelle). Sie kartiert den Boden beim Gehen, zeigt dein Schiff, die Crew, Fundorte und Lager; M öffnet sie. Rechtsklick auf der Karte setzt einen Wegpunkt.",
+				"Építs holotérképet (titánlemezek, üveglapok, kibontott áramkörök, vöröskő, akkucella). Menet közben feltérképezi a talajt, mutatja a hajódat, a legénységet, a lelőhelyeket és táborokat; M nyitja. Jobb klikk a térképen: útpont.");
+		add(rows, "objective.intersolarsystem.scanner",
+				"What lies under the rock",
+				"Was unter dem Fels liegt",
+				"Ami a kő alatt van");
+		add(rows, "objective.intersolarsystem.scanner.desc",
+				"Build a resource scanner and hold right-click for a second: it reads the rock round you and lists the deposits, with a guide to the one you pick. Every pulse is heard: what lives down there comes to look.",
+				"Baue einen Ressourcenscanner und halte Rechtsklick eine Sekunde: er liest den Fels um dich und listet die Vorkommen, mit Führung zum gewählten. Jeder Impuls ist hörbar: was dort unten lebt, kommt nachsehen.",
+				"Építs nyersanyag-szkennert és tartsd a jobb klikket egy másodpercig: kiolvassa a kőzetet körülötted és listázza a lelőhelyeket, a választotthoz irányt mutat. Minden impulzus hallatszik: ami odalent él, megnézi, ki az.");
+		add(rows, "objective.intersolarsystem.expedition",
+				"The ones who came before",
+				"Die vor uns kamen",
+				"Akik előttünk jártak");
+		add(rows, "objective.intersolarsystem.expedition.desc",
+				"Five expeditions were lost before yours: on the Moon, Mars, Europa, Titan and Proxima d. Follow one from its wreck to its camp to its last shelter: a red plume marks each site, and a deep scanner's signal mode (crouch while scanning) hears the transponders.",
+				"Fünf Expeditionen gingen vor deiner verloren: auf dem Mond, dem Mars, Europa, Titan und Proxima d. Folge einer vom Wrack über das Lager bis zum letzten Unterschlupf: eine rote Rauchfahne markiert jeden Ort, und der Signalmodus des Tiefenscanners (beim Scannen schleichen) hört die Transponder.",
+				"Öt expedíció veszett oda a tiéd előtt: a Holdon, a Marson, az Európán, a Titanon és a Proxima d-n. Kövess egyet a roncstól a táborig, a végső menedékig: minden helyszínt vörös füstcsóva jelöl, a mélységi szkenner jelkereső módja (lopakodva szkennelj) pedig hallja a transzpondereket.");
 		check(rows);
 		return List.copyOf(rows);
 	}

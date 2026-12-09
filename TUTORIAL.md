@@ -1211,6 +1211,50 @@ A vaelek nem bíznak meg egy idegenben. Amit adnak, amit mondanak, és amit egy�
 - **Gravitációs emelő**: jobb klikk egy blokkra (láda és más tároló nem, és nagyon kemény blokk sem), és az emelő maga előtt viszi. Jobb klikkre leteszi, guggolva elhajítja. Lopásnak számít, ha a Halón vael blokkot emelsz el.
 - **Szingularitáscella**: generátor az áramhálózatra. 6 kW, éjjel-nappal, bárhol, levegő nélkül is.
 
+## 13r. Felderítés: holotérkép, szkenner, eltűnt expedíciók
+
+**Holotérkép** (recept: 4 titánlemez, 2 üveglap, 2 kibontott áramkör, vöröskő, akkucella)
+- Amíg nálad van, a bejárt talajt térképezi: 2 chunk sugárban, chunkonként 4×4 mintával. A lejtők árnyékot vetnek, a víz a mélysége szerint sötétedik. A leszállt hajó körül magától is rajzol.
+- A térkép világonként mentődik, és **közös**: amit a társad bejár, az a te térképeden is megjelenik.
+- **M** (vagy jobb klikk a térképpel) nyitja a teljes nézetet:
+  - **húzás**: mozgatás, **görgő**: nagyítás a kurzor körül (5 fokozat, 8 blokk/pixeltől 2 pixel/blokkig);
+  - **jobb klikk**: útpont (A–L, világonként 12); jobb klikk egy meglévőre: törlés; **⇧ + jobb klikk**: követés;
+  - oldalt a jelmagyarázat darabszámokkal, gombok: középre, színek (holo vagy terep), nagyítás.
+- A jelölők: te (nyíl), a legénység, a **hajód** leszállóhelye, a **lelőhelyek** (roncsok, állomások), a **táborok** (csak ha ismernek: hírnév ≠ 0), a megtalált **vael roncsok**, a **halálod helye** (világonként az utolsó), a szkennerrel talált **ércek** (három játéknapig), az **expedíciós jelek** (kör, amiben a transzponder van) és a megtalált expedíciós helyszínek.
+- A jobb alsó sarokban **minitérkép**, felül **iránytűsáv**: ha valamit követsz (útpont, ércér, transzponder), mutatja az irányt, a távolságot és hogy feljebb vagy lejjebb van. Odaérve magától eltűnik. A HUD-szerkesztőben (H) mindkettő áthelyezhető.
+- Pályán és a hajó belsejében nincs térkép (nincs mit rajzolni), a gázóriásokon sem.
+- 256 bejárt chunk: *Térképész*, 2048: *Világatlasz* advancement.
+
+**Nyersanyag-szkenner** (recept: ametisztszilánk, 4 titánlemez, kibontott áramkör, akkucella)
+- **Tartsd nyomva** a jobb klikket egy másodpercig: a szkenner impulzust küld, és 16 blokk sugárban kiolvassa a kőzetet. Minden ércet keres (a modét és a vanillát is), plusz a marsi és deutérium-jeget, a lángkristályt, a csendkristályt, a krioperla-jeget, az ősi törmeléket és a bimbózó ametisztet.
+- Az egymástól legfeljebb 2 blokkra lévő azonos ércek (a mélypala-változat is) **egy lelőhelynek** számítanak. A panel a legfeljebb 8 legközelebbit listázza: fajta, mennyiség (a sima szkenner csak becsli: „néhány / egy ér / gazdag ér”), irány és mélység.
+- A **Követés** gombbal az iránytűsáv az érhez vezet, a **Térkép** gombbal a holotérképen látod. 20 blokkon belül az érc fel is villan.
+- 40 impulzus után lemerül: egy **akkucellával** a munkapadon újratöltöd. Két impulzus között 3 másodperc a szünet.
+- **Vigyázz:** az impulzus hallatszik. A sugár kétszeresén belül minden ellenséges lény 50% eséllyel rád indul. Barlangban, éjjel ez egy egész fészek.
+
+**Mélységi szkenner** (recept: nyersanyag-szkenner, 2 villámhárító, ritkaföldfém-mágnes, 2 kibontott áramkör, akkucella)
+- 32 blokk sugár, **pontos** darabszám, 64 impulzus.
+- **Jelkereső mód:** guggolva szkennelj. Ilyenkor nem a kőzetet olvassa, hanem az eltűnt expedíciók transzpondereit hallgatja: az első helyszínt 4000, a többit 900 blokkról. A holotérképen egy kör jelzi, merre van, 600 blokkon belül pedig az iránytűsáv pontosan odavezet.
+
+**Az öt eltűnt expedíció**
+
+| Expedíció | Világ | Jármű | Tábor |
+|---|---|---|---|
+| SELENE-4 | Hold | lezuhant rover | fúrótábor |
+| ARES-7 | Mars | felborult rover | antennatábor |
+| VEGA | Európa | leszállóegység | fúrólyuk a jégen |
+| KRAKEN | Titan | gondola (a metántenger partján) | parti tábor |
+| LONGNIGHT | Proxima d | mentőkabin | őrhely |
+
+- Minden expedíció **három helyszín**: (1) a roncs, 380–520 blokkra a világ leszállóhelyétől; (2) a tábor, további 260–360 blokkra; (3) a **menedék**, további 200–300 blokkra. Ez utóbbi 8 blokkal a felszín alá van ásva, csapóajtó, létra és egy antenna jelzi.
+- A helyszín akkor épül meg, amikor 200 blokkon belül jársz. 280 blokkról már látod a **vörös füstcsóvát**.
+- Mindegyiken egy **transzponder** villog. Jobb klikkel letöltöd:
+  - a roncsnál és a tábornál egy **naplót** (írott jegyzet), a menedékben egy **hangszalagot**, amit a mellette álló rádióban lejátszhatsz;
+  - egy legénységtag **azonosítóját** (névvel és beosztással);
+  - és a **nyomot**: merre ment tovább a csapat (a holotérképen kör jelzi).
+- Mindhárom helyszín után jár a **missziós felvarró**, és kinyitható a menedék ládája (gravitonchip, akkuk, gyógyszer, ritka anyagok; expedíciónként más).
+- Advancement: *Még ad* az első transzponderért, expedíciónként egy, és *Senkit sem hagyunk hátra* mind az ötért (a *Felderítők* fülön).
+
 ## 13h. Űrruha-modulok
 
 Egy ruha, amit a világok egyre keményebb körülményeihez szerelsz fel. A modult **felvett űrruhában jobb klikkel** szereled be; végleg a ruhán marad (a ruha adataiban), és a visor a nyomásjelző alatt listázza.
@@ -1289,6 +1333,10 @@ A Föld–Hold rendszeren túl az **anyahajó hajtóműve** számít (alapból 3
 | `/iss vael stage <0-7>` | operátor | a nagy feladatok állása (1 magok, 3 kollektor, 5 Tessaral, 6 kész, 7 Rokon) |
 | `/iss vael wreck <0-5>` | operátor | elvisz egy roncshoz (5 a Tessaral); ha kell, előbb megépíti |
 | `/iss vael forget` | operátor | a vaelek elfelejtenek (hírnév, szavak, feladatok) |
+| `/iss survey chart <sugár>` | operátor | a holotérkép feltöltése körülötted (chunkban) |
+| `/iss survey expedition list` | operátor | az öt expedíció helyszínei, és mit találtál meg |
+| `/iss survey expedition goto <expedíció> <0-2>` | operátor | elvisz egy expedíciós helyszínhez (ha kell, megépíti) |
+| `/iss survey expedition reset` | operátor | elfelejted, mit találtál meg az expedíciókból |
 
 Bármelyik világba a `/iss goto <égitest>` visz el (a Tab kiegészíti, a rejtetteket is).
 

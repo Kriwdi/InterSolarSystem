@@ -50,8 +50,9 @@ public final class ModCreativeTab {
 	private static final Set<String> LIFE = Set.of("note", "manual", "data_tape", "rover_memory_core", "habitat_key",
 			"graviton_chip", "flare_shard", "cryo_pearl", "singularity_lens", "lumen_fruit", "flare_crystal",
 			"flare_glass", "cryo_pearl_ice", "data_core", "flight_recorder", "vael_primer", "gravity_soles", "gravity_lifter",
-			"vael_weave", "singularity_cell", "memory_socket", "vael_lift");
-	private static final Set<String> GEAR = Set.of("backpack", "codex", "multitool", "repair_kit", "sealant",
+			"vael_weave", "singularity_cell", "memory_socket", "vael_lift", "crew_tag", "mission_patch",
+			"expedition_transponder");
+	private static final Set<String> GEAR = Set.of("backpack", "codex", "holomap", "resource_scanner", "deep_scanner", "multitool", "repair_kit", "sealant",
 			"soldering_iron", "cutting_torch", "spray_can", "scrap_sensor", "fire_extinguisher", "air_filter",
 			"water_canister", "clean_water_canister", "polluted_water_canister", "oxygen_canister", "nitrogen_tank",
 			"safety_tether", "tether_spool", "mmu_pack", "thermal_module", "pressure_module", "radiation_module",

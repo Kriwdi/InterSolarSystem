@@ -134,6 +134,10 @@ public final class ObjectiveList {
 			gear("eva", 2, heldAll("safety_tether", "mmu_pack")),
 			gear("graffiti", 1, held("spray_can")),
 			gear("rover", 1, anyOf(heldAll("scout_rover", "hauler_rover"))),
+			gear("holomap", 1, held("holomap")),
+			gear("scanner", 1, anyOf(heldAll("resource_scanner", "deep_scanner"))),
+			gear("expedition", hu.kriwdi.intersolarsystem.survey.Expeditions.SITES,
+					c -> hu.kriwdi.intersolarsystem.survey.Expeditions.bestSites(c.server())),
 			// The Vael (open once Proxima b is reached).
 			new Objective("umbra_found", Track.VAEL, "vael", 1, found("umbra")),
 			new Objective("umbra_visit", Track.VAEL, "vael", 1, visit("umbra")),

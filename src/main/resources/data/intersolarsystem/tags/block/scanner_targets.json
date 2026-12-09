@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "intersolarsystem:mars_ice",
+    "intersolarsystem:deuterium_ice",
+    "intersolarsystem:flare_crystal",
+    "intersolarsystem:silent_crystal",
+    "intersolarsystem:cryo_pearl_ice",
+    "minecraft:ancient_debris",
+    "minecraft:budding_amethyst"
+  ]
+}

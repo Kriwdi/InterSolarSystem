@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:survey/cartographer",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:holomap"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.atlas"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.atlas.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
