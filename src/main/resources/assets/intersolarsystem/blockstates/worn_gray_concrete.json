@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/worn_gray_concrete"
+      },
+      {
+        "model": "intersolarsystem:block/worn_gray_concrete",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/worn_gray_concrete",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/worn_gray_concrete",
+        "y": 270
+      }
+    ]
+  }
+}

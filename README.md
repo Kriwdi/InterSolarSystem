@@ -193,6 +193,10 @@ Every player has a standing with the Vael (`vael/VaelStanding.java`, saved data)
 - **Lost expeditions** (`survey/Expeditions.java`): SELENE-4 (Moon), ARES-7 (Mars), VEGA (Europa), KRAKEN (Titan), LONGNIGHT (Proxima d); three sites each (craft, camp, a dug-in shelter), planned from the seed in legs off the landing zone, built when a player comes within 200 blocks, marked by a red plume. Transponders give logs (`tools/lore/expedition_lore.py`), crew tags, the lead to the next site, and the mission patch. Art and recipes: `tools/art/make_survey_assets.py`.
 - Commands: `/iss survey chart <r>`, `/iss survey expedition list|goto|reset`. Smoke test: `survey/SurveyChecks.java`.
 
+## Weathered structures
+
+`tools/art/make_weathering_assets.py`: the mod's building blocks (floor and wall tiles, asphalt, office carpet, terminal floor, cracked and sooty concrete) get random texture variants derived from their own textures (a cracked or missing tile, a tar patch, an oil stain, a water-stained carpet); eight worn blocks (`content/WeatheredBlocks.java`: weathered, streaked, worn grey and stained white concrete, weathered bricks, rotten planks, dusty glass, scorched hull) are mixed in by rule processors when structures are placed: `processor_list/earth_weathering` on every dead-Earth template pool (glass also knocked out), `space_wear` on the sites of the other worlds (`space/SiteTemplates`). Smoke test: `WeatheredBlocks.check`.
+
 ## Music and the light delay
 
 - **Music** (`tools/audio/make_music.py`): thirteen generative pieces composed and synthesised in numpy/scipy (additive and glass pads, FM bells, Karplus-Strong plucks, a soft piano, a bowed voice, a formant choir, drones, a frame drum, a stereo convolution reverb), each with its scale, progression, tempo and arc; the Vael's piece is just-intoned (7th and 11th harmonics) with glides. Stereo Ogg, ~12 MB. Every world's dimension type (and the dead Earth's twelve biomes) sets `minecraft:audio/background_music` to its event (`ModSounds.MUSIC`); Proxima b's vanilla biomes keep their own tunes where they have one.

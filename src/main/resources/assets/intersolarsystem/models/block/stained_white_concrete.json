@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "intersolarsystem:block/stained_white_concrete"
+  }
+}

@@ -4,9 +4,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:bunker_net/straight",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 3
@@ -15,9 +13,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:bunker_net/junction",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 2

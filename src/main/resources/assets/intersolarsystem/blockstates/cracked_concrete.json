@@ -1,7 +1,44 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/cracked_concrete"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/cracked_concrete",
+        "weight": 1
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete_2",
+        "weight": 1
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete_2",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete_2",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/cracked_concrete_2",
+        "weight": 1,
+        "y": 270
+      }
+    ]
   }
 }

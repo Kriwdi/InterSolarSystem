@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/floor_tiles"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/floor_tiles",
+        "weight": 5
+      },
+      {
+        "model": "intersolarsystem:block/floor_tiles_2",
+        "weight": 2
+      },
+      {
+        "model": "intersolarsystem:block/floor_tiles_3",
+        "weight": 1
+      }
+    ]
   }
 }

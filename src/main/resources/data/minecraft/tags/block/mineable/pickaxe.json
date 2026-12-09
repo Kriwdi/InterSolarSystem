@@ -102,6 +102,12 @@
     "intersolarsystem:oxygen_generator",
     "intersolarsystem:hydroponic_tray",
     "intersolarsystem:rtg",
-    "intersolarsystem:singularity_cell"
+    "intersolarsystem:singularity_cell",
+    "intersolarsystem:weathered_concrete",
+    "intersolarsystem:streaked_concrete",
+    "intersolarsystem:worn_gray_concrete",
+    "intersolarsystem:stained_white_concrete",
+    "intersolarsystem:weathered_bricks",
+    "intersolarsystem:scorched_hull"
   ]
 }

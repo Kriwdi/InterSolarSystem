@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/weathered_concrete"
+      },
+      {
+        "model": "intersolarsystem:block/weathered_concrete_2"
+      }
+    ]
+  }
+}

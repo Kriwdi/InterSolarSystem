@@ -382,5 +382,6 @@ public final class ModBlocks {
 		PlanetBlocks.initialize();
 		OuterBlocks.initialize();
 		VaelBlocks.initialize();
+		WeatheredBlocks.initialize();
 	}
 }

@@ -28,6 +28,6 @@ Az eredeti ütemterv a 0–12. fázisra, az aktuális állapottal (frissítve: 2
 1. **Kézi próba** egy új világban, a teljes ívre: kezdőhely, halott Föld, hajó, Hold, Mars, anyahajó, külső bolygók, Proxima. A tesztparancsok (`/iss goto`, `/iss mothership summon`, `/iss kit`, `/iss wing`; TUTORIAL 15. fejezet) gyorsítják.
 2. **Finomhangolás a próba alapján:** nehézség, ritkaság, a struktúrák elhelyezése.
 3. **11. fázis:** multiplayer finomítás és balansz.
-4. **Folyamatban lévő bővítések** (sorrendben): ~~Vael-hírnév és nyelvtanulás~~ (kész), ~~holotérkép, nyersanyag-szkenner és eltűnt expedíciók~~ (kész), ~~zene világonként és kommunikációs késés~~ (kész), struktúra-textúrák, hibavadászat.
+4. **Folyamatban lévő bővítések** (sorrendben): ~~Vael-hírnév és nyelvtanulás~~ (kész), ~~holotérkép, nyersanyag-szkenner és eltűnt expedíciók~~ (kész), ~~zene világonként és kommunikációs késés~~ (kész), ~~struktúra-textúrák~~ (kész: kopott anyagok processzorokkal), hibavadászat.
 
 A 2026-11-02-i munka összefoglalója: `docs/status/2026-11-02-helyzetjelentes.md`.

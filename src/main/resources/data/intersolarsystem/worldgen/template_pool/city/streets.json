@@ -4,9 +4,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:city/street_straight",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 5
@@ -15,9 +13,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:city/street_jam",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 3
@@ -26,9 +22,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:city/street_checkpoint",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 1
@@ -37,9 +31,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:city/street_collapsed",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 1
@@ -48,9 +40,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:city/crossing",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 2

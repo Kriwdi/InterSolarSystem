@@ -4,9 +4,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "intersolarsystem:barracks",
-        "processors": {
-          "processors": []
-        },
+        "processors": "intersolarsystem:earth_weathering",
         "projection": "rigid"
       },
       "weight": 1

@@ -64,8 +64,12 @@ public final class SiteTemplates {
 				level.getChunk(x, z);
 			}
 		}
-		template.get().placeInWorld(level, corner, corner, new StructurePlaceSettings(), level.getRandom(),
-				Block.UPDATE_CLIENTS);
+		StructurePlaceSettings settings = new StructurePlaceSettings();
+		// Wear on the material: scorched hull plates, weathered concrete, dust on the glass (processor_list/space_wear).
+		level.registryAccess().lookup(net.minecraft.core.registries.Registries.PROCESSOR_LIST)
+				.flatMap(r -> r.get(ModIds.id("space_wear")))
+				.ifPresent(list -> list.value().list().forEach(settings::addProcessor));
+		template.get().placeInWorld(level, corner, corner, settings, level.getRandom(), Block.UPDATE_CLIENTS);
 		return true;
 	}
 

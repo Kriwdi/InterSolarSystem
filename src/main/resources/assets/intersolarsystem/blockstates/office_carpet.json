@@ -1,7 +1,63 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/office_carpet"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/office_carpet",
+        "weight": 4
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet",
+        "weight": 4,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet",
+        "weight": 4,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet",
+        "weight": 4,
+        "y": 270
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_2",
+        "weight": 1
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_2",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_2",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_2",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_3",
+        "weight": 2
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_3",
+        "weight": 2,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_3",
+        "weight": 2,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/office_carpet_3",
+        "weight": 2,
+        "y": 270
+      }
+    ]
   }
 }

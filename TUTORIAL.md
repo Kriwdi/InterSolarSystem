@@ -1255,6 +1255,8 @@ A vaelek nem bíznak meg egy idegenben. Amit adnak, amit mondanak, és amit egy�
 - Mindhárom helyszín után jár a **missziós felvarró**, és kinyitható a menedék ládája (gravitonchip, akkuk, gyógyszer, ritka anyagok; expedíciónként más).
 - Advancement: *Még ad* az első transzponderért, expedíciónként egy, és *Senkit sem hagyunk hátra* mind az ötért (a *Felderítők* fülön).
 
+**Kopott épületek.** A romok nem egyetlen textúrából állnak. Elhelyezéskor minden épület máshogy kopik: mállott, csíkos (lefolyt víz és rozsda) és foltos beton, málló, kormos tégla, korhadt deszka, poros vagy kitört ablak, repedt vagy hiányzó csempe, kátyúfolt és olajfolt. A Holdon és a többi világon a bázisok hajótestének egy része megperzselődött. Ezek a blokkok kibányászhatók és építhetők (a poros üveg csak selyemérintéssel jön ki egészben).
+
 ## 13s. Zene és kommunikációs késés
 
 **Zene világonként.** Minden világnak saját zenéje van, a mod generálta (nincs benne idegen felvétel). A *Zene* hangerő-csúszkán szabályozható, és nem szól folyamatosan: 3–8 percenként jön egy szám, mint a vanillában.

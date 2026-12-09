@@ -1,7 +1,14 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/terminal_floor"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/terminal_floor",
+        "weight": 3
+      },
+      {
+        "model": "intersolarsystem:block/terminal_floor_2",
+        "weight": 1
+      }
+    ]
   }
 }

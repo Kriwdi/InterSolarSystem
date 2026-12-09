@@ -1,7 +1,14 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/sooty_concrete"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/sooty_concrete",
+        "weight": 1
+      },
+      {
+        "model": "intersolarsystem:block/sooty_concrete_2",
+        "weight": 1
+      }
+    ]
   }
 }

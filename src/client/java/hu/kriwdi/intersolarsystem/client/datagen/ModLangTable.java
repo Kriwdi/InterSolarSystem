@@ -9414,6 +9414,38 @@ public final class ModLangTable {
 				"%s years",
 				"%s Jahre",
 				"%s év");
+		add(rows, "block.intersolarsystem.weathered_concrete",
+				"Weathered Concrete",
+				"Verwitterter Beton",
+				"Mállott beton");
+		add(rows, "block.intersolarsystem.streaked_concrete",
+				"Streaked Concrete",
+				"Verschmierter Beton",
+				"Csíkos beton");
+		add(rows, "block.intersolarsystem.worn_gray_concrete",
+				"Worn Grey Concrete",
+				"Abgenutzter grauer Beton",
+				"Kopott szürke beton");
+		add(rows, "block.intersolarsystem.stained_white_concrete",
+				"Stained White Concrete",
+				"Fleckiger weißer Beton",
+				"Foltos fehér beton");
+		add(rows, "block.intersolarsystem.weathered_bricks",
+				"Weathered Bricks",
+				"Verwitterte Ziegel",
+				"Mállott tégla");
+		add(rows, "block.intersolarsystem.rotten_planks",
+				"Rotten Planks",
+				"Morsche Bretter",
+				"Korhadt deszka");
+		add(rows, "block.intersolarsystem.dusty_glass",
+				"Dusty Glass",
+				"Staubiges Glas",
+				"Poros üveg");
+		add(rows, "block.intersolarsystem.scorched_hull",
+				"Scorched Hull Plating",
+				"Versengte Hüllenplatte",
+				"Megperzselt hajótest");
 		check(rows);
 		return List.copyOf(rows);
 	}

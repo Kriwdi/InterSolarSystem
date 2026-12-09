@@ -1,7 +1,14 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/wall_tiles"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/wall_tiles",
+        "weight": 4
+      },
+      {
+        "model": "intersolarsystem:block/wall_tiles_2",
+        "weight": 1
+      }
+    ]
   }
 }

@@ -6,8 +6,8 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 
 | | |
 |---|---|
-| Itemek és blokk-itemek | ~436 |
-| Blokkok | ~304 |
+| Itemek és blokk-itemek | ~444 |
+| Blokkok | ~312 |
 | Dimenziók (világok) | 32: 24 bejárható égitest, plusz pálya, hajóbelső, anyahajó és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
 | Generált struktúrák a Földön | 31 fajta (136 építmény-darab), köztük lakott túlélőtáborok |
@@ -18,7 +18,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Célok (objectives) | 54 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~2340 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
+| Nyelvek | angol, német, magyar (~2350 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
 | Kód | ~47 000 sor Java |
 
 ## Tartalom röviden
@@ -100,6 +100,8 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
 - Proxima b és a Redwell nevű falusi város.
 - Proxima c és d.
 - Umbra: egy fekete lyuk melletti hatalmas város a Vael civilizációval (kereskedés, lakhatás).
+
+A romok anyaga kopott és változatos: mállott, csíkos és foltos beton, málló tégla, korhadt deszka, poros vagy kitört üveg, repedt és hiányzó csempe, kátyúfolt és olajfolt az aszfalton. Az űrbeli bázisokon a hajótest lemezei helyenként megperzselődtek. Minden épület máshogy kopik.
 
 **A Vael: hírnév és nyelv.**
 - **Hírnév** játékosonként, hat szinten: Kitaszított (−30 alatt) → Idegen → Látogató (20) → Vendég (60) → Barát (140) → Rokon (Vael'shi, a Tanács esküjével, 260-tól).

@@ -1,7 +1,63 @@
 {
   "variants": {
-    "": {
-      "model": "intersolarsystem:block/asphalt"
-    }
+    "": [
+      {
+        "model": "intersolarsystem:block/asphalt",
+        "weight": 5
+      },
+      {
+        "model": "intersolarsystem:block/asphalt",
+        "weight": 5,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/asphalt",
+        "weight": 5,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/asphalt",
+        "weight": 5,
+        "y": 270
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_2",
+        "weight": 1
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_2",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_2",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_2",
+        "weight": 1,
+        "y": 270
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_3",
+        "weight": 1
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_3",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_3",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/asphalt_3",
+        "weight": 1,
+        "y": 270
+      }
+    ]
   }
 }
