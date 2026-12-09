@@ -37,7 +37,6 @@ public class HoloMapScreen extends Screen {
 	private double viewX;
 	private double viewZ;
 	private int zoom = 2;
-	private boolean holo = true;
 	private boolean dragging;
 	private int requestedCx;
 	private int requestedCz;
@@ -210,7 +209,7 @@ public class HoloMapScreen extends Screen {
 					viewZ = player.getZ();
 				}
 			}
-			case 1 -> holo = !holo;
+			case 1 -> SurveyClient.holo = !SurveyClient.holo;
 			case 2 -> zoom = Math.min(ZOOMS.length - 1, zoom + 1);
 			default -> zoom = Math.max(0, zoom - 1);
 		}
@@ -349,12 +348,12 @@ public class HoloMapScreen extends Screen {
 		int mw = mapW();
 		int mh = mapH();
 		ShipPanel.display(g, mx0, my0, mw, mh);
-		g.fill(mx0, my0, mx0 + mw, my0 + mh, holo ? 0xFF04121A : 0xFF0B0C0E);
+		g.fill(mx0, my0, mx0 + mw, my0 + mh, SurveyClient.holo ? 0xFF04121A : 0xFF0B0C0E);
 		g.enableScissor(mx0, my0, mx0 + mw, my0 + mh);
 		// The ground.
 		int ccx = (int) Math.floor(viewX) >> 4;
 		int ccz = (int) Math.floor(viewZ) >> 4;
-		Identifier tex = SurveyClient.texture(ccx, ccz, holo);
+		Identifier tex = SurveyClient.texture(ccx, ccz, SurveyClient.holo);
 		float scale = (float) (4.0 * ppb());
 		g.pose().pushMatrix();
 		g.pose().translate((float) (mx0 + mw / 2.0 + (SurveyClient.texX() - viewX) * ppb()),
@@ -365,7 +364,7 @@ public class HoloMapScreen extends Screen {
 		g.pose().popMatrix();
 		// The grid, every 256 blocks (every 64 when zoomed in), and the world's border.
 		int step = ppb() >= 1.0 ? 64 : 256;
-		int gridColour = holo ? 0x3038D8FF : 0x30FFFFFF;
+		int gridColour = SurveyClient.holo ? 0x3038D8FF : 0x30FFFFFF;
 		double left = bx(mx0);
 		double top = bz(my0);
 		for (int x = (int) Math.floor(left / step) * step; sx(x) < mx0 + mw; x += step) {
@@ -488,7 +487,7 @@ public class HoloMapScreen extends Screen {
 		}
 		for (int i = 0; i < BUTTONS.length; i++) {
 			int[] b = buttonAt(i);
-			Component label = i == 1 ? Component.translatable(holo ? "screen.intersolarsystem.holomap.terrain"
+			Component label = i == 1 ? Component.translatable(SurveyClient.holo ? "screen.intersolarsystem.holomap.terrain"
 					: "screen.intersolarsystem.holomap.holo")
 					: Component.translatable("screen.intersolarsystem.holomap." + BUTTONS[i]);
 			ShipPanel.button(g, font, b[0], b[1], b[2], 18, label, ShipPanel.inside(mouseX, mouseY, b[0], b[1], b[2],

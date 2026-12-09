@@ -32,7 +32,9 @@ public final class SurveyHud {
 		public static boolean live() {
 			Minecraft mc = Minecraft.getInstance();
 			return mc.player != null && SurveyClient.carries()
-					&& SurveyClient.world.equals(SurveyClient.currentWorld()) && !SurveyClient.CELLS.isEmpty();
+					&& SurveyClient.world.equals(SurveyClient.currentWorld()) && !SurveyClient.CELLS.isEmpty()
+					// Not under the full map: both share one texture, and would rebuild it every frame by turns.
+					&& !(mc.gui.screen() instanceof HoloMapScreen);
 		}
 
 		@Override
@@ -50,7 +52,8 @@ public final class SurveyHud {
 			g.enableScissor(x0, y0, x0 + SIZE, y0 + SIZE);
 			double px = player.getX();
 			double pz = player.getZ();
-			Identifier tex = SurveyClient.texture(player.getBlockX() >> 4, player.getBlockZ() >> 4, true);
+			Identifier tex = SurveyClient.texture(player.getBlockX() >> 4, player.getBlockZ() >> 4,
+					SurveyClient.holo);
 			float scale = (float) (4.0 * PPB);
 			g.pose().pushMatrix();
 			g.pose().translate((float) (x0 + SIZE / 2.0 + (SurveyClient.texX() - px) * PPB),

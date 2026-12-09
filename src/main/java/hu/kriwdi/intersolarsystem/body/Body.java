@@ -158,7 +158,7 @@ public final class Body {
 		}
 		Difficulty diff = difficulty(server);
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (player.isSpectator() || player.isCreative()) {
+			if (player.isSpectator() || player.isCreative() || !player.isAlive()) {
 				continue;
 			}
 			second(player, diff, now);

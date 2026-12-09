@@ -38,6 +38,8 @@ public final class SurveyClient {
 	static String world = "";
 	static final Map<Long, byte[]> CELLS = new HashMap<>();
 	static int version;
+	/** Hologram colours, or the terrain's (the map's toggle; the minimap follows it). */
+	static boolean holo = true;
 	static SurveyPayloads.Open last;
 	static SurveyPayloads.Track track;
 
