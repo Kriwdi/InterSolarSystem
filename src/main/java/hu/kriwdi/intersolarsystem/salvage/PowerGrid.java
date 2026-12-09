@@ -27,7 +27,7 @@ import hu.kriwdi.intersolarsystem.content.UrbanBlocks;
  */
 public final class PowerGrid {
 	/** What a block is to the grid. */
-	public enum Role { CABLE, SOLAR, DIESEL, BATTERY, RTG, RECYCLER, OXYGEN, HYDRO, CHARGER, MODULE, NONE;
+	public enum Role { CABLE, SOLAR, DIESEL, BATTERY, RTG, SINGULARITY, RECYCLER, OXYGEN, HYDRO, CHARGER, MODULE, NONE;
 
 		/** Whether this asks the grid for power. */
 		public boolean consumer() {
@@ -39,6 +39,8 @@ public final class PowerGrid {
 	public static final float DIESEL_KW = 8.0F;
 	/** A radioisotope generator: little, but day and night and anywhere. */
 	public static final float RTG_KW = 1.5F;
+	/** A Vael singularity cell: a pinch of folded space bleeding energy, steady and strong. */
+	public static final float SINGULARITY_KW = 6.0F;
 	public static final int BATTERY_CAPACITY = 4000;
 	private static final int MAX_NODES = 1024;
 
@@ -46,6 +48,7 @@ public final class PowerGrid {
 	public final List<BlockPos> diesel = new ArrayList<>();
 	public final List<BlockPos> batteries = new ArrayList<>();
 	public final List<BlockPos> rtgs = new ArrayList<>();
+	public final List<BlockPos> cells = new ArrayList<>();
 	public final List<BlockPos> consumers = new ArrayList<>();
 	public final Set<BlockPos> nodes = new HashSet<>();
 	private float satisfaction;
@@ -71,6 +74,9 @@ public final class PowerGrid {
 		}
 		if (b == UrbanBlocks.RTG) {
 			return Role.RTG;
+		}
+		if (b == hu.kriwdi.intersolarsystem.vael.VaelTech.SINGULARITY_CELL) {
+			return Role.SINGULARITY;
 		}
 		if (b == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.OXYGEN_GENERATOR) {
 			return Role.OXYGEN;
@@ -111,6 +117,7 @@ public final class PowerGrid {
 				case DIESEL -> grid.diesel.add(pos);
 				case BATTERY -> grid.batteries.add(pos);
 				case RTG -> grid.rtgs.add(pos);
+				case SINGULARITY -> grid.cells.add(pos);
 				case RECYCLER, OXYGEN, HYDRO, CHARGER -> grid.consumers.add(pos);
 				default -> {
 				}
@@ -141,7 +148,7 @@ public final class PowerGrid {
 				sun += SOLAR_KW * hu.kriwdi.intersolarsystem.space.MarsWeather.sunlight(level);
 			}
 		}
-		sun += RTG_KW * rtgs.size();
+		sun += RTG_KW * rtgs.size() + SINGULARITY_KW * cells.size();
 		float need = demand - sun;
 		float fromBattery = 0;
 		float fromDiesel = 0;
@@ -198,7 +205,7 @@ public final class PowerGrid {
 				c += SOLAR_KW * hu.kriwdi.intersolarsystem.space.MarsWeather.sunlight(level);
 			}
 		}
-		c += RTG_KW * rtgs.size();
+		c += RTG_KW * rtgs.size() + SINGULARITY_KW * cells.size();
 		for (BlockPos p : diesel) {
 			MachineStore.Machine m = store.peek(level.dimension(), p);
 			if (m != null && m.fuel > 0 && breathes(level, p)) {

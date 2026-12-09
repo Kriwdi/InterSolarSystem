@@ -22,7 +22,7 @@ public final class UmbraStation {
 	public static final String ARRAY = "proxima_c/vael_array";
 	/** The station deck's height (its floor). */
 	public static final int DECK_Y = 100;
-	private static final int DECK_R = 118;
+	public static final int DECK_R = 118;
 	/** How far below the deck the tractor field catches a falling player. */
 	private static final int CATCH = 24;
 	private static final int WANDERERS = 18;

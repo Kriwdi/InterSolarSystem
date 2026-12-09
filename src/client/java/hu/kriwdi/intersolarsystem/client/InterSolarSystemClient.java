@@ -89,6 +89,13 @@ public class InterSolarSystemClient implements ClientModInitializer {
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core"
 					: item == hu.kriwdi.intersolarsystem.body.MedicalItems.RESPIRATOR ? "respirator"
 					: item == hu.kriwdi.intersolarsystem.camp.CampItems.FIELD_RADIO ? "field_radio"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.DATA_CORE ? "data_core"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.FLIGHT_RECORDER ? "flight_recorder"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.PRIMER ? "vael_primer"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.GRAVITY_SOLES ? "gravity_soles"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.GRAVITY_LIFTER ? "gravity_lifter"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.VAEL_WEAVE ? "vael_weave"
+					: item == hu.kriwdi.intersolarsystem.vael.VaelTech.SINGULARITY_CELL.asItem() ? "singularity_cell"
 					: item == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.PANEL.asItem() ? "habitat_panel"
 					: item == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.WINDOW.asItem() ? "habitat_window"
 					: item == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.POWER_PORT.asItem() ? "power_port"
@@ -111,6 +118,11 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			if (key != null) {
 				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.intersolarsystem." + key)
 						.withStyle(net.minecraft.ChatFormatting.GRAY));
+			}
+			var custom = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+			if (custom != null && custom.copyTag().getBooleanOr(hu.kriwdi.intersolarsystem.vael.VaelTech.SOLES, false)) {
+				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.intersolarsystem.soles_fitted")
+						.withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
 			}
 			if (item == hu.kriwdi.intersolarsystem.content.ModItems.SPACE_SUIT) {
 				float integrity = hu.kriwdi.intersolarsystem.body.SuitWear.integrity(stack);
@@ -166,6 +178,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		KeyMapping editor = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.hud_editor",
 				InputConstants.KEY_H, category));
 		hu.kriwdi.intersolarsystem.client.gear.GearClient.initialize(category);
+		hu.kriwdi.intersolarsystem.client.vael.VaelClient.initialize();
 		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.keys(category);
 		hu.kriwdi.intersolarsystem.client.weather.WeatherClient.register();
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {

@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:vael/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.outcast"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.outcast.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

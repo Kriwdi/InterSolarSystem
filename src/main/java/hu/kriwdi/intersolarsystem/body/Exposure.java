@@ -30,7 +30,7 @@ import hu.kriwdi.intersolarsystem.worldgen.DeadEarth;
  * module almost all of it (as long as the suit holds together); radioprotective tablets halve what is taken up.
  */
 public final class Exposure {
-	public enum Source { NONE, SOLAR_WIND, COSMIC, BELTS, FLARE, FALLOUT, RTG;
+	public enum Source { NONE, SOLAR_WIND, COSMIC, BELTS, FLARE, FALLOUT, RTG, REACTOR;
 
 		public String key() {
 			return "body.intersolarsystem.source." + name().toLowerCase(java.util.Locale.ROOT);
@@ -129,6 +129,11 @@ public final class Exposure {
 		} else if (rtg > 0.0F) {
 			raw = new Reading(raw.rate() + rtg, raw.source());
 		}
+		// The lost Vael ship's broken reactor, out past the Halo's rim.
+		float leak = hu.kriwdi.intersolarsystem.vael.VaelWrecks.leak(level, player.blockPosition());
+		if (leak > 0.0F) {
+			raw = new Reading(raw.rate() + leak, leak > raw.rate() ? Source.REACTOR : raw.source());
+		}
 		if (raw.rate() <= 0.0F) {
 			return raw;
 		}
@@ -142,7 +147,7 @@ public final class Exposure {
 			switch (raw.source()) {
 				// The belts and flares are stopped by any roof (and the zone rules say so already for the visor).
 				case BELTS, FLARE -> rate = 0.0F;
-				case FALLOUT -> {
+				case FALLOUT, REACTOR -> {
 				}
 				default -> rate *= ROOF_FACTOR;
 			}

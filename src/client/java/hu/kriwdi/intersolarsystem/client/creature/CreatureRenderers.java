@@ -105,7 +105,7 @@ public final class CreatureRenderers {
 
 		@Override
 		public Identifier getTextureLocation(VaelState state) {
-			return texture("vael_" + hu.kriwdi.intersolarsystem.creature.Vael.ROLES[state.role]);
+			return texture("vael_" + hu.kriwdi.intersolarsystem.creature.Vael.roleName(state.role));
 		}
 	}
 

@@ -101,6 +101,7 @@
     "intersolarsystem:airlock_hatch",
     "intersolarsystem:oxygen_generator",
     "intersolarsystem:hydroponic_tray",
-    "intersolarsystem:rtg"
+    "intersolarsystem:rtg",
+    "intersolarsystem:singularity_cell"
   ]
 }

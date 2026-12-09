@@ -33,6 +33,8 @@ public final class SuitModules {
 	public static final String RADIATION = "radiation";
 	public static final String TANK = "tank";
 	public static final List<String> ALL = List.of(THERMAL, PRESSURE, RADIATION, TANK);
+	/** The Vael weave: the thermal and the radiation module in one. */
+	public static final String VAEL = "vael";
 	private static final String KEY = "modules";
 
 	private SuitModules() {
@@ -52,7 +54,8 @@ public final class SuitModules {
 				}
 				return InteractionResult.FAIL;
 			}
-			if (has(suit, module)) {
+			boolean fitted = VAEL.equals(module) ? has(suit, THERMAL) && has(suit, RADIATION) : has(suit, module);
+			if (fitted) {
 				if (player instanceof ServerPlayer sp) {
 					sp.sendOverlayMessage(Component.translatable("suit.intersolarsystem.module.already",
 							Component.translatable("suit.intersolarsystem.module." + module)));
@@ -60,7 +63,16 @@ public final class SuitModules {
 				return InteractionResult.FAIL;
 			}
 			if (!level.isClientSide()) {
-				add(suit, module);
+				if (VAEL.equals(module)) {
+					if (!has(suit, THERMAL)) {
+						add(suit, THERMAL);
+					}
+					if (!has(suit, RADIATION)) {
+						add(suit, RADIATION);
+					}
+				} else {
+					add(suit, module);
+				}
 				if (!player.isCreative()) {
 					held.shrink(1);
 				}
@@ -75,7 +87,7 @@ public final class SuitModules {
 		});
 	}
 
-	static String moduleOf(Item item) {
+	public static String moduleOf(Item item) {
 		if (item == ModItems.THERMAL_MODULE) {
 			return THERMAL;
 		}
@@ -87,6 +99,9 @@ public final class SuitModules {
 		}
 		if (item == ModItems.TANK_MODULE) {
 			return TANK;
+		}
+		if (item == hu.kriwdi.intersolarsystem.vael.VaelTech.VAEL_WEAVE) {
+			return VAEL;
 		}
 		return null;
 	}

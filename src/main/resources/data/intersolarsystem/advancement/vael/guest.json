@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:vael/visitor",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:habitat_key"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.guest"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.guest.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

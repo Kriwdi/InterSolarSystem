@@ -44,6 +44,7 @@ public final class ShipFlightController {
 			ShipViewPayload.reset();
 			hu.kriwdi.intersolarsystem.spaceport.MothershipServices.reset();
 			hu.kriwdi.intersolarsystem.vael.UmbraStation.reset();
+			hu.kriwdi.intersolarsystem.vael.VaelRelations.reset();
 			ShipStatusSync.reset();
 			ShipManeuver.reset();
 			FlightControls.reset();

@@ -55,4 +55,17 @@ class LangTableTest {
 			assertEquals(row.en().contains("%%"), row.hu().contains("%%"), "Percent sign differs: " + row.key());
 		}
 	}
+
+	/** Minecraft refuses a translation with a stray percent sign and shows the raw key instead. */
+	@Test
+	void noStrayPercentSigns() {
+		Pattern format = Pattern.compile("%(\\d+\\$)?[A-Za-z%]");
+		for (ModLangTable.Row row : ModLangTable.rows()) {
+			for (ModLangTable.Language language : ModLangTable.Language.values()) {
+				String rest = format.matcher(row.text(language)).replaceAll("");
+				assertEquals(-1, rest.indexOf('%'), "Stray % (write %% for a percent sign) in " + language.code()
+						+ ": " + row.key());
+			}
+		}
+	}
 }

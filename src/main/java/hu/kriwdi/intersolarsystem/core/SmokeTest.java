@@ -56,6 +56,7 @@ public final class SmokeTest {
 			hu.kriwdi.intersolarsystem.weather.WeatherChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.camp.CampChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.habitat.HabitatChecks.check(server, LOGGER);
+			hu.kriwdi.intersolarsystem.vael.VaelChecks.check(server, LOGGER);
 			checkDrone(server);
 			checkWing(server);
 			checkRefinery(server);
@@ -654,8 +655,8 @@ public final class SmokeTest {
 				vanillaShown++;
 			}
 		}
-		if (modAdvancements != 51 || vanillaShown != 0) {
-			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 51), {} vanilla still shown", modAdvancements,
+		if (modAdvancements != 61 || vanillaShown != 0) {
+			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 61), {} vanilla still shown", modAdvancements,
 					vanillaShown);
 		} else {
 			LOGGER.info("[SMOKETEST] advancements OK: {}", modAdvancements);

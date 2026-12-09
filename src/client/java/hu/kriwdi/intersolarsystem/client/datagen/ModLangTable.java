@@ -83,9 +83,9 @@ public final class ModLangTable {
 				"Startsequenz eingeleitet. Ziel: %s, %s",
 				"A felszállási sorozat elindult. Cél: %s, %s");
 		add(rows, "command.intersolarsystem.ship.fly_too_damaged",
-				"The engine or the landing gear is too damaged to take off (below 20%)",
-				"Das Triebwerk oder das Landegestell ist zu stark beschädigt für den Start (unter 20 %)",
-				"A hajtómű vagy a leszállóegység túl sérült a felszálláshoz (20% alatt)");
+				"The engine or the landing gear is too damaged to take off (below 20%%)",
+				"Das Triebwerk oder das Landegestell ist zu stark beschädigt für den Start (unter 20 %%)",
+				"A hajtómű vagy a leszállóegység túl sérült a felszálláshoz (20%% alatt)");
 		add(rows, "command.intersolarsystem.ship.incident_line",
 				"Incident: %s, %s (%s left)",
 				"Störung: %s, %s (noch %s)",
@@ -6411,9 +6411,9 @@ public final class ModLangTable {
 				"Etwas hat geknackt: ein gebrochenes Bein. Eine Schiene hilft, die Krankenstation richtet es.",
 				"Valami reccsent: eltört a lábad. Sín segít, a gyengélkedőn helyre teszik.");
 		add(rows, "body.intersolarsystem.suit_failing",
-				"The suit's seams are giving: below 30% integrity it springs leaks and its modules falter. Repair kit (right click while wearing it).",
-				"Die Nähte des Anzugs geben nach: unter 30 % Zustand bekommt er Lecks und die Module versagen. Reparaturset (Rechtsklick, während du ihn trägst).",
-				"Engednek a ruha varratai: 30% épség alatt magától lyukad ki, és a modulok akadoznak. Javítókészlet (jobb klikk, miközben viseled).");
+				"The suit's seams are giving: below 30%% integrity it springs leaks and its modules falter. Repair kit (right click while wearing it).",
+				"Die Nähte des Anzugs geben nach: unter 30 %% Zustand bekommt er Lecks und die Module versagen. Reparaturset (Rechtsklick, während du ihn trägst).",
+				"Engednek a ruha varratai: 30%% épség alatt magától lyukad ki, és a modulok akadoznak. Javítókészlet (jobb klikk, miközben viseled).");
 		add(rows, "body.intersolarsystem.suit_repaired",
 				"Suit patched up: %s%%",
 				"Anzug geflickt: %s%%",
@@ -7586,6 +7586,1118 @@ public final class ModLangTable {
 				"RTG",
 				"RTG",
 				"RTG");
+		add(rows, "vael.intersolarsystem.word.sha",
+				"welcome",
+				"willkommen",
+				"üdv");
+		add(rows, "vael.intersolarsystem.word.ren",
+				"you",
+				"du",
+				"te");
+		add(rows, "vael.intersolarsystem.word.ith",
+				"I",
+				"ich",
+				"én");
+		add(rows, "vael.intersolarsystem.word.ka",
+				"yes",
+				"ja",
+				"igen");
+		add(rows, "vael.intersolarsystem.word.nu",
+				"no",
+				"nein",
+				"nem");
+		add(rows, "vael.intersolarsystem.word.tal",
+				"trade",
+				"Handel",
+				"csere");
+		add(rows, "vael.intersolarsystem.word.chi",
+				"chip",
+				"Chip",
+				"zseton");
+		add(rows, "vael.intersolarsystem.word.ama",
+				"water",
+				"Wasser",
+				"víz");
+		add(rows, "vael.intersolarsystem.word.lu",
+				"light",
+				"Licht",
+				"fény");
+		add(rows, "vael.intersolarsystem.word.ves",
+				"thanks",
+				"Dank",
+				"köszönet");
+		add(rows, "vael.intersolarsystem.word.om",
+				"good",
+				"gut",
+				"jó");
+		add(rows, "vael.intersolarsystem.word.dal",
+				"go",
+				"geh",
+				"menj");
+		add(rows, "vael.intersolarsystem.word.sel",
+				"see",
+				"sehen",
+				"lát");
+		add(rows, "vael.intersolarsystem.word.mar",
+				"star",
+				"Stern",
+				"csillag");
+		add(rows, "vael.intersolarsystem.word.vael",
+				"Vael",
+				"Vael",
+				"vael");
+		add(rows, "vael.intersolarsystem.word.halo",
+				"Halo (home)",
+				"Halo (Heim)",
+				"Halo (otthon)");
+		add(rows, "vael.intersolarsystem.word.umbra",
+				"shadow",
+				"Schatten",
+				"árnyék");
+		add(rows, "vael.intersolarsystem.word.kesh",
+				"food",
+				"Speise",
+				"étel");
+		add(rows, "vael.intersolarsystem.word.tor",
+				"tower",
+				"Turm",
+				"torony");
+		add(rows, "vael.intersolarsystem.word.ora",
+				"sky",
+				"Himmel",
+				"ég");
+		add(rows, "vael.intersolarsystem.word.vel",
+				"ship",
+				"Schiff",
+				"hajó");
+		add(rows, "vael.intersolarsystem.word.seth",
+				"rest",
+				"Ruhe",
+				"pihenés");
+		add(rows, "vael.intersolarsystem.word.kai",
+				"quick",
+				"schnell",
+				"gyors");
+		add(rows, "vael.intersolarsystem.word.dun",
+				"slow",
+				"langsam",
+				"lassú");
+		add(rows, "vael.intersolarsystem.word.ulm",
+				"old",
+				"alt",
+				"régi");
+		add(rows, "vael.intersolarsystem.word.nev",
+				"new",
+				"neu",
+				"új");
+		add(rows, "vael.intersolarsystem.word.mir",
+				"watch",
+				"wachen",
+				"figyel");
+		add(rows, "vael.intersolarsystem.word.tash",
+				"work",
+				"Arbeit",
+				"munka");
+		add(rows, "vael.intersolarsystem.word.rhe",
+				"fall",
+				"fallen",
+				"zuhan");
+		add(rows, "vael.intersolarsystem.word.ekh",
+				"here",
+				"hier",
+				"itt");
+		add(rows, "vael.intersolarsystem.word.senn",
+				"guest",
+				"Gast",
+				"vendég");
+		add(rows, "vael.intersolarsystem.word.ithra",
+				"memory",
+				"Erinnerung",
+				"emlék");
+		add(rows, "vael.intersolarsystem.word.korre",
+				"data",
+				"Daten",
+				"adat");
+		add(rows, "vael.intersolarsystem.word.hask",
+				"machine",
+				"Maschine",
+				"gép");
+		add(rows, "vael.intersolarsystem.word.voll",
+				"gravity",
+				"Schwerkraft",
+				"gravitáció");
+		add(rows, "vael.intersolarsystem.word.eth",
+				"time",
+				"Zeit",
+				"idő");
+		add(rows, "vael.intersolarsystem.word.lir",
+				"song",
+				"Lied",
+				"dal");
+		add(rows, "vael.intersolarsystem.word.ombrel",
+				"collector",
+				"Kollektor",
+				"kollektor");
+		add(rows, "vael.intersolarsystem.word.tess",
+				"lost",
+				"verloren",
+				"elveszett");
+		add(rows, "vael.intersolarsystem.word.zhar",
+				"danger",
+				"Gefahr",
+				"veszély");
+		add(rows, "vael.intersolarsystem.word.kael",
+				"path",
+				"Pfad",
+				"ösvény");
+		add(rows, "vael.intersolarsystem.word.veyl",
+				"horizon",
+				"Horizont",
+				"horizont");
+		add(rows, "vael.intersolarsystem.word.dren",
+				"debt",
+				"Schuld",
+				"adósság");
+		add(rows, "vael.intersolarsystem.word.sor",
+				"far",
+				"fern",
+				"messze");
+		add(rows, "vael.intersolarsystem.word.nim",
+				"small",
+				"klein",
+				"kicsi");
+		add(rows, "vael.intersolarsystem.word.naeth",
+				"friend",
+				"Freund",
+				"barát");
+		add(rows, "vael.intersolarsystem.word.shael",
+				"trust",
+				"Vertrauen",
+				"bizalom");
+		add(rows, "vael.intersolarsystem.word.vorrin",
+				"council",
+				"Rat",
+				"tanács");
+		add(rows, "vael.intersolarsystem.word.astre",
+				"oath",
+				"Eid",
+				"eskü");
+		add(rows, "vael.intersolarsystem.word.qin",
+				"silence",
+				"Stille",
+				"csend");
+		add(rows, "vael.intersolarsystem.word.maru",
+				"grief",
+				"Trauer",
+				"gyász");
+		add(rows, "vael.intersolarsystem.word.holl",
+				"whole",
+				"ganz",
+				"egész");
+		add(rows, "vael.intersolarsystem.word.dyss",
+				"break",
+				"brechen",
+				"tör");
+		add(rows, "vael.intersolarsystem.word.ilun",
+				"gift",
+				"Geschenk",
+				"ajándék");
+		add(rows, "vael.intersolarsystem.word.keth",
+				"thief",
+				"Dieb",
+				"tolvaj");
+		add(rows, "vael.intersolarsystem.word.vael_shi",
+				"kin",
+				"Verwandte",
+				"rokon");
+		add(rows, "vael.intersolarsystem.word.oruun",
+				"beyond",
+				"jenseits",
+				"túl");
+		add(rows, "vael.intersolarsystem.word.seyr",
+				"forgiveness",
+				"Vergebung",
+				"megbocsátás");
+		add(rows, "vael.intersolarsystem.word.threnn",
+				"forever",
+				"für immer",
+				"örökké");
+		add(rows, "vael.intersolarsystem.word.ithrael",
+				"remembering together",
+				"gemeinsames Erinnern",
+				"közös emlékezés");
+		add(rows, "vael.intersolarsystem.word.anhel",
+				"soul",
+				"Seele",
+				"lélek");
+		add(rows, "vael.intersolarsystem.phrase.greet.0",
+				"Be welcome, stranger.",
+				"Sei willkommen, Fremder.",
+				"Légy üdvözölve, idegen.");
+		add(rows, "vael.intersolarsystem.phrase.greet.1",
+				"Welcome, traveller; thank you for walking the Halo.",
+				"Willkommen, Reisender; danke, dass du den Halo betrittst.",
+				"Üdv, utazó; köszönjük, hogy a Halón jársz.");
+		add(rows, "vael.intersolarsystem.phrase.greet.2",
+				"Welcome, guest. May the Halo be good to you.",
+				"Willkommen, Gast. Möge der Halo gut zu dir sein.",
+				"Üdv, vendég. Legyen jó hozzád a Halo.");
+		add(rows, "vael.intersolarsystem.phrase.greet.3",
+				"Welcome, friend. Light on your path.",
+				"Willkommen, Freund. Licht auf deinem Pfad.",
+				"Üdv, barátom. Fény az utadra.");
+		add(rows, "vael.intersolarsystem.phrase.greet.4",
+				"Welcome home, kin. We remember together, and are whole.",
+				"Willkommen daheim, Verwandter. Wir erinnern uns gemeinsam und sind ganz.",
+				"Isten hozott itthon, rokon. Együtt emlékezünk, és egészek vagyunk.");
+		add(rows, "vael.intersolarsystem.phrase.hostile.0",
+				"No trade, thief. Go.",
+				"Kein Handel, Dieb. Geh.",
+				"Nincs csere, tolvaj. Menj.");
+		add(rows, "vael.intersolarsystem.phrase.hostile.1",
+				"You are a danger; you break the Halo.",
+				"Du bist eine Gefahr; du zerbrichst den Halo.",
+				"Veszély vagy; összetöröd a Halót.");
+		add(rows, "vael.intersolarsystem.phrase.role.provisioner",
+				"Good food, bright water! Come and trade.",
+				"Gute Speise, helles Wasser! Komm und handle.",
+				"Jó étel, tiszta víz! Gyere, cseréljünk.");
+		add(rows, "vael.intersolarsystem.phrase.role.artificer",
+				"Machines and gravity-work, for chips.",
+				"Maschinen und Schwerkraftarbeit, für Chips.",
+				"Gépek és gravitációs munka, zsetonért.");
+		add(rows, "vael.intersolarsystem.phrase.role.archivist",
+				"Data and memory: come and see.",
+				"Daten und Erinnerung: komm und sieh.",
+				"Adat és emlék: gyere, nézd meg.");
+		add(rows, "vael.intersolarsystem.phrase.role.builder",
+				"New towers; good work.",
+				"Neue Türme; gute Arbeit.",
+				"Új tornyok; jó munka.");
+		add(rows, "vael.intersolarsystem.phrase.role.concierge",
+				"Rest on the Halo, guest.",
+				"Ruhe auf dem Halo, Gast.",
+				"Pihenj a Halón, vendég.");
+		add(rows, "vael.intersolarsystem.phrase.role.warden",
+				"Thief: you do not walk here.",
+				"Dieb: hier gehst du nicht.",
+				"Tolvaj: itt nem jársz.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.0",
+				"The shadow watches; time runs slow.",
+				"Der Schatten wacht; die Zeit läuft langsam.",
+				"Az árnyék figyel; az idő lassan telik.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.1",
+				"Stars fall; the shadow feeds.",
+				"Sterne fallen; der Schatten frisst.",
+				"Csillagok zuhannak; az árnyék táplálkozik.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.2",
+				"An old ship is lost, far away.",
+				"Ein altes Schiff ist verloren, weit fort.",
+				"Egy régi hajó elveszett, messze.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.3",
+				"The collector works; gravity is danger.",
+				"Der Kollektor arbeitet; Schwerkraft ist Gefahr.",
+				"A kollektor dolgozik; a gravitáció veszély.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.4",
+				"A song of light across the sky.",
+				"Ein Lied aus Licht am Himmel.",
+				"Fénydal az égen.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.5",
+				"Here time is slow; far away it is quick.",
+				"Hier ist die Zeit langsam; in der Ferne schnell.",
+				"Itt lassú az idő; messze gyors.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.6",
+				"Little Vael watch the horizon.",
+				"Kleine Vael beobachten den Horizont.",
+				"A kis vaelek a horizontot figyelik.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.7",
+				"Grief and silence for the lost ship.",
+				"Trauer und Stille für das verlorene Schiff.",
+				"Gyász és csend az elveszett hajóért.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.8",
+				"Trust, yes: a good friend.",
+				"Vertrauen, ja: ein guter Freund.",
+				"Bizalom, igen: jó barát.");
+		add(rows, "vael.intersolarsystem.phrase.ambient.9",
+				"The soul goes beyond the horizon.",
+				"Die Seele geht über den Horizont hinaus.",
+				"A lélek túljut a horizonton.");
+		add(rows, "vael.intersolarsystem.phrase.thanks",
+				"Thank you; you are good.",
+				"Danke; du bist gut.",
+				"Köszönjük; jó vagy.");
+		add(rows, "vael.intersolarsystem.phrase.gift.great",
+				"Thank you: a good gift, friend.",
+				"Danke: ein gutes Geschenk, Freund.",
+				"Köszönöm: jó ajándék, barátom.");
+		add(rows, "vael.intersolarsystem.phrase.gift.ok",
+				"Thanks for the gift.",
+				"Danke für das Geschenk.",
+				"Köszönöm az ajándékot.");
+		add(rows, "vael.intersolarsystem.phrase.gift.none",
+				"That is no gift.",
+				"Das ist kein Geschenk.",
+				"Ez nem ajándék.");
+		add(rows, "vael.intersolarsystem.phrase.gift.enough",
+				"Thank you. Quiet now; rest.",
+				"Danke. Nun still; ruhe.",
+				"Köszönöm. Most csendben; pihenj.");
+		add(rows, "vael.intersolarsystem.phrase.request.done",
+				"Thank you; good work.",
+				"Danke; gute Arbeit.",
+				"Köszönjük; jó munka.");
+		add(rows, "vael.intersolarsystem.phrase.penance",
+				"You are forgiven; the debt is paid in full.",
+				"Dir ist vergeben; die Schuld ist ganz beglichen.",
+				"Megbocsáttatott; az adósság teljesen lerótt.");
+		add(rows, "vael.intersolarsystem.phrase.council",
+				"The Council swears: you are kin, forever.",
+				"Der Rat schwört: du bist Verwandter, für immer.",
+				"A Tanács esküszik: rokon vagy, örökké.");
+		add(rows, "vael.intersolarsystem.phrase.farewell",
+				"Go in light.",
+				"Geh im Licht.",
+				"Járj fényben.");
+		add(rows, "vael.intersolarsystem.phrase.lesson",
+				"I will show you the words.",
+				"Ich zeige dir die Worte.",
+				"Megmutatom neked a szavakat.");
+		add(rows, "vael.intersolarsystem.phrase.task.cores",
+				"Data lost: ships fell far out.",
+				"Daten verloren: Schiffe fielen weit draußen.",
+				"Elveszett adat: hajók zuhantak le messze kint.");
+		add(rows, "vael.intersolarsystem.phrase.task.collector",
+				"The collector is broken; work with us.",
+				"Der Kollektor ist kaputt; arbeite mit uns.",
+				"A kollektor elromlott; dolgozz velünk.");
+		add(rows, "vael.intersolarsystem.phrase.task.ship",
+				"The old ship is lost; its memory holds the data.",
+				"Das alte Schiff ist verloren; sein Gedächtnis birgt die Daten.",
+				"A régi hajó elveszett; az emlékezete őrzi az adatot.");
+		add(rows, "vael.intersolarsystem.phrase.task.council",
+				"The Council sees you.",
+				"Der Rat sieht dich.",
+				"A Tanács lát téged.");
+		add(rows, "vael.intersolarsystem.tier.outcast",
+				"Outcast",
+				"Verstoßener",
+				"Kitaszított");
+		add(rows, "vael.intersolarsystem.tier.stranger",
+				"Stranger",
+				"Fremder",
+				"Idegen");
+		add(rows, "vael.intersolarsystem.tier.visitor",
+				"Visitor",
+				"Besucher",
+				"Látogató");
+		add(rows, "vael.intersolarsystem.tier.guest",
+				"Guest",
+				"Gast",
+				"Vendég");
+		add(rows, "vael.intersolarsystem.tier.friend",
+				"Friend",
+				"Freund",
+				"Barát");
+		add(rows, "vael.intersolarsystem.tier.kin",
+				"Kin (Vael'shi)",
+				"Verwandter (Vael'shi)",
+				"Rokon (Vael'shi)");
+		add(rows, "vael.intersolarsystem.tier.up",
+				"The Vael now count you a %s.",
+				"Die Vael zählen dich nun als %s.",
+				"A vaelek mostantól így tekintenek rád: %s.");
+		add(rows, "vael.intersolarsystem.tier.down",
+				"The Vael think less of you: %s.",
+				"Die Vael halten weniger von dir: %s.",
+				"A vaelek rosszabb véleménnyel vannak rólad: %s.");
+		add(rows, "vael.intersolarsystem.tongue.clearer",
+				"Their words come clearer to you now.",
+				"Ihre Worte werden dir nun klarer.",
+				"A szavaik most érthetőbbé válnak számodra.");
+		add(rows, "vael.intersolarsystem.tongue.learnt",
+				"You have learnt a Vael word: %s (%s) = %s",
+				"Du hast ein Vael-Wort gelernt: %s (%s) = %s",
+				"Megtanultál egy vael szót: %s (%s) = %s");
+		add(rows, "vael.intersolarsystem.tongue.summary",
+				"You can read %s of %s words (%s learnt by ear or lesson)",
+				"Du verstehst %s von %s Wörtern (%s durch Zuhören oder Unterricht gelernt)",
+				"%s szót értesz a %s-ból (%s-at hallásból vagy leckéből tanultál)");
+		add(rows, "vael.intersolarsystem.standing.change",
+				"Vael standing %s (%s)",
+				"Ansehen bei den Vael %s (%s)",
+				"Vael-hírnév %s (%s)");
+		add(rows, "vael.intersolarsystem.standing.trade",
+				"Vael standing +1 (trades today %s/%s)",
+				"Ansehen bei den Vael +1 (Handel heute %s/%s)",
+				"Vael-hírnév +1 (mai cserék %s/%s)");
+		add(rows, "vael.intersolarsystem.standing",
+				"%s · standing %s, next tier at %s",
+				"%s · Ansehen %s, nächste Stufe bei %s",
+				"%s · hírnév %s, következő szint %s-nál");
+		add(rows, "vael.intersolarsystem.standing.top",
+				"%s · standing %s",
+				"%s · Ansehen %s",
+				"%s · hírnév %s");
+		add(rows, "vael.intersolarsystem.standing.bar",
+				"Standing %s / %s",
+				"Ansehen %s / %s",
+				"Hírnév %s / %s");
+		add(rows, "vael.intersolarsystem.reason.killed",
+				"you killed one of them",
+				"du hast einen von ihnen getötet",
+				"megöltél egyet közülük");
+		add(rows, "vael.intersolarsystem.reason.struck",
+				"you struck one of them",
+				"du hast einen von ihnen geschlagen",
+				"megütöttél egyet közülük");
+		add(rows, "vael.intersolarsystem.reason.theft",
+				"they saw you steal from the Halo",
+				"sie haben gesehen, wie du vom Halo stiehlst",
+				"látták, ahogy a Halóról lopsz");
+		add(rows, "vael.intersolarsystem.reason.gift",
+				"a gift",
+				"ein Geschenk",
+				"ajándék");
+		add(rows, "vael.intersolarsystem.reason.request",
+				"a request done",
+				"eine erfüllte Bitte",
+				"teljesített kérés");
+		add(rows, "vael.intersolarsystem.reason.task",
+				"a task for the Halo",
+				"eine Aufgabe für den Halo",
+				"feladat a Halóért");
+		add(rows, "vael.intersolarsystem.reason.greeting",
+				"you greeted them in their tongue",
+				"du hast sie in ihrer Sprache gegrüßt",
+				"a saját nyelvükön köszöntél nekik");
+		add(rows, "vael.intersolarsystem.distrusted",
+				"They do not trust you: the prices are steep.",
+				"Sie trauen dir nicht: die Preise sind hoch.",
+				"Nem bíznak benned: az árak borsosak.");
+		add(rows, "vael.intersolarsystem.today",
+				"Today: trades %s/%s, gifts %s/%s standing",
+				"Heute: Handel %s/%s, Geschenke %s/%s Ansehen",
+				"Ma: cserék %s/%s, ajándékok %s/%s hírnév");
+		add(rows, "vael.intersolarsystem.prices",
+				"Prices for you: %s%%",
+				"Preise für dich: %s%%",
+				"Árak számodra: %s%%");
+		add(rows, "vael.intersolarsystem.unlock.visitor",
+				"At Visitor (20): the plainest words, the habitat key, lessons, the first task.",
+				"Als Besucher (20): die einfachsten Wörter, der Habitatschlüssel, Unterricht, die erste Aufgabe.",
+				"Látogatóként (20): a legegyszerűbb szavak, a lakókulcs, leckék, az első feladat.");
+		add(rows, "vael.intersolarsystem.unlock.guest",
+				"At Guest (60): most of their words, -10%% prices, gravity soles, the Vael weave, the singularity lens.",
+				"Als Gast (60): die meisten Wörter, -10%% Preise, Gravitationssohlen, das Vael-Gewebe, die Singularitätslinse.",
+				"Vendégként (60): a szavak nagy része, -10%% ár, gravitációs talp, vael szövet, szingularitáslencse.");
+		add(rows, "vael.intersolarsystem.unlock.friend",
+				"At Friend (140): nearly all their words, -20%% prices, the gravity lifter, the singularity cell.",
+				"Als Freund (140): fast alle Wörter, -20%% Preise, der Gravitationsheber, die Singularitätszelle.",
+				"Barátként (140): szinte minden szó, -20%% ár, gravitációs emelő, szingularitáscella.");
+		add(rows, "vael.intersolarsystem.unlock.kin",
+				"Kin: the lost ship's recorder home, 260 standing and the Council's oath. All their words, -30%% prices, a penthouse.",
+				"Verwandter: der Flugschreiber heim, 260 Ansehen und der Eid des Rates. Alle Wörter, -30%% Preise, ein Penthouse.",
+				"Rokon: a repülésrögzítő haza, 260 hírnév és a Tanács esküje. Minden szó, -30%% ár, penthouse.");
+		add(rows, "vael.intersolarsystem.button.trade",
+				"Trade",
+				"Handel",
+				"Csere");
+		add(rows, "vael.intersolarsystem.button.talk",
+				"Talk",
+				"Reden",
+				"Beszéd");
+		add(rows, "vael.intersolarsystem.button.gift",
+				"Gift",
+				"Geschenk",
+				"Ajándék");
+		add(rows, "vael.intersolarsystem.button.tasks",
+				"Tasks",
+				"Aufgaben",
+				"Teendők");
+		add(rows, "vael.intersolarsystem.button.back",
+				"Back",
+				"Zurück",
+				"Vissza");
+		add(rows, "vael.intersolarsystem.button.penance_chips",
+				"Penance: chips",
+				"Buße: Chips",
+				"Vezeklés: zseton");
+		add(rows, "vael.intersolarsystem.button.penance_goods",
+				"Penance: goods",
+				"Buße: Waren",
+				"Vezeklés: áru");
+		add(rows, "vael.intersolarsystem.button.greet",
+				"Greet them",
+				"Grüßen",
+				"Köszönj");
+		add(rows, "vael.intersolarsystem.button.lesson",
+				"Lesson (%s)",
+				"Unterricht (%s)",
+				"Lecke (%s)");
+		add(rows, "vael.intersolarsystem.button.primer",
+				"Primer",
+				"Fibel",
+				"Szótár");
+		add(rows, "vael.intersolarsystem.button.gift_more",
+				"Again",
+				"Noch eins",
+				"Még egy");
+		add(rows, "vael.intersolarsystem.button.deliver",
+				"Deliver",
+				"Abgeben",
+				"Átadás");
+		add(rows, "vael.intersolarsystem.button.accept",
+				"Accept",
+				"Annehmen",
+				"Vállalom");
+		add(rows, "vael.intersolarsystem.button.hand_cores",
+				"Give cores",
+				"Kerne geben",
+				"Magok átadása");
+		add(rows, "vael.intersolarsystem.button.directions",
+				"Where?",
+				"Wo?",
+				"Hol?");
+		add(rows, "vael.intersolarsystem.button.hand_parts",
+				"Give parts",
+				"Teile geben",
+				"Alkatrészek");
+		add(rows, "vael.intersolarsystem.button.hand_recorder",
+				"Give recorder",
+				"Schreiber geben",
+				"Rögzítő átadása");
+		add(rows, "vael.intersolarsystem.button.council",
+				"The Council",
+				"Der Rat",
+				"A Tanács");
+		add(rows, "vael.intersolarsystem.outcast",
+				"You are cast out. No Vael will trade with you, and the wardens are looking for you.",
+				"Du bist verstoßen. Kein Vael handelt mit dir, und die Wächter suchen dich.",
+				"Kitaszított vagy. Egy vael sem kereskedik veled, és az őrök keresnek.");
+		add(rows, "vael.intersolarsystem.penance.what",
+				"Penance: %s graviton chips, or %s flare shards and %s cryo pearls.",
+				"Buße: %s Gravitonchips, oder %s Flammensplitter und %s Kryoperlen.",
+				"Vezeklés: %s gravitonzseton, vagy %s lángszilánk és %s krioperla.");
+		add(rows, "vael.intersolarsystem.penance.done",
+				"Your penance is accepted. You are a Stranger again, and the wardens stand down.",
+				"Deine Buße ist angenommen. Du bist wieder ein Fremder, und die Wächter ziehen ab.",
+				"Elfogadták a vezeklésedet. Újra idegen vagy, és az őrök visszavonulnak.");
+		add(rows, "vael.intersolarsystem.talk.sub",
+				"What they say, as far as you understand it",
+				"Was sie sagen, soweit du es verstehst",
+				"Amit mondanak, amennyire érted");
+		add(rows, "vael.intersolarsystem.talk.hint",
+				"Words you do not know stay in glyphs. Hear one %s times and it sticks, if your standing lets you take it in.",
+				"Unbekannte Wörter bleiben Glyphen. Hörst du eines %s-mal, bleibt es hängen, wenn dein Ansehen es zulässt.",
+				"Az ismeretlen szavak glifák maradnak. Ha egyet %s-ször hallasz, megragad, ha a hírneved engedi.");
+		add(rows, "vael.intersolarsystem.lesson.sub",
+				"A lesson with the archivist",
+				"Unterricht beim Archivar",
+				"Lecke az archivistánál");
+		add(rows, "vael.intersolarsystem.lesson.tomorrow",
+				"One lesson a day. Come back tomorrow.",
+				"Eine Lektion am Tag. Komm morgen wieder.",
+				"Napi egy lecke. Gyere vissza holnap.");
+		add(rows, "vael.intersolarsystem.lesson.price",
+				"A lesson costs %s graviton chips.",
+				"Eine Lektion kostet %s Gravitonchips.",
+				"Egy lecke %s gravitonzsetonba kerül.");
+		add(rows, "vael.intersolarsystem.lesson.nothing",
+				"There is nothing more they can teach you until they trust you more.",
+				"Mehr können sie dir nicht beibringen, bis sie dir mehr vertrauen.",
+				"Többet nem taníthatnak, amíg jobban nem bíznak benned.");
+		add(rows, "vael.intersolarsystem.primer.word",
+				"%s  %s — %s",
+				"%s  %s — %s",
+				"%s  %s — %s");
+		add(rows, "vael.intersolarsystem.primer.how",
+				"As a %s you understand words up to grade %s; one grade above that you can learn by ear.",
+				"Als %s verstehst du Wörter bis Stufe %s; eine Stufe darüber lernst du durch Zuhören.",
+				"%s szinten a %s. fokozatig érted a szavakat; eggyel feljebb hallásból tanulhatsz.");
+		add(rows, "vael.intersolarsystem.primer.grade.1",
+				"Grade 1: the plainest words",
+				"Stufe 1: die einfachsten Wörter",
+				"1. fokozat: a legegyszerűbb szavak");
+		add(rows, "vael.intersolarsystem.primer.grade.2",
+				"Grade 2: daily life",
+				"Stufe 2: der Alltag",
+				"2. fokozat: a mindennapok");
+		add(rows, "vael.intersolarsystem.primer.grade.3",
+				"Grade 3: the station and its work",
+				"Stufe 3: die Station und ihre Arbeit",
+				"3. fokozat: az állomás és a munka");
+		add(rows, "vael.intersolarsystem.primer.grade.4",
+				"Grade 4: bonds and wrongs",
+				"Stufe 4: Bindungen und Unrecht",
+				"4. fokozat: kötelékek és vétkek");
+		add(rows, "vael.intersolarsystem.primer.grade.5",
+				"Grade 5: what only kin are told",
+				"Stufe 5: was nur Verwandte erfahren",
+				"5. fokozat: amit csak a rokonok tudhatnak");
+		add(rows, "vael.intersolarsystem.primer.unknown",
+				"%s  ··· (heard %s/%s)",
+				"%s  ··· (gehört %s/%s)",
+				"%s  ··· (hallottad %s/%s)");
+		add(rows, "vael.intersolarsystem.primer.locked",
+				"%s  ··· (heard %s/%s; they must trust you more)",
+				"%s  ··· (gehört %s/%s; sie müssen dir mehr vertrauen)",
+				"%s  ··· (hallottad %s/%s; jobban kell bízniuk benned)");
+		add(rows, "vael.intersolarsystem.gift.sub",
+				"A gift",
+				"Ein Geschenk",
+				"Ajándék");
+		add(rows, "vael.intersolarsystem.gift.hold",
+				"Hold the gift in your hand.",
+				"Halte das Geschenk in der Hand.",
+				"Tartsd a kezedben az ajándékot.");
+		add(rows, "vael.intersolarsystem.gift.enough",
+				"They have had gifts enough from you today.",
+				"Sie haben heute genug Geschenke von dir bekommen.",
+				"Mára elég ajándékot kaptak tőled.");
+		add(rows, "vael.intersolarsystem.gift.none",
+				"They do not want %s.",
+				"%s wollen sie nicht.",
+				"Nem kérnek ebből: %s.");
+		add(rows, "vael.intersolarsystem.gift.taken",
+				"They take the %s: +%s standing (gifts today %s/%s).",
+				"Sie nehmen %s: +%s Ansehen (Geschenke heute %s/%s).",
+				"Elfogadják: %s, +%s hírnév (mai ajándékok %s/%s).");
+		add(rows, "vael.intersolarsystem.gift.capped",
+				"It was worth more, but there is only so much a day.",
+				"Es war mehr wert, aber mehr geht an einem Tag nicht.",
+				"Többet ért, de egy napra ennyi jár.");
+		add(rows, "vael.intersolarsystem.gift.likes.provisioner",
+				"Provisioners love Earth food, biosamples and flowers.",
+				"Versorger lieben Essen von der Erde, Bioproben und Blumen.",
+				"Az élelmezők szeretik a földi ételt, a biomintát és a virágot.");
+		add(rows, "vael.intersolarsystem.gift.likes.artificer",
+				"Artificers love flare shards, cryo pearls, iridium, diamonds.",
+				"Kunsthandwerker lieben Flammensplitter, Kryoperlen, Iridium, Diamanten.",
+				"A mesterek szeretik a lángszilánkot, a krioperlát, az irídiumot, a gyémántot.");
+		add(rows, "vael.intersolarsystem.gift.likes.archivist",
+				"Archivists love books, data tapes, notes and maps.",
+				"Archivare lieben Bücher, Datenbänder, Notizen und Karten.",
+				"Az archivisták szeretik a könyvet, az adatszalagot, a jegyzetet és a térképet.");
+		add(rows, "vael.intersolarsystem.gift.likes.builder",
+				"Builders love titanium plate, magnets and copper.",
+				"Bauer lieben Titanplatten, Magnete und Kupfer.",
+				"Az építők szeretik a titánlemezt, a mágnest és a rezet.");
+		add(rows, "vael.intersolarsystem.gift.likes.concierge",
+				"Concierges love music from Earth above all.",
+				"Concierges lieben vor allem Musik von der Erde.",
+				"A portások mindennél jobban szeretik a földi zenét.");
+		add(rows, "vael.intersolarsystem.gift.likes.warden",
+				"Wardens take no gifts.",
+				"Wächter nehmen keine Geschenke.",
+				"Az őrök nem fogadnak el ajándékot.");
+		add(rows, "vael.intersolarsystem.tasks.title",
+				"The Halo's requests",
+				"Die Bitten des Halo",
+				"A Halo kérései");
+		add(rows, "vael.intersolarsystem.requests",
+				"Today's requests",
+				"Die Bitten von heute",
+				"Mai kérések");
+		add(rows, "vael.intersolarsystem.request",
+				"%s × %s — +%s standing, %s chips",
+				"%s × %s — +%s Ansehen, %s Chips",
+				"%s × %s — +%s hírnév, %s zseton");
+		add(rows, "vael.intersolarsystem.request.done",
+				"%s × %s — done",
+				"%s × %s — erledigt",
+				"%s × %s — kész");
+		add(rows, "vael.intersolarsystem.task.0",
+				"Memory of the Fallen",
+				"Erinnerung der Gefallenen",
+				"Az elveszettek emléke");
+		add(rows, "vael.intersolarsystem.task.0.offer",
+				"Five shuttles fell short of the Halo and drift past the rim. The archivists want their memories back: three data cores.",
+				"Fünf Fähren erreichten den Halo nicht und treiben jenseits des Randes. Die Archivare wollen ihre Erinnerungen zurück: drei Datenkerne.",
+				"Öt komp nem érte el a Halót, és a peremen túl sodródik. Az archivisták vissza akarják kapni az emlékeiket: három adatmagot.");
+		add(rows, "vael.intersolarsystem.task.0.bar",
+				"Data cores brought",
+				"Gebrachte Datenkerne",
+				"Behozott adatmagok");
+		add(rows, "vael.intersolarsystem.task.0.how",
+				"A trail of debris leads out from the rim to each wreck; draw the core from its memory socket. A plume of light marks the wrecks you have not visited.",
+				"Eine Trümmerspur führt vom Rand zu jedem Wrack; entnimm den Kern aus dem Gedächtnissockel. Eine Lichtsäule markiert Wracks, die du noch nicht besucht hast.",
+				"Törmeléksáv vezet a peremről minden roncshoz; a magot az emlékfoglalatból veheted ki. Fényoszlop jelzi a még meg nem látogatott roncsokat.");
+		add(rows, "vael.intersolarsystem.task.1",
+				"The Collector",
+				"Der Kollektor",
+				"A kollektor");
+		add(rows, "vael.intersolarsystem.task.1.offer",
+				"The collector out on the boom is failing. The engineers there need parts: magnets, circuits, titanium plate and fuel rods.",
+				"Der Kollektor draußen am Ausleger versagt. Die Ingenieure dort brauchen Teile: Magnete, Schaltkreise, Titanplatten und Brennstäbe.",
+				"A gém végén álló kollektor haldoklik. Az ott dolgozó mérnököknek alkatrész kell: mágnes, áramkör, titánlemez és fűtőelem.");
+		add(rows, "vael.intersolarsystem.task.1.where",
+				"Bring the parts to the engineers out on the collector's boom, north of the power hall.",
+				"Bring die Teile zu den Ingenieuren draußen auf dem Ausleger des Kollektors, nördlich der Kraftwerkshalle.",
+				"Vidd az alkatrészeket a kollektor gémjén dolgozó mérnököknek, az erőműcsarnoktól északra.");
+		add(rows, "vael.intersolarsystem.task.1.how",
+				"Hand over what you carry; they keep count.",
+				"Gib ab, was du trägst; sie zählen mit.",
+				"Add át, ami nálad van; ők számolják.");
+		add(rows, "vael.intersolarsystem.task.2",
+				"The Tessaral",
+				"Die Tessaral",
+				"A Tessaral");
+		add(rows, "vael.intersolarsystem.task.2.offer",
+				"A generation ago the long ship Tessaral was lost in the field. The archivists have found where it drifts. Bring home its flight recorder.",
+				"Vor einer Generation ging das lange Schiff Tessaral im Feld verloren. Die Archivare haben gefunden, wo es treibt. Bring seinen Flugschreiber heim.",
+				"Egy emberöltővel ezelőtt a Tessaral nevű hosszú hajó elveszett a mezőben. Az archivisták megtalálták, hol sodródik. Hozd haza a repülésrögzítőjét.");
+		add(rows, "vael.intersolarsystem.task.2.how",
+				"The Tessaral drifts far past the rim; a long trail of debris leads out to it. The recorder is in its bridge's memory socket.",
+				"Die Tessaral treibt weit jenseits des Randes; eine lange Trümmerspur führt hinaus. Der Schreiber steckt im Gedächtnissockel ihrer Brücke.",
+				"A Tessaral messze a peremen túl sodródik; hosszú törmeléksáv vezet ki hozzá. A rögzítő a hídján lévő emlékfoglalatban van.");
+		add(rows, "vael.intersolarsystem.task.2.danger",
+				"Its reactor is cracked: take radiation shielding, or be quick.",
+				"Sein Reaktor ist gerissen: nimm Strahlenschutz mit, oder sei schnell.",
+				"A reaktora megrepedt: vigyél sugárvédelmet, vagy legyél gyors.");
+		add(rows, "vael.intersolarsystem.task.2.archivist",
+				"Give the recorder to an archivist.",
+				"Gib den Schreiber einem Archivar.",
+				"A rögzítőt egy archivistának add át.");
+		add(rows, "vael.intersolarsystem.task.accepted",
+				"Task accepted.",
+				"Aufgabe angenommen.",
+				"Feladat elvállalva.");
+		add(rows, "vael.intersolarsystem.task.needs",
+				"They will trust you with this as a %s.",
+				"Das vertrauen sie dir als %s an.",
+				"Ezt %s szinten bízzák rád.");
+		add(rows, "vael.intersolarsystem.task.council",
+				"Before the Council",
+				"Vor dem Rat",
+				"A Tanács előtt");
+		add(rows, "vael.intersolarsystem.task.council.bar",
+				"Standing %s / %s for the Council",
+				"Ansehen %s / %s für den Rat",
+				"Hírnév %s / %s a Tanácshoz");
+		add(rows, "vael.intersolarsystem.task.council.who",
+				"An archivist or a concierge will take you before the Council.",
+				"Ein Archivar oder ein Concierge bringt dich vor den Rat.",
+				"Egy archivista vagy egy portás vezet a Tanács elé.");
+		add(rows, "vael.intersolarsystem.task.council.more",
+				"The Council will hear you once your standing is high enough.",
+				"Der Rat hört dich an, sobald dein Ansehen hoch genug ist.",
+				"A Tanács meghallgat, ha elég nagy a hírneved.");
+		add(rows, "vael.intersolarsystem.task.kin",
+				"You are Vael'shi",
+				"Du bist Vael'shi",
+				"Vael'shi vagy");
+		add(rows, "vael.intersolarsystem.task.0.done",
+				"The archivists set the cores in the memory wall. The fallen are remembered: +30 standing, 6 chips.",
+				"Die Archivare setzen die Kerne in die Gedächtniswand. Der Gefallenen wird gedacht: +30 Ansehen, 6 Chips.",
+				"Az archivisták beillesztik a magokat az emlékfalba. Az elveszettekre emlékeznek: +30 hírnév, 6 zseton.");
+		add(rows, "vael.intersolarsystem.task.1.done",
+				"The collector flares back to life over the Reach: +40 standing, 8 chips and a Vael weave.",
+				"Der Kollektor erwacht über der Weite wieder: +40 Ansehen, 8 Chips und ein Vael-Gewebe.",
+				"A kollektor újra felragyog a Kiszögellés felett: +40 hírnév, 8 zseton és egy vael szövet.");
+		add(rows, "vael.intersolarsystem.task.2.done",
+				"The Tessaral's last voyage is read aloud in the observatory: +60 standing, 12 chips and a singularity cell.",
+				"Die letzte Reise der Tessaral wird in der Sternwarte vorgelesen: +60 Ansehen, 12 Chips und eine Singularitätszelle.",
+				"A Tessaral utolsó útját felolvassák az obszervatóriumban: +60 hírnév, 12 zseton és egy szingularitáscella.");
+		add(rows, "vael.intersolarsystem.wreck.where",
+				"%s blocks away, bearing %s° (%s) — at x %s, z %s",
+				"%s Blöcke entfernt, Peilung %s° (%s) — bei x %s, z %s",
+				"%s blokkra, %s°-os irányban (%s) — x %s, z %s");
+		add(rows, "vael.intersolarsystem.wreck.none",
+				"You have drawn every core there is.",
+				"Du hast jeden Kern entnommen, den es gibt.",
+				"Minden magot kivettél már.");
+		add(rows, "vael.intersolarsystem.compass.n",
+				"north",
+				"Norden",
+				"észak");
+		add(rows, "vael.intersolarsystem.compass.ne",
+				"north-east",
+				"Nordosten",
+				"északkelet");
+		add(rows, "vael.intersolarsystem.compass.e",
+				"east",
+				"Osten",
+				"kelet");
+		add(rows, "vael.intersolarsystem.compass.se",
+				"south-east",
+				"Südosten",
+				"délkelet");
+		add(rows, "vael.intersolarsystem.compass.s",
+				"south",
+				"Süden",
+				"dél");
+		add(rows, "vael.intersolarsystem.compass.sw",
+				"south-west",
+				"Südwesten",
+				"délnyugat");
+		add(rows, "vael.intersolarsystem.compass.w",
+				"west",
+				"Westen",
+				"nyugat");
+		add(rows, "vael.intersolarsystem.compass.nw",
+				"north-west",
+				"Nordwesten",
+				"északnyugat");
+		add(rows, "vael.intersolarsystem.penthouse.where",
+				"Your penthouse: the tower at x %s, z %s, roof at y %s. The lift in its lobby takes you up.",
+				"Dein Penthouse: der Turm bei x %s, z %s, Dach auf y %s. Der Lift in der Lobby bringt dich hinauf.",
+				"A penthouse-od: a torony x %s, z %s-nél, a tető y %s-en. Az előcsarnokban lévő lift visz fel.");
+		add(rows, "vael.intersolarsystem.penthouse.granted",
+				"The Halo gives you a home: a penthouse on the tower at x %s, z %s (roof y %s). Its lift waits in the lobby.",
+				"Der Halo schenkt dir ein Zuhause: ein Penthouse auf dem Turm bei x %s, z %s (Dach y %s). Sein Lift wartet in der Lobby.",
+				"A Halo otthont ad neked: penthouse a toronyban x %s, z %s-nél (tető y %s). A lift az előcsarnokban vár.");
+		add(rows, "vael.intersolarsystem.council.gather",
+				"The Council of the Halo gathers. Every Vael near turns towards you.",
+				"Der Rat des Halo versammelt sich. Jeder Vael in der Nähe wendet sich dir zu.",
+				"Összegyűlik a Halo Tanácsa. Minden közeli vael feléd fordul.");
+		add(rows, "vael.intersolarsystem.council.title",
+				"The Council of the Halo",
+				"Der Rat des Halo",
+				"A Halo Tanácsa");
+		add(rows, "vael.intersolarsystem.council.sworn",
+				"You are sworn in as Kin. Their tongue holds no more secrets from you.",
+				"Du bist als Verwandter vereidigt. Ihre Sprache hat keine Geheimnisse mehr vor dir.",
+				"Rokonként esküdtél fel. A nyelvük nem rejt több titkot előtted.");
+		add(rows, "vael.intersolarsystem.theft.warning",
+				"A Vael sees what you are doing and shakes their head. Next time it will cost you their trust.",
+				"Ein Vael sieht, was du tust, und schüttelt den Kopf. Beim nächsten Mal kostet es dich ihr Vertrauen.",
+				"Egy vael látja, mit csinálsz, és megcsóválja a fejét. Legközelebb a bizalmukba kerül.");
+		add(rows, "vael.intersolarsystem.wardens",
+				"Wardens step out of the light. They have come for you.",
+				"Wächter treten aus dem Licht. Sie sind deinetwegen gekommen.",
+				"Őrök lépnek ki a fényből. Érted jöttek.");
+		add(rows, "vael.intersolarsystem.soles.no_boots",
+				"Wear boots to fit the soles to.",
+				"Trage Stiefel, an die die Sohlen passen.",
+				"Viselj csizmát, hogy felszerelhesd rá a talpat.");
+		add(rows, "vael.intersolarsystem.soles.already",
+				"Your boots already have gravity soles.",
+				"Deine Stiefel haben schon Gravitationssohlen.",
+				"A csizmádon már van gravitációs talp.");
+		add(rows, "vael.intersolarsystem.soles.fitted",
+				"Gravity soles fitted to %s. Jump again in the air; crouch to fall fast.",
+				"Gravitationssohlen an %s angebracht. Springe in der Luft erneut; ducke dich, um schnell zu fallen.",
+				"Gravitációs talp felszerelve: %s. Ugorj újra a levegőben; guggolj a gyors eséshez.");
+		add(rows, "vael.intersolarsystem.lifter.too_heavy",
+				"The lifter cannot take that.",
+				"Das kann der Heber nicht tragen.",
+				"Ezt nem bírja el az emelő.");
+		add(rows, "vael.intersolarsystem.socket.dark",
+				"The socket is dark: nothing is stored here.",
+				"Der Sockel ist dunkel: hier ist nichts gespeichert.",
+				"A foglalat sötét: semmi sincs benne tárolva.");
+		add(rows, "vael.intersolarsystem.socket.drawn",
+				"You have already drawn this wreck's memory.",
+				"Du hast das Gedächtnis dieses Wracks schon entnommen.",
+				"Ennek a roncsnak az emlékét már kivetted.");
+		add(rows, "vael.intersolarsystem.socket.core",
+				"A data core slides out of the socket, warm and humming: the shuttle's last memories.",
+				"Ein Datenkern gleitet aus dem Sockel, warm und summend: die letzten Erinnerungen der Fähre.",
+				"Egy adatmag csúszik ki a foglalatból, melegen zümmögve: a komp utolsó emlékei.");
+		add(rows, "vael.intersolarsystem.socket.recorder",
+				"The Tessaral's flight recorder comes free. Somewhere far behind you, a Vael bell rings.",
+				"Der Flugschreiber der Tessaral löst sich. Irgendwo weit hinter dir läutet eine Vael-Glocke.",
+				"Kiszabadul a Tessaral repülésrögzítője. Valahol messze mögötted megszólal egy vael harang.");
+		add(rows, "vael.intersolarsystem.lift.dead",
+				"The lift does not answer.",
+				"Der Lift antwortet nicht.",
+				"A lift nem válaszol.");
+		add(rows, "vael.intersolarsystem.lift.not_yours",
+				"This lift goes to someone else's home.",
+				"Dieser Lift führt in das Zuhause eines anderen.",
+				"Ez a lift valaki más otthonába visz.");
+		add(rows, "entity.intersolarsystem.vael.warden",
+				"Vael Warden",
+				"Vael-Wächter",
+				"Vael őr");
+		add(rows, "item.intersolarsystem.data_core",
+				"Data Core",
+				"Datenkern",
+				"Adatmag");
+		add(rows, "item.intersolarsystem.flight_recorder",
+				"Tessaral Flight Recorder",
+				"Flugschreiber der Tessaral",
+				"A Tessaral repülésrögzítője");
+		add(rows, "item.intersolarsystem.vael_primer",
+				"Vael Primer",
+				"Vael-Fibel",
+				"Vael szótár");
+		add(rows, "item.intersolarsystem.gravity_soles",
+				"Gravity Soles",
+				"Gravitationssohlen",
+				"Gravitációs talp");
+		add(rows, "item.intersolarsystem.gravity_lifter",
+				"Gravity Lifter",
+				"Gravitationsheber",
+				"Gravitációs emelő");
+		add(rows, "item.intersolarsystem.vael_weave",
+				"Vael Weave",
+				"Vael-Gewebe",
+				"Vael szövet");
+		add(rows, "block.intersolarsystem.memory_socket",
+				"Memory Socket",
+				"Gedächtnissockel",
+				"Emlékfoglalat");
+		add(rows, "block.intersolarsystem.vael_lift",
+				"Vael Lift",
+				"Vael-Lift",
+				"Vael lift");
+		add(rows, "block.intersolarsystem.singularity_cell",
+				"Singularity Cell",
+				"Singularitätszelle",
+				"Szingularitáscella");
+		add(rows, "tooltip.intersolarsystem.data_core",
+				"A shuttle's memory, from a wreck past the Halo's rim. The archivists want it.",
+				"Das Gedächtnis einer Fähre aus einem Wrack jenseits des Randes. Die Archivare wollen es.",
+				"Egy komp emlékezete a Halo peremén túli roncsból. Az archivisták keresik.");
+		add(rows, "tooltip.intersolarsystem.flight_recorder",
+				"The lost ship's last voyage. Bring it to an archivist.",
+				"Die letzte Reise des verlorenen Schiffs. Bring es einem Archivar.",
+				"Az elveszett hajó utolsó útja. Vidd el egy archivistának.");
+		add(rows, "tooltip.intersolarsystem.vael_primer",
+				"Use: the Vael words you can read, and those you have half heard.",
+				"Benutzen: die Vael-Wörter, die du verstehst, und die halb gehörten.",
+				"Használat: a vael szavak, amiket értesz, és amiket félig hallottál.");
+		add(rows, "tooltip.intersolarsystem.gravity_soles",
+				"Use while wearing boots: a second jump in the air, a soft fall (crouch to drop).",
+				"Mit Stiefeln benutzen: ein zweiter Sprung in der Luft, ein sanfter Fall (ducken zum Fallen).",
+				"Csizmában használd: második ugrás a levegőben, puha esés (guggolj a zuhanáshoz).");
+		add(rows, "tooltip.intersolarsystem.gravity_lifter",
+				"Use on a block to lift it; use again to set it down, crouch to throw.",
+				"Auf einen Block: anheben; nochmal: absetzen, geduckt: werfen.",
+				"Blokkra: felemeli; újra: leteszi, guggolva: elhajítja.");
+		add(rows, "tooltip.intersolarsystem.vael_weave",
+				"A suit module: the thermal and the radiation module in one.",
+				"Ein Anzugmodul: Thermo- und Strahlenmodul in einem.",
+				"Ruhamodul: a hő- és a sugármodul egyben.");
+		add(rows, "tooltip.intersolarsystem.singularity_cell",
+				"A power grid generator: 6 kW, day and night, anywhere.",
+				"Ein Netzgenerator: 6 kW, Tag und Nacht, überall.",
+				"Hálózati generátor: 6 kW, éjjel-nappal, bárhol.");
+		add(rows, "tooltip.intersolarsystem.soles_fitted",
+				"Gravity soles fitted",
+				"Gravitationssohlen angebracht",
+				"Gravitációs talp felszerelve");
+		add(rows, "suit.intersolarsystem.module.vael",
+				"Vael weave",
+				"Vael-Gewebe",
+				"Vael szövet");
+		add(rows, "body.intersolarsystem.source.reactor",
+				"a broken reactor",
+				"ein gebrochener Reaktor",
+				"egy sérült reaktor");
+		add(rows, "advancement.intersolarsystem.vael.visitor",
+				"A Known Face",
+				"Ein bekanntes Gesicht",
+				"Ismerős arc");
+		add(rows, "advancement.intersolarsystem.vael.visitor.desc",
+				"Become a Visitor of the Vael",
+				"Werde ein Besucher der Vael",
+				"Légy a vaelek látogatója");
+		add(rows, "advancement.intersolarsystem.vael.guest",
+				"Guest of the Halo",
+				"Gast des Halo",
+				"A Halo vendége");
+		add(rows, "advancement.intersolarsystem.vael.guest.desc",
+				"Become a Guest of the Vael: most of their words become clear",
+				"Werde ein Gast der Vael: die meisten ihrer Worte werden klar",
+				"Légy a vaelek vendége: a szavaik nagy része érthetővé válik");
+		add(rows, "advancement.intersolarsystem.vael.friend",
+				"Naeth",
+				"Naeth",
+				"Naeth");
+		add(rows, "advancement.intersolarsystem.vael.friend.desc",
+				"Become a Friend of the Vael",
+				"Werde ein Freund der Vael",
+				"Légy a vaelek barátja");
+		add(rows, "advancement.intersolarsystem.vael.kin",
+				"Vael'shi",
+				"Vael'shi",
+				"Vael'shi");
+		add(rows, "advancement.intersolarsystem.vael.kin.desc",
+				"Be sworn in as Kin by the Council of the Halo",
+				"Lass dich vom Rat des Halo als Verwandter vereidigen",
+				"Esküdj fel rokonként a Halo Tanácsa előtt");
+		add(rows, "advancement.intersolarsystem.vael.tongue",
+				"Vael'eth",
+				"Vael'eth",
+				"Vael'eth");
+		add(rows, "advancement.intersolarsystem.vael.tongue.desc",
+				"Learn thirty words of the Vael tongue",
+				"Lerne dreißig Wörter der Vael-Sprache",
+				"Tanulj meg harminc szót a vael nyelvből");
+		add(rows, "advancement.intersolarsystem.vael.cores",
+				"Memory of the Fallen",
+				"Erinnerung der Gefallenen",
+				"Az elveszettek emléke");
+		add(rows, "advancement.intersolarsystem.vael.cores.desc",
+				"Bring the archivists three data cores from the wrecks beyond the rim",
+				"Bringe den Archivaren drei Datenkerne aus den Wracks jenseits des Randes",
+				"Vigyél az archivistáknak három adatmagot a peremen túli roncsokból");
+		add(rows, "advancement.intersolarsystem.vael.collector",
+				"Out on the Boom",
+				"Draußen auf dem Ausleger",
+				"Kint a gémen");
+		add(rows, "advancement.intersolarsystem.vael.collector.desc",
+				"Help the engineers mend the collector",
+				"Hilf den Ingenieuren, den Kollektor zu reparieren",
+				"Segíts a mérnököknek megjavítani a kollektort");
+		add(rows, "advancement.intersolarsystem.vael.ship",
+				"The Tessaral",
+				"Die Tessaral",
+				"A Tessaral");
+		add(rows, "advancement.intersolarsystem.vael.ship.desc",
+				"Bring home the lost ship's flight recorder",
+				"Bringe den Flugschreiber des verlorenen Schiffs heim",
+				"Hozd haza az elveszett hajó repülésrögzítőjét");
+		add(rows, "advancement.intersolarsystem.vael.boots",
+				"Light on Your Feet",
+				"Leichtfüßig",
+				"Könnyű léptek");
+		add(rows, "advancement.intersolarsystem.vael.boots.desc",
+				"Jump twice with gravity boots",
+				"Springe zweimal mit Gravitationsstiefeln",
+				"Ugorj kettőt gravitációs csizmában");
+		add(rows, "advancement.intersolarsystem.vael.outcast",
+				"Keth",
+				"Keth",
+				"Keth");
+		add(rows, "advancement.intersolarsystem.vael.outcast.desc",
+				"Be cast out by the Vael",
+				"Werde von den Vael verstoßen",
+				"Légy kitaszított a vaelek között");
+		add(rows, "objective.intersolarsystem.vael_guest",
+				"Become a Guest of the Vael",
+				"Werde ein Gast der Vael",
+				"Légy a vaelek vendége");
+		add(rows, "objective.intersolarsystem.vael_guest.desc",
+				"Talk to a Vael (right click). Trade, bring gifts and do the day's requests: at 60 standing most of their words become clear.",
+				"Sprich mit einem Vael (Rechtsklick). Handle, bring Geschenke und erfülle die Bitten des Tages: bei 60 Ansehen werden die meisten Worte klar.",
+				"Beszélj egy vaellel (jobb klikk). Kereskedj, vigyél ajándékot, és teljesítsd a napi kéréseket: 60 hírnévnél a szavaik nagy része érthetővé válik.");
+		add(rows, "objective.intersolarsystem.vael_tongue",
+				"Learn thirty Vael words",
+				"Lerne dreißig Vael-Wörter",
+				"Tanulj meg harminc vael szót");
+		add(rows, "objective.intersolarsystem.vael_tongue.desc",
+				"Listen as they pass: a word heard five times sticks. The archivists give a lesson a day; the primer lists what you know.",
+				"Hör zu, wenn sie vorbeigehen: ein Wort, fünfmal gehört, bleibt hängen. Die Archivare geben täglich eine Lektion; die Fibel listet, was du weißt.",
+				"Figyeld, mit mondanak: az ötször hallott szó megragad. Az archivisták naponta adnak egy leckét; a szótár mutatja, mit tudsz.");
+		add(rows, "objective.intersolarsystem.vael_tasks",
+				"Do the Halo's three great tasks",
+				"Erfülle die drei großen Aufgaben des Halo",
+				"Teljesítsd a Halo három nagy feladatát");
+		add(rows, "objective.intersolarsystem.vael_tasks.desc",
+				"The data cores from the wrecks past the rim, the collector's parts, the Tessaral's flight recorder (Tasks, on any Vael's panel).",
+				"Die Datenkerne aus den Wracks jenseits des Randes, die Teile des Kollektors, der Flugschreiber der Tessaral (Aufgaben, im Panel jedes Vael).",
+				"Az adatmagok a peremen túli roncsokból, a kollektor alkatrészei, a Tessaral repülésrögzítője (Teendők, bármely vael paneljén).");
+		add(rows, "objective.intersolarsystem.vael_kin",
+				"Be sworn in as Kin",
+				"Lass dich als Verwandter vereidigen",
+				"Esküdj fel rokonként");
+		add(rows, "objective.intersolarsystem.vael_kin.desc",
+				"With 260 standing and the three tasks done, an archivist or concierge takes you before the Council. Kin get a penthouse.",
+				"Mit 260 Ansehen und den drei Aufgaben bringt dich ein Archivar oder Concierge vor den Rat. Verwandte bekommen ein Penthouse.",
+				"260 hírnévvel és a három feladattal egy archivista vagy portás a Tanács elé vezet. A rokonok penthouse-t kapnak.");
 		check(rows);
 		return List.copyOf(rows);
 	}

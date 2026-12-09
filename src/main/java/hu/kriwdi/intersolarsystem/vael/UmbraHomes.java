@@ -47,6 +47,24 @@ public final class UmbraHomes extends SavedData {
 		hu.kriwdi.intersolarsystem.progress.ModAdvancements.claimedSuite(player);
 	}
 
+	/** Whether the player holds a suite whose console is within {@code radius} blocks of this spot. */
+	public boolean ownsNear(ServerLevel level, BlockPos pos, UUID player, int radius) {
+		String dim = level.dimension().identifier() + "|";
+		for (var e : owners.entrySet()) {
+			if (!e.getValue().uuid().equals(player) || !e.getKey().startsWith(dim)) {
+				continue;
+			}
+			String[] p = e.getKey().substring(dim.length()).split("\\|");
+			if (p.length == 3) {
+				BlockPos at = new BlockPos(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
+				if (at.distSqr(pos) <= (double) radius * radius) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** How many suites are claimed (anyone's). */
 	public int total() {
 		return owners.size();

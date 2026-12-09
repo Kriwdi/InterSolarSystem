@@ -242,17 +242,59 @@ def vael():
          "The Ring of Light", "Der Lichtring", "A fénygyűrű",
          "Read the log in the Halo's observatory", "Lies das Logbuch in der Sternwarte des Halo",
          "Olvasd el a naplót a Halo obszervatóriumában"),
+        ("visitor", "graviton_chip", dict(IMPOSSIBLE),
+         "A Known Face", "Ein bekanntes Gesicht", "Ismerős arc",
+         "Become a Visitor of the Vael", "Werde ein Besucher der Vael", "Légy a vaelek látogatója"),
+        ("guest", "habitat_key", dict(IMPOSSIBLE),
+         "Guest of the Halo", "Gast des Halo", "A Halo vendége",
+         "Become a Guest of the Vael: most of their words become clear",
+         "Werde ein Gast der Vael: die meisten ihrer Worte werden klar",
+         "Légy a vaelek vendége: a szavaik nagy része érthetővé válik"),
+        ("friend", "lumen_fruit", dict(IMPOSSIBLE),
+         "Naeth", "Naeth", "Naeth",
+         "Become a Friend of the Vael", "Werde ein Freund der Vael", "Légy a vaelek barátja"),
+        ("kin", "singularity_cell", dict(IMPOSSIBLE),
+         "Vael'shi", "Vael'shi", "Vael'shi",
+         "Be sworn in as Kin by the Council of the Halo", "Lass dich vom Rat des Halo als Verwandter vereidigen",
+         "Esküdj fel rokonként a Halo Tanácsa előtt"),
+        ("tongue", "vael_primer", dict(IMPOSSIBLE),
+         "Vael'eth", "Vael'eth", "Vael'eth",
+         "Learn thirty words of the Vael tongue", "Lerne dreißig Wörter der Vael-Sprache",
+         "Tanulj meg harminc szót a vael nyelvből"),
+        ("cores", "data_core", dict(IMPOSSIBLE),
+         "Memory of the Fallen", "Erinnerung der Gefallenen", "Az elveszettek emléke",
+         "Bring the archivists three data cores from the wrecks beyond the rim",
+         "Bringe den Archivaren drei Datenkerne aus den Wracks jenseits des Randes",
+         "Vigyél az archivistáknak három adatmagot a peremen túli roncsokból"),
+        ("collector", "rare_earth_magnet", dict(IMPOSSIBLE),
+         "Out on the Boom", "Draußen auf dem Ausleger", "Kint a gémen",
+         "Help the engineers mend the collector", "Hilf den Ingenieuren, den Kollektor zu reparieren",
+         "Segíts a mérnököknek megjavítani a kollektort"),
+        ("ship", "flight_recorder", dict(IMPOSSIBLE),
+         "The Tessaral", "Die Tessaral", "A Tessaral",
+         "Bring home the lost ship's flight recorder", "Bringe den Flugschreiber des verlorenen Schiffs heim",
+         "Hozd haza az elveszett hajó repülésrögzítőjét"),
+        ("boots", "gravity_soles", dict(IMPOSSIBLE),
+         "Light on Your Feet", "Leichtfüßig", "Könnyű léptek",
+         "Jump twice with gravity boots", "Springe zweimal mit Gravitationsstiefeln",
+         "Ugorj kettőt gravitációs csizmában"),
+        ("outcast", "minecraft:barrier", dict(IMPOSSIBLE),
+         "Keth", "Keth", "Keth",
+         "Be cast out by the Vael", "Werde von den Vael verstoßen", "Légy kitaszított a vaelek között"),
         ("caught", "lead", dict(IMPOSSIBLE),
          "Caught", "Aufgefangen", "Elkapva",
          "Fall off the Halo and get caught by its tractor field",
          "Falle vom Halo und lass dich von seinem Traktorfeld auffangen",
          "Ess le a Halóról, és hagyd, hogy a vonósugár elkapjon"),
     ]
-    parents = {"lens": "vael/chips", "jump": "vael/lens", "trade": "vael/chips", "builder": "vael/trade"}
+    parents = {"lens": "vael/chips", "jump": "vael/lens", "trade": "vael/chips", "builder": "vael/trade",
+               "visitor": "vael/trade", "guest": "vael/visitor", "friend": "vael/guest", "kin": "vael/friend",
+               "tongue": "vael/visitor", "cores": "vael/visitor", "collector": "vael/cores",
+               "ship": "vael/collector", "boots": "vael/guest", "outcast": "vael/root"}
     for name, icon, crit, en, de, hu, den, dde, dhu in rows:
-        frame = "challenge" if name == "caught" else "task"
-        write(f"vael/{name}", parents.get(name, "vael/root"), icon, crit, frame=frame, hidden=name == "caught",
-              xp=40 if name == "caught" else 0)
+        frame = "challenge" if name in ("caught", "kin", "ship") else "goal" if name in ("friend", "tongue") else "task"
+        write(f"vael/{name}", parents.get(name, "vael/root"), icon, crit, frame=frame,
+              hidden=name in ("caught", "outcast"), xp=40 if name in ("caught", "ship") else 100 if name == "kin" else 0)
         lang(f"vael/{name}", en, de, hu, den, dde, dhu)
 
 

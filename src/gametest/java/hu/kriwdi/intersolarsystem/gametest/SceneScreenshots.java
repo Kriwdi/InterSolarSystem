@@ -872,6 +872,73 @@ public class SceneScreenshots implements FabricClientGameTest {
 						+ " " + (hy + 20) + " " + (hz + 263));
 				context.waitTicks(140);
 				context.takeScreenshot("19v_umbra_city_street");
+				// Talking with a Vael as a Visitor: the greeting half in glyphs, half understood; then the primer.
+				game.getServer().runCommand("gamemode survival @a");
+				game.getServer().runCommand(um + (hx + 24.5) + " " + (hy + 1) + " " + (hz + 0.5) + " 90 5");
+				context.waitTicks(40);
+				game.getServer().runOnServer(server -> {
+					var umbra = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.UMBRA.dimension());
+					var p = server.getPlayerList().getPlayers().get(0);
+					hu.kriwdi.intersolarsystem.vael.VaelStanding.forget(p);
+					hu.kriwdi.intersolarsystem.vael.VaelStanding.set(p, 34);
+					for (int i = 0; i < 5; i++) {
+						hu.kriwdi.intersolarsystem.vael.VaelTongue.say(p, "ambient." + i, true);
+						hu.kriwdi.intersolarsystem.vael.VaelTongue.say(p, "role.artificer", true);
+					}
+					var v = hu.kriwdi.intersolarsystem.creature.Creatures.VAEL.create(umbra,
+							net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+					v.snapTo(hx + 22.5, hy + 1, hz + 0.5, -90.0F, 0.0F);
+					v.setRole(1);
+					v.setNoAi(true);
+					umbra.addFreshEntity(v);
+					hu.kriwdi.intersolarsystem.vael.VaelPanels.main(v, p);
+				});
+				context.waitTicks(30);
+				context.takeScreenshot("19v_vael_panel");
+				game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.vael.VaelPanels.primer(
+						server.getPlayerList().getPlayers().get(0)));
+				context.waitTicks(20);
+				context.takeScreenshot("19v_vael_primer");
+				context.setScreen(() -> null);
+				game.getServer().runCommand("kill @e[type=intersolarsystem:vael,x=" + (hx + 22) + ",y=" + hy + ",z=" + hz
+						+ ",distance=..3]");
+				// A shuttle wreck past the rim with its trail of debris, the Tessaral further out, a Kin's penthouse.
+				int[][] wrecks = game.getServer().computeOnServer(server -> {
+					var umbra = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.UMBRA.dimension());
+					int[][] out = new int[3][];
+					for (int k = 0; k < 2; k++) {
+						int i = k == 0 ? 0 : hu.kriwdi.intersolarsystem.vael.VaelWrecks.TESSARAL;
+						hu.kriwdi.intersolarsystem.vael.VaelWrecks.ensure(umbra, i);
+						var s = hu.kriwdi.intersolarsystem.vael.VaelWrecks.site(umbra, i);
+						out[k] = new int[] {s.centre().getX(), s.centre().getY(), s.centre().getZ()};
+					}
+					var t = hu.kriwdi.intersolarsystem.vael.VaelPenthouse.grant(umbra,
+							server.getPlayerList().getPlayers().get(0));
+					out[2] = new int[] {t.x(), t.roof(), t.z()};
+					return out;
+				});
+				game.getServer().runCommand("gamemode spectator @a");
+				for (int k = 0; k < 2; k++) {
+					int[] w = wrecks[k];
+					double d = Math.hypot(w[0], w[2]);
+					double ux = w[0] / d, uz = w[2] / d;
+					int back = k == 0 ? 26 : 44;
+					game.getServer().runCommand(um + Math.round(w[0] - ux * back - uz * 8) + " " + (w[1] + (k == 0 ? 9 : 14))
+							+ " " + Math.round(w[2] - uz * back + ux * 8) + " facing " + w[0] + " " + w[1] + " " + w[2]);
+					context.waitTicks(160);
+					context.takeScreenshot(k == 0 ? "19v_vael_wreck" : "19v_tessaral");
+				}
+				int[] ph = wrecks[2];
+				game.getServer().runCommand(um + (ph[0] + 11) + " " + (ph[1] + 9) + " " + (ph[2] + 11) + " facing " + ph[0]
+						+ " " + (ph[1] + 1) + " " + ph[2]);
+				context.waitTicks(120);
+				context.takeScreenshot("19v_kin_penthouse");
+				game.getServer().runCommand(um + (ph[0] + 1.5) + " " + ph[1] + " " + (ph[2] + 2.5) + " facing " + (ph[0] - 4)
+						+ " " + (ph[1] + 1) + " " + (ph[2] - 3));
+				context.waitTicks(60);
+				context.takeScreenshot("19v_penthouse_inside");
+				game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.vael.VaelStanding.forget(
+						server.getPlayerList().getPlayers().get(0)));
 			}
 			BlockPos foot = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("venus/venera13");
 			if (foot != null) {

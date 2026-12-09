@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "intersolarsystem:block/vael_lift_top",
+    "bottom": "intersolarsystem:block/vael_hull",
+    "side": "intersolarsystem:block/vael_lift_side"
+  }
+}

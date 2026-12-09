@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:vael/guest",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:lumen_fruit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.friend"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.friend.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

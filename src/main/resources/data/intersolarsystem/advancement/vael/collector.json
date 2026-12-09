@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:vael/cores",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:rare_earth_magnet"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.collector"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.collector.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

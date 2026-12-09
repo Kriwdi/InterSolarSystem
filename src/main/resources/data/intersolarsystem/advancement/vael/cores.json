@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:vael/visitor",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:data_core"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.cores"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.cores.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

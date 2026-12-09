@@ -139,7 +139,16 @@ public final class ObjectiveList {
 			new Objective("umbra_visit", Track.VAEL, "vael", 1, visit("umbra")),
 			new Objective("vael_trade", Track.VAEL, "vael", 1, c -> c.marked("vael_trade") ? 1 : 0),
 			new Objective("vael_home", Track.VAEL, "vael", 1,
-					c -> hu.kriwdi.intersolarsystem.vael.UmbraHomes.get(c.server()).total() > 0 ? 1 : 0));
+					c -> hu.kriwdi.intersolarsystem.vael.UmbraHomes.get(c.server()).total() > 0 ? 1 : 0),
+			// Standing with the Vael and their tongue (the best of the crew counts).
+			new Objective("vael_guest", Track.VAEL, "vael", hu.kriwdi.intersolarsystem.vael.VaelStanding.AT[1],
+					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> e.rep())),
+			new Objective("vael_tongue", Track.VAEL, "vael", 30,
+					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> e.learned().size())),
+			new Objective("vael_tasks", Track.VAEL, "vael", 3,
+					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> Math.min(3, e.stage() / 2))),
+			new Objective("vael_kin", Track.VAEL, "vael", 1,
+					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> e.kin() ? 1 : 0)));
 
 	/** Whether a side track has opened (the main track is always open). */
 	static boolean open(Track track, java.util.Set<String> done) {
