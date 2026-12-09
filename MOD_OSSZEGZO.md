@@ -30,7 +30,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 - roncsok: hajó, bálna, rakétafokozat, műhold
 - farmok, olajkutak, rádiótorony, napfarm stb.
 
-A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal szerelsz ki alkatrészt, és van újrahasznosító és olajfinomító is.
+A legközelebbi romot a **roncsérzékelő** keresi meg (kb. 640 blokkon belül, iránytűsávval). A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal szerelsz ki alkatrészt, és van újrahasznosító és olajfinomító is.
 
 **Túlélés.**
 - Szennyezett víz és levegő, sugárzás.

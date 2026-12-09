@@ -323,8 +323,14 @@ public final class SmokeTest {
 		if (map.isEmpty() || marks == null || marks.decorations().isEmpty()) {
 			LOGGER.error("[SMOKETEST-FAIL] start kit: no spaceport map ({})", items);
 		} else {
-			LOGGER.info("[SMOKETEST] start kit: {} items, spaceport map marks {}", items.size(),
-					marks.decorations().values().iterator().next().x() + "," + marks.decorations().values().iterator().next().z());
+			String heard = hu.kriwdi.intersolarsystem.salvage.ScrapSensor.probe(level, level.getRespawnData().pos());
+			String nowhere = hu.kriwdi.intersolarsystem.salvage.ScrapSensor.probe(
+					server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOON), BlockPos.ZERO);
+			if (heard == null || nowhere != null) {
+				LOGGER.error("[SMOKETEST-FAIL] scrap sensor: at spawn {}, on the Moon {}", heard, nowhere);
+			}
+			LOGGER.info("[SMOKETEST] start kit: {} items, spaceport map marks {}; scrap sensor hears {}", items.size(),
+					marks.decorations().values().iterator().next().x() + "," + marks.decorations().values().iterator().next().z(), heard);
 		}
 	}
 

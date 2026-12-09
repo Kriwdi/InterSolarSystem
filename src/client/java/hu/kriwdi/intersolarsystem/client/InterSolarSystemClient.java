@@ -89,6 +89,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core"
 					: item == hu.kriwdi.intersolarsystem.body.MedicalItems.RESPIRATOR ? "respirator"
 					: item == hu.kriwdi.intersolarsystem.camp.CampItems.FIELD_RADIO ? "field_radio"
+					: item == hu.kriwdi.intersolarsystem.content.ModItems.SCRAP_SENSOR ? "scrap_sensor"
 					: item == hu.kriwdi.intersolarsystem.survey.Survey.HOLOMAP ? "holomap"
 					: item == hu.kriwdi.intersolarsystem.survey.Survey.RESOURCE_SCANNER ? "resource_scanner"
 					: item == hu.kriwdi.intersolarsystem.survey.Survey.SURVEY_SCANNER ? "deep_scanner"

@@ -79,6 +79,9 @@ The technology is salvaged, not invented. On the dead Earth the ruins' chests an
 | Rusted Panel (x2) | 4 scrap metal; a panel breaks back down into 2 scrap metal |
 | Multitool | 2 iron ingots, 1 salvaged circuit, 1 salvaged wiring, 3 scrap metal |
 | Navigation Console | 2 glass panes, 1 compass, 2 salvaged circuits, 1 salvaged wiring, 3 scrap metal |
+| Scrap Sensor | 1 compass, 1 salvaged wiring, 2 scrap metal, 1 battery cell (recharge: sensor + battery cell) |
+
+The **Scrap Sensor** is the first finder on the dead Earth: a click names the nearest ruin of the mod within about 640 blocks (40 chunks), with its distance and bearing, and sets the compass strip on it for two minutes. Standing at one (within 40 blocks) it names it and points on to the nearest ruin of another kind. 5 s cooldown, 64 uses. Code: `salvage/ScrapSensor` (one `findNearestMapStructure` over every structure of the mod).
 
 ## Hidden faults, diagnostics and test hops
 

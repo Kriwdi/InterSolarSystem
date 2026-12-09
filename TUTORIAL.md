@@ -366,6 +366,8 @@ A struktúrák ládáiban és hordóiban kimentett technológia, élelem és ala
 | **Verdant-laboratórium** (ahol a Szürke Virágzás kiszabadult: négy üvegházcsarnok, a 4-es betörve, háromszintes laborépület, elszigetelő blokk zsilippel, öntözőcsatorna, alatta mintatároló trezor) | savas mocsár, megkövült erdő, farmvidék, világonként legalább 2 | labor- és kutatóállomás-zsákmány, magok |
 | **Metróhálózat** (állomás lépcsővel, alagutak) | megapolisz, hamusivatag, farmvidék, szeméthegyek | városi zsákmány, élelem |
 
+**Roncsérzékelő.** Az első keresőeszköz a halott Földön: egy iránytű, egy mentett vezeték, két fémhulladék és egy akkucella (`" V "`, `"FIF"`, `" A "`). Jobb kattintásra kb. 640 blokkon belül megkeresi a legközelebbi romot (a fenti táblázat bármelyikét), kiírja a nevét, a távolságát és az irányát, és a képernyő tetején lévő iránytűsávot két percre rá állítja. Ha már egy rom mellett állsz (40 blokkon belül), megnevezi, és a következő, más fajtájú felé mutat. 5 másodperc a töltése, 64 használat után akkucellával újratölthető a barkácsasztalnál. A Földön kívül csak zúgást hall.
+
 **A Föld 20 000 blokk széles** (világhatár ±10 000). A ritka nagy romokból (repülőtér, kórház, megaváros, űrközpont, magbank, gát, kolóniák, oázis-menedék, bunkerhálózat, Verdant-labor) minden világban garantáltan van legalább egy-kettő, a középponttól pár kilométerre, a legsíkabb közeli helyen.
 
 ### Történet: feljegyzések, adatszalagok, terminálok, kézikönyvek
@@ -543,6 +545,7 @@ A receptek a receptkönyvben is megjelennek. Az alábbi táblázatok a pontos ho
 | Diagnosztikai konzol | 5 fémhulladék, 1 üveglap, 2 áramkör, 1 vörös por |
 | Navigációs konzol | 3 fémhulladék, 2 üveglap, 1 iránytű, 2 áramkör, 1 vezeték |
 | Multiszerszám | 2 vasrúd, 1 áramkör, 1 vezeték, 3 fémhulladék |
+| Roncsérzékelő | 1 iránytű, 1 vezeték, 2 fémhulladék, 1 akkucella (újratöltés: érzékelő + akkucella) |
 | Rozsdás panel (2 db) | 4 fémhulladék |
 | Raktérbővítő készlet | 4 titánlemez, 1 láda, 1 hordó, 2 alumíniumrúd, 1 javítókészlet |
 | Labormodul-készlet | 4 titánlemez, 1 üveg, 1 áramkör, 1 főzőállvány, 1 búzamag, 1 javítókészlet |

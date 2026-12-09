@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "intersolarsystem:scrap_sensor",
+    "intersolarsystem:battery_cell"
+  ],
+  "result": {
+    "id": "intersolarsystem:scrap_sensor",
+    "count": 1
+  }
+}

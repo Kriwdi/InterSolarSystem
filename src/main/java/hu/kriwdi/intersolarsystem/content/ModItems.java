@@ -15,7 +15,8 @@ import net.minecraft.world.item.equipment.ArmorType;
 import hu.kriwdi.intersolarsystem.core.ModIds;
 
 public final class ModItems {
-	public static final Item SCRAP_SENSOR = register("scrap_sensor", Item::new, new Item.Properties());
+	public static final Item SCRAP_SENSOR = register("scrap_sensor",
+			hu.kriwdi.intersolarsystem.salvage.ScrapSensor::new, new Item.Properties().durability(64));
 
 	public static final Item REPAIR_KIT = register("repair_kit", Item::new, new Item.Properties().stacksTo(16));
 

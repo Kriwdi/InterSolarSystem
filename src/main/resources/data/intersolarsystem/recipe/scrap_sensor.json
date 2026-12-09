@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "intersolarsystem:salvaged_wiring",
+    "S": "intersolarsystem:scrap_metal",
+    "C": "minecraft:compass",
+    "B": "intersolarsystem:battery_cell"
+  },
+  "pattern": [
+    " W ",
+    "SCS",
+    " B "
+  ],
+  "result": {
+    "id": "intersolarsystem:scrap_sensor",
+    "count": 1
+  }
+}

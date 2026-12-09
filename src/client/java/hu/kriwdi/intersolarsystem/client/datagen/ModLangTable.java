@@ -9446,6 +9446,150 @@ public final class ModLangTable {
 				"Scorched Hull Plating",
 				"Versengte Hüllenplatte",
 				"Megperzselt hajótest");
+		add(rows, "tooltip.intersolarsystem.scrap_sensor",
+				"Use: it listens for the nearest ruin (bunker, wreck, colony, lab...) within about 640 blocks and sets the compass strip on it. Standing in one, it points on to the next of another kind. 64 uses; recharge with a battery cell.",
+				"Benutzen: lauscht nach der nächsten Ruine (Bunker, Wrack, Kolonie, Labor...) im Umkreis von etwa 640 Blöcken und stellt den Kompassstreifen darauf ein. Steht man in einer, zeigt er zur nächsten anderer Art. 64 Einsätze; mit einer Akkuzelle aufladen.",
+				"Használat: a legközelebbi romot (bunker, roncs, kolónia, labor...) keresi kb. 640 blokkon belül, és ráállítja az iránytűsávot. Ha már egyben állsz, a következő, másféle felé mutat. 64 használat; akkucellával tölthető.");
+		add(rows, "sensor.intersolarsystem.flat",
+				"The sensor is flat: charge it with a battery cell at a crafting table.",
+				"Der Sensor ist leer: an der Werkbank mit einer Akkuzelle aufladen.",
+				"Az érzékelő lemerült: töltsd fel egy akkucellával a barkácsasztalnál.");
+		add(rows, "sensor.intersolarsystem.here",
+				"Scrap sensor: you are at the %s.",
+				"Schrottsensor: du bist bei: %s.",
+				"Roncsérzékelő: itt vagy: %s.");
+		add(rows, "sensor.intersolarsystem.found",
+				"Scrap sensor: %s, %s m %s.",
+				"Schrottsensor: %s, %s m Richtung %s.",
+				"Roncsérzékelő: %s, %s m-re, %s felé.");
+		add(rows, "sensor.intersolarsystem.nothing",
+				"Scrap sensor: only static. Nothing to salvage within its reach here.",
+				"Schrottsensor: nur Rauschen. In Reichweite gibt es hier nichts zu bergen.",
+				"Roncsérzékelő: csak zúgás. Itt a hatótávon belül nincs mit kimenteni.");
+		add(rows, "ruin.intersolarsystem.airport",
+				"airport",
+				"Flughafen",
+				"repülőtér");
+		add(rows, "ruin.intersolarsystem.barracks",
+				"barracks",
+				"Kaserne",
+				"laktanya");
+		add(rows, "ruin.intersolarsystem.bunker_large",
+				"large bunker",
+				"großer Bunker",
+				"nagy bunker");
+		add(rows, "ruin.intersolarsystem.bunker_network",
+				"bunker network",
+				"Bunkernetz",
+				"bunkerhálózat");
+		add(rows, "ruin.intersolarsystem.bunker_small",
+				"small bunker",
+				"kleiner Bunker",
+				"kis bunker");
+		add(rows, "ruin.intersolarsystem.cargo_capsule",
+				"cargo capsule",
+				"Frachtkapsel",
+				"teherkapszula");
+		add(rows, "ruin.intersolarsystem.colony_burnt",
+				"burnt colony",
+				"abgebrannte Kolonie",
+				"leégett kolónia");
+		add(rows, "ruin.intersolarsystem.colony_frozen",
+				"frozen colony",
+				"gefrorene Kolonie",
+				"fagyott kolónia");
+		add(rows, "ruin.intersolarsystem.colony_overgrown",
+				"overgrown colony",
+				"überwucherte Kolonie",
+				"benőtt kolónia");
+		add(rows, "ruin.intersolarsystem.crashed_satellite",
+				"crashed satellite",
+				"abgestürzter Satellit",
+				"lezuhant műhold");
+		add(rows, "ruin.intersolarsystem.dam",
+				"dam",
+				"Staudamm",
+				"gát");
+		add(rows, "ruin.intersolarsystem.dead_city",
+				"dead city",
+				"tote Stadt",
+				"halott város");
+		add(rows, "ruin.intersolarsystem.drone_site",
+				"drone site",
+				"Drohnenplatz",
+				"drónállás");
+		add(rows, "ruin.intersolarsystem.dry_shipwreck",
+				"stranded shipwreck",
+				"gestrandetes Schiffswrack",
+				"kiszáradt hajóroncs");
+		add(rows, "ruin.intersolarsystem.farmhouse",
+				"farmhouse",
+				"Bauernhaus",
+				"tanya");
+		add(rows, "ruin.intersolarsystem.hospital",
+				"hospital",
+				"Krankenhaus",
+				"kórház");
+		add(rows, "ruin.intersolarsystem.karman_spaceport",
+				"Kármán spaceport",
+				"Kármán-Raumhafen",
+				"Kármán-űrkikötő");
+		add(rows, "ruin.intersolarsystem.metro",
+				"metro station",
+				"U-Bahn-Station",
+				"metróállomás");
+		add(rows, "ruin.intersolarsystem.oasis_refuge",
+				"oasis refuge",
+				"Oasen-Zuflucht",
+				"oázis-menedék");
+		add(rows, "ruin.intersolarsystem.oil_pumpjack",
+				"oil pumpjack",
+				"Pferdekopfpumpe",
+				"olajkút");
+		add(rows, "ruin.intersolarsystem.radio_tower",
+				"radio tower",
+				"Funkturm",
+				"rádiótorony");
+		add(rows, "ruin.intersolarsystem.research_lab",
+				"research lab",
+				"Forschungslabor",
+				"kutatólabor");
+		add(rows, "ruin.intersolarsystem.research_station",
+				"research station",
+				"Forschungsstation",
+				"kutatóállomás");
+		add(rows, "ruin.intersolarsystem.rocket_stage",
+				"fallen rocket stage",
+				"abgestürzte Raketenstufe",
+				"lezuhant rakétafokozat");
+		add(rows, "ruin.intersolarsystem.seed_bank",
+				"seed bank",
+				"Saatgutbank",
+				"magbank");
+		add(rows, "ruin.intersolarsystem.solar_farm",
+				"solar farm",
+				"Solarpark",
+				"naperőmű");
+		add(rows, "ruin.intersolarsystem.space_center",
+				"space center",
+				"Raumfahrtzentrum",
+				"űrközpont");
+		add(rows, "ruin.intersolarsystem.survivor_camp",
+				"survivor camp",
+				"Überlebendenlager",
+				"túlélőtábor");
+		add(rows, "ruin.intersolarsystem.terraformer",
+				"terraformer",
+				"Terraformer",
+				"terraformáló");
+		add(rows, "ruin.intersolarsystem.verdant_lab",
+				"Verdant lab",
+				"Verdant-Labor",
+				"Verdant-laboratórium");
+		add(rows, "ruin.intersolarsystem.whale_skeleton",
+				"whale skeleton",
+				"Walskelett",
+				"bálnacsontváz");
 		check(rows);
 		return List.copyOf(rows);
 	}
