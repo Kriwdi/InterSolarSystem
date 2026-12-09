@@ -92,6 +92,11 @@ public record ShipViewPayload(int phase, int remainingTicks, int totalTicks, Str
 
 	private static final Map<Long, String> GROUND_CACHE = new ConcurrentHashMap<>();
 
+	/** Another world has other biomes. */
+	public static void reset() {
+		GROUND_CACHE.clear();
+	}
+
 	/** The dead Earth's biome at a column (its painted ground has the same name); ash desert elsewhere. */
 	static String earthGround(MinecraftServer server, int x, int z) {
 		long key = ((long) x << 32) ^ (z & 0xFFFFFFFFL);

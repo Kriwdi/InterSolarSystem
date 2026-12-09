@@ -71,7 +71,7 @@ public final class EarthEnvironment {
 
 	private static void warn(ServerPlayer player, long now, String key) {
 		Long last = LAST_WARNING.get(player.getUUID());
-		if (last == null || now - last >= WARNING_INTERVAL) {
+		if (last == null || now < last || now - last >= WARNING_INTERVAL) {
 			LAST_WARNING.put(player.getUUID(), now);
 			player.sendSystemMessage(Component.translatable(key));
 		}

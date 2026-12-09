@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "transportation",
+  "category": "misc",
   "key": {
     "P": "intersolarsystem:titanium_plate",
     "C": "intersolarsystem:salvaged_circuit",

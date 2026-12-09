@@ -57,6 +57,10 @@ public final class ObjectiveList {
 		return c -> each.stream().mapToInt(f -> f.applyAsInt(c)).sum();
 	}
 
+	private static ToIntFunction<Objectives.Context> anyOf(ToIntFunction<Objectives.Context> count) {
+		return c -> Math.min(1, count.applyAsInt(c));
+	}
+
 	private static Objective gear(String id, int goal, ToIntFunction<Objectives.Context> p) {
 		return new Objective(id, Track.GEAR, "gear", goal, p);
 	}
@@ -129,6 +133,7 @@ public final class ObjectiveList {
 			gear("suit_modules", 3, heldAll("thermal_module", "pressure_module", "radiation_module")),
 			gear("eva", 2, heldAll("safety_tether", "mmu_pack")),
 			gear("graffiti", 1, held("spray_can")),
+			gear("rover", 1, anyOf(heldAll("scout_rover", "hauler_rover"))),
 			// The Vael (open once Proxima b is reached).
 			new Objective("umbra_found", Track.VAEL, "vael", 1, found("umbra")),
 			new Objective("umbra_visit", Track.VAEL, "vael", 1, visit("umbra")),

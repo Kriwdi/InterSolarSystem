@@ -35,6 +35,11 @@ public final class MarsWeather {
 
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(MarsWeather::tick);
+		// The storm clock runs on the world's game time: a world opened next in the same game starts its own.
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			next = -1L;
+			until = -1L;
+		});
 	}
 
 	/** How much of the sun reaches the ground (1 normally, a quarter in a storm). */

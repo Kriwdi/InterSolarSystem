@@ -128,7 +128,19 @@ public final class ShipNavigation {
 		return hu.kriwdi.intersolarsystem.spaceport.Mothership.get(server).station();
 	}
 
+	/** Players who have the navigation screen open (only they may set a course: a course packet is not trusted). */
+	private static final java.util.Set<java.util.UUID> NAVIGATING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+	public static boolean navigating(ServerPlayer player) {
+		return NAVIGATING.contains(player.getUUID());
+	}
+
+	public static void forget(java.util.UUID player) {
+		NAVIGATING.remove(player);
+	}
+
 	public static void open(MinecraftServer server, ServerPlayer player) {
+		NAVIGATING.add(player.getUUID());
 		ShipState state = ShipStateAccess.get(server);
 		ServerPlayNetworking.send(player, new NavigationPayloads.Open(state.travel().engineTier(),
 				server.overworld().getGameTime(), blocker(state), here(state), mothershipAt(server),

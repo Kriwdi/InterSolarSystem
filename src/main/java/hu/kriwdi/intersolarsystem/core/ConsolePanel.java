@@ -111,6 +111,10 @@ public final class ConsolePanel {
 			ServerPlayer player = context.player();
 			context.server().execute(() -> press(player, payload.id(), payload.button()));
 		});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			OPEN.remove(handler.getPlayer().getUUID());
+			hu.kriwdi.intersolarsystem.ship.ShipNavigation.forget(handler.getPlayer().getUUID());
+		});
 	}
 
 	public ConsolePanel sub(Component text) {

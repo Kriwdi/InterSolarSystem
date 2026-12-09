@@ -42,6 +42,9 @@ public final class FlightControls {
 
 	/** The navigation console sets the course (it does not launch any more). */
 	public static void plotCourse(MinecraftServer server, ServerPlayer player, String bodyId) {
+		if (!ShipNavigation.navigating(player)) {
+			return;
+		}
 		ShipState state = ShipStateAccess.get(server);
 		Optional<CelestialBody> body = SolarSystem.byId(bodyId);
 		if (body.isEmpty() || !ShipNavigation.reachable(body.get(), ShipNavigation.here(state),

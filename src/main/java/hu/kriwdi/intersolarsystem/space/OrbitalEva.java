@@ -98,6 +98,10 @@ public final class OrbitalEva {
 			context.server().execute(() -> burn(player, Math.max(0, Math.min(40, payload.ticks()))));
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> CLIPS.remove(handler.getPlayer().getUUID()));
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+			CLIPS.clear();
+			nextStream = -1L;
+		});
 		ServerTickEvents.END_SERVER_TICK.register(OrbitalEva::tick);
 	}
 

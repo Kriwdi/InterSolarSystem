@@ -106,6 +106,11 @@ public final class UmbraStation {
 	 * Queues the chunks within 300 blocks of the station for the city builder (where the old world was explored; the
 	 * build is the same plan worldgen follows, so a chunk built twice comes out the same).
 	 */
+	/** Forgets the queue when a world closes (the next one opened in the same game is another world). */
+	public static void reset() {
+		RETROFIT.clear();
+	}
+
 	public static void retrofitCity(ServerLevel level) {
 		int r = 300 >> 4;
 		for (int cx = -r; cx <= r; cx++) {

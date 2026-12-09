@@ -106,6 +106,8 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			hu.kriwdi.intersolarsystem.client.sky.ShipView.clear();
 			hu.kriwdi.intersolarsystem.client.sky.ClientManeuver.clear();
 			ClientObjectives.clear();
+			// A tape still playing would go on over the title screen.
+			hu.kriwdi.intersolarsystem.client.lore.TapePlayer.stop();
 		});
 		// Every HUD piece goes through HudLayout, so the HUD editor (H) can move, scale or hide it.
 		HudLayout.add("ship_status", ModIds.id("ship_status"), new ShipHudElement(),

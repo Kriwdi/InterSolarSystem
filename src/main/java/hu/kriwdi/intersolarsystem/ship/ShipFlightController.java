@@ -41,6 +41,9 @@ public final class ShipFlightController {
 			ShipRepairBoards.reset();
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			ShipViewPayload.reset();
+			hu.kriwdi.intersolarsystem.spaceport.MothershipServices.reset();
+			hu.kriwdi.intersolarsystem.vael.UmbraStation.reset();
 			ShipStatusSync.reset();
 			ShipManeuver.reset();
 			FlightControls.reset();

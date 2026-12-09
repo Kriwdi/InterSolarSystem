@@ -6170,6 +6170,22 @@ public final class ModLangTable {
 				"Hauler Rover",
 				"Transportrover",
 				"Szállító rover");
+		add(rows, "tag.item.intersolarsystem.titanium_tool_materials",
+				"Titanium Tool Materials",
+				"Titan-Werkzeugmaterialien",
+				"Titán szerszám-alapanyagok");
+		add(rows, "tag.item.intersolarsystem.repairs_space_suit",
+				"Space Suit Repair Materials",
+				"Raumanzug-Reparaturmaterialien",
+				"Szkafander-javító anyagok");
+		add(rows, "objective.intersolarsystem.rover",
+				"Wheels under you",
+				"Räder unter dir",
+				"Kerék alád");
+		add(rows, "objective.intersolarsystem.rover.desc",
+				"Build a scout rover (titanium plates, a battery cell, circuits and salvaged tyres): W/S drive, A/D steer, space brakes, sneak to get out. Four crew? Upgrade it to a hauler.",
+				"Baue einen Erkundungsrover (Titanplatten, eine Batteriezelle, Schaltkreise, geborgene Reifen): W/S fahren, A/D lenken, Leertaste bremst, Schleichen zum Aussteigen. Vier Leute? Rüste ihn zum Transportrover auf.",
+				"Építs felderítő rovert (titánlemezek, akkucella, áramkörök, kibontott gumi): W/S menet, A/D kormány, szóköz fék, lopakodással szállsz ki. Négyen vagytok? Fejleszd szállító roverré.");
 		check(rows);
 		return List.copyOf(rows);
 	}

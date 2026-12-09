@@ -37,6 +37,11 @@ public final class MothershipServices {
 	private static final long CABINET_COOLDOWN = 1200L;
 	private static final Map<String, Long> USED = new HashMap<>();
 
+	/** The cooldowns run on game time: a world opened next in the same game starts with none. */
+	public static void reset() {
+		USED.clear();
+	}
+
 	private MothershipServices() {
 	}
 
