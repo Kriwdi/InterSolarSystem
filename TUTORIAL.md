@@ -234,7 +234,7 @@ A Föld talaja halott: kapálni, vetni, ültetni csak a **hajó belsejében** le
 
 A testállapotot a saját HUD-panel mutatja (a **H** HUD-szerkesztőben áthelyezhető). A nehézség (`/iss difficulty`) mindezt skálázza.
 
-- **Sugárdózis (mSv):** összeadódik, és csak lassan bomlik le. Források: a sugárzó kráter talaja és pora, napszél a belső bolygókon nappal, kozmikus sugárzás, a Jupiter övei, napkitörés. 1 Sv felett sugárbetegség (hányinger, gyengeség), 6 Sv felett halálos. **Doziméter** mutatja a pontos értéket. A **jódtabletta** megelőz, a **berlini kék** kiüríti a szervezetből a radioaktív anyag egy részét.
+- **Sugárdózis (mSv):** összeadódik, és csak lassan bomlik le. Források: a sugárzó kráter talaja és pora, napszél a belső bolygókon nappal, kozmikus sugárzás, a Jupiter övei, napkitörés. 1 Sv felett sugárbetegség (hányinger, gyengeség), 6 Sv felett halálos. **Doziméter** mutatja a pontos értéket. A **jódtabletta** megelőz, a **berlini kék** kiüríti a szervezetből a radioaktív anyag egy részét. (Recept: vasrúd + lazurit + üvegpalack; a lazurit a Földön nem bányászható, laborok és kórházak ládáiban találod.)
 - **Testhő:** biomonként és napszakonként más a hőmérséklet. Tűz, menedék, bőrruha, melegítő- és hűtőtasak és a szkafander hőpajzsa segít.
 - **Súlytalanság:** hosszú űrbeli tartózkodás alatt leépülnek az izmok. Utána gravitációban lassú és gyenge vagy, és könnyebben törik a csont. **Erősítő gumiszalaggal** edzhetsz.
 - **Lábtörés** nagy esésből: **sín** kell rá, addig lassú vagy.
@@ -250,7 +250,7 @@ A testállapotot a saját HUD-panel mutatja (a **H** HUD-szerkesztőben áthelye
 - **Hamutüdő:** a spórák hamuviharban, a savas mocsárban, vagy köhögő társtól (4 blokkon belül) kerülnek a tüdőbe.
 - **Sebláz:** rothadt kutya harapásából.
 - A lefolyás szakaszai: lappangás → köhögés → láz → gyengeség → végül halálos. A jól táplált test (majdnem tele étel) néha eleve legyőzi.
-- Kezelés: az **antibiotikum**-kúra visszaszorítja és kiírtja, a hajó **gyógyszeres szekrénye** is kúrát indít, a **kórházi ágy** teljesen meggyógyít.
+- Kezelés: az **antibiotikum**-kúra (recept: barna gomba + cukor + üvegpalack; a gomba a halott Földön nem nő, bunkerek éléskamráiban, kolóniákban és a magbankban van) visszaszorítja és kiírtja, a hajó **gyógyszeres szekrénye** is kúrát indít, a **kórházi ágy** teljesen meggyógyít.
 - Megelőzés: a **légzőmaszk** (fejre) vagy egy zárt szkafander véd. A maszk szűrője eltömődik; légszűrővel cserélhető.
 
 Teszt: `/iss weather forecast`, `/iss weather <front> [perc]` (`clear`, `acid_rain`, `ash_storm`, `blizzard`, `fallout`).
