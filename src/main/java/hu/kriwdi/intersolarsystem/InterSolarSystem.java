@@ -31,6 +31,7 @@ public class InterSolarSystem implements ModInitializer {
 		hu.kriwdi.intersolarsystem.body.Body.register();
 		hu.kriwdi.intersolarsystem.weather.EarthWeather.register();
 		hu.kriwdi.intersolarsystem.weather.WeatherStation.initialize();
+		hu.kriwdi.intersolarsystem.camp.Camps.register();
 		hu.kriwdi.intersolarsystem.content.ModSounds.initialize();
 		hu.kriwdi.intersolarsystem.survival.SurvivalRules.register();
 		hu.kriwdi.intersolarsystem.content.ModCreativeTab.initialize();

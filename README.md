@@ -198,6 +198,52 @@ Eight creatures of the mod's own, each with its own model, animation, sounds and
 
 Biome spawn lists: `tools/creatures/make_creature_data.py` (also writes loot tables, recipes, item models); textures: `tools/art/make_creature_textures.py`; sounds: `tools/audio/make_creature_sounds.py`.
 
+## Body, Earth weather and infection
+
+`body/`: a per-player `BodyState` attachment (dose in mSv, core temperature, weightlessness, broken leg, infection with germ and course), stepped once a second by `Body`, drawn by the client `BodyHudElement`.
+- Sources: radiation from the crater ground, fallout, solar wind, cosmic rays, Jupiter's belts and flares; climate from `Climate`; suit wear from `SuitWear`.
+- Medicine is in `MedicalItems`, and the ship has a hospital bed and a medicine cabinet.
+- `Infection`: ashlung from spores (ash storms, the acid swamp, a coughing player within 4 blocks) and wound fever from rot hound bites. Stages at 15/40/70/95; antibiotics start a course; the respirator (head slot, clogging filter) or a sealed suit protects.
+
+`weather/EarthWeather` (SavedData) runs overworld-only fronts with a ramp, an omen and a planned next front. The fronts (`Front`) are acid rain, ash storm, blizzard and fallout, each scaled by difficulty.
+- Acid rain wears armour and suits, spoils crops, grass, leaves and soil, and ages copper.
+- Ash wears suits and can start ashlung.
+- Blizzard adds a wind chill.
+- Fallout adds dose.
+
+The client adds particles, sounds and fog (`FogRendererMixin`). The `weather_station` block and the 99.9 MHz radio station give the forecast. Command: `/iss weather forecast|<front> [minutes]`. Smoke test: `WeatherChecks`.
+
+## Rovers
+
+`vehicle/`: the 2-seat scout and the 4-seat hauler (solar roof).
+- Each has a battery, headlights and cargo, and takes drill and winch attachments.
+- `RoverCharger` charges rovers within 4 blocks.
+- `RoverBay` loads up to two empty rovers parked within 12 blocks into the ship at take-off, and rolls them out on landing.
+- Keys: N lights, G horn, V drill, B tow, shift+right click cargo.
+
+Client: `client/vehicle/`. Smoke test: `RoverChecks`.
+
+## Survivor camps and radio
+
+`camp/`: the `survivor_camp` structure (`tools/worldgen/make_structures.py`) has a `camp_board`. Its block entity ticks the camp kept in the `survivor_camps` SavedData:
+- 16 names and mottos;
+- per-player reputation in five tiers (enemy < −20, stranger, known 15, trusted 50, one of us 120);
+- 16 tiered trade offers with stock and a restock;
+- three jobs: deliver, cull near the camp, and find the missing scout (a site generated when a player comes within 72 blocks);
+- four resident survivors with a home, and replacements;
+- raids by hounds (night), crawlers or drones (day), with credit for helping.
+
+Killing a resident costs −45, and below −20 the camp's survivors attack. The board pages are `ConsolePanel`s (`CampPanels`).
+
+`Radio` (field radio item, radio set block) has a dial from 88.0 to 108.0 MHz. Stations:
+- 91.4 emergency loop;
+- 96.8 camp call (range 1500 handheld / 4000 set);
+- 99.9 weather;
+- 103.3 numbers station, which reads the nearest of 24 seed-placed caches and buries it on first reading, under an iron-bar mast with a lightning rod (`chests/number_cache`);
+- 107.1 Vael, only around Proxima/Umbra.
+
+Within 0.2 MHz the signal is garbled. Commands: `/iss camp standing <n>|raid`. Smoke test: `CampChecks`.
+
 ## Ship HUD
 
 Inside the ship a panel in the top-left corner shows the flight phase and countdown, the condition of the eight subsystems (green at 70% and above, amber 20-69%, red below 20%, with the percentage) and the active incidents with their time left (they blink in the last 15 seconds). The server sends the status once per second, immediately when something changes, and as soon as a player enters the ship; the client only draws it. The old action bar countdown is gone.

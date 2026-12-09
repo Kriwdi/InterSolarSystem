@@ -832,6 +832,156 @@ def oasis_refuge():
     return b
 
 
+def survivor_camp():
+    """A survivor camp: a palisade of dead logs and scrap sheets with two gates, a watchtower, three tents, a water
+    tower, a garden under glass, a trader's stall with the radio, the campfire with its benches and the notice board
+    the camp lives around (camp.CampBoard: it keeps the people, the trade and the jobs)."""
+    b = Build("survivor_camp", 2207)
+    r = b.rnd
+    R = 14
+    # Trodden ground.
+    for x in range(-R, R + 1):
+        for z in range(-R, R + 1):
+            d = x * x + z * z
+            if d <= (R + 0.5) ** 2:
+                k = r.random()
+                b.set(x, 0, z, S("coarse_dirt") if k < 0.55 else S("gravel") if k < 0.75 else S("packed_mud")
+                      if k < 0.9 else S("dirt_path"))
+    # Palisade: dead logs two or three high, patched with scrap sheets, gates north and south.
+    for x in range(-R, R + 1):
+        for z in range(-R, R + 1):
+            d = math.sqrt(x * x + z * z)
+            if R - 1.5 <= d < R - 0.5 and not (abs(x) <= 1 and abs(z) > 8):
+                h = 3 if r.random() < 0.6 else 2
+                patch = r.random() < 0.18
+                for y in range(1, h + 1):
+                    b.set(x, y, z, S("rusted_panel") if patch else S("dead_log", axis="y"))
+                if r.random() < 0.08:
+                    b.set(x, h + 1, z, S("lantern", hanging="false"))
+    for gz in (-R + 1, R - 1):
+        for gx in (-2, 2):
+            b.column(gx, gz, 1, 4, S("dead_log", axis="y"))
+        for gx in range(-2, 3):
+            b.set(gx, 5, gz, S("dead_log", axis="x"))
+        b.set(0, 4, gz, S("lantern", hanging="true"))
+    # Sandbags in front of the gates.
+    for gx in (-3, 3):
+        b.set(gx, 1, -R + 2, S("sandbags"))
+        b.set(gx, 1, R - 2, S("sandbags"))
+    # Watchtower in the north-east corner: four posts, a platform with a railing, a ladder, the bell.
+    tx, tz = 8, -8
+    for (px, pz) in ((tx - 1, tz - 1), (tx + 1, tz - 1), (tx - 1, tz + 1), (tx + 1, tz + 1)):
+        b.column(px, pz, 1, 6, S("dead_log", axis="y"))
+    for x in range(tx - 1, tx + 2):
+        for z in range(tz - 1, tz + 2):
+            b.set(x, 6, z, S("dead_planks"))
+    for x in range(tx - 2, tx + 3):
+        for z in range(tz - 2, tz + 3):
+            if abs(x - tx) == 2 or abs(z - tz) == 2:
+                b.set(x, 6, z, S("dead_slab", type="bottom"))
+                b.set(x, 7, z, S("dead_fence"))
+    for y in range(1, 6):
+        b.set(tx, y, tz + 2, S("ladder", facing="south"))
+    b.set(tx, 7, tz + 2, AIR)
+    b.set(tx, 6, tz + 2, S("dead_planks"))
+    b.set(tx - 1, 9, tz - 1, S("dead_log", axis="y"))
+    b.set(tx - 1, 8, tz - 1, S("dead_log", axis="y"))
+    b.set(tx - 1, 7, tz - 1, S("dead_log", axis="y"))
+    b.set(tx - 1, 9, tz, S("bell", attachment="single_wall", facing="south"))
+    b.set(tx + 1, 7, tz + 1, S("weather_station"))
+    # Campfire in the middle, benches round it.
+    b.set(0, 1, 0, S("campfire", lit="true", facing="north", signal_fire="false"))
+    b.set(0, 0, 0, S("stone"))
+    for (x, z, f) in ((0, -2, "south"), (0, 2, "north"), (-2, 0, "east"), (2, 0, "west"), (-2, -1, "east"),
+                      (2, 1, "west")):
+        b.set(x, 1, z, S("dead_stairs", facing=f, half="bottom", shape="straight"))
+    # The notice board, facing the fire.
+    b.set(0, 1, -4, S("camp_board", facing="south"))
+    b.set(-1, 1, -4, S("torch"))
+    b.set(1, 1, -4, S("barrel", facing="up", open="false"))
+    # Tents: A-frames of wool over a bedroll and a chest.
+    def tent(cx, cz, length, wool, facing):
+        along_x = facing in ("east", "west")
+        for i in range(length):
+            for (off, y) in ((-2, 1), (2, 1), (-1, 2), (1, 2), (0, 3)):
+                x, z = (cx + i, cz + off) if along_x else (cx + off, cz + i)
+                b.set(x, y, z, S(wool))
+            for (off, y) in ((-1, 1), (0, 1), (1, 1), (0, 2)):
+                x, z = (cx + i, cz + off) if along_x else (cx + off, cz + i)
+                b.set(x, y, z, AIR)
+        # Back wall, door at the front.
+        back = length - 1
+        for (off, y) in ((-1, 1), (0, 1), (1, 1), (0, 2)):
+            x, z = (cx + back, cz + off) if along_x else (cx + off, cz + back)
+            b.set(x, y, z, S(wool))
+        bx, bz = (cx + back - 1, cz) if along_x else (cx, cz + back - 1)
+        head = "east" if along_x else "south"
+        b.set(bx, 1, bz, S("brown_bed", facing=head, part="head", occupied="false"))
+        fx, fz = (bx - 1, bz) if along_x else (bx, bz - 1)
+        b.set(fx, 1, fz, S("brown_bed", facing=head, part="foot", occupied="false"))
+        cxx, czz = (cx + back - 1, cz + 1) if along_x else (cx + 1, cz + back - 1)
+        b.chest(cxx, 1, czz, "survivor_camp", "west" if not along_x else "north")
+    tent(-9, 1, 5, "brown_wool", "south")
+    tent(-9, -7, 5, "light_gray_wool", "south")
+    tent(4, 6, 5, "green_wool", "east")
+    # Water tower in the north-west: stilts, a tank of barrels, a pipe down to a cauldron.
+    wx, wz = -5, -9
+    for (px, pz) in ((wx - 1, wz - 1), (wx + 1, wz - 1), (wx - 1, wz + 1), (wx + 1, wz + 1)):
+        b.column(px, pz, 1, 4, S("iron_bars"))
+    for x in range(wx - 1, wx + 2):
+        for z in range(wz - 1, wz + 2):
+            b.set(x, 5, z, S("rusted_panel"))
+            b.set(x, 6, z, S("barrel", facing="up", open="false"))
+    b.column(wx, wz, 2, 4, S("iron_bars"))
+    b.set(wx, 1, wz, S("water_cauldron", level=3))
+    # Garden under glass: farmland with a water channel, a composter.
+    for x in range(-4, 2):
+        for z in range(8, 12):
+            if z == 10:
+                b.set(x, 0, z, S("water", level=0))
+                continue
+            b.set(x, 0, z, S("farmland", moisture=7))
+            b.set(x, 1, z, [S("wheat", age=7), S("potatoes", age=5), S("carrots", age=6), S("beetroots", age=3)][
+                (x + z) % 4] if r.random() > 0.15 else AIR)
+    for x in range(-5, 3):
+        for z in range(7, 13):
+            if x in (-5, 2) or z in (7, 12):
+                b.set(x, 1, z, S("glass_pane") if (x + z) % 3 else S("dead_fence"))
+                b.set(x, 2, z, S("glass_pane") if (x + z) % 3 else S("dead_fence"))
+            b.set(x, 3, z, S("glass"))
+    b.set(-1, 1, 7, AIR)
+    b.set(-1, 2, 7, AIR)
+    b.set(3, 1, 9, S("composter", level=4))
+    # Trader's stall in the east: a counter under an awning, the radio set, crates.
+    for z in range(-3, 2):
+        b.set(9, 1, z, S("dead_planks"))
+        b.set(9, 3, z, S("red_carpet"))
+        b.set(8, 3, z, S("red_carpet"))
+    for z in (-3, 1):
+        b.set(10, 1, z, S("dead_fence"))
+        b.set(10, 2, z, S("dead_fence"))
+        b.set(8, 2, z, S("dead_fence"))
+        b.set(8, 1, z, S("dead_fence"))
+    for z in range(-3, 2):
+        b.set(10, 3, z, S("dead_planks"))
+        b.set(8, 3, z, S("dead_slab", type="top"))
+    b.set(9, 2, -1, S("radio_set", facing="west"))
+    b.chest(10, 1, -1, "survivor_camp", "west")
+    b.set(10, 1, 0, S("shipping_crate"))
+    b.set(11, 1, -2, S("scrap_pile"))
+    b.column(11, 1, 1, 7, S("iron_bars"))
+    b.set(11, 8, 1, S("lightning_rod"))
+    # Solar panels and a lamp by the stall; a scrap heap by the south gate.
+    b.set(6, 1, -5, S("solar_panel"))
+    b.set(7, 1, -5, S("solar_panel"))
+    b.set(-11, 1, 5, S("street_lamp"))
+    b.set(5, 1, 11, S("scrap_pile"))
+    b.set(6, 1, 10, S("toxic_barrel"))
+    b.set(-3, 1, -11, S("shipping_crate"))
+    b.chest(-2, 1, -11, "survivor_camp", "south", "barrel")
+    return b
+
+
 def dry_shipwreck():
     b = Build("dry_shipwreck", 1023)
     # A freighter stranded on the old sea floor, listing, hull plates rusted through.
@@ -938,6 +1088,18 @@ def loot_tables():
                                                      ("minecraft:white_wool", 6, 1, 4), ("minecraft:leather", 4, 1, 3),
                                                      ("minecraft:string", 4, 2, 6),
                                                      ("minecraft:clock", 1, 1, 1), ("minecraft:compass", 1, 1, 1)])],
+        "survivor_camp": [pool((2, 5), food + [("minecraft:arrow", 6, 4, 12), ("minecraft:string", 4, 2, 6),
+                                                ("minecraft:leather", 4, 1, 3), ("scrap_metal", 6, 2, 6),
+                                                ("clean_water_canister", 4, 1, 2), ("medkit", 2, 1, 1),
+                                                ("antibiotics", 1, 1, 1), ("respirator", 1, 1, 1),
+                                                ("minecraft:torch", 5, 2, 6), ("minecraft:charcoal", 4, 2, 6)])],
+        "number_cache": [pool((4, 7), [("titanium_plate", 6, 1, 4), ("battery_cell", 6, 1, 3),
+                                       ("salvaged_circuit", 6, 2, 5), ("rare_earth_magnet", 3, 1, 2),
+                                       ("medkit", 4, 1, 2), ("antibiotics", 4, 1, 2), ("rad_injector", 3, 1, 1),
+                                       ("prussian_blue", 2, 1, 2), ("oxygen_canister", 4, 2, 4),
+                                       ("minecraft:diamond", 1, 1, 2), ("minecraft:golden_apple", 1, 1, 1),
+                                       ("respirator", 3, 1, 1), ("field_radio", 1, 1, 1),
+                                       ("minecraft:iron_ingot", 6, 2, 6)])],
         "farm": [pool((3, 6), [("minecraft:wheat_seeds", 10, 2, 6), ("minecraft:wheat", 6, 1, 4),
                                ("minecraft:leather", 6, 1, 4), ("minecraft:white_wool", 6, 1, 4),
                                ("minecraft:iron_hoe", 2, 1, 1), ("minecraft:shears", 2, 1, 1),
@@ -1020,7 +1182,7 @@ NO_MOBS = {c: {"bounding_box": "full", "spawns": []} for c in
 # lowest block, how far above the ground leftover terrain is removed).
 # Things that fell out of the sky or lie half buried: no clearing above them, only a short blend.
 CRASH_SITES = {"cargo_capsule", "crashed_satellite", "rocket_stage", "whale_skeleton", "dry_shipwreck"}
-FLAT = {"airport": (110, 12, 0, 24), "hospital": (48, 12, 6, 24), "dead_city": (64, 18, 0, 24),
+FLAT = {"survivor_camp": (15, 6, 0, 12), "airport": (110, 12, 0, 24), "hospital": (48, 12, 6, 24), "dead_city": (64, 18, 0, 24),
         "verdant_lab": (56, 12, 9, 24), "karman_spaceport": (160, 14, 6, 30),
         "space_center": (64, 12, 4, 30), "seed_bank": (48, 12, 0, 20), "dam": (40, 14, 0, 34)}
 
@@ -1140,6 +1302,9 @@ SINGLES = [
     ("dry_shipwreck", dry_shipwreck, ["dried_seabed"], 20, 6, 70023, -1, "beard_thin"),
     ("oasis_refuge", oasis_refuge, ["oasis"], 10, 3, 70025, 0, "beard_thin"),
     ("whale_skeleton", whale_skeleton, ["dried_seabed"], 16, 5, 70024, -1, "beard_thin"),
+    ("survivor_camp", survivor_camp, ["ash_desert", "petrified_forest", "frozen_megalopolis", "junk_mountains",
+                                      "salt_flats", "deep_canyons", "abandoned_farmland", "oil_field", "dried_seabed"],
+     34, 12, 70026, 0, "beard_thin"),
 ]
 
 

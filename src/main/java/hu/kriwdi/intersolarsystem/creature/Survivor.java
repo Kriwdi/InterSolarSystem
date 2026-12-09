@@ -83,6 +83,9 @@ public class Survivor extends PathfinderMob {
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10.0F));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+		// A camp's people go for anyone who has made enemies of the camp.
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+				(target, level) -> hu.kriwdi.intersolarsystem.camp.Camps.hostileTo(this, target)));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, RotHound.class, 10, true, false, null));
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, ScrapCrawler.class, 10, true, false,
 				null));

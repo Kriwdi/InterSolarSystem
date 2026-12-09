@@ -10,7 +10,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Blokkok | ~300 |
 | Dimenziók (világok) | 32: 24 bejárható égitest, plusz pálya, hajóbelső, anyahajó és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
-| Generált struktúrák a Földön | 30 fajta (135 építmény-darab) |
+| Generált struktúrák a Földön | 31 fajta (136 építmény-darab), köztük lakott túlélőtáborok |
 | Fix helyszínek a bolygókon | ISS, holdbázis, Mars-helyszínek, Umbra-állomás és -város, Redwell falu stb. |
 | Receptek | ~142 |
 | Loot táblák | ~210 |
@@ -18,7 +18,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Célok (objectives) | 47 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~1625 szöveg) |
+| Nyelvek | angol, német, magyar (~1840 szöveg) |
 | Kód | ~45 000 sor Java |
 
 ## Tartalom röviden
@@ -55,6 +55,20 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
   - a hajóban kórházi ágy és gyógyszeres szekrény
 - A nehézség mindezt skálázza.
 
+**Túlélőtáborok és rádió.**
+- **Táborok** a halott Földön: palánk, őrtorony harang­gal és időjárás-állomással, sátrak, víztorony, üvegház, piac. 16 féle névvel és mottóval; a lakók a tábor körül élnek, és idővel újak érkeznek.
+- **Hirdetőtábla**: a tábor szíve.
+  - **Hírnév** táboronként: Idegen → Ismerős → Megbízható → Közénk tartozó. Ha megölöd a lakókat, Ellenség leszel, és látásra lőnek.
+  - **Csere**: 16 ajánlat, a jobbak csak nagyobb bizalommal érhetők el; a készlet fogy, félnaponta töltődik.
+  - **Feladatok**: szállítás (víz, gyógyszer, alkatrész), a környék megtisztítása (rothadt kutyák, roncsmászók, drónok), és az eltűnt felderítő megkeresése. A felderítőt irány és távolság alapján kell megtalálni: jelzőtűz, felborult tábor, a táskájában az azonosító lapkák, és ami végzett vele.
+  - **Támadások** pár naponta: éjjel kutyafalka, nappal roncsmászók vagy drónok. Ha segítesz és a tábor kitart, nagyot nő a hírneved.
+- **Rádió** (kézi rádió vagy a rádióállomás blokk, 88–108 MHz, finomhangolással; elhangolva recseg és szavak esnek ki):
+  - 91.4 az Aurora Konzorcium régi vészhelyzeti adása, ami ismétlődik, és nem mindig igaz;
+  - 96.8 a túlélők sávja: a hatótávon (kézi 1500, állomás 4000 blokk) belüli tábor hívja, koordinátával;
+  - 99.9 automata időjárás-szolgálat;
+  - 103.3 **számállomás**: a hozzád legközelebbi elásott rejtekhely két koordinátáját olvassa fel számjegyenként; vasrács-árboc villámhárítóval jelöli a ládát. 24 rejtekhely, a világ magjából;
+  - 107.1 ismeretlen jeladó, csak a Proxima-rendszerben…
+
 **A hajó.**
 - Javítás minijátékokkal (vezetékezés, szelep, nyomás).
 - Navigációs konzol, indulási checklist.
@@ -79,7 +93,7 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
 - Proxima c és d.
 - Umbra: egy fekete lyuk melletti hatalmas város a Vael civilizációval (kereskedés, lakhatás).
 
-**Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover.
+**Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover, rádió.
 
 ## Várható játékidő
 
@@ -94,8 +108,8 @@ A becslés átlagos tempót feltételez, túlélő módban, normál nehézségen
 | A Naprendszer pereme (Plútó, Oort, turbóhajtás) | 4–6 ó | 3–4 ó | 2–3 ó |
 | Proxima és Umbra (Vael-szál) | 4–7 ó | 3–5 ó | 3–4 ó |
 | **Fő szál összesen** | **≈ 40–55 ó** | **≈ 26–38 ó** | **≈ 20–29 ó** |
-| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, 51 advancement | +25–40 ó | +15–25 ó | +10–18 ó |
-| **Teljes kijátszás (100%)** | **≈ 65–95 ó** | **≈ 40–60 ó** | **≈ 30–45 ó** |
+| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, 51 advancement | +30–48 ó | +18–30 ó | +12–21 ó |
+| **Teljes kijátszás (100%)** | **≈ 70–103 ó** | **≈ 44–68 ó** | **≈ 32–50 ó** |
 
 Miért nem osztódik egyenesen a létszámmal:
 - A hajó és az anyahajó állapota a szerveren közös.
@@ -109,3 +123,4 @@ Miért nem osztódik egyenesen a létszámmal:
 - A rover a Holdon és a Marson csúszósabb, mert kisebb a gravitáció.
 - A rover akkuja fogy (sebesség, lámpa, fúró): töltőállomás 4 blokkon belül, akkucella, vagy a 4 személyes napelemes teteje tölti. Vezetés közben N lámpa, G duda, V fúró, B vontatás, ⇧+jobb klikk raktér.
 - Az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (max. 2), leszálláskor a hajó mellé gurulnak.
+- A **túlélőtábor** jó első cél: víz, gyógyszer és csere. A hirdetőtábla feladataiból gyorsan lesz hírneved, és a **kézi rádió** (Megbízható szinten cserébe, vagy receptből) a 96.8-on megmutatja a közeli táborokat.

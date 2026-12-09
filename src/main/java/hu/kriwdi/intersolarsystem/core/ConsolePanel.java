@@ -152,6 +152,12 @@ public final class ConsolePanel {
 		return bar(text, value, max, "");
 	}
 
+	/** A line with an item's icon in front (the item's id, e.g. "minecraft:bread"). */
+	public ConsolePanel item(Tone tone, Component text, String icon) {
+		lines.add(new Line(text, tone.ordinal(), 0, 0, 0, icon == null ? "" : icon));
+		return this;
+	}
+
 	/** A blank line between groups. */
 	public ConsolePanel gap() {
 		lines.add(new Line(Component.empty(), Tone.TEXT.ordinal(), 0, 0, 0, ""));

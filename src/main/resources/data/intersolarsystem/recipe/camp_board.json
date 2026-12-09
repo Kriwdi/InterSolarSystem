@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "intersolarsystem:dead_planks",
+    "S": "minecraft:paper",
+    "F": "intersolarsystem:dead_fence"
+  },
+  "pattern": [
+    "PPP",
+    "PSP",
+    "F F"
+  ],
+  "result": {
+    "id": "intersolarsystem:camp_board",
+    "count": 1
+  }
+}

@@ -6894,6 +6894,514 @@ public final class ModLangTable {
 				"%1$s succumbed to an infection whilst fighting %2$s",
 				"%1$s erlag im Kampf mit %2$s einer Infektion",
 				"%1$s belehalt egy fertőzésbe, miközben %2$s ellen harcolt");
+		add(rows, "block.intersolarsystem.camp_board",
+				"Notice Board",
+				"Anschlagbrett",
+				"Hirdetőtábla");
+		add(rows, "item.intersolarsystem.scout_tags",
+				"Scout's Tags",
+				"Erkennungsmarken des Spähers",
+				"Felderítő azonosító lapkái");
+		add(rows, "item.intersolarsystem.field_radio",
+				"Field Radio",
+				"Feldfunkgerät",
+				"Kézi rádió");
+		add(rows, "tooltip.intersolarsystem.field_radio",
+				"Right click to tune: emergency broadcast, camps, weather, a numbers station.",
+				"Rechtsklick zum Einstellen: Notsender, Lager, Wetter, eine Zahlenstation.",
+				"Jobb klikk: hangolás. Vészadás, táborok, időjárás, számállomás.");
+		add(rows, "tooltip.intersolarsystem.scout_tags",
+				"Bring them home to the camp that sent the scout.",
+				"Bring sie zu dem Lager, das den Späher geschickt hat.",
+				"Vidd vissza a tábornak, amelyik a felderítőt küldte.");
+		add(rows, "tooltip.intersolarsystem.camp_board",
+				"A survivor camp lives around its board: people, trade, jobs.",
+				"Ein Überlebendenlager lebt um sein Brett: Leute, Handel, Aufträge.",
+				"A túlélőtábor a táblája körül él: lakók, csere, feladatok.");
+		add(rows, "camp.intersolarsystem.name.0",
+				"Ironbloom",
+				"Eisenblüte",
+				"Vasvirág");
+		add(rows, "camp.intersolarsystem.name.1",
+				"Last Light",
+				"Letztes Licht",
+				"Utolsó Fény");
+		add(rows, "camp.intersolarsystem.name.2",
+				"Saltwell",
+				"Salzbrunn",
+				"Sóskút");
+		add(rows, "camp.intersolarsystem.name.3",
+				"Ashford",
+				"Aschfurt",
+				"Hamugázló");
+		add(rows, "camp.intersolarsystem.name.4",
+				"Hollow Creek",
+				"Hohlbach",
+				"Odvas-patak");
+		add(rows, "camp.intersolarsystem.name.5",
+				"New Haven",
+				"Neuhafen",
+				"Újmenedék");
+		add(rows, "camp.intersolarsystem.name.6",
+				"Rustgate",
+				"Rosttor",
+				"Rozsdakapu");
+		add(rows, "camp.intersolarsystem.name.7",
+				"Cinder Hill",
+				"Schlackenhügel",
+				"Salakdomb");
+		add(rows, "camp.intersolarsystem.name.8",
+				"Greywater",
+				"Grauwasser",
+				"Szürkevíz");
+		add(rows, "camp.intersolarsystem.name.9",
+				"Dawnward",
+				"Morgenwärts",
+				"Hajnalpart");
+		add(rows, "camp.intersolarsystem.name.10",
+				"Ark's End",
+				"Archenende",
+				"Bárkavég");
+		add(rows, "camp.intersolarsystem.name.11",
+				"Stillwind",
+				"Stillwind",
+				"Csendesszél");
+		add(rows, "camp.intersolarsystem.name.12",
+				"Lantern Row",
+				"Laternenreihe",
+				"Lámpássor");
+		add(rows, "camp.intersolarsystem.name.13",
+				"Bonefield",
+				"Knochenfeld",
+				"Csontmező");
+		add(rows, "camp.intersolarsystem.name.14",
+				"Second Spring",
+				"Zweiter Frühling",
+				"Második Tavasz");
+		add(rows, "camp.intersolarsystem.name.15",
+				"Tinwall",
+				"Blechwall",
+				"Bádogfal");
+		add(rows, "camp.intersolarsystem.motto.0",
+				"\"We grow what we can, we mend what we have.\"",
+				"„Wir ziehen, was geht, und flicken, was wir haben.\"",
+				"„Megtermeljük, amit lehet, megfoltozzuk, ami van.\"");
+		add(rows, "camp.intersolarsystem.motto.1",
+				"\"The last arks left. We stayed. Somebody had to.\"",
+				"„Die letzten Archen flogen. Wir blieben. Einer musste.\"",
+				"„Elmentek az utolsó bárkák. Mi maradtunk. Valakinek kellett.\"");
+		add(rows, "camp.intersolarsystem.motto.2",
+				"\"The well is deep and the water is clean. Mostly.\"",
+				"„Der Brunnen ist tief und das Wasser sauber. Meistens.\"",
+				"„Mély a kút, és tiszta a víz. Többnyire.\"");
+		add(rows, "camp.intersolarsystem.motto.3",
+				"\"Mind the ash. Mind the hounds. Mind each other.\"",
+				"„Achte auf die Asche. Auf die Hunde. Aufeinander.\"",
+				"„Vigyázz a hamura. A kutyákra. Egymásra.\"");
+		add(rows, "camp.intersolarsystem.motto.4",
+				"\"Strangers welcome. Thieves buried.\"",
+				"„Fremde willkommen. Diebe begraben.\"",
+				"„Idegent szívesen látunk. Tolvajt eltemetünk.\"");
+		add(rows, "camp.intersolarsystem.motto.5",
+				"\"Not a haven yet. Give us time.\"",
+				"„Noch kein Hafen. Gebt uns Zeit.\"",
+				"„Még nem menedék. Adj nekünk időt.\"");
+		add(rows, "camp.intersolarsystem.motto.6",
+				"\"Bring metal, take water, leave the guns at the gate.\"",
+				"„Bring Metall, nimm Wasser, Waffen bleiben am Tor.\"",
+				"„Hozz fémet, vigyél vizet, a fegyver a kapuban marad.\"");
+		add(rows, "camp.intersolarsystem.motto.7",
+				"\"From the hill you see them coming.\"",
+				"„Vom Hügel siehst du sie kommen.\"",
+				"„A dombról látod, ha jönnek.\"");
+		add(rows, "camp.intersolarsystem.motto.8",
+				"\"Boil it twice. Then boil it again.\"",
+				"„Zweimal abkochen. Dann noch mal.\"",
+				"„Forrald fel kétszer. Aztán még egyszer.\"");
+		add(rows, "camp.intersolarsystem.motto.9",
+				"\"Every morning is one more.\"",
+				"„Jeder Morgen ist einer mehr.\"",
+				"„Minden reggel eggyel több.\"");
+		add(rows, "camp.intersolarsystem.motto.10",
+				"\"We built the arks. Nobody saved us a seat.\"",
+				"„Wir haben die Archen gebaut. Keiner hielt uns einen Platz frei.\"",
+				"„Mi építettük a bárkákat. Nekünk senki nem tartott helyet.\"");
+		add(rows, "camp.intersolarsystem.motto.11",
+				"\"When the wind drops, the drones come. Keep your ears open.\"",
+				"„Wenn der Wind stirbt, kommen die Drohnen. Ohren auf.\"",
+				"„Ha eláll a szél, jönnek a drónok. Fület nyitva.\"");
+		add(rows, "camp.intersolarsystem.motto.12",
+				"\"A light in every window, so the lost can find us.\"",
+				"„Ein Licht in jedem Fenster, damit die Verlorenen uns finden.\"",
+				"„Minden ablakban fény, hogy az eltévedtek ránk találjanak.\"");
+		add(rows, "camp.intersolarsystem.motto.13",
+				"\"We bury our dead. Somebody should.\"",
+				"„Wir begraben unsere Toten. Einer sollte es tun.\"",
+				"„Eltemetjük a halottainkat. Valakinek meg kell tennie.\"");
+		add(rows, "camp.intersolarsystem.motto.14",
+				"\"The seeds remember what the soil forgot.\"",
+				"„Die Samen erinnern sich, was der Boden vergaß.\"",
+				"„A mag emlékszik arra, amit a föld elfelejtett.\"");
+		add(rows, "camp.intersolarsystem.motto.15",
+				"\"Tin walls, iron people.\"",
+				"„Blechwände, eiserne Leute.\"",
+				"„Bádogfalak, vasemberek.\"");
+		add(rows, "camp.intersolarsystem.tier.-1",
+				"Enemy",
+				"Feind",
+				"Ellenség");
+		add(rows, "camp.intersolarsystem.tier.0",
+				"Stranger",
+				"Fremder",
+				"Idegen");
+		add(rows, "camp.intersolarsystem.tier.1",
+				"Known",
+				"Bekannt",
+				"Ismerős");
+		add(rows, "camp.intersolarsystem.tier.2",
+				"Trusted",
+				"Vertraut",
+				"Megbízható");
+		add(rows, "camp.intersolarsystem.tier.3",
+				"One of us",
+				"Einer von uns",
+				"Közénk tartozó");
+		add(rows, "camp.intersolarsystem.tier_change",
+				"%s: you are now \"%s\".",
+				"%s: Du bist jetzt „%s\".",
+				"%s: mostantól „%s\" vagy.");
+		add(rows, "camp.intersolarsystem.standing",
+				"Your standing: %s (%s / %s)",
+				"Dein Ansehen: %s (%s / %s)",
+				"Hírneved: %s (%s / %s)");
+		add(rows, "camp.intersolarsystem.standing_top",
+				"Your standing: %s (%s)",
+				"Dein Ansehen: %s (%s)",
+				"Hírneved: %s (%s)");
+		add(rows, "camp.intersolarsystem.title",
+				"%s camp",
+				"Lager %s",
+				"%s tábor");
+		add(rows, "camp.intersolarsystem.hostile",
+				"Someone has nailed your description to the board. Under it: \"Shoot on sight.\"",
+				"Jemand hat deine Beschreibung ans Brett genagelt. Darunter: „Sofort schießen.\"",
+				"Valaki kiszögezte a személyleírásodat a táblára. Alatta: „Látásra lőni.\"");
+		add(rows, "camp.intersolarsystem.close",
+				"Close",
+				"Schließen",
+				"Bezár");
+		add(rows, "camp.intersolarsystem.people",
+				"People in the camp: %s / %s",
+				"Leute im Lager: %s / %s",
+				"Lakók a táborban: %s / %s");
+		add(rows, "camp.intersolarsystem.under_attack",
+				"UNDER ATTACK: %s raiders inside the fence line!",
+				"ANGRIFF: %s Angreifer am Zaun!",
+				"TÁMADÁS: %s támadó a kerítésnél!");
+		add(rows, "camp.intersolarsystem.jobs_summary",
+				"Jobs on the board: %s (%s ready to hand in)",
+				"Aufträge am Brett: %s (%s fertig)",
+				"Feladatok a táblán: %s (%s leadható)");
+		add(rows, "camp.intersolarsystem.tiers_hint",
+				"Trading, jobs and defending the camp make your name. Better offers come with trust.",
+				"Handel, Aufträge und Verteidigung machen deinen Namen. Bessere Angebote kommen mit Vertrauen.",
+				"Csere, feladatok és a tábor védelme szerez nevet. A jobb ajánlatok a bizalommal jönnek.");
+		add(rows, "camp.intersolarsystem.jobs",
+				"Jobs",
+				"Aufträge",
+				"Feladatok");
+		add(rows, "camp.intersolarsystem.trade",
+				"Trade",
+				"Handel",
+				"Csere");
+		add(rows, "camp.intersolarsystem.trade_title",
+				"%s camp: trade",
+				"Lager %s: Handel",
+				"%s tábor: csere");
+		add(rows, "camp.intersolarsystem.trade_sub",
+				"%s · page %s/%s",
+				"%s · Seite %s/%s",
+				"%s · %s/%s. oldal");
+		add(rows, "camp.intersolarsystem.offer",
+				"%s× %s → %s× %s (left: %s)",
+				"%s× %s → %s× %s (übrig: %s)",
+				"%s× %s → %s× %s (készlet: %s)");
+		add(rows, "camp.intersolarsystem.offer_locked",
+				"%s · from \"%s\"",
+				"%s · ab „%s\"",
+				"%s · „%s\" szinttől");
+		add(rows, "camp.intersolarsystem.buy",
+				"Get %s",
+				"%s nehmen",
+				"%s");
+		add(rows, "camp.intersolarsystem.more",
+				"More ▶",
+				"Mehr ▶",
+				"Tovább ▶");
+		add(rows, "camp.intersolarsystem.back",
+				"Back",
+				"Zurück",
+				"Vissza");
+		add(rows, "camp.intersolarsystem.jobs_title",
+				"%s camp: jobs",
+				"Lager %s: Aufträge",
+				"%s tábor: feladatok");
+		add(rows, "camp.intersolarsystem.reward",
+				"Pays %s× %s and +%s standing",
+				"Lohn: %s× %s und +%s Ansehen",
+				"Fizetség: %s× %s és +%s hírnév");
+		add(rows, "camp.intersolarsystem.quest.deliver",
+				"Bring %s× %s",
+				"Bring %s× %s",
+				"Hozz %s× %s-t");
+		add(rows, "camp.intersolarsystem.hand_over",
+				"Hand over %s",
+				"%s abgeben",
+				"Átadás: %s");
+		add(rows, "camp.intersolarsystem.quest.cull",
+				"Clear %s %s from around the camp",
+				"Vertreibe %s %s rund ums Lager",
+				"Irts ki %s %s-t a tábor körül");
+		add(rows, "camp.intersolarsystem.collect",
+				"Collect pay",
+				"Lohn abholen",
+				"Fizetség felvétele");
+		add(rows, "camp.intersolarsystem.quest.scout",
+				"%s went scouting and never came back",
+				"%s ging auf Erkundung und kam nie zurück",
+				"%s felderíteni ment, és nem jött vissza");
+		add(rows, "camp.intersolarsystem.scout_name.0",
+				"Mira",
+				"Mira",
+				"Mira");
+		add(rows, "camp.intersolarsystem.scout_name.1",
+				"Old Bence",
+				"Der alte Bence",
+				"Az öreg Bence");
+		add(rows, "camp.intersolarsystem.scout_name.2",
+				"Tomas",
+				"Tomas",
+				"Tamás");
+		add(rows, "camp.intersolarsystem.scout_name.3",
+				"Kit",
+				"Kit",
+				"Kit");
+		add(rows, "camp.intersolarsystem.scout_name.4",
+				"Juno",
+				"Juno",
+				"Juno");
+		add(rows, "camp.intersolarsystem.scout_name.5",
+				"Dara",
+				"Dara",
+				"Dára");
+		add(rows, "camp.intersolarsystem.quest.scout_where",
+				"Last heard on the radio to the %s, about %s blocks out, near %s, %s. Look for the smoke of a signal fire.",
+				"Zuletzt über Funk im %s gehört, etwa %s Blöcke entfernt, bei %s, %s. Achte auf den Rauch eines Signalfeuers.",
+				"Utoljára %s felől jelentkezett rádión, kb. %s blokkra, %s, %s közelében. Keresd a jelzőtűz füstjét.");
+		add(rows, "camp.intersolarsystem.bearing.n",
+				"north",
+				"Norden",
+				"észak");
+		add(rows, "camp.intersolarsystem.bearing.ne",
+				"north-east",
+				"Nordosten",
+				"északkelet");
+		add(rows, "camp.intersolarsystem.bearing.e",
+				"east",
+				"Osten",
+				"kelet");
+		add(rows, "camp.intersolarsystem.bearing.se",
+				"south-east",
+				"Südosten",
+				"délkelet");
+		add(rows, "camp.intersolarsystem.bearing.s",
+				"south",
+				"Süden",
+				"dél");
+		add(rows, "camp.intersolarsystem.bearing.sw",
+				"south-west",
+				"Südwesten",
+				"délnyugat");
+		add(rows, "camp.intersolarsystem.bearing.w",
+				"west",
+				"Westen",
+				"nyugat");
+		add(rows, "camp.intersolarsystem.bearing.nw",
+				"north-west",
+				"Nordwesten",
+				"északnyugat");
+		add(rows, "camp.intersolarsystem.quest.culled",
+				"%s: the job is done. Collect your pay at the board.",
+				"%s: Auftrag erledigt. Hol dir den Lohn am Brett.",
+				"%s: kész a feladat. A fizetséget a táblánál veheted fel.");
+		add(rows, "camp.intersolarsystem.raid.start.hounds",
+				"%s camp is under attack: a rot hound pack is at the fence!",
+				"Lager %s wird angegriffen: ein Rudel Fäulnishunde am Zaun!",
+				"A(z) %s tábort megtámadták: egy rothadt kutyafalka a kerítésnél!");
+		add(rows, "camp.intersolarsystem.raid.start.crawlers",
+				"%s camp is under attack: scrap crawlers are swarming the walls!",
+				"Lager %s wird angegriffen: Schrottkrabbler an den Wänden!",
+				"A(z) %s tábort megtámadták: roncsmászók özönlik el a falakat!");
+		add(rows, "camp.intersolarsystem.raid.start.drones",
+				"%s camp is under attack: sentry drones overhead!",
+				"Lager %s wird angegriffen: Wachdrohnen über dem Lager!",
+				"A(z) %s tábort megtámadták: őrdrónok a tábor felett!");
+		add(rows, "camp.intersolarsystem.raid.held",
+				"%s camp held. You took down %s of them; they will not forget it.",
+				"Lager %s hat gehalten. Du hast %s erledigt; das vergessen sie nicht.",
+				"A(z) %s tábor kitartott. %s támadót te intéztél el; ezt nem felejtik el.");
+		add(rows, "camp.intersolarsystem.raid.lost",
+				"%s camp has fallen silent. You took down %s of them.",
+				"Lager %s ist verstummt. Du hast %s erledigt.",
+				"A(z) %s tábor elcsendesedett. %s támadót te intéztél el.");
+		add(rows, "camp.intersolarsystem.murder",
+				"You killed one of %s camp's people. They saw it.",
+				"Du hast jemanden aus Lager %s getötet. Sie haben es gesehen.",
+				"Megölted a(z) %s tábor egyik lakóját. Látták.");
+		add(rows, "radio.intersolarsystem.title",
+				"Field radio · %s MHz",
+				"Feldfunk · %s MHz",
+				"Kézi rádió · %s MHz");
+		add(rows, "radio.intersolarsystem.title_set",
+				"Radio set · %s MHz",
+				"Funkgerät · %s MHz",
+				"Rádióállomás · %s MHz");
+		add(rows, "radio.intersolarsystem.static",
+				"Static",
+				"Rauschen",
+				"Sistergés");
+		add(rows, "radio.intersolarsystem.static_line.0",
+				"Only static. Somewhere under it, maybe, a voice.",
+				"Nur Rauschen. Irgendwo darunter vielleicht eine Stimme.",
+				"Csak sistergés. Alatta talán valahol egy hang.");
+		add(rows, "radio.intersolarsystem.static_line.1",
+				"A carrier wave, then nothing.",
+				"Ein Träger, dann nichts.",
+				"Egy vivőhullám, aztán semmi.");
+		add(rows, "radio.intersolarsystem.static_line.2",
+				"Hiss and crackle.",
+				"Zischen und Knistern.",
+				"Sziszegés, recsegés.");
+		add(rows, "radio.intersolarsystem.static_line.3",
+				"Dead air.",
+				"Tote Luft.",
+				"Halott csend.");
+		add(rows, "radio.intersolarsystem.station.emergency",
+				"91.4 · Aurora emergency broadcast",
+				"91.4 · Aurora-Notsender",
+				"91.4 · Aurora vészhelyzeti adás");
+		add(rows, "radio.intersolarsystem.station.camp",
+				"96.8 · Survivor band",
+				"96.8 · Überlebendenfunk",
+				"96.8 · Túlélők sávja");
+		add(rows, "radio.intersolarsystem.station.weather",
+				"99.9 · Automatic weather service",
+				"99.9 · Automatischer Wetterdienst",
+				"99.9 · Automata időjárás-szolgálat");
+		add(rows, "radio.intersolarsystem.station.numbers",
+				"103.3 · Numbers",
+				"103.3 · Zahlen",
+				"103.3 · Számok");
+		add(rows, "radio.intersolarsystem.station.vael",
+				"107.1 · Unknown beacon",
+				"107.1 · Unbekanntes Leuchtfeuer",
+				"107.1 · Ismeretlen jeladó");
+		add(rows, "radio.intersolarsystem.fine_tune",
+				"Almost: tune it finer.",
+				"Fast: feiner einstellen.",
+				"Majdnem: hangold finomabban.");
+		add(rows, "radio.intersolarsystem.scan",
+				"Scan ▶▶",
+				"Suchlauf ▶▶",
+				"Keresés ▶▶");
+		add(rows, "radio.intersolarsystem.emergency.0",
+				"\"This is the Aurora Consortium. Evacuation flights have ended. Remain where you are.\"",
+				"„Hier spricht das Aurora-Konsortium. Die Evakuierungsflüge sind beendet. Bleiben Sie, wo Sie sind.\"",
+				"„Itt az Aurora Konzorcium. Az evakuációs járatok véget értek. Maradjanak, ahol vannak.\"");
+		add(rows, "radio.intersolarsystem.emergency.1",
+				"\"Boil all water. Do not drink from the swamps. Do not eat what grows in ash.\"",
+				"„Kochen Sie alles Wasser ab. Trinken Sie nicht aus den Sümpfen. Essen Sie nichts aus der Asche.\"",
+				"„Minden vizet forraljanak fel. Ne igyanak a mocsarakból. Ne egyék meg, ami a hamuban nő.\"");
+		add(rows, "radio.intersolarsystem.emergency.2",
+				"\"Ashlung is not airborne between people. Repeat: not airborne.\" (It is.)",
+				"„Die Aschenlunge wird nicht durch die Luft übertragen. Wiederhole: nicht.\" (Doch.)",
+				"„A hamutüdő emberről emberre nem terjed levegőn át. Ismétlem: nem.\" (De igen.)");
+		add(rows, "radio.intersolarsystem.emergency.3",
+				"\"Karman spaceports are closed. Do not approach the launch sites. Defences are active.\"",
+				"„Die Kármán-Raumhäfen sind geschlossen. Nähern Sie sich nicht den Startplätzen. Die Abwehr ist aktiv.\"",
+				"„A Kármán-űrkikötők zárva. Ne közelítsék meg az indítóhelyeket. A védelem aktív.\"");
+		add(rows, "radio.intersolarsystem.emergency.4",
+				"\"Shelter during acid rain. A roof of any kind will do.\"",
+				"„Bei saurem Regen Schutz suchen. Jedes Dach genügt.\"",
+				"„Savas esőben húzódjanak fedél alá. Bármilyen tető megteszi.\"");
+		add(rows, "radio.intersolarsystem.emergency.5",
+				"\"Tranquility Base reports all well. The colonies thank you for your sacrifice.\"",
+				"„Tranquility Base meldet: alles in Ordnung. Die Kolonien danken für Ihr Opfer.\"",
+				"„A Tranquility bázis jelenti: minden rendben. A kolóniák köszönik az áldozatukat.\"");
+		add(rows, "radio.intersolarsystem.emergency.6",
+				"\"…the last ark lifted at 04:12. God keep the ones on the ground…\"",
+				"„…die letzte Arche hob um 04:12 ab. Gott schütze die am Boden…\"",
+				"„…az utolsó bárka 04:12-kor emelkedett fel. Isten óvja a földön maradottakat…\"");
+		add(rows, "radio.intersolarsystem.emergency.7",
+				"\"This message repeats. This message repeats. This message repeats.\"",
+				"„Diese Nachricht wiederholt sich. Diese Nachricht wiederholt sich.\"",
+				"„Ez az üzenet ismétlődik. Ez az üzenet ismétlődik. Ez az üzenet ismétlődik.\"");
+		add(rows, "radio.intersolarsystem.camp.none",
+				"Nobody answers on the survivor band. No camp within reach.",
+				"Niemand antwortet. Kein Lager in Reichweite.",
+				"Senki nem felel a túlélők sávján. Nincs tábor hatótávon belül.");
+		add(rows, "radio.intersolarsystem.camp.call",
+				"\"%s camp calling anyone out there: we are at %s, %s. Water, a fire, people.\"",
+				"„Lager %s an alle da draußen: Wir sind bei %s, %s. Wasser, ein Feuer, Menschen.\"",
+				"„Itt a(z) %s tábor, hív mindenkit, aki hall: a %s, %s koordinátán vagyunk. Víz, tűz, emberek.\"");
+		add(rows, "radio.intersolarsystem.camp.need.0",
+				"\"We need medicine. Antibiotics above all.\"",
+				"„Wir brauchen Medizin. Vor allem Antibiotika.\"",
+				"„Gyógyszer kell. Leginkább antibiotikum.\"");
+		add(rows, "radio.intersolarsystem.camp.need.1",
+				"\"Hounds at night. Come by day, and come armed.\"",
+				"„Nachts Hunde. Komm bei Tag, und bewaffnet.\"",
+				"„Éjjel kutyák. Nappal gyere, és fegyverrel.\"");
+		add(rows, "radio.intersolarsystem.camp.need.2",
+				"\"Our scout is overdue. If you find them…\"",
+				"„Unser Späher ist überfällig. Wenn du ihn findest…\"",
+				"„A felderítőnk késik. Ha megtalálod…\"");
+		add(rows, "radio.intersolarsystem.camp.need.3",
+				"\"We trade fair. Metal for water, circuits for medicine.\"",
+				"„Wir handeln fair. Metall gegen Wasser, Platinen gegen Medizin.\"",
+				"„Tisztességesen cserélünk. Fémet vízért, áramkört gyógyszerért.\"");
+		add(rows, "radio.intersolarsystem.numbers.intro",
+				"A flat voice, a chime, then: \"Group %s.\"",
+				"Eine flache Stimme, ein Gong, dann: „Gruppe %s.\"",
+				"Egy egyhangú hang, egy csengő, aztán: „%s. csoport.\"");
+		add(rows, "radio.intersolarsystem.numbers.outro",
+				"The chime again, and the same numbers from the start. (Two numbers: across and down the map.)",
+				"Wieder der Gong, dieselben Zahlen von vorn. (Zwei Zahlen: quer und längs der Karte.)",
+				"Újra a csengő, és elölről ugyanazok a számok. (Két szám: a térkép két tengelye.)");
+		add(rows, "radio.intersolarsystem.numbers.done",
+				"Only the chime now. Every group has been read out and found.",
+				"Nur noch der Gong. Jede Gruppe wurde verlesen und gefunden.",
+				"Már csak a csengő. Minden csoportot felolvastak, és meg is találták.");
+		add(rows, "radio.intersolarsystem.vael.0",
+				"⟟⌇⏃ ⋏⍜⍀ · ⏚⟒⏁⟒⍀ ⟟⋏ ⍀⏃⍀ · ⌇⟟⋏⟒⌰",
+				"⟟⌇⏃ ⋏⍜⍀ · ⏚⟒⏁⟒⍀ ⟟⋏ ⍀⏃⍀ · ⌇⟟⋏⟒⌰",
+				"⟟⌇⏃ ⋏⍜⍀ · ⏚⟒⏁⟒⍀ ⟟⋏ ⍀⏃⍀ · ⌇⟟⋏⟒⌰");
+		add(rows, "radio.intersolarsystem.vael.1",
+				"⍜⋔ ⌖⟟⏁⊑ · ⌰⏃ ⌇⍜⏁ ⏃⌇⟒ · ⟟⋏⊑⏃",
+				"⍜⋔ ⌖⟟⏁⊑ · ⌰⏃ ⌇⍜⏁ ⏃⌇⟒ · ⟟⋏⊑⏃",
+				"⍜⋔ ⌖⟟⏁⊑ · ⌰⏃ ⌇⍜⏁ ⏃⌇⟒ · ⟟⋏⊑⏃");
+		add(rows, "radio.intersolarsystem.vael.2",
+				"⏚⟒⏁⊑ ⍀⟟⋏ ⟒⌰⏃ · ⌇⊑⟟ ⌇⊑⟟ · ⍜⍀⏃⋏",
+				"⏚⟒⏁⊑ ⍀⟟⋏ ⟒⌰⏃ · ⌇⊑⟟ ⌇⊑⟟ · ⍜⍀⏃⋏",
+				"⏚⟒⏁⊑ ⍀⟟⋏ ⟒⌰⏃ · ⌇⊑⟟ ⌇⊑⟟ · ⍜⍀⏃⋏");
+		add(rows, "radio.intersolarsystem.vael.3",
+				"⎍⋔⏚⍀⏃ · ⍜⌇ ⏁⟒⌰ ⏃⋏⍀ · ⏁⟟⋔⟒ ⍜⌖",
+				"⎍⋔⏚⍀⏃ · ⍜⌇ ⏁⟒⌰ ⏃⋏⍀ · ⏁⟟⋔⟒ ⍜⌖",
+				"⎍⋔⏚⍀⏃ · ⍜⌇ ⏁⟒⌰ ⏃⋏⍀ · ⏁⟟⋔⟒ ⍜⌖");
+		add(rows, "radio.intersolarsystem.vael.4",
+				"A long tone, falling, like something very large breathing out.",
+				"Ein langer, fallender Ton, wie etwas sehr Großes, das ausatmet.",
+				"Hosszú, ereszkedő hang, mintha valami nagyon nagy kifújná a levegőt.");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -251,6 +251,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("data merge entity @e[type=intersolarsystem:scout_rover,limit=1] "
 					+ "{lights:1b,charge:0.62f,Rotation:[0f,0f]}");
 			game.getServer().runCommand("ride @p mount @e[type=intersolarsystem:scout_rover,limit=1]");
+			// Riding keeps the last look; face forward over the bonnet.
+			game.getServer().runCommand("rotate @p 0 12");
 			context.waitTicks(30);
 			context.takeScreenshot("06f8_rover_dashboard");
 			game.getServer().runCommand("ride @p dismount");
@@ -865,7 +867,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 			}
 			for (String name : new String[] {"dead_city", "space_center", "hospital", "seed_bank", "colony_overgrown",
 					"oil_pumpjack", "dry_shipwreck", "oasis_refuge", "terraformer", "farmhouse", "radio_tower", "airport", "barracks",
-					"verdant_lab", "bunker_network", "karman_spaceport"}) {
+					"verdant_lab", "bunker_network", "karman_spaceport", "survivor_camp"}) {
 				BlockPos at = game.getServer().computeOnServer(server -> {
 					ServerLevel earth = server.overworld();
 					var structure = server.registryAccess().lookupOrThrow(Registries.STRUCTURE)
@@ -880,7 +882,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 						+ " " + at.getZ() + " -45 32");
 				context.waitTicks(160);
 				context.takeScreenshot("30_structure_" + name);
-				if (name.equals("dead_city") || name.equals("airport") || name.equals("hospital") || name.equals("verdant_lab") || name.equals("karman_spaceport")) {
+				if (name.equals("dead_city") || name.equals("airport") || name.equals("hospital") || name.equals("verdant_lab") || name.equals("karman_spaceport") || name.equals("survivor_camp")) {
 					// The big ones also from high above, looking both ways.
 					game.getServer().runCommand("execute in minecraft:overworld run tp @a " + (at.getX() - 30) + " "
 							+ (at.getY() + 70) + " " + (at.getZ() - 30) + " -45 40");

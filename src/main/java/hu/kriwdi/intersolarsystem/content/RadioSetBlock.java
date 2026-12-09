@@ -15,7 +15,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import hu.kriwdi.intersolarsystem.lore.TapeDecks;
 
-/** A field radio with a tape deck: plays data tapes; with an empty hand it only hisses (nobody is out there). */
+/** A field radio with a tape deck: plays data tapes; with an empty hand it opens the tuning dial (see camp.Radio). */
 public class RadioSetBlock extends ShipFacingBlock {
 	public RadioSetBlock(Properties properties, double[]... boxes) {
 		super(properties, boxes);
@@ -38,8 +38,8 @@ public class RadioSetBlock extends ShipFacingBlock {
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
 			BlockHitResult hit) {
 		if (player instanceof ServerPlayer serverPlayer) {
-			level.playSound(null, pos, ModSounds.TAPE_STATIC, SoundSource.BLOCKS, 0.7F, 1.0F);
-			serverPlayer.sendOverlayMessage(Component.translatable("message.intersolarsystem.radio_silence"));
+			// A radio set reaches further than the hand-held one.
+			hu.kriwdi.intersolarsystem.camp.Radio.open(serverPlayer, true);
 			return InteractionResult.SUCCESS_SERVER;
 		}
 		return InteractionResult.SUCCESS;

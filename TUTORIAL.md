@@ -11,7 +11,7 @@ Ez az útmutató végigvezet a mod jelenlegi tartalmán: hogyan indulj, mit csin
 1. [Telepítés](#1-telepítés)
 2. [Az első percek](#2-az-első-percek)
 3. [A hajó](#3-a-hajó)
-4. [A halott Föld](#4-a-halott-föld)
+4. [A halott Föld](#4-a-halott-föld) · [Test, időjárás, fertőzés](#4b-test-időjárás-fertőzés) · [Rover](#4c-a-rover) · [Túlélőtáborok és rádió](#4d-túlélőtáborok-és-rádió)
 5. [Nyersanyagok és feldolgozás](#5-nyersanyagok-és-feldolgozás)
 6. [Romok és zsákmány](#6-romok-és-zsákmány)
 7. [Receptek](#7-receptek)
@@ -227,6 +227,81 @@ A Föld talaja halott: kapálni, vetni, ültetni csak a **hajó belsejében** le
 - **Tiszta víz:** az üres **vizeskannát** (3 alumíniumrúd + 1 üveglap a mintában, 2 db) az oázis vizébe mártva tiszta vizes kanna lesz. Máshol a víz **szennyezett**: a kanna **szennyezett vizes kanna** lesz, amit **fel kell forralni** (kemencében vagy tábortűzön), vagy **meg kell szűrni** (szennyezett kanna + légszűrő + faszén a barkácsasztalon).
 - **Bányászdrón:** a szeméthegyeken elromlott bányászdrónok hevernek. **Javítókészlettel** megjavíthatod, **akkumulátorcellával** feltöltheted (cellánként 4 egység, legfeljebb 8). Feltöltve időnként kibányász egy ércet a közelében (7×7 blokkos területen, 6 blokk mélyen), és a mellette vagy alatta lévő ládába (tölcsérbe, hordóba) teszi, ha nincs ilyen, a tetejére. Minden érc egy egységnyi töltésbe kerül. Üres kézzel jobb klikk: megmutatja a töltöttséget. Szétszedni csak akkor érdemes, ha nem kell.
 - **Menedéktelep:** minden oázisban áll egy kis telep: üvegházkupola terménnyel, víztisztító torony, lakómodul ágyakkal, ládákkal és terminállal, napelemek, és három sír. Itt éltek az utolsók, akik az oázist életben tartották.
+
+---
+
+## 4b. Test, időjárás, fertőzés
+
+A testállapotot a saját HUD-panel mutatja (a **H** HUD-szerkesztőben áthelyezhető). A nehézség (`/iss difficulty`) mindezt skálázza.
+
+- **Sugárdózis (mSv):** összeadódik, és csak lassan bomlik le. Források: a sugárzó kráter talaja és pora, napszél a belső bolygókon nappal, kozmikus sugárzás, a Jupiter övei, napkitörés. 1 Sv felett sugárbetegség (hányinger, gyengeség), 6 Sv felett halálos. **Doziméter** mutatja a pontos értéket. A **jódtabletta** megelőz, a **berlini kék** kiüríti a szervezetből a radioaktív anyag egy részét.
+- **Testhő:** biomonként és napszakonként más a hőmérséklet. Tűz, menedék, bőrruha, melegítő- és hűtőtasak és a szkafander hőpajzsa segít.
+- **Súlytalanság:** hosszú űrbeli tartózkodás alatt leépülnek az izmok. Utána gravitációban lassú és gyenge vagy, és könnyebben törik a csont. **Erősítő gumiszalaggal** edzhetsz.
+- **Lábtörés** nagy esésből: **sín** kell rá, addig lassú vagy.
+- **Szkafander-kopás:** 30% alatt magától kilyukad, és a modulok akadoznak.
+
+**Földi időjárás.** Negyed-fél óránként jön egy front, és 5-10 percig tart. Egy perccel előtte jelet ad az ég, az **időjárás-állomás** (blokk, jobb klikk) pedig percre pontosan előre jelez.
+- **Savas eső:** marja a páncélt, a szkafandert és a bőrt. Kiirtja a vetést, a füvet és a lombot, a termőföldből durva föld lesz, a réz oxidálódik. Tető alatt biztonságos.
+- **Hamuvihar:** pár blokkos látótáv, fáradtság, kopó szkafander. A spórák hamutüdőt okozhatnak.
+- **Hóvihar:** a szél 20+ fokkal hűti a hőérzetet, és lelassít.
+- **Sugárzó porfelhő:** a kráterből sodródik, szabad ég alatt gyorsan nő a dózis.
+
+**Fertőzés.**
+- **Hamutüdő:** a spórák hamuviharban, a savas mocsárban, vagy köhögő társtól (4 blokkon belül) kerülnek a tüdőbe.
+- **Sebláz:** rothadt kutya harapásából.
+- A lefolyás szakaszai: lappangás → köhögés → láz → gyengeség → végül halálos. A jól táplált test (majdnem tele étel) néha eleve legyőzi.
+- Kezelés: az **antibiotikum**-kúra visszaszorítja és kiírtja, a hajó **gyógyszeres szekrénye** is kúrát indít, a **kórházi ágy** teljesen meggyógyít.
+- Megelőzés: a **légzőmaszk** (fejre) vagy egy zárt szkafander véd. A maszk szűrője eltömődik; légszűrővel cserélhető.
+
+Teszt: `/iss weather forecast`, `/iss weather <front> [perc]` (`clear`, `acid_rain`, `ash_storm`, `blizzard`, `fallout`).
+
+## 4c. A rover
+
+Két rover van:
+- a **felderítő** (2 személyes);
+- a **teherszállító** (4 személyes, napelemes tetővel).
+
+Mindkettőnek akkuja, fényszórója és raktere van, és felszerelhető rá **fúró** és **csörlő**.
+- Vezetés közben: **N** lámpa, **G** duda, **V** fúró, **B** vontatás (csörlő), **⇧ + jobb klikk** raktér.
+- **Akku:** a sebesség, a lámpa és a fúró fogyasztja. Tölti a **töltőállomás** 4 blokkon belül, egy **akkucella**, vagy a teherszállító napelemes teteje.
+- **Garázskapu:** felhúzható kapu, rovergarázshoz.
+- A Holdon és a Marson csúszósabb, mert kisebb a gravitáció.
+- **Hajóra rakodás:** az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (legfeljebb 2), leszálláskor a hajó mellé gurulnak.
+
+## 4d. Túlélőtáborok és rádió
+
+**Táborok.** A halott Földön lakott túlélőtáborok állnak: palánk, őrtorony haranggal és időjárás-állomással, sátrak, víztorony, üvegház, piac rádióval. 16 féle nevük és mottójuk van; a rádió és a tábla ugyanazt a nevet használja. A lakók a tábor körül élnek, és ha valaki meghal, idővel új jön.
+
+**A hirdetőtábla** (jobb klikk) a tábor szíve.
+- **Hírnév** táboronként:
+
+  | Szint | Hírnév |
+  |---|---|
+  | Ellenség | −20 alatt (látásra lőnek) |
+  | Idegen | 0-tól |
+  | Ismerős | 15-től |
+  | Megbízható | 50-től |
+  | Közénk tartozó | 120-tól |
+
+  Csere +1, feladat +8 / +10 / +16, a tábor megvédése +2 ölésenként és +12 ha kitart. Egy lakó megölése −45.
+- **Csere:** 16 ajánlat, a jobbak magasabb szinttől. A készlet fogy, félnaponta (12 000 tick) töltődik.
+- **Feladatok** (egyszerre 3):
+  - **szállítás:** tiszta víz, gyógyszer, alkatrészek;
+  - **tisztogatás:** rothadt kutyák, roncsmászók vagy drónok a tábor 128 blokkos körzetében;
+  - **az eltűnt felderítő:** a tábla megadja az irányt, a távolságot és a kerekített koordinátát. Ha 72 blokkon belül érsz, megtalálod a nyomát: jelzőtűz füstje, felborult tábor, a hordóban az **azonosító lapkák**, és a rothadt kutyák, amik végeztek vele. A lapkákat vidd vissza.
+- **Támadások** pár naponta: éjjel kutyafalka, nappal roncsmászók vagy drónok. A táblán látszik, ha épp támadás van. Ha segítesz és a tábor kitart, nagyot nő a hírneved.
+
+**Rádió.** **Kézi rádió** (receptből, vagy Megbízható szinten cserébe), vagy a **rádióállomás** blokk üres kézzel. A skála 88,0–108,0 MHz, ±1 és ±0,1 léptékkel, és van keresés is. Elhangolva (0,2 MHzen belül) recseg, és szavak esnek ki.
+
+| MHz | Adó |
+|---|---|
+| 91.4 | Az Aurora Konzorcium régi vészhelyzeti adása, ami ismétlődik, és nem mindig igaz |
+| 96.8 | Túlélők sávja: a hatótávon belüli tábor hív, koordinátával (kézi rádió 1500, állomás 4000 blokk) |
+| 99.9 | Automata időjárás-szolgálat (ugyanaz, mint az időjárás-állomás) |
+| 103.3 | **Számállomás:** a hozzád legközelebbi elásott rejtekhely két koordinátáját olvassa fel, számjegyenként. A helyet rozsdás vasrács-árboc jelöli villámhárítóval, alatta 3 blokkal egy láda. 24 rejtekhely van, 500 és 3000 blokk között |
+| 107.1 | Ismeretlen jeladó, csak a Proxima-rendszerben fogható… |
+
+Teszt: `/iss camp standing <érték>`, `/iss camp raid` (a legközelebbi táborban, 64 blokkon belül).
 
 ---
 
@@ -1071,6 +1146,10 @@ A Föld–Hold rendszeren túl az **anyahajó hajtóműve** számít (alapból 3
 | `/iss kit <suit / tools / drives / materials / vael / all>` | operátor | felszerelés-csomag: űrruha és modulok, szerszámok, hajtóművek, alapanyagok, vael cuccok |
 | `/iss codex <research / discover / reset>` | operátor | a kódexben minden kikutatva / felfedezve / elfelejtve |
 | `/iss wing <cargo / lab / observation>` | operátor | a hajó szárnyának megépítése (a régi osztályt lecseréli): raktér, labor, megfigyelőfedélzet |
+| `/iss weather forecast` | mindenki | a földi időjárás előrejelzése |
+| `/iss weather <front> [perc]` | operátor | front indítása most: `clear`, `acid_rain`, `ash_storm`, `blizzard`, `fallout` |
+| `/iss camp standing <érték>` | operátor | a hírneved beállítása a legközelebbi túlélőtáborban |
+| `/iss camp raid` | operátor | támadás indítása a legközelebbi túlélőtábor ellen |
 
 Bármelyik világba a `/iss goto <égitest>` visz el (a Tab kiegészíti, a rejtetteket is).
 
@@ -1104,8 +1183,11 @@ Bunkerekből, városból, tanyákból, kolóniákból, kórházakból.
 **Hol van élelem?**
 A romokban (bunkerek, kapszulák, metró, kolóniák), és az oázisban (tök, cukornád). A magbankban és a tanyákon vetőmagot találsz, abból farmolhatsz.
 
-**Éjszaka nem jön semmi?**
-Így van: a halott Földön most nincsenek élőlények. Saját lények később jönnek.
+**Éjszaka jönnek a kutyák.**
+A rothadt kutyák falkában vadásznak, éjjel üvöltenek. Egy túlélőtábor palánkja mögött biztonságosabb (amíg meg nem támadják).
+
+**Köhögök, és lázas vagyok.**
+Hamutüdő vagy sebláz: antibiotikum vagy kórházi ágy kell. Hamuviharban hordj légzőmaszkot (lásd [4b](#4b-test-időjárás-fertőzés)).
 
 **Kiszabadultam a hajóból, és a semmiben lebegek.**
 Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszatesz a beszállási pontra.
