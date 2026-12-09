@@ -86,6 +86,15 @@ public final class SpaceEnvironment {
 		});
 	}
 
+	/** Worlds without air to breathe: the orbit, the Moon, Mars (six millibars of CO2) and most of the far worlds. */
+	public static boolean airless(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim) {
+		if (dim.equals(ShipDimensions.ORBIT) || dim.equals(ShipDimensions.MOON) || dim.equals(ShipDimensions.MARS)) {
+			return true;
+		}
+		var far = Worlds.byDimension(dim);
+		return far.isPresent() && !Worlds.breathable(far.get());
+	}
+
 	private static void tick(MinecraftServer server) {
 		ShipState ship = ShipStateAccess.get(server);
 		long now = server.overworld().getGameTime();
@@ -109,6 +118,13 @@ public final class SpaceEnvironment {
 			}
 			if (far.isPresent() && Worlds.breathable(far.get())) {
 				VacuumBreathing.breatheAir(player, now);
+			} else if ((orbit || moon || mars || far.isPresent())
+					&& hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(player.level(), player.blockPosition())) {
+				// Inside a pressurised habitat: air to breathe, and the generator tops up the suit.
+				VacuumBreathing.breatheAir(player, now);
+				if (now % 5 == 0) {
+					refill(player);
+				}
 			} else if (orbit || moon || mars || far.isPresent()) {
 				// Mars has air, but six millibars of carbon dioxide: as good as none.
 				VacuumBreathing.breathe(player, now);

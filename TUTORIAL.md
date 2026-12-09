@@ -19,7 +19,7 @@ Ez az útmutató végigvezet a mod jelenlegi tartalmán: hogyan indulj, mit csin
 9. [Rejtett hibák, diagnosztika, tesztrepülés](#9-rejtett-hibák-diagnosztika-tesztrepülés)
 10. [Navigáció és utazás](#10-navigáció-és-utazás)
 11. [Űrruha és oxigén](#11-űrruha-és-oxigén)
-12. [Föld körüli pálya és az ISS](#12-föld-körüli-pálya-és-az-iss)
+12. [Föld körüli pálya és az ISS](#12-föld-körüli-pálya-és-az-iss) · [Lakómodulok és áramhálózat](#12b-lakómodulok-és-áramhálózat)
 13. [A Hold](#13-a-hold) · [A Mars](#13b-a-mars) · [A Vénusz](#13c-a-vénusz) · [A Merkúr](#13d-a-merkúr) · [Kisbolygóöv és Ceres](#13e-a-kisbolygóöv-és-a-ceres) · [A Jupiter](#13f-a-jupiter) · [Io és Európa](#13g-az-io-és-az-európa) · [Űrruha-modulok](#13h-űrruha-modulok)
 14. [Hajtómű-fejlesztés](#14-hajtómű-fejlesztés)
 15. [Parancsok](#15-parancsok)
@@ -263,7 +263,7 @@ Két rover van:
 
 Mindkettőnek akkuja, fényszórója és raktere van, és felszerelhető rá **fúró** és **csörlő**.
 - Vezetés közben: **N** lámpa, **G** duda, **V** fúró, **B** vontatás (csörlő), **⇧ + jobb klikk** raktér.
-- **Akku:** a sebesség, a lámpa és a fúró fogyasztja. Tölti a **töltőállomás** 4 blokkon belül, egy **akkucella**, vagy a teherszállító napelemes teteje.
+- **Akku:** a sebesség, a lámpa és a fúró fogyasztja. Tölti az árammal ellátott **töltőállomás** 4 blokkon belül (napelem, RTG vagy akkubank kell rá, lásd [12b](#12b-lakómodulok-és-áramhálózat)), egy **akkucella**, vagy a teherszállító napelemes teteje.
 - **Garázskapu:** felhúzható kapu, rovergarázshoz.
 - A Holdon és a Marson csúszósabb, mert kisebb a gravitáció.
 - **Hajóra rakodás:** az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (legfeljebb 2), leszálláskor a hajó mellé gurulnak.
@@ -830,6 +830,70 @@ Válaszd a navigációs konzolon a **Föld körüli pálya (ISS)** célt. A haj�
 ---
 
 **Az űr látványa:** pályán, a Holdon, az anyahajón és a hajó ablakain át a Tejút sávja, színes ködök és sűrű csillagmezők látszanak; utazás közben por és jégszemcsék suhannak el a hajó orra előtt.
+
+---
+
+## 12b. Lakómodulok és áramhálózat
+
+Ahol nincs levegő (pálya, Hold, Mars, a legtöbb távoli világ), ott **nyomás alatti lakótérben** lehet sisak nélkül élni.
+
+**Készletek** (sík, szilárd talajon jobb klikk; előtted, tőled elfelé nyílnak ki):
+
+| Készlet | Mi lesz belőle |
+|---|---|
+| **Lakómodul-készlet** | 7×5×7-es modul (belül 5×3×5) egyszemélyes zsilippel, oxigéngenerátorral, két fénypanellel, ablakokkal, és a generátor melletti falban áramátvezetővel |
+| **Üvegházmodul-készlet** | üvegmodul 8 hidropónikus tálcával, bekábelezve az áramátvezetőig, elöl egy ajtóval. Tedd a lakómodul mellé, és nyiss átjárót a kettő közé (bontsd ki a falat, tegyél zsilipajtót), vagy adj neki saját generátort |
+| **Zsilipkészlet** | különálló zsilip két ajtóval, saját falakhoz |
+
+Minden része külön is gyártható: lakómodul-panel, -ablak, -fénypanel, áramátvezető, zsilipajtó, oxigéngenerátor, hidropónikus tálca.
+
+**Mi zár, mi nem.**
+- Minden **teljes blokk** bent tartja a levegőt (kő, panel, üveg).
+- Ajtó, csapóajtó, lap, lépcső, üvegtábla, kábel és nyitott zsilipajtó nem zár.
+- Az áramot **áramátvezetőn** át vezesd be a falon.
+- A **zsilipajtó** jobb klikkre nyílik, és 3 másodperc múlva magától csukódik. Két egymásra rakott ajtó együtt nyílik. Két ajtó, köztük egy kamra: így ki-be járhatsz anélkül, hogy a levegő kiszökne.
+
+**Az oxigéngenerátor** (jobb klikk: panel; jéggel vagy vizeskannával a kezedben: tankolás).
+- Másodpercenként felméri a helyiséget. Ha 1500 blokkon belül bezárul, a helyiség **zárt**.
+- Vízből bont oxigént: 1 egység víz = 1 m³. A tartály 4000 egységes.
+
+  | Vízforrás | Egység |
+  |---|---|
+  | tiszta vizeskanna | 250 |
+  | szennyezett vizeskanna | 200 |
+  | jég | 100 |
+  | tömör jég | 300 |
+  | kék jég | 900 |
+  | hótömb | 40 |
+  | a világok vízjegei (holdjég, marsjég, európai jég stb.) | 100 |
+
+- Működés közben 3 kW-ot kér, készenlétben 0,4-et.
+- A levegő **fogy**:
+  - 0,08 m³/s szivárgás;
+  - 0,03 m³/s fejenként;
+  - minden növekvő növény a hidropónikus tálcán **visszaad** 0,03-at.
+- Egy 75 m³-es modul nagyjából egy perc alatt telik meg, egy kanna víz egy embernek kb. fél óráig elég.
+- **50% nyomás felett:**
+  - sisak és szkafander nélkül is lélegzel;
+  - a szkafander tartálya töltődik;
+  - a tér fűtött (20 °C);
+  - a burkolat a sugárzás 60%-át elnyeli.
+- **Ha kitörik egy falblokk:** a levegő pár másodperc alatt kiszökik, és ami nincs rögzítve, a lyuk felé sodródik. Riasztás szól, a panel mutatja a szivárgás helyét. Foltozd be, és a generátor újra feltölti.
+
+**Hidropónikus tálca.**
+- Ültess bele magot, és kell fölé fény.
+- Árammal (1 kW) és nyomás alatt gyorsan nő a növény.
+- Ha a tálca vákuumba kerül, a növény elpusztul.
+
+**Áramhálózat.** A gépek közvetlenül egymás mellett vagy kábellel kapcsolódnak.
+
+| Elem | Mit tud |
+|---|---|
+| Napelem | 2 kW nappal, nyílt ég alatt (a Marson porviharban kevesebb) |
+| **RTG** | 1,5 kW éjjel-nappal, bárhol. **Sugároz:** egy blokkról 0,4 mSv/s, a távolság négyzetével csökken. Tedd kívülre |
+| Akkubank | 4000 egységet tárol, a többletből töltődik |
+| Dízelgenerátor | 8 kW, de **égéshez levegő kell**: légüres világon csak nyomás alatti térben megy |
+| Fogyasztók | újrahasznosító, oxigéngenerátor, hidropónikus tálca, **rover-töltőállomás** (3 kW, amíg rover töltődik; áram nélkül nem tölt) |
 
 ---
 

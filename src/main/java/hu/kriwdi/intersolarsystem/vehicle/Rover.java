@@ -558,8 +558,8 @@ public class Rover extends VehicleEntity {
 		if (kind.solarRoof && level().canSeeSky(blockPosition().above(2))) {
 			gain += SOLAR_CHARGE * hu.kriwdi.intersolarsystem.body.Climate.daylight(level());
 		}
-		if (tickCount % 20 == 0 && RoverCharger.near(level(), blockPosition())) {
-			gain += STATION_CHARGE * 20;
+		if (tickCount % 20 == 0) {
+			gain += STATION_CHARGE * 20 * RoverCharger.near(level(), blockPosition());
 		}
 		float before = charge();
 		float after = (float) Mth.clamp(before - draw + gain, 0.0, 1.0);

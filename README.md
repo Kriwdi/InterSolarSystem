@@ -217,11 +217,30 @@ The client adds particles, sounds and fog (`FogRendererMixin`). The `weather_sta
 
 `vehicle/`: the 2-seat scout and the 4-seat hauler (solar roof).
 - Each has a battery, headlights and cargo, and takes drill and winch attachments.
-- `RoverCharger` charges rovers within 4 blocks.
+- `RoverCharger` charges rovers within 4 blocks, drawing 3 kW from its power grid.
 - `RoverBay` loads up to two empty rovers parked within 12 blocks into the ship at take-off, and rolls them out on landing.
 - Keys: N lights, G horn, V drill, B tow, shift+right click cargo.
 
 Client: `client/vehicle/`. Smoke test: `RoverChecks`.
+
+## Habitats and the power grid
+
+`habitat/`: hull panels, windows, light panels, power ports (a full block the grid passes through), airlock hatches (shut themselves after 3 s; stacked hatches open together), oxygen generators and hydroponic trays, and three kits (`HabitatKit`: habitat with airlock, greenhouse, airlock) that unfold a planned build in front of the player.
+
+`Habitats` floods each oxygen generator's room once a second: every block that is not a full block lets air through, and the room is sealed if it closes within 1500 cells. Generators sharing a room share its pressure.
+- **Pressure:** a powered generator makes 2 m³/s of oxygen from water (one unit per m³). Losses are 0.08 m³/s seepage and 0.03 m³/s per person; each crop on a hydroponic tray in the room gives 0.03 back.
+- **Breach:** a breached room vents 34% a second. Alarm, a vapour jet at the hole (found as the first cell outside the old walls), and a pull on nearby players.
+- **Storage:** pressure and water live in the generator's `MachineStore` entry.
+- **Inside a room at 50% pressure or more:**
+  - `SpaceEnvironment` lets players breathe and refills suits;
+  - `Climate` gives 20 °C;
+  - `Exposure` multiplies the dose by 0.4;
+  - `Infection.airSealed` is true.
+- **Trays:** crops on a tray in a vacuum die.
+
+`salvage/PowerGrid` now also has the RTG (`UrbanBlocks.RTG`, 1.5 kW, and a dose of 0.4/d² mSv/s within 3 blocks via `Habitats.rtgDose`), and consumers beyond the recycler: oxygen generator, hydroponic tray and rover charger. Any registered consumer gets its grid solved every 10 ticks (`Machines.solve`, `Machines.supplied`). Diesel only burns where there is air (`PowerGrid.breathes`). The rover charger only charges with power.
+
+Assets: `tools/art/make_habitat_assets.py`. Smoke test: `HabitatChecks` pressurises a kit habitat on the Moon on two RTGs, then knocks out a wall and checks that the leak is found.
 
 ## Survivor camps and radio
 

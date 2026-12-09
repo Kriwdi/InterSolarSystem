@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "P": "intersolarsystem:habitat_panel",
+    "H": "intersolarsystem:airlock_hatch"
+  },
+  "pattern": [
+    "TPT",
+    "H H",
+    "TPT"
+  ],
+  "result": {
+    "id": "intersolarsystem:airlock_kit",
+    "count": 1
+  }
+}

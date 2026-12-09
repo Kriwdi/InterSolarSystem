@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "intersolarsystem:aluminium_ingot",
+    "G": "minecraft:glass",
+    "S": "minecraft:glowstone_dust",
+    "W": "intersolarsystem:salvaged_wiring"
+  },
+  "pattern": [
+    " A ",
+    "GSG",
+    " W "
+  ],
+  "result": {
+    "id": "intersolarsystem:habitat_light",
+    "count": 2
+  }
+}

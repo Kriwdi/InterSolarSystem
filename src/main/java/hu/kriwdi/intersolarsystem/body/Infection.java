@@ -64,7 +64,8 @@ public final class Infection {
 
 	/** Whether the airways are sealed against spores: a full suit, or a respirator with filter left. */
 	public static boolean airSealed(ServerPlayer player) {
-		if (ModArmor.fullSuit(player)) {
+		if (ModArmor.fullSuit(player)
+				|| hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(player.level(), player.blockPosition())) {
 			return true;
 		}
 		ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);

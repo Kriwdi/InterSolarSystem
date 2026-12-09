@@ -71,6 +71,10 @@ public final class Climate {
 		if (dim.equals(ShipDimensions.INTERIOR) || dim.equals(ShipDimensions.MOTHERSHIP)) {
 			return 21.0F;
 		}
+		if (hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(level, pos)) {
+			// A habitat's generator keeps it warm.
+			return 20.0F;
+		}
 		if (dim.equals(Level.OVERWORLD)) {
 			return earth(level, pos, open, light);
 		}

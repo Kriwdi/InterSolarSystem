@@ -43,10 +43,25 @@ public final class RoverChecks {
 					.append(out.size());
 		}
 		// The charging station is found from a rover parked beside it.
-		level.setBlock(hatch.offset(0, 0, -3), RoverCharger.CHARGER.defaultBlockState(), Block.UPDATE_ALL);
-		if (!RoverCharger.near(level, hatch)) {
-			bad.append(" charger not found");
+		// The charging station is found from a rover parked beside it, but gives nothing without power; an RTG
+		// beside it is enough.
+		BlockPos charger = hatch.offset(0, 0, -3);
+		level.setBlock(charger, RoverCharger.CHARGER.defaultBlockState(), Block.UPDATE_ALL);
+		Rover parked = Rovers.SCOUT_ROVER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		parked.setPos(hatch.getX() + 0.5, hatch.getY(), hatch.getZ() + 0.5);
+		parked.setCharge(0.2F);
+		level.addFreshEntity(parked);
+		var store = hu.kriwdi.intersolarsystem.salvage.MachineStore.get(level.getServer());
+		hu.kriwdi.intersolarsystem.salvage.Machines.solve(level, charger, store);
+		float dark = RoverCharger.near(level, hatch);
+		level.setBlock(charger.east(), hu.kriwdi.intersolarsystem.content.UrbanBlocks.RTG.defaultBlockState(),
+				Block.UPDATE_ALL);
+		hu.kriwdi.intersolarsystem.salvage.Machines.solve(level, charger, store);
+		float lit = RoverCharger.near(level, hatch);
+		if (dark != 0.0F || lit < 0.49F) {
+			bad.append(" charger power ").append(dark).append('/').append(lit);
 		}
+		parked.discard();
 		// A 3 x 2 garage door is one door.
 		for (int x = 0; x < 3; x++) {
 			for (int y = 0; y < 2; y++) {

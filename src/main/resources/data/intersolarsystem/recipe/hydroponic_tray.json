@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "intersolarsystem:plastic",
+    "W": "intersolarsystem:salvaged_wiring",
+    "A": "intersolarsystem:aluminium_ingot"
+  },
+  "pattern": [
+    "P P",
+    "PWP",
+    "AAA"
+  ],
+  "result": {
+    "id": "intersolarsystem:hydroponic_tray",
+    "count": 2
+  }
+}

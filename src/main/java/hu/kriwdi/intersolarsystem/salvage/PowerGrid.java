@@ -27,16 +27,25 @@ import hu.kriwdi.intersolarsystem.content.UrbanBlocks;
  */
 public final class PowerGrid {
 	/** What a block is to the grid. */
-	public enum Role { CABLE, SOLAR, DIESEL, BATTERY, RECYCLER, MODULE, NONE }
+	public enum Role { CABLE, SOLAR, DIESEL, BATTERY, RTG, RECYCLER, OXYGEN, HYDRO, CHARGER, MODULE, NONE;
+
+		/** Whether this asks the grid for power. */
+		public boolean consumer() {
+			return this == RECYCLER || this == OXYGEN || this == HYDRO || this == CHARGER;
+		}
+	}
 
 	public static final float SOLAR_KW = 2.0F;
 	public static final float DIESEL_KW = 8.0F;
+	/** A radioisotope generator: little, but day and night and anywhere. */
+	public static final float RTG_KW = 1.5F;
 	public static final int BATTERY_CAPACITY = 4000;
 	private static final int MAX_NODES = 1024;
 
 	public final List<BlockPos> solar = new ArrayList<>();
 	public final List<BlockPos> diesel = new ArrayList<>();
 	public final List<BlockPos> batteries = new ArrayList<>();
+	public final List<BlockPos> rtgs = new ArrayList<>();
 	public final List<BlockPos> consumers = new ArrayList<>();
 	public final Set<BlockPos> nodes = new HashSet<>();
 	private float satisfaction;
@@ -45,7 +54,7 @@ public final class PowerGrid {
 
 	public static Role role(BlockState state) {
 		Block b = state.getBlock();
-		if (b == ModBlocks.CABLE) {
+		if (b == ModBlocks.CABLE || b == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.POWER_PORT) {
 			return Role.CABLE;
 		}
 		if (b == ModBlocks.SOLAR_PANEL) {
@@ -59,6 +68,18 @@ public final class PowerGrid {
 		}
 		if (b == UrbanBlocks.RECYCLER) {
 			return Role.RECYCLER;
+		}
+		if (b == UrbanBlocks.RTG) {
+			return Role.RTG;
+		}
+		if (b == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.OXYGEN_GENERATOR) {
+			return Role.OXYGEN;
+		}
+		if (b == hu.kriwdi.intersolarsystem.habitat.HabitatBlocks.HYDROPONIC_TRAY) {
+			return Role.HYDRO;
+		}
+		if (b == hu.kriwdi.intersolarsystem.vehicle.RoverCharger.CHARGER) {
+			return Role.CHARGER;
 		}
 		if (b == UrbanBlocks.SHREDDER_MODULE || b == UrbanBlocks.SMELTER_MODULE || b == UrbanBlocks.SORTER_MODULE
 				|| b == UrbanBlocks.REFINERY_MODULE) {
@@ -89,7 +110,8 @@ public final class PowerGrid {
 				case SOLAR -> grid.solar.add(pos);
 				case DIESEL -> grid.diesel.add(pos);
 				case BATTERY -> grid.batteries.add(pos);
-				case RECYCLER -> grid.consumers.add(pos);
+				case RTG -> grid.rtgs.add(pos);
+				case RECYCLER, OXYGEN, HYDRO, CHARGER -> grid.consumers.add(pos);
 				default -> {
 				}
 			}
@@ -119,6 +141,7 @@ public final class PowerGrid {
 				sun += SOLAR_KW * hu.kriwdi.intersolarsystem.space.MarsWeather.sunlight(level);
 			}
 		}
+		sun += RTG_KW * rtgs.size();
 		float need = demand - sun;
 		float fromBattery = 0;
 		float fromDiesel = 0;
@@ -134,7 +157,7 @@ public final class PowerGrid {
 					break;
 				}
 				MachineStore.Machine m = store.machine(level.dimension(), p);
-				if (m.fuel > 0) {
+				if (m.fuel > 0 && breathes(level, p)) {
 					m.fuel = Math.max(0, m.fuel - Machines.INTERVAL);
 					fromDiesel += DIESEL_KW;
 				}
@@ -175,9 +198,10 @@ public final class PowerGrid {
 				c += SOLAR_KW * hu.kriwdi.intersolarsystem.space.MarsWeather.sunlight(level);
 			}
 		}
+		c += RTG_KW * rtgs.size();
 		for (BlockPos p : diesel) {
 			MachineStore.Machine m = store.peek(level.dimension(), p);
-			if (m != null && m.fuel > 0) {
+			if (m != null && m.fuel > 0 && breathes(level, p)) {
 				c += DIESEL_KW;
 			}
 		}
@@ -188,5 +212,11 @@ public final class PowerGrid {
 			}
 		}
 		return c;
+	}
+
+	/** A diesel engine needs air to burn: none on an airless world, unless it stands inside a pressurised habitat. */
+	public static boolean breathes(ServerLevel level, BlockPos pos) {
+		return !hu.kriwdi.intersolarsystem.habitat.Habitats.airless(level)
+				|| hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(level, pos);
 	}
 }

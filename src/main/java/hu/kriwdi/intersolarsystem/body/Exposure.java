@@ -30,7 +30,7 @@ import hu.kriwdi.intersolarsystem.worldgen.DeadEarth;
  * module almost all of it (as long as the suit holds together); radioprotective tablets halve what is taken up.
  */
 public final class Exposure {
-	public enum Source { NONE, SOLAR_WIND, COSMIC, BELTS, FLARE, FALLOUT;
+	public enum Source { NONE, SOLAR_WIND, COSMIC, BELTS, FLARE, FALLOUT, RTG;
 
 		public String key() {
 			return "body.intersolarsystem.source." + name().toLowerCase(java.util.Locale.ROOT);
@@ -46,6 +46,7 @@ public final class Exposure {
 	static final float SHIELD_FACTOR = 0.06F;
 	static final float ROOF_FACTOR = 0.15F;
 	static final float BLOCKER_FACTOR = 0.5F;
+	static final float HABITAT_FACTOR = 0.4F;
 
 	private Exposure() {
 	}
@@ -122,10 +123,21 @@ public final class Exposure {
 		BlockPos head = player.blockPosition().above();
 		boolean open = level.canSeeSky(head);
 		Reading raw = raw(level, player.blockPosition(), open, now);
+		float rtg = hu.kriwdi.intersolarsystem.habitat.Habitats.rtgDose(level, player.blockPosition());
+		if (rtg > raw.rate()) {
+			raw = new Reading(raw.rate() + rtg, Source.RTG);
+		} else if (rtg > 0.0F) {
+			raw = new Reading(raw.rate() + rtg, raw.source());
+		}
 		if (raw.rate() <= 0.0F) {
 			return raw;
 		}
 		float rate = raw.rate();
+		if (raw.source() != Source.RTG && hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(level,
+				player.blockPosition())) {
+			// A habitat's hull, with its water jacket, stops more than a plain roof.
+			rate *= HABITAT_FACTOR;
+		}
 		if (!open) {
 			switch (raw.source()) {
 				// The belts and flares are stopped by any roof (and the zone rules say so already for the visor).

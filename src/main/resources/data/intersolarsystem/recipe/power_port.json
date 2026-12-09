@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "intersolarsystem:aluminium_ingot",
+    "W": "intersolarsystem:salvaged_wiring",
+    "P": "intersolarsystem:plastic"
+  },
+  "pattern": [
+    "AWA",
+    "APA",
+    "AWA"
+  ],
+  "result": {
+    "id": "intersolarsystem:power_port",
+    "count": 2
+  }
+}

@@ -93,6 +93,14 @@
     "intersolarsystem:habitat_console",
     "intersolarsystem:garage_door",
     "intersolarsystem:rover_charger",
-    "intersolarsystem:weather_station"
+    "intersolarsystem:weather_station",
+    "intersolarsystem:habitat_panel",
+    "intersolarsystem:habitat_window",
+    "intersolarsystem:habitat_light",
+    "intersolarsystem:power_port",
+    "intersolarsystem:airlock_hatch",
+    "intersolarsystem:oxygen_generator",
+    "intersolarsystem:hydroponic_tray",
+    "intersolarsystem:rtg"
   ]
 }

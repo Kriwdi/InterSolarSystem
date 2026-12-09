@@ -288,6 +288,51 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("06f9_blizzard");
 			game.getServer().runCommand("iss weather clear");
 			context.waitTicks(120);
+			// A habitat on the Moon: the module behind its airlock, a greenhouse with wheat beside it, two RTGs on the
+			// power port; outside, then from inside under pressure.
+			int[] hab = game.getServer().computeOnServer(server -> {
+				var moon = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOON);
+				BlockPos o = MoonSites.surface(moon, 2400, 2400).above();
+				for (BlockPos p : BlockPos.betweenClosed(o.offset(-14, -1, -6), o.offset(14, -1, 14))) {
+					moon.setBlock(p, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+				}
+				for (BlockPos p : BlockPos.betweenClosed(o.offset(-14, 0, -6), o.offset(14, 8, 14))) {
+					moon.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+				}
+				hu.kriwdi.intersolarsystem.habitat.HabitatKit.build(moon, hu.kriwdi.intersolarsystem.habitat.HabitatKit.plan(
+						hu.kriwdi.intersolarsystem.habitat.HabitatKit.Kind.HABITAT, o, net.minecraft.core.Direction.NORTH));
+				BlockPos g = o.offset(8, 0, -2);
+				hu.kriwdi.intersolarsystem.habitat.HabitatKit.build(moon, hu.kriwdi.intersolarsystem.habitat.HabitatKit.plan(
+						hu.kriwdi.intersolarsystem.habitat.HabitatKit.Kind.GREENHOUSE, g, net.minecraft.core.Direction.NORTH));
+				for (int z = 1; z <= 4; z++) {
+					for (int x : new int[] {-2, 2}) {
+						moon.setBlock(g.offset(x, 2, -z), net.minecraft.world.level.block.Blocks.WHEAT.defaultBlockState()
+								.setValue(net.minecraft.world.level.block.CropBlock.AGE, 3 + z), 2);
+					}
+				}
+				// The generator is at (-2, 1, 7) of the kit, its port one further west.
+				BlockPos gen = o.offset(-2, 1, -7);
+				moon.setBlock(gen.offset(-2, 0, 0), hu.kriwdi.intersolarsystem.content.UrbanBlocks.RTG.defaultBlockState(), 3);
+				moon.setBlock(gen.offset(-2, 0, 1), hu.kriwdi.intersolarsystem.content.UrbanBlocks.RTG.defaultBlockState(), 3);
+				var store = hu.kriwdi.intersolarsystem.salvage.MachineStore.get(server);
+				hu.kriwdi.intersolarsystem.salvage.Machines.enlist(moon, gen);
+				store.machine(moon.dimension(), gen).fuel = 3000;
+				store.machine(moon.dimension(), gen).charge = 950;
+				return new int[] {o.getX(), o.getY(), o.getZ()};
+			});
+			game.getServer().runCommand("gamemode spectator @a");
+			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (hab[0] + 14) + " " + (hab[1] + 7)
+					+ " " + (hab[2] + 6) + " facing " + (hab[0] + 3) + " " + (hab[1] + 2) + " " + (hab[2] - 5));
+			context.waitTicks(100);
+			context.takeScreenshot("06h1_moon_habitat");
+			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (hab[0] + 1.5) + " " + (hab[1] + 1)
+					+ " " + (hab[2] - 3.5) + " facing " + (hab[0] - 2) + " " + (hab[1] + 1.5) + " " + (hab[2] - 7));
+			context.waitTicks(60);
+			context.takeScreenshot("06h2_habitat_inside");
+			game.getServer().runCommand("gamemode creative @a");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 14.5 221 -9 0 10");
+			context.waitTicks(40);
 			game.getServer().runCommand("gamemode creative @a");
 			// The salvage chain: diesel generator -> cable -> recycler (with a shredder) -> chest; four scrap metal in,
 			// iron nuggets out.

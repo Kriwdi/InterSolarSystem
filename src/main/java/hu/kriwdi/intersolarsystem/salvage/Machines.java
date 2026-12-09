@@ -87,24 +87,10 @@ public final class Machines {
 					gone.add(e.getKey());
 					continue;
 				}
-				if (role == PowerGrid.Role.RECYCLER && !e.getValue().queue.isEmpty() && !solved.contains(pos)) {
-					PowerGrid grid = PowerGrid.trace(level, pos);
-					float wanted = 0;
-					for (BlockPos c : grid.consumers) {
-						MachineStore.Machine m = store.peek(level.dimension(), c);
-						if (m != null && !m.queue.isEmpty()) {
-							wanted += RECYCLER_KW + MODULE_KW * modules(level, c).count();
-						}
-					}
-					grid.solve(level, store, wanted);
-					for (BlockPos c : grid.consumers) {
-						solved.add(c);
-						MachineStore.Machine m = store.peek(level.dimension(), c);
-						if (m != null && !m.queue.isEmpty()) {
-							m.lastSupply = grid.satisfaction();
-							work(level, c, m, grid.satisfaction());
-						}
-					}
+				boolean busy = role == PowerGrid.Role.RECYCLER ? !e.getValue().queue.isEmpty() : role.consumer();
+				if (busy && !solved.contains(pos)) {
+					PowerGrid grid = solve(level, pos, store);
+					solved.addAll(grid.consumers);
 					for (BlockPos d : grid.diesel) {
 						MachineStore.Machine m = store.peek(level.dimension(), d);
 						if (m != null && m.fuel > 0 && grid.supply() > 0 && level.getRandom().nextInt(3) == 0) {
@@ -117,6 +103,67 @@ public final class Machines {
 			}
 		}
 		gone.forEach(store::remove);
+	}
+
+	/** When each consumer last got power (not saved: a grid is solved again within half a second). */
+	private static final Map<String, Long> POWERED = new java.util.HashMap<>();
+
+	/** Solves the grid of one consumer: its share of power, recyclers' work. Public for the smoke tests. */
+	public static PowerGrid solve(ServerLevel level, BlockPos pos, MachineStore store) {
+		PowerGrid grid = PowerGrid.trace(level, pos);
+		float wanted = 0;
+		for (BlockPos c : grid.consumers) {
+			wanted += demand(level, c, store);
+		}
+		grid.solve(level, store, wanted);
+		long now = level.getGameTime();
+		for (BlockPos c : grid.consumers) {
+			MachineStore.Machine m = store.machine(level.dimension(), c);
+			m.lastSupply = grid.supply() <= 0.0F ? 0.0F : grid.satisfaction();
+			if (m.lastSupply > 0.0F) {
+				POWERED.put(MachineStore.key(level.dimension(), c), now);
+			}
+			if (!m.queue.isEmpty()) {
+				work(level, c, m, grid.satisfaction());
+			}
+		}
+		return grid;
+	}
+
+	/** What a consumer asks of its grid now, in kW. */
+	private static float demand(ServerLevel level, BlockPos pos, MachineStore store) {
+		PowerGrid.Role role = PowerGrid.role(level.getBlockState(pos));
+		MachineStore.Machine m = store.peek(level.dimension(), pos);
+		return switch (role) {
+			case RECYCLER -> m != null && !m.queue.isEmpty() ? RECYCLER_KW + MODULE_KW * modules(level, pos).count() : 0.0F;
+			case OXYGEN -> hu.kriwdi.intersolarsystem.habitat.Habitats.demand(level, pos);
+			case HYDRO -> level.getBlockState(pos.above()).getBlock() instanceof net.minecraft.world.level.block.CropBlock
+					? 1.0F : 0.1F;
+			case CHARGER -> hu.kriwdi.intersolarsystem.vehicle.RoverCharger.demand(level, pos);
+			default -> 0.0F;
+		};
+	}
+
+	/** Puts a consumer on the books, so its grid is solved even before anyone touches it. */
+	public static void enlist(ServerLevel level, BlockPos pos) {
+		MachineStore store = MachineStore.get(level.getServer());
+		if (store.peek(level.dimension(), pos) == null) {
+			store.machine(level.dimension(), pos);
+		}
+	}
+
+	/** Whether a consumer got power within the last second, and how much of what it asked for (0..1). */
+	public static float supplied(ServerLevel level, BlockPos pos) {
+		Long at = POWERED.get(MachineStore.key(level.dimension(), pos));
+		if (at == null || level.getGameTime() - at > 2 * INTERVAL + 1) {
+			return 0.0F;
+		}
+		MachineStore.Machine m = MachineStore.get(level.getServer()).peek(level.dimension(), pos);
+		return m == null ? 0.0F : m.lastSupply;
+	}
+
+	public static boolean powered(ServerLevel level, BlockPos pos) {
+		return supplied(level, pos) >= 0.5F;
 	}
 
 	private record Modules(boolean shredder, boolean smelter, boolean sorter, boolean refinery) {

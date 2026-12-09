@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "I": "minecraft:iron_ingot",
+    "U": "intersolarsystem:uranium_ingot",
+    "C": "intersolarsystem:salvaged_circuit"
+  },
+  "pattern": [
+    "TIT",
+    "IUI",
+    "TCT"
+  ],
+  "result": {
+    "id": "intersolarsystem:rtg",
+    "count": 1
+  }
+}

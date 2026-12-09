@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "intersolarsystem:habitat_window",
+    "L": "intersolarsystem:habitat_light",
+    "Y": "intersolarsystem:hydroponic_tray",
+    "P": "intersolarsystem:power_port",
+    "T": "intersolarsystem:titanium_plate"
+  },
+  "pattern": [
+    "GLG",
+    "YPY",
+    "TYT"
+  ],
+  "result": {
+    "id": "intersolarsystem:greenhouse_kit",
+    "count": 1
+  }
+}

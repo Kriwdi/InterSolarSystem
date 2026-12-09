@@ -7402,6 +7402,190 @@ public final class ModLangTable {
 				"A long tone, falling, like something very large breathing out.",
 				"Ein langer, fallender Ton, wie etwas sehr Großes, das ausatmet.",
 				"Hosszú, ereszkedő hang, mintha valami nagyon nagy kifújná a levegőt.");
+		add(rows, "block.intersolarsystem.habitat_panel",
+				"Habitat Hull Panel",
+				"Habitat-Hüllenplatte",
+				"Lakómodul-panel");
+		add(rows, "block.intersolarsystem.habitat_window",
+				"Habitat Window",
+				"Habitat-Fenster",
+				"Lakómodul-ablak");
+		add(rows, "block.intersolarsystem.habitat_light",
+				"Habitat Light Panel",
+				"Habitat-Lichtpaneel",
+				"Lakómodul-fénypanel");
+		add(rows, "block.intersolarsystem.power_port",
+				"Power Port",
+				"Stromdurchführung",
+				"Áramátvezető");
+		add(rows, "block.intersolarsystem.airlock_hatch",
+				"Airlock Hatch",
+				"Schleusenluke",
+				"Zsilipajtó");
+		add(rows, "block.intersolarsystem.oxygen_generator",
+				"Oxygen Generator",
+				"Sauerstoffgenerator",
+				"Oxigéngenerátor");
+		add(rows, "block.intersolarsystem.hydroponic_tray",
+				"Hydroponic Tray",
+				"Hydrokultur-Wanne",
+				"Hidropónikus tálca");
+		add(rows, "item.intersolarsystem.habitat_kit",
+				"Habitat Module Kit",
+				"Habitat-Modulbausatz",
+				"Lakómodul-készlet");
+		add(rows, "item.intersolarsystem.greenhouse_kit",
+				"Greenhouse Module Kit",
+				"Gewächshausmodul-Bausatz",
+				"Üvegházmodul-készlet");
+		add(rows, "item.intersolarsystem.airlock_kit",
+				"Airlock Kit",
+				"Schleusenbausatz",
+				"Zsilipkészlet");
+		add(rows, "item.intersolarsystem.habitat_kit.desc",
+				"Use on flat ground: a 7×5×7 habitat behind an airlock unfolds in front of you, with an oxygen generator and a power port.",
+				"Auf ebenem Boden benutzen: Vor dir entfaltet sich ein 7×5×7-Habitat hinter einer Schleuse, mit Sauerstoffgenerator und Stromdurchführung.",
+				"Sík talajon használd: előtted kinyílik egy 7×5×7-es lakómodul zsilippel, oxigéngenerátorral és áramátvezetővel.");
+		add(rows, "item.intersolarsystem.greenhouse_kit.desc",
+				"Use on flat ground: a glass module with eight wired hydroponic trays and a hatch. Set it against a habitat and open a doorway.",
+				"Auf ebenem Boden benutzen: ein Glasmodul mit acht verkabelten Hydrokultur-Wannen und einer Luke. An ein Habitat setzen und einen Durchgang öffnen.",
+				"Sík talajon használd: üvegmodul nyolc bekábelezett hidropónikus tálcával és egy ajtóval. Tedd egy lakómodul mellé, és nyiss átjárót.");
+		add(rows, "item.intersolarsystem.airlock_kit.desc",
+				"Use on flat ground: a one-person airlock with a hatch at each end, for walls of your own.",
+				"Auf ebenem Boden benutzen: eine Ein-Personen-Schleuse mit einer Luke an jedem Ende, für eigene Wände.",
+				"Sík talajon használd: egyszemélyes zsilip két ajtóval, saját falakhoz.");
+		add(rows, "tooltip.intersolarsystem.habitat_panel",
+				"Any full block keeps the air in; these are made for it. Doors, slabs and panes let it out.",
+				"Jeder volle Block hält die Luft; diese sind dafür gemacht. Türen, Stufen und Scheiben lassen sie entweichen.",
+				"Minden teljes blokk bent tartja a levegőt; ez erre készült. Ajtón, lapon, üvegtáblán kiszökik.");
+		add(rows, "tooltip.intersolarsystem.habitat_window",
+				"Airtight glass.",
+				"Luftdichtes Glas.",
+				"Légmentesen záró üveg.");
+		add(rows, "tooltip.intersolarsystem.power_port",
+				"Carries a power line through a wall without letting the air out.",
+				"Führt eine Stromleitung durch die Wand, ohne Luft entweichen zu lassen.",
+				"Áramvezetéket visz át a falon a levegő elszökése nélkül.");
+		add(rows, "tooltip.intersolarsystem.airlock_hatch",
+				"Right click to open; it shuts by itself. Stack two for a doorway; two doors with a chamber between make an airlock.",
+				"Rechtsklick öffnet; sie schließt von selbst. Zwei übereinander ergeben einen Durchgang; zwei Türen mit Kammer dazwischen eine Schleuse.",
+				"Jobb klikk nyitja, magától csukódik. Kettőt egymásra rakva ajtó lesz belőle; két ajtó, köztük egy kamra: zsilip.");
+		add(rows, "tooltip.intersolarsystem.oxygen_generator",
+				"Splits water and ice into oxygen for the sealed room it stands in. Needs 3 kW while it works.",
+				"Spaltet Wasser und Eis zu Sauerstoff für den dichten Raum, in dem er steht. Braucht 3 kW im Betrieb.",
+				"Vízből és jégből oxigént bont a zárt helyiségnek, amelyben áll. Működés közben 3 kW kell neki.");
+		add(rows, "tooltip.intersolarsystem.hydroponic_tray",
+				"Plant seeds in it. Powered and under pressure crops grow fast and give oxygen; in a vacuum they die.",
+				"Säe hinein. Mit Strom und Druck wächst es schnell und gibt Sauerstoff; im Vakuum stirbt es.",
+				"Ültess bele. Árammal és nyomás alatt gyorsan nő és oxigént ad; vákuumban elpusztul.");
+		add(rows, "tooltip.intersolarsystem.rtg",
+				"1.5 kW day and night, anywhere. Do not stand next to it for long.",
+				"1,5 kW Tag und Nacht, überall. Nicht lange daneben stehen.",
+				"1,5 kW éjjel-nappal, bárhol. Ne állj sokáig mellette.");
+		add(rows, "habitat.intersolarsystem.breach",
+				"HULL BREACH! The air is escaping near %s, %s, %s.",
+				"HÜLLENBRUCH! Die Luft entweicht bei %s, %s, %s.",
+				"SÉRÜLT A BURKOLAT! A levegő itt szökik: %s, %s, %s.");
+		add(rows, "habitat.intersolarsystem.entered",
+				"Pressurised habitat (%s%%): you can breathe without the helmet.",
+				"Druckhabitat (%s %%): Atmen ohne Helm möglich.",
+				"Nyomás alatti lakótér (%s%%): sisak nélkül is lélegezhetsz.");
+		add(rows, "habitat.intersolarsystem.left",
+				"Leaving the pressurised area.",
+				"Du verlässt den Druckbereich.",
+				"Elhagyod a nyomás alatti teret.");
+		add(rows, "habitat.intersolarsystem.water_full",
+				"The water tank is full.",
+				"Der Wassertank ist voll.",
+				"A víztartály tele van.");
+		add(rows, "habitat.intersolarsystem.water_added",
+				"+%s water (%s / %s).",
+				"+%s Wasser (%s / %s).",
+				"+%s víz (%s / %s).");
+		add(rows, "habitat.intersolarsystem.panel.starting",
+				"Measuring the room…",
+				"Raum wird vermessen…",
+				"A helyiség felmérése…");
+		add(rows, "habitat.intersolarsystem.panel.outside_air",
+				"The air outside is breathable here: the generator only filters it.",
+				"Die Außenluft ist hier atembar: der Generator filtert sie nur.",
+				"Itt a külső levegő belélegezhető: a generátor csak szűri.");
+		add(rows, "habitat.intersolarsystem.panel.sealed",
+				"Sealed room: %s m³",
+				"Dichter Raum: %s m³",
+				"Zárt helyiség: %s m³");
+		add(rows, "habitat.intersolarsystem.panel.open",
+				"NOT SEALED: the air escapes (%s+ m³ reached)",
+				"NICHT DICHT: die Luft entweicht (%s+ m³ erreicht)",
+				"NEM ZÁRT: a levegő kiszökik (%s+ m³ elérve)");
+		add(rows, "habitat.intersolarsystem.panel.leak",
+				"Leak near %s, %s, %s",
+				"Leck bei %s, %s, %s",
+				"Szivárgás itt: %s, %s, %s");
+		add(rows, "habitat.intersolarsystem.panel.pressure",
+				"Pressure: %s%%",
+				"Druck: %s %%",
+				"Nyomás: %s%%");
+		add(rows, "habitat.intersolarsystem.panel.water",
+				"Water: %s / %s",
+				"Wasser: %s / %s",
+				"Víz: %s / %s");
+		add(rows, "habitat.intersolarsystem.panel.power",
+				"Power: %s%% (grid %s kW, needs %s kW)",
+				"Strom: %s %% (Netz %s kW, braucht %s kW)",
+				"Áram: %s%% (hálózat %s kW, igény %s kW)");
+		add(rows, "habitat.intersolarsystem.panel.life",
+				"People inside: %s · growing crops: %s",
+				"Leute drin: %s · wachsende Pflanzen: %s",
+				"Bent tartózkodók: %s · növekvő növények: %s");
+		add(rows, "habitat.intersolarsystem.panel.use",
+				"Air use: %s m³/s · water lasts about %s min",
+				"Luftverbrauch: %s m³/s · Wasser reicht etwa %s min",
+				"Levegőfogyasztás: %s m³/s · a víz kb. %s percig tart");
+		add(rows, "habitat.intersolarsystem.panel.no_water",
+				"No water: feed it ice or water canisters.",
+				"Kein Wasser: gib Eis oder Wasserkanister hinein.",
+				"Nincs víz: adj neki jeget vagy vizeskannát.");
+		add(rows, "habitat.intersolarsystem.panel.no_power",
+				"No power: connect it to solar panels, an RTG, batteries or a generator.",
+				"Kein Strom: an Solarpaneele, einen RTG, Akkus oder einen Generator anschließen.",
+				"Nincs áram: köss rá napelemet, RTG-t, akkubankot vagy generátort.");
+		add(rows, "habitat.intersolarsystem.panel.hint",
+				"Any full block seals; doors, slabs, panes and cables do not. Bring power in through a power port.",
+				"Jeder volle Block dichtet; Türen, Stufen, Scheiben und Kabel nicht. Strom über eine Stromdurchführung hineinführen.",
+				"Minden teljes blokk zár; ajtó, lap, üvegtábla és kábel nem. Az áramot áramátvezetőn át vezesd be.");
+		add(rows, "habitat.intersolarsystem.kit.ground",
+				"Use it on the ground.",
+				"Auf dem Boden benutzen.",
+				"A talajon használd.");
+		add(rows, "habitat.intersolarsystem.kit.blocked",
+				"Not enough room: %s blocks in the way.",
+				"Nicht genug Platz: %s Blöcke im Weg.",
+				"Nincs elég hely: %s blokk útban van.");
+		add(rows, "habitat.intersolarsystem.kit.uneven",
+				"The ground is too uneven here.",
+				"Der Boden ist hier zu uneben.",
+				"Itt túl egyenetlen a talaj.");
+		add(rows, "habitat.intersolarsystem.kit.deployed.habitat",
+				"Habitat deployed. Power it through the port, feed the generator water or ice, and shut the hatches.",
+				"Habitat aufgebaut. Strom über die Durchführung, Wasser oder Eis in den Generator, Luken schließen.",
+				"A lakómodul kinyílt. Adj áramot az átvezetőn át, tölts vizet vagy jeget a generátorba, és zárd be az ajtókat.");
+		add(rows, "habitat.intersolarsystem.kit.deployed.greenhouse",
+				"Greenhouse deployed. Power the trays through the port and give it air.",
+				"Gewächshaus aufgebaut. Strom für die Wannen über die Durchführung, und Luft hinein.",
+				"Az üvegház kinyílt. Adj áramot a tálcáknak az átvezetőn át, és adj neki levegőt.");
+		add(rows, "habitat.intersolarsystem.kit.deployed.airlock",
+				"Airlock deployed.",
+				"Schleuse aufgebaut.",
+				"A zsilip kinyílt.");
+		add(rows, "rover.intersolarsystem.charger.no_power",
+				"The charging station has no power: connect it to a grid (cable, solar panels, an RTG, batteries).",
+				"Die Ladestation hat keinen Strom: an ein Netz anschließen (Kabel, Solarpaneele, RTG, Akkus).",
+				"A töltőállomásnak nincs áram: köss rá hálózatot (kábel, napelem, RTG, akkubank).");
+		add(rows, "body.intersolarsystem.source.rtg",
+				"RTG",
+				"RTG",
+				"RTG");
 		check(rows);
 		return List.copyOf(rows);
 	}

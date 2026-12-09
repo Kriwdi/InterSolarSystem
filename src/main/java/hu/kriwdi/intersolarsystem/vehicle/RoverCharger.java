@@ -1,5 +1,8 @@
 package hu.kriwdi.intersolarsystem.vehicle;
 
+import net.minecraft.server.level.ServerLevel;
+import hu.kriwdi.intersolarsystem.salvage.Machines;
+
 import java.util.List;
 
 import net.minecraft.ChatFormatting;
@@ -27,7 +30,7 @@ import hu.kriwdi.intersolarsystem.content.ModBlocks;
 
 /**
  * The rover charging station: a post with a cable and a plug. A rover parked within {@link #REACH} blocks charges
- * fully in three minutes. Right click: the state of charge of the rovers in reach.
+ * fully in three minutes, as long as its power grid gives it 3 kW. Right click: the state of charge of the rovers in reach.
  */
 public class RoverCharger extends HorizontalDirectionalBlock {
 	public static final int REACH = 4;
@@ -66,6 +69,12 @@ public class RoverCharger extends HorizontalDirectionalBlock {
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
 			BlockHitResult hit) {
 		if (player instanceof ServerPlayer sp) {
+			Machines.enlist((ServerLevel) level, pos);
+			if (!Machines.powered((ServerLevel) level, pos) && demand((ServerLevel) level, pos) > 0.0F) {
+				sp.sendOverlayMessage(Component.translatable("rover.intersolarsystem.charger.no_power")
+						.withStyle(ChatFormatting.GOLD));
+				return InteractionResult.SUCCESS;
+			}
 			List<Rover> rovers = level.getEntitiesOfClass(Rover.class, new AABB(pos).inflate(REACH));
 			if (rovers.isEmpty()) {
 				sp.sendOverlayMessage(Component.translatable("rover.intersolarsystem.charger.none", REACH));
@@ -79,19 +88,47 @@ public class RoverCharger extends HorizontalDirectionalBlock {
 		return InteractionResult.SUCCESS;
 	}
 
-	/** Whether a charging station stands within reach of a rover's position. */
-	static boolean near(Level level, BlockPos at) {
+	/**
+	 * How much a powered charging station within reach of a rover's position gives (0..1 of its full rate): it draws
+	 * {@link #KW} from its power grid (cable, solar panels, an RTG, a battery bank or a generator).
+	 */
+	static float near(Level level, BlockPos at) {
+		if (!(level instanceof ServerLevel server)) {
+			return 0.0F;
+		}
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		float best = 0.0F;
 		for (int dx = -REACH; dx <= REACH; dx++) {
 			for (int dz = -REACH; dz <= REACH; dz++) {
 				for (int dy = -1; dy <= 2; dy++) {
 					p.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
 					if (level.getBlockState(p).is(CHARGER)) {
-						return true;
+						BlockPos found = p.immutable();
+						Machines.enlist(server, found);
+						best = Math.max(best, Machines.supplied(server, found));
 					}
 				}
 			}
 		}
-		return false;
+		return best;
+	}
+
+	/** A station's draw while a rover in reach needs charge. */
+	public static final float KW = 3.0F;
+
+	public static float demand(ServerLevel level, BlockPos pos) {
+		for (Rover r : level.getEntitiesOfClass(Rover.class, new AABB(pos).inflate(REACH))) {
+			if (r.charge() < 0.999F) {
+				return KW;
+			}
+		}
+		return 0.0F;
+	}
+
+	@Override
+	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
+		if (level instanceof ServerLevel server) {
+			Machines.enlist(server, pos);
+		}
 	}
 }

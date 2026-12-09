@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "intersolarsystem:aluminium_ingot",
+    "G": "minecraft:glass",
+    "P": "intersolarsystem:plastic"
+  },
+  "pattern": [
+    "AGA",
+    "GPG",
+    "AGA"
+  ],
+  "result": {
+    "id": "intersolarsystem:habitat_window",
+    "count": 4
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "A": "intersolarsystem:aluminium_ingot",
+    "C": "intersolarsystem:salvaged_circuit"
+  },
+  "pattern": [
+    "TAT",
+    "TCT",
+    "TAT"
+  ],
+  "result": {
+    "id": "intersolarsystem:airlock_hatch",
+    "count": 2
+  }
+}

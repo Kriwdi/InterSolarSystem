@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "F": "intersolarsystem:air_filter",
+    "C": "intersolarsystem:salvaged_circuit",
+    "G": "minecraft:glass",
+    "A": "intersolarsystem:aluminium_ingot",
+    "W": "intersolarsystem:salvaged_wiring"
+  },
+  "pattern": [
+    "TFT",
+    "CGC",
+    "AWA"
+  ],
+  "result": {
+    "id": "intersolarsystem:oxygen_generator",
+    "count": 1
+  }
+}

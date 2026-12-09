@@ -18,7 +18,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Célok (objectives) | 47 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~1840 szöveg) |
+| Nyelvek | angol, német, magyar (~1885 szöveg) |
 | Kód | ~45 000 sor Java |
 
 ## Tartalom röviden
@@ -68,6 +68,14 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
   - 99.9 automata időjárás-szolgálat;
   - 103.3 **számállomás**: a hozzád legközelebbi elásott rejtekhely két koordinátáját olvassa fel számjegyenként; vasrács-árboc villámhárítóval jelöli a ládát. 24 rejtekhely, a világ magjából;
   - 107.1 ismeretlen jeladó, csak a Proxima-rendszerben…
+
+**Lakómodulok és áramhálózat** (Hold, Mars, bárhol, ahol nincs levegő).
+- **Telepíthető készletek:** lakómodul zsiliphez kapcsolva, oxigéngenerátorral; üvegház 8 hidropónikus tálcával; különálló zsilip. Sík talajon egy kattintással kinyílnak.
+- **Valódi zárt tér:** a mod másodpercenként feltölti a teret a generátortól; minden teljes blokk zár, ajtó, lap, üvegtábla és kábel nem. A zsilipajtó magától csukódik, két ajtó között kamra: zsilip.
+- **Nyomás:** az oxigéngenerátor vízből és jégből bont oxigént (3 kW). A levegő lassan szivárog, mindenki lélegzik, a tálcák növényei visszaadnak. 50% felett **sisak nélkül** is lélegezhetsz, a szkafander töltődik, a tér fűtött, és a burkolat a sugárzást is jobban fogja.
+- **Sérülés:** ha kitörik egy falblokk, néhány másodperc alatt kiszökik a levegő, a lyuk felé ránt, riasztás szól, és a panel mutatja a lyuk helyét.
+- **Növények:** a hidropónikus tálcán áram és nyomás mellett gyorsan nőnek, vákuumban elpusztulnak.
+- **Áramhálózat:** napelem, **RTG** (1,5 kW éjjel-nappal, de közelről sugároz), akkubank, dízelgenerátor (csak levegőben ég!), kábel és falon átvezető áramport. A rover-töltőállomás is a hálózatról tölt.
 
 **A hajó.**
 - Javítás minijátékokkal (vezetékezés, szelep, nyomás).
@@ -121,6 +129,7 @@ Miért nem osztódik egyenesen a létszámmal:
 - A **célpanel** (Objectives) végigvezet, a **H** gombbal a HUD átrendezhető.
 - A Kódex könyv tud mindent az itemekről és a világokról.
 - A rover a Holdon és a Marson csúszósabb, mert kisebb a gravitáció.
-- A rover akkuja fogy (sebesség, lámpa, fúró): töltőállomás 4 blokkon belül, akkucella, vagy a 4 személyes napelemes teteje tölti. Vezetés közben N lámpa, G duda, V fúró, B vontatás, ⇧+jobb klikk raktér.
+- A rover akkuja fogy (sebesség, lámpa, fúró): árammal ellátott töltőállomás 4 blokkon belül, akkucella, vagy a 4 személyes napelemes teteje tölti. Vezetés közben N lámpa, G duda, V fúró, B vontatás, ⇧+jobb klikk raktér.
 - Az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (max. 2), leszálláskor a hajó mellé gurulnak.
 - A **túlélőtábor** jó első cél: víz, gyógyszer és csere. A hirdetőtábla feladataiból gyorsan lesz hírneved, és a **kézi rádió** (Megbízható szinten cserébe, vagy receptből) a 96.8-on megmutatja a közeli táborokat.
+- A **Holdon** egy lakómodul a legjobb bázis: két RTG az áramportra, egy kanna víz a generátorba, és bent levehető a sisak. A generátor panelje (jobb klikk) megmutatja a nyomást, a vizet, az áramot és a szivárgást.
