@@ -389,6 +389,23 @@ public class ShipState extends SavedData {
 		return true;
 	}
 
+	/**
+	 * Moves the start of the flight phase back by {@code ticks} (the flight goes faster) or forward (slower; never
+	 * past now). Returns whether it moved.
+	 */
+	public boolean shiftPhaseStart(long ticks, long nowTick) {
+		if (readOnly || phase != ShipFlightPhase.FLIGHT || ticks == 0) {
+			return false;
+		}
+		long next = phaseStartedTick - ticks;
+		if (next > nowTick) {
+			return false;
+		}
+		phaseStartedTick = next;
+		setDirty();
+		return true;
+	}
+
 	/** Moves to the next flight phase; arriving at LANDED clears the destination. */
 	public void advancePhase(long nowTick) {
 		if (readOnly) {

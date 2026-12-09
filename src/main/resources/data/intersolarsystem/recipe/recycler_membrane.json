@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "intersolarsystem:plastic",
+    "S": "minecraft:string",
+    "C": "minecraft:charcoal"
+  },
+  "pattern": [
+    "PSP",
+    "SCS",
+    "PSP"
+  ],
+  "result": {
+    "id": "intersolarsystem:recycler_membrane",
+    "count": 2
+  }
+}

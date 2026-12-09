@@ -29,7 +29,11 @@ public final class ClientShipStatus {
 		return HOLDER.receivedAtTick();
 	}
 
+	/** The cabin air and water tank (last {@code ShipLife.Status}), or null. */
+	public static hu.kriwdi.intersolarsystem.ship.ShipLife.Status life;
+
 	public static void clear() {
+		life = null;
 		HOLDER.clear();
 	}
 }

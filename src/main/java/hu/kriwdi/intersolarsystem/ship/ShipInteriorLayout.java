@@ -22,14 +22,14 @@ public final class ShipInteriorLayout {
 
 	public enum Piece {
 		HULL_PANEL, FLOOR, VIEWPORT, LIGHT, HATCH, HATCH_TOP, REPAIR_STATION, DIAGNOSTIC_CONSOLE, NAVIGATION_CONSOLE, FLIGHT_PANEL, THROTTLE, REACTOR, COOLANT_TANK, LIFE_SUPPORT_UNIT,
-		CABLE, SEAT,
+		WATER_RECYCLER, POWER_PANEL, CABLE, SEAT,
 		BED_HEAD, BED_FOOT, BARREL, CHEST, ENGINE_PORT, REACTOR_CORE, REACTOR_CAGE, PIPE, AIR;
 
 		/** The ship itself: these cannot be broken from inside, even in creative. */
 		public boolean structural() {
 			return switch (this) {
 				case HULL_PANEL, FLOOR, VIEWPORT, LIGHT, HATCH, HATCH_TOP, REPAIR_STATION, DIAGNOSTIC_CONSOLE, NAVIGATION_CONSOLE,
-						FLIGHT_PANEL, THROTTLE, REACTOR, COOLANT_TANK, LIFE_SUPPORT_UNIT,
+						FLIGHT_PANEL, THROTTLE, REACTOR, COOLANT_TANK, LIFE_SUPPORT_UNIT, WATER_RECYCLER, POWER_PANEL,
 						ENGINE_PORT, REACTOR_CORE, REACTOR_CAGE -> true;
 				default -> false;
 			};
@@ -54,6 +54,9 @@ public final class ShipInteriorLayout {
 	private static final Cell REACTOR = new Cell(4, 1, 2);
 	private static final Cell COOLANT_TANK = new Cell(1, 1, 1);
 	private static final Cell LIFE_SUPPORT = new Cell(7, 1, 1);
+	/** The water recycler beside the life support unit; the power panel on the bridge, right of the consoles. */
+	private static final Cell RECYCLER = new Cell(7, 1, 3);
+	private static final Cell POWER_PANEL = new Cell(7, 1, 17);
 	public static final Cell[] ENGINE_PORTS = {new Cell(2, 2, 0), new Cell(6, 2, 0)};
 	/** A cell of the panoramic viewport: if it is not a viewport, the room is an old capsule and is rebuilt. */
 	private static final Cell MARKER = new Cell(4, 3, SIZE_Z - 1);
@@ -150,6 +153,8 @@ public final class ShipInteriorLayout {
 		m.put(REACTOR, Piece.REACTOR);
 		m.put(COOLANT_TANK, Piece.COOLANT_TANK);
 		m.put(LIFE_SUPPORT, Piece.LIFE_SUPPORT_UNIT);
+		m.put(RECYCLER, Piece.WATER_RECYCLER);
+		m.put(POWER_PANEL, Piece.POWER_PANEL);
 		// Coolant pipes from the reactor to both engine ports, the tank and the life support unit.
 		for (int x = 2; x <= 6; x++) {
 			m.put(new Cell(x, 1, 1), Piece.PIPE);
@@ -219,6 +224,14 @@ public final class ShipInteriorLayout {
 
 	public Cell lifeSupport() {
 		return LIFE_SUPPORT;
+	}
+
+	public Cell recycler() {
+		return RECYCLER;
+	}
+
+	public Cell powerPanel() {
+		return POWER_PANEL;
 	}
 
 	public Cell pilotSeat() {

@@ -99,7 +99,8 @@ public final class ShipManeuver {
 			MeteorField.Meteor rock = field.get(next++);
 			if (rock.hits(x, y)) {
 				hits++;
-				double scale = hu.kriwdi.intersolarsystem.core.ModSettings.get(server).difficulty().damage();
+				double scale = hu.kriwdi.intersolarsystem.core.ModSettings.get(server).difficulty().damage()
+						* ShipLife.shieldFactor(server);
 				state.setCondition(ShipSubsystem.HULL_ARMOR,
 						state.condition(ShipSubsystem.HULL_ARMOR) - (int) Math.round(HULL_DAMAGE_PER_HIT * scale));
 				state.setCondition(ShipSubsystem.NAVIGATION_COMMS,

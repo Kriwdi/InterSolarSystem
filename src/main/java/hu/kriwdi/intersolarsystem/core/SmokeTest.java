@@ -63,6 +63,7 @@ public final class SmokeTest {
 			hu.kriwdi.intersolarsystem.survey.SurveyChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.comms.CommsChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.content.WeatheredBlocks.check(server, LOGGER);
+			hu.kriwdi.intersolarsystem.ship.VoyageChecks.check(server, LOGGER);
 			checkDrone(server);
 			checkWing(server);
 			checkRefinery(server);

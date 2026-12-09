@@ -27,6 +27,10 @@ import hu.kriwdi.intersolarsystem.ship.NavigationPayloads;
 import hu.kriwdi.intersolarsystem.ship.RepairBoardPayloads;
 
 public class InterSolarSystemClient implements ClientModInitializer {
+	/** Items of the long-voyage content with a tooltip under {@code tooltip.intersolarsystem.<id>}. */
+	public static final java.util.Set<String> TOOLTIPS = new java.util.HashSet<>(java.util.List.of(
+			"recycler_membrane", "water_recycler", "power_panel"));
+
 	@Override
 	public void onInitializeClient() {
 		// The seat a player rides while sitting is invisible.
@@ -49,6 +53,8 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				}
 			});
 		});
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.ship.ShipLife.Status.TYPE,
+				(payload, context) -> context.client().execute(() -> ClientShipStatus.life = payload));
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.space.VacuumStatusPayload.TYPE,
 				(payload, context) -> context.client().execute(() -> {
 					if (context.client().level != null) {
@@ -119,6 +125,11 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				key = medical.kind().id();
 			} else if (item == hu.kriwdi.intersolarsystem.body.MedicalItems.DOSIMETER) {
 				key = "dosimeter";
+			} else if (key == null) {
+				var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+				if (id.getNamespace().equals(ModIds.MOD_ID) && TOOLTIPS.contains(id.getPath())) {
+					key = id.getPath();
+				}
 			}
 			if (key != null) {
 				lines.add(net.minecraft.network.chat.Component.translatable("tooltip.intersolarsystem." + key)

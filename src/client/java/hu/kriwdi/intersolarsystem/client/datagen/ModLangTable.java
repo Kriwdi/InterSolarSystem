@@ -1359,9 +1359,9 @@ public final class ModLangTable {
 				"Jeder Flug verbraucht eine Einheit; ein Kanister sauberes Wasser oder ein Eisblock bringt zwei.",
 				"Minden repülés egy egységet használ; egy tiszta vizes kanna vagy egy jégtömb kettőt ad.");
 		add(rows, "message.intersolarsystem.machine.hint.life_support_unit",
-				"Each flight wears the filter by one; a new air filter cartridge restores four.",
-				"Jeder Flug nutzt den Filter um eins ab; eine neue Luftfilterpatrone stellt vier her.",
-				"Minden repülés egyet koptat a szűrőn; egy új légszűrő-patron négyet ad vissza.");
+				"The crew's breath wears the CO2 scrubber: each level lasts about 25 minutes of one person's breathing in flight. A new air filter cartridge restores four.",
+				"Der Atem der Crew nutzt den CO2-Wäscher ab: jede Stufe hält etwa 25 Minuten Atem einer Person im Flug. Eine neue Luftfilterpatrone stellt vier her.",
+				"A legénység lélegzete koptatja a CO2-elnyelőt: egy fokozat nagyjából egy ember 25 percnyi lélegzetét bírja repülés közben. Egy új légszűrő-patron négyet ad vissza.");
 		add(rows, "message.intersolarsystem.checklist.pipes_engine",
 				"lay the coolant pipe from the reactor to both engine ports",
 				"das Kühlmittelrohr vom Reaktor zu beiden Triebwerksanschlüssen verlegen",
@@ -9598,6 +9598,190 @@ public final class ModLangTable {
 				"Build a scrap sensor (a compass, salvaged wiring, two scrap metal, a battery cell). A click names the nearest ruin within about 640 blocks and sets the compass strip on it.",
 				"Baue einen Schrottsensor (Kompass, geborgene Leitung, zwei Schrott, Akkuzelle). Ein Klick nennt die nächste Ruine im Umkreis von etwa 640 Blöcken und stellt den Kompassstreifen darauf ein.",
 				"Építs roncsérzékelőt (iránytű, kibontott vezeték, két fémhulladék, akkucella). Egy kattintás megnevezi a legközelebbi romot kb. 640 blokkon belül, és ráállítja az iránytűsávot.");
+		add(rows, "block.intersolarsystem.water_recycler",
+				"Water Recycler",
+				"Wasseraufbereiter",
+				"Víz-újrahasznosító");
+		add(rows, "block.intersolarsystem.power_panel",
+				"Power Distribution Panel",
+				"Energieverteiler",
+				"Energiaelosztó pult");
+		add(rows, "item.intersolarsystem.recycler_membrane",
+				"Recycler Membrane",
+				"Recyclermembran",
+				"Újrahasznosító membrán");
+		add(rows, "tooltip.intersolarsystem.recycler_membrane",
+				"Use on the ship's water recycler: restores four levels of its membrane.",
+				"Am Wasseraufbereiter des Schiffs benutzen: stellt vier Stufen seiner Membran her.",
+				"A hajó víz-újrahasznosítóján használd: négy fokozatot ad vissza a membránjából.");
+		add(rows, "tooltip.intersolarsystem.water_recycler",
+				"Gives back 85%% of the crew's water in flight. Pour water in here: canisters, buckets, ice.",
+				"Gibt im Flug 85%% des Wassers der Crew zurück. Wasser hier einfüllen: Kanister, Eimer, Eis.",
+				"Repülés közben a legénység vizének 85%%-át visszaadja. Ide töltsd a vizet: kanna, vödör, jég.");
+		add(rows, "tooltip.intersolarsystem.power_panel",
+				"Shares the reactor's output between engine, shields, life support and the lab.",
+				"Verteilt die Reaktorleistung auf Antrieb, Schilde, Lebenserhaltung und Labor.",
+				"Elosztja a reaktor teljesítményét a hajtómű, a pajzs, az életfenntartás és a labor között.");
+		add(rows, "message.intersolarsystem.machine.hint.water_recycler",
+				"The membrane wears as it recycles; a recycler membrane restores four levels. Pour clean water, buckets or ice in to fill the tank; polluted water only through a working membrane.",
+				"Die Membran nutzt sich beim Aufbereiten ab; eine Recyclermembran stellt vier Stufen her. Sauberes Wasser, Eimer oder Eis füllen den Tank; verschmutztes Wasser nur durch eine intakte Membran.",
+				"A membrán kopik, ahogy dolgozik; egy újrahasznosító membrán négy fokozatot ad vissza. Tiszta víz, vödör vagy jég tölti a tartályt; szennyezett víz csak működő membránon át.");
+		add(rows, "message.intersolarsystem.life.filter_spent",
+				"The CO2 scrubber's last cartridge is spent: the air will thicken. Put an air filter into the life support unit.",
+				"Die letzte Patrone des CO2-Wäschers ist verbraucht: die Luft wird dicker. Luftfilter in die Lebenserhaltung!",
+				"A CO2-elnyelő utolsó patronja is elfogyott: sűrűsödni fog a levegő. Tegyél légszűrőt az életfenntartóba!");
+		add(rows, "message.intersolarsystem.life.membrane_spent",
+				"The water recycler's membrane is worn through: every drop drunk is lost now.",
+				"Die Membran des Wasseraufbereiters ist durch: jeder Schluck ist jetzt verloren.",
+				"Átkopott a víz-újrahasznosító membránja: mostantól minden korty elveszik.");
+		add(rows, "message.intersolarsystem.life.water_low",
+				"Water tank below 10%%. Ration, recycle, or find ice.",
+				"Wassertank unter 10%%. Rationieren, aufbereiten oder Eis suchen.",
+				"A víztartály 10%% alatt. Spórolj, hasznosíts újra, vagy keress jeget.");
+		add(rows, "message.intersolarsystem.life.co2_high",
+				"CO2 %s ppm: headache, heavy limbs. Check the scrubber and its power.",
+				"CO2 %s ppm: Kopfschmerz, schwere Glieder. Wäscher und seine Energie prüfen.",
+				"CO2 %s ppm: fejfájás, nehéz végtagok. Nézd meg az elnyelőt és az áramellátását.");
+		add(rows, "message.intersolarsystem.life.thirsty",
+				"The water tank is dry. Your mouth is sand.",
+				"Der Wassertank ist leer. Dein Mund ist Sand.",
+				"Kiszáradt a víztartály. A szád csupa homok.");
+		add(rows, "message.intersolarsystem.life.no_membrane",
+				"Polluted water needs a working membrane.",
+				"Verschmutztes Wasser braucht eine intakte Membran.",
+				"Szennyezett vízhez működő membrán kell.");
+		add(rows, "message.intersolarsystem.life.tank_full",
+				"The water tank is full.",
+				"Der Wassertank ist voll.",
+				"A víztartály tele van.");
+		add(rows, "message.intersolarsystem.life.tank",
+				"Water tank: %s / %s L",
+				"Wassertank: %s / %s L",
+				"Víztartály: %s / %s L");
+		add(rows, "hud.intersolarsystem.ship.co2",
+				"CO2 %s ppm",
+				"CO2 %s ppm",
+				"CO2 %s ppm");
+		add(rows, "hud.intersolarsystem.ship.water",
+				"Water %s/%s L",
+				"Wasser %s/%s L",
+				"Víz %s/%s L");
+		add(rows, "panel.intersolarsystem.life.title",
+				"Life Support: Air and Water",
+				"Lebenserhaltung: Luft und Wasser",
+				"Életfenntartás: levegő és víz");
+		add(rows, "panel.intersolarsystem.life.sub",
+				"Scrubber, recycler, tank and the plants aboard",
+				"Wäscher, Aufbereiter, Tank und Pflanzen an Bord",
+				"Elnyelő, újrahasznosító, tartály és a fedélzeti növények");
+		add(rows, "panel.intersolarsystem.life.co2",
+				"Cabin CO2: %s ppm (fine under 5000, sick over 10000, deadly over 20000)",
+				"Kabinen-CO2: %s ppm (gut unter 5000, krank über 10000, tödlich über 20000)",
+				"Kabin CO2: %s ppm (5000 alatt rendben, 10000 fölött rosszullét, 20000 fölött halálos)");
+		add(rows, "panel.intersolarsystem.life.water",
+				"Water tank: %s / %s L",
+				"Wassertank: %s / %s L",
+				"Víztartály: %s / %s L");
+		add(rows, "panel.intersolarsystem.life.filters",
+				"Scrubber cartridges: %s / %s (current one %s%% used)",
+				"Wäscherpatronen: %s / %s (aktuelle %s%% verbraucht)",
+				"Elnyelő-patronok: %s / %s (a mostani %s%%-ban elhasználva)");
+		add(rows, "panel.intersolarsystem.life.membrane",
+				"Recycler membrane: %s / %s (current level %s%% worn)",
+				"Recyclermembran: %s / %s (aktuelle Stufe %s%% abgenutzt)",
+				"Újrahasznosító membrán: %s / %s (a mostani fokozat %s%%-ban kopott)");
+		add(rows, "panel.intersolarsystem.life.plants",
+				"Crops on hydroponic trays aboard: %s (each takes CO2 in and grows faster under life support power)",
+				"Pflanzen auf Hydroponikschalen an Bord: %s (jede nimmt CO2 auf und wächst schneller mit Lebenserhaltungsenergie)",
+				"Növény a fedélzeti hidropóniás tálcákon: %s (mind nyel CO2-t, és gyorsabban nő életfenntartási árammal)");
+		add(rows, "panel.intersolarsystem.life.hint",
+				"Each person breathes 12 ppm a second and drinks 80 mL a second in flight. On the ground the cabin airs out.",
+				"Jede Person atmet im Flug 12 ppm pro Sekunde aus und trinkt 80 mL pro Sekunde. Am Boden lüftet die Kabine.",
+				"Repülés közben fejenként 12 ppm CO2 másodpercenként és 80 mL víz. A földön kiszellőzik a kabin.");
+		add(rows, "panel.intersolarsystem.power.title",
+				"Power Distribution",
+				"Energieverteilung",
+				"Energiaelosztás");
+		add(rows, "panel.intersolarsystem.power.sub",
+				"Reactor: %s units (fuel and energy %s%%) · in use: %s",
+				"Reaktor: %s Einheiten (Treibstoff und Energie %s%%) · genutzt: %s",
+				"Reaktor: %s egység (üzemanyag és energia %s%%) · kiosztva: %s");
+		add(rows, "panel.intersolarsystem.power.overdrawn",
+				"Overdrawn: %s of %s units. Every system gets a cut share.",
+				"Überlastet: %s von %s Einheiten. Jedes System bekommt weniger.",
+				"Túlterhelve: %s / %s egység. Minden rendszer arányosan kevesebbet kap.");
+		add(rows, "panel.intersolarsystem.power.free",
+				"%s units free.",
+				"%s Einheiten frei.",
+				"%s szabad egység.");
+		add(rows, "panel.intersolarsystem.power.channel.engine",
+				"Engine: %s",
+				"Antrieb: %s",
+				"Hajtómű: %s");
+		add(rows, "panel.intersolarsystem.power.channel.shield",
+				"Shields: %s",
+				"Schilde: %s",
+				"Pajzs: %s");
+		add(rows, "panel.intersolarsystem.power.channel.life",
+				"Life support: %s",
+				"Lebenserhaltung: %s",
+				"Életfenntartás: %s");
+		add(rows, "panel.intersolarsystem.power.channel.lab",
+				"Lab: %s",
+				"Labor: %s",
+				"Labor: %s");
+		add(rows, "panel.intersolarsystem.power.effect.engine",
+				"Flight pace: %s%%",
+				"Fluggeschwindigkeit: %s%%",
+				"Repülési tempó: %s%%");
+		add(rows, "panel.intersolarsystem.power.effect.shield",
+				"Meteor and flare damage: %s%%",
+				"Meteor- und Flare-Schaden: %s%%",
+				"Meteor- és napkitörés-sebzés: %s%%");
+		add(rows, "panel.intersolarsystem.power.effect.life",
+				"Scrubber, recycler and plant lights: %s%%",
+				"Wäscher, Aufbereiter und Pflanzenlicht: %s%%",
+				"Elnyelő, újrahasznosító és növényfény: %s%%");
+		add(rows, "panel.intersolarsystem.power.effect.lab",
+				"Lab analysers: %s%%",
+				"Laboranalysatoren: %s%%",
+				"Labor-elemzők: %s%%");
+		add(rows, "panel.intersolarsystem.power.engine_wear",
+				"Above 2 units the engine wears the reactor: fuel and energy drops a point a minute for each unit over.",
+				"Über 2 Einheiten verschleißt der Antrieb den Reaktor: Treibstoff und Energie sinken pro Minute um einen Punkt je Einheit darüber.",
+				"2 egység fölött a hajtómű koptatja a reaktort: percenként egy pont üzemanyag és energia minden plusz egységért.");
+		add(rows, "panel.intersolarsystem.power.short.engine",
+				"Engine",
+				"Antrieb",
+				"Hajtómű");
+		add(rows, "panel.intersolarsystem.power.short.shield",
+				"Shield",
+				"Schild",
+				"Pajzs");
+		add(rows, "panel.intersolarsystem.power.short.life",
+				"Life",
+				"Leben",
+				"Élet");
+		add(rows, "panel.intersolarsystem.power.short.lab",
+				"Lab",
+				"Labor",
+				"Labor");
+		add(rows, "panel.intersolarsystem.power.plus",
+				"%s +",
+				"%s +",
+				"%s +");
+		add(rows, "panel.intersolarsystem.power.minus",
+				"%s −",
+				"%s −",
+				"%s −");
+		add(rows, "panel.intersolarsystem.power.no_power",
+				"No reactor output left (or the share is at its top).",
+				"Keine Reaktorleistung mehr frei (oder Anteil am Maximum).",
+				"Nincs több szabad reaktorteljesítmény (vagy a csatorna csúcson van).");
+		add(rows, "panel.intersolarsystem.power.at_zero",
+				"That share is already at zero.",
+				"Der Anteil ist schon bei null.",
+				"Ez a csatorna már nullán áll.");
 		check(rows);
 		return List.copyOf(rows);
 	}

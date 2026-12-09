@@ -63,7 +63,7 @@ public final class ShipNetworks {
 		}
 	}
 
-	/** One flight's worth from each machine (normal flights; test hops are free). */
+	/** One flight's worth from the reactor and the coolant tank (the scrubber's cartridges are used by breathing). */
 	public static void consume(ServerLevel interior) {
 		// Easy: supplies last twice as long (every other flight is free).
 		if (hu.kriwdi.intersolarsystem.core.ModSettings.get(interior.getServer()).difficulty().assisted()
@@ -71,7 +71,7 @@ public final class ShipNetworks {
 			return;
 		}
 		ShipInteriorLayout layout = ShipInteriorLayout.capsule();
-		for (Cell cell : new Cell[] {layout.reactor(), layout.coolantTank(), layout.lifeSupport()}) {
+		for (Cell cell : new Cell[] {layout.reactor(), layout.coolantTank()}) {
 			BlockPos pos = ShipInteriorBuilder.at(cell);
 			BlockState state = interior.getBlockState(pos);
 			if (state.getBlock() instanceof ShipMachineBlock) {

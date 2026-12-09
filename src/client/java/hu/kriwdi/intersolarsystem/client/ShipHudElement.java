@@ -73,7 +73,15 @@ public class ShipHudElement implements HudElement {
 			widest = Math.max(widest, font.width(alerts[i]));
 		}
 
-		int rows = 1 + model.subsystems().size() + alerts.length;
+		var life = ClientShipStatus.life;
+		Component air = null;
+		Component water = null;
+		if (life != null) {
+			air = Component.translatable("hud.intersolarsystem.ship.co2", life.co2());
+			water = Component.translatable("hud.intersolarsystem.ship.water", life.water() / 100, life.tank() / 100);
+			widest = Math.max(widest, font.width(air) + 2 * GAP + font.width(water));
+		}
+		int rows = 1 + model.subsystems().size() + alerts.length + (life != null ? 1 : 0);
 		graphics.fill(X, Y, X + widest + 2 * PADDING, Y + rows * lineHeight + 2 * PADDING, BACKGROUND);
 
 		int y = Y + PADDING;
@@ -89,6 +97,13 @@ public class ShipHudElement implements HudElement {
 			if (row.knownFault()) {
 				graphics.text(font, FAULT_MARK, barX + BAR_WIDTH + GAP + font.width(row.percent() + "% "), y, ALERT);
 			}
+			y += lineHeight;
+		}
+		if (life != null) {
+			int airColor = life.co2() > 10000 ? ALERT : life.co2() > 5000 ? 0xFFFFAA00 : 0xFF9FE8B0;
+			int waterColor = life.water() <= life.tank() / 10 ? ALERT : 0xFF8FD0FF;
+			graphics.text(font, air, X + PADDING, y, airColor);
+			graphics.text(font, water, X + PADDING + font.width(air) + 2 * GAP, y, waterColor);
 			y += lineHeight;
 		}
 		for (int i = 0; i < alerts.length; i++) {

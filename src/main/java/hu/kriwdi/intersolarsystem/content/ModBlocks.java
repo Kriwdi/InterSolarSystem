@@ -300,6 +300,14 @@ public final class ModBlocks {
 					net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON.value(), new double[] {1, 0, 2, 15, 16, 14}),
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion());
 
+	/** The water recycler (its level is the membrane) and the power distribution panel on the bridge. */
+	public static final Block WATER_RECYCLER = register("water_recycler", WaterRecyclerBlock::new,
+			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable());
+
+	public static final Block POWER_PANEL = register("power_panel", PowerPanelBlock::new,
+			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable()
+					.lightLevel(s -> 4));
+
 	public static final Block SPARKING_PANEL = register("sparking_panel", p -> new FaultBlock(p, FaultBlock.Kind.SPARKS),
 			BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.METAL).noLootTable().lightLevel(s -> 5));
 

@@ -62,8 +62,9 @@ public final class ShipTravelEvents {
 				ShipFlightController.playInterior(server, SoundEvents.BELL_BLOCK);
 			}
 			case SOLAR_FLARE -> {
-				damage(state, ShipSubsystem.NAVIGATION_COMMS, FLARE_NAV_DAMAGE);
-				damage(state, ShipSubsystem.LIFE_SUPPORT, FLARE_LIFE_DAMAGE);
+				double shield = ShipLife.shieldFactor(server);
+				damage(state, ShipSubsystem.NAVIGATION_COMMS, (int) Math.round(FLARE_NAV_DAMAGE * shield));
+				damage(state, ShipSubsystem.LIFE_SUPPORT, (int) Math.round(FLARE_LIFE_DAMAGE * shield));
 				say(server, "message.intersolarsystem.travel.solar_flare");
 				ShipFlightController.playInterior(server, SoundEvents.BEACON_DEACTIVATE);
 			}

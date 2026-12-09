@@ -92,7 +92,8 @@ public final class ShipInteriorBuilder {
 			BlockState want = stateFor(p.piece());
 			BlockState have = interior.getBlockState(pos);
 			boolean controls = p.piece() == Piece.FLIGHT_PANEL || p.piece() == Piece.THROTTLE
-					|| p.piece() == Piece.REACTOR || p.piece() == Piece.COOLANT_TANK || p.piece() == Piece.LIFE_SUPPORT_UNIT;
+					|| p.piece() == Piece.REACTOR || p.piece() == Piece.COOLANT_TANK || p.piece() == Piece.LIFE_SUPPORT_UNIT
+					|| p.piece() == Piece.WATER_RECYCLER;
 			if (controls && have.getBlock() == want.getBlock()) {
 				continue; // keep the switches and the lever where the crew left them
 			}
@@ -179,6 +180,9 @@ public final class ShipInteriorBuilder {
 			case COOLANT_TANK -> ModBlocks.COOLANT_TANK.defaultBlockState().setValue(ShipFacingBlock.FACING, Direction.EAST);
 			case LIFE_SUPPORT_UNIT -> ModBlocks.LIFE_SUPPORT_UNIT.defaultBlockState()
 					.setValue(ShipFacingBlock.FACING, Direction.WEST);
+			case WATER_RECYCLER -> ModBlocks.WATER_RECYCLER.defaultBlockState()
+					.setValue(ShipFacingBlock.FACING, Direction.WEST);
+			case POWER_PANEL -> ModBlocks.POWER_PANEL.defaultBlockState().setValue(ShipFacingBlock.FACING, Direction.WEST);
 			case AIR -> Blocks.AIR.defaultBlockState();
 		};
 	}

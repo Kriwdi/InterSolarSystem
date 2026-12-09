@@ -190,6 +190,9 @@ public final class ModItems {
 	/** CO2 scrubber cartridge for the life support unit (four flights). */
 	public static final Item AIR_FILTER = register("air_filter", Item::new, new Item.Properties().stacksTo(16));
 
+	/** Filter membrane for the ship's water recycler (four levels of the recycler). */
+	public static final Item RECYCLER_MEMBRANE = register("recycler_membrane", Item::new, new Item.Properties().stacksTo(16));
+
 	/** Lore: a handwritten note, a data tape (audio log) and a technical manual; the text id is in the custom data. */
 	public static final Item NOTE = register("note", Item::new, new Item.Properties().stacksTo(1));
 
