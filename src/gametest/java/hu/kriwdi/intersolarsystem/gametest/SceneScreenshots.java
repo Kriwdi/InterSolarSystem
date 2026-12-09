@@ -223,6 +223,25 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("06f3_creatures_profile");
 			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=8]");
 			game.getServer().runCommand("kill @e[type=item]");
+			// The rovers: the scout with a driver and the hauler with a full crew, three-quarters to the camera.
+			game.getServer().runCommand("summon intersolarsystem:scout_rover 8 220 0 {Rotation:[150f,0f]}");
+			game.getServer().runCommand("summon intersolarsystem:hauler_rover 21 220 0 {Rotation:[210f,0f]}");
+			game.getServer().runCommand("summon intersolarsystem:survivor 8 221 0 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
+			for (int i = 0; i < 4; i++) {
+				game.getServer().runCommand("summon intersolarsystem:survivor 21 221 0 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
+			}
+			context.waitTicks(5);
+			game.getServer().runCommand("ride @e[type=intersolarsystem:survivor,limit=1,sort=nearest,x=8,y=221,z=0] mount "
+					+ "@e[type=intersolarsystem:scout_rover,limit=1]");
+			game.getServer().runCommand("execute as @e[type=intersolarsystem:survivor,x=18,y=215,z=-3,dx=6,dy=10,dz=6] run "
+					+ "ride @s mount @e[type=intersolarsystem:hauler_rover,limit=1]");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 15 225 -13 0 20");
+			context.waitTicks(40);
+			context.takeScreenshot("06f4_rovers");
+			game.getServer().runCommand("execute in minecraft:overworld run tp @a 15 228 12 180 35");
+			context.waitTicks(20);
+			context.takeScreenshot("06f5_rovers_above");
+			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=16]");
 			game.getServer().runCommand("gamemode creative @a");
 			// The salvage chain: diesel generator -> cable -> recycler (with a shredder) -> chest; four scrap metal in,
 			// iron nuggets out.

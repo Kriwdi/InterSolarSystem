@@ -33,6 +33,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
 				hu.kriwdi.intersolarsystem.content.ModEntities.SEAT, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		hu.kriwdi.intersolarsystem.client.creature.CreatureClient.register();
+		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.register();
 		hu.kriwdi.intersolarsystem.client.gear.BackpackLayer.register();
 		hu.kriwdi.intersolarsystem.client.render.DeckSignRenderer.register();
 		hu.kriwdi.intersolarsystem.client.render.GraffitiRenderer.register();

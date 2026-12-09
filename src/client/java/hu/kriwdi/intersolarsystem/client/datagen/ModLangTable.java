@@ -6154,6 +6154,22 @@ public final class ModLangTable {
 				"Craft a spray can and paint on any wall: the picture you draw stays where you sprayed it.",
 				"Stelle eine Sprühdose her und male auf jede Wand: das Bild bleibt, wo du es gesprüht hast.",
 				"Készíts festékszórót, és fess bármelyik falra: a rajzod ott marad, ahova fújtad.");
+		add(rows, "item.intersolarsystem.scout_rover",
+				"Scout Rover",
+				"Erkundungsrover",
+				"Felderítő rover");
+		add(rows, "item.intersolarsystem.hauler_rover",
+				"Hauler Rover",
+				"Transportrover",
+				"Szállító rover");
+		add(rows, "entity.intersolarsystem.scout_rover",
+				"Scout Rover",
+				"Erkundungsrover",
+				"Felderítő rover");
+		add(rows, "entity.intersolarsystem.hauler_rover",
+				"Hauler Rover",
+				"Transportrover",
+				"Szállító rover");
 		check(rows);
 		return List.copyOf(rows);
 	}

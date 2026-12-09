@@ -27,6 +27,7 @@ public class InterSolarSystem implements ModInitializer {
 		hu.kriwdi.intersolarsystem.content.ModEntities.initialize();
 		hu.kriwdi.intersolarsystem.creature.CreatureSounds.initialize();
 		hu.kriwdi.intersolarsystem.creature.Creatures.initialize();
+		hu.kriwdi.intersolarsystem.vehicle.Rovers.initialize();
 		hu.kriwdi.intersolarsystem.content.ModSounds.initialize();
 		hu.kriwdi.intersolarsystem.survival.SurvivalRules.register();
 		hu.kriwdi.intersolarsystem.content.ModCreativeTab.initialize();

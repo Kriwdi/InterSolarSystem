@@ -49,6 +49,19 @@ public final class SpaceEnvironment {
 	private SpaceEnvironment() {
 	}
 
+	/**
+	 * How much lighter than on Earth things fall in a dimension: 1 on Earth, 0.17 on the Moon, 0 in orbit (used by
+	 * the rovers; players get the same factor as an attribute modifier).
+	 */
+	public static double gravityScale(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {
+		var far = Worlds.byDimension(dimension);
+		double factor = dimension.equals(ShipDimensions.ORBIT) ? ORBIT_GRAVITY_FACTOR
+				: far.isPresent() ? far.get().gravity()
+				: dimension.equals(ShipDimensions.MOON) ? MOON_GRAVITY_FACTOR
+				: dimension.equals(ShipDimensions.MARS) ? MARS_GRAVITY_FACTOR : 0.0;
+		return 1.0 + factor;
+	}
+
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(SpaceEnvironment::tick);
 		VacuumBreathing.register();

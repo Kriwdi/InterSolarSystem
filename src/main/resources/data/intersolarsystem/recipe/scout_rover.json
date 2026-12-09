@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "transportation",
+  "key": {
+    "P": "intersolarsystem:titanium_plate",
+    "C": "intersolarsystem:salvaged_circuit",
+    "B": "intersolarsystem:battery_cell",
+    "W": "intersolarsystem:salvaged_wiring",
+    "R": "intersolarsystem:rubber_scrap"
+  },
+  "pattern": [
+    "PCP",
+    "WBW",
+    "R R"
+  ],
+  "result": {
+    "id": "intersolarsystem:scout_rover"
+  }
+}
