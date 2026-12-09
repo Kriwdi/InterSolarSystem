@@ -51,6 +51,7 @@ public final class SmokeTest {
 			checkSpaceCrane(server);
 			checkTestCommands(server);
 			checkGear(server);
+			checkStartKit(server);
 			hu.kriwdi.intersolarsystem.body.BodyChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.vehicle.RoverChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.weather.WeatherChecks.check(server, LOGGER);
@@ -307,6 +308,25 @@ public final class SmokeTest {
 	}
 
 	/** The codex knows the mod's items, worlds and creatures and reads the recipes; a backpack keeps what goes in. */
+	/** The start kit's map leads to a spaceport (a filled map with a marker, not a blank one). */
+	private static void checkStartKit(MinecraftServer server) {
+		var level = server.overworld();
+		var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+				.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+						net.minecraft.world.phys.Vec3.atCenterOf(level.getRespawnData().pos()))
+				.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+		var items = server.reloadableRegistries().getLootTable(hu.kriwdi.intersolarsystem.worldgen.StartSite.START_LOOT)
+				.getRandomItems(params, 7L);
+		var map = items.stream().filter(i -> i.is(net.minecraft.world.item.Items.FILLED_MAP)).findFirst();
+		var marks = map.map(m -> m.get(net.minecraft.core.component.DataComponents.MAP_DECORATIONS)).orElse(null);
+		if (map.isEmpty() || marks == null || marks.decorations().isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] start kit: no spaceport map ({})", items);
+		} else {
+			LOGGER.info("[SMOKETEST] start kit: {} items, spaceport map marks {}", items.size(),
+					marks.decorations().values().iterator().next().x() + "," + marks.decorations().values().iterator().next().z());
+		}
+	}
+
 	private static void checkGear(MinecraftServer server) {
 		var keys = hu.kriwdi.intersolarsystem.gear.Codex.allKeys();
 		long items = keys.stream().filter(k -> k.startsWith("item:")).count();
