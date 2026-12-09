@@ -5518,6 +5518,54 @@ public final class ModLangTable {
 				"The tanks are full.",
 				"Die Tanks sind voll.",
 				"A tankok tele vannak.");
+		add(rows, "codex.intersolarsystem.use",
+				"What it is for",
+				"Wofür",
+				"Mire jó");
+		add(rows, "codex.intersolarsystem.use.repair_kit",
+				"At the ship's repair station: fixes the worst fault, incident or subsystem. Also repairs a broken mining drone.",
+				"An der Reparaturstation des Schiffs: behebt den schlimmsten Fehler, Vorfall oder das schwächste Subsystem. Repariert auch eine kaputte Bergbaudrohne.",
+				"A hajó javítóállomásán: a legrosszabb hibát, incidenst vagy alrendszert javítja. Elromlott bányászdrónt is megjavít.");
+		add(rows, "codex.intersolarsystem.use.refined_fuel",
+				"Right click the ship's repair station to refuel (+25%% fuel and energy). Burns longest in a diesel generator; +8 propellant at a spaceport's fuel depot.",
+				"Rechtsklick auf die Reparaturstation des Schiffs zum Tanken (+25 %% Treibstoff und Energie). Brennt im Dieselgenerator am längsten; +8 Treibstoff im Tanklager eines Raumhafens.",
+				"Jobb klikk a hajó javítóállomására: tankolás (+25%% üzemanyag és energia). A dízelaggregátorban a legtovább ég; az űrkikötő üzemanyagtelepén +8 hajtóanyag.");
+		add(rows, "codex.intersolarsystem.use.bitumen",
+				"Fuel for the diesel generator and the spaceport's fuel depot. In a recycler with a refinery module it is distilled into refined fuel and plastic.",
+				"Treibstoff für den Dieselgenerator und das Tanklager des Raumhafens. Im Recycler mit Raffineriemodul wird er zu Treibstoff und Kunststoff destilliert.",
+				"Üzemanyag a dízelaggregátorba és az űrkikötő üzemanyagtelepére. Finomítómodulos bontógépben üzemanyaggá és műanyaggá párolható le.");
+		add(rows, "codex.intersolarsystem.use.refinery_module",
+				"Place it beside a recycler: bitumen, oil shale and tar sand loaded into the recycler come out as refined fuel and plastic. Needs 2 kW.",
+				"Neben einen Recycler stellen: Bitumen, Ölschiefer und Teersand im Recycler kommen als Treibstoff und Kunststoff heraus. Braucht 2 kW.",
+				"A bontógép mellé téve: a bontógépbe töltött bitumen, olajpala és kátrányhomok finomított üzemanyagként és műanyagként jön ki. 2 kW kell neki.");
+		add(rows, "codex.intersolarsystem.use.cargo_bay_kit",
+				"Right click with it inside the ship: builds a cargo bay wing (chests, barrels, crates) and makes the ship a cargo/mining ship, whose hull wears half as fast.",
+				"Im Schiff rechtsklicken: baut einen Frachtraum-Flügel (Truhen, Fässer, Kisten) und macht das Schiff zum Fracht-/Bergbauschiff, dessen Rumpf halb so schnell verschleißt.",
+				"A hajóban jobb klikkelj vele: raktérszárnyat épít (ládák, hordók, szállítóládák), és a hajóból teher-/bányászhajó lesz, amelynek a hajóteste fele olyan gyorsan kopik.");
+		add(rows, "codex.intersolarsystem.use.lab_module_kit",
+				"Right click with it inside the ship: builds a lab with a greenhouse (lab bench, brewing stand, watered beds under grow lights) and makes the ship a research vessel, whose life support does not wear.",
+				"Im Schiff rechtsklicken: baut ein Labor mit Gewächshaus (Labortisch, Braustand, bewässerte Beete unter Pflanzenlampen) und macht das Schiff zum Forschungsschiff, dessen Lebenserhaltung nicht verschleißt.",
+				"A hajóban jobb klikkelj vele: labort épít üvegházzal (laborasztal, főzőállvány, öntözött ágyások növénylámpával), és a hajóból kutatóhajó lesz, amelynek az életfenntartása nem kopik.");
+		add(rows, "codex.intersolarsystem.use.observation_deck_kit",
+				"Right click with it inside the ship: builds an observation deck (glass wall and roof, seats) and makes the ship a scout, whose navigation and stabilizer wear half as fast.",
+				"Im Schiff rechtsklicken: baut ein Beobachtungsdeck (Glaswand und -dach, Sitze) und macht das Schiff zum Aufklärer, dessen Navigation und Stabilisator halb so schnell verschleißen.",
+				"A hajóban jobb klikkelj vele: megfigyelőfedélzetet épít (üvegfal és üvegtető, ülések), és a hajóból felderítő lesz, amelynek a navigációja és stabilizátora fele olyan gyorsan kopik.");
+		add(rows, "codex.intersolarsystem.use.mining_drone",
+				"Repair it with a repair kit and charge it with battery cells: it then digs ores within 3 blocks around and 6 below, into a container beside it or on top.",
+				"Mit einem Reparaturset reparieren und mit Batteriezellen laden: dann gräbt es Erze bis 3 Blöcke daneben und 6 darunter ab, in einen Behälter daneben oder obendrauf.",
+				"Javítókészlettel javítsd meg, akkumulátorcellával töltsd fel: ezután 3 blokkon belül körben és 6 blokk mélyen kibányássza az érceket a mellette álló tárolóba, vagy a tetejére.");
+		add(rows, "codex.intersolarsystem.use.backpack",
+				"Right click with it in hand to open it, or put it in the backpack slot of the inventory and right click the slot.",
+				"Mit der Hand rechtsklicken zum Öffnen, oder in den Rucksack-Platz des Inventars legen und den Platz rechtsklicken.",
+				"Kézben jobb klikkel nyílik, vagy tedd az inventory táska helyére, és jobb klikkelj a helyre.");
+		add(rows, "codex.intersolarsystem.use.ion_drive_kit",
+				"Install it on the ship's navigation console: engine tier 2, shorter journeys.",
+				"Auf der Navigationskonsole des Schiffs einbauen: Antriebsstufe 2, kürzere Reisen.",
+				"A hajó navigációs konzolján építsd be: 2-es hajtómű-szint, rövidebb utak.");
+		add(rows, "codex.intersolarsystem.use.fusion_drive_kit",
+				"Install it on the ship's navigation console: engine tier 3, shorter journeys still.",
+				"Auf der Navigationskonsole des Schiffs einbauen: Antriebsstufe 3, noch kürzere Reisen.",
+				"A hajó navigációs konzolján építsd be: 3-as hajtómű-szint, még rövidebb utak.");
 		check(rows);
 		return List.copyOf(rows);
 	}

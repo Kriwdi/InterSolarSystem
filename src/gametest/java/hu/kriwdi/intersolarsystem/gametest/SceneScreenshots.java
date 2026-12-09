@@ -130,6 +130,13 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("06z_codex_item");
 			context.runOnClient(client -> {
 				if (client.gui.screen() instanceof hu.kriwdi.intersolarsystem.client.gear.CodexScreen codex) {
+					codex.show(0, "item:intersolarsystem:refined_fuel");
+				}
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("06z_codex_item_use");
+			context.runOnClient(client -> {
+				if (client.gui.screen() instanceof hu.kriwdi.intersolarsystem.client.gear.CodexScreen codex) {
 					codex.show(1, "world:proxima_b");
 				}
 			});

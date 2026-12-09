@@ -271,13 +271,22 @@ public class CodexScreen extends Screen {
 			for (Component fact : e.facts()) {
 				cy = wrapped(g, Component.literal("• ").append(fact), dx, cy, dw, TEXT);
 			}
+			// What it is for beyond the recipes (kits, fuels, machines), where the codex has a note.
+			String use = "codex.intersolarsystem.use." + e.key().substring(e.key().lastIndexOf(':') + 1);
+			if (e.key().startsWith("item:" + hu.kriwdi.intersolarsystem.core.ModIds.MOD_ID + ":")
+					&& net.minecraft.locale.Language.getInstance().has(use)) {
+				cy = wrapped(g, Component.translatable("codex.intersolarsystem.use").withStyle(ChatFormatting.BOLD), dx,
+						cy, dw, ACCENT);
+				cy = wrapped(g, Component.translatable(use), dx, cy, dw, TEXT) + 4;
+			}
 			cy = itemRow(g, hovers, Component.translatable("codex.intersolarsystem.made_from"), e.madeFrom(), dx, cy, dw);
 			if (!e.smelt().isEmpty()) {
 				cy = itemRow(g, hovers, Component.translatable("codex.intersolarsystem.smelts"), List.of(e.smelt()), dx,
 						cy, dw);
 			}
 			cy = itemRow(g, hovers, Component.translatable("codex.intersolarsystem.used_in"), e.usedIn(), dx, cy, dw);
-			if (e.key().startsWith("item:") && e.madeFrom().isEmpty() && e.usedIn().isEmpty() && e.smelt().isEmpty()) {
+			if (e.key().startsWith("item:") && e.madeFrom().isEmpty() && e.usedIn().isEmpty() && e.smelt().isEmpty()
+					&& !net.minecraft.locale.Language.getInstance().has(use)) {
 				cy = wrapped(g, Component.translatable("codex.intersolarsystem.no_recipes"), dx, cy, dw, LOCKED);
 			}
 		}
