@@ -52,6 +52,9 @@ public final class ModItems {
 	public static final Item RARE_EARTH_DUST = simple("rare_earth_dust");
 	public static final Item SILICON = simple("silicon");
 	public static final Item BITUMEN = simple("bitumen");
+	/** From bitumen, in a recycler with a refinery module: fuel for generators, the spaceport and the ship. */
+	public static final Item REFINED_FUEL = register("refined_fuel", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item PLASTIC = simple("plastic");
 
 	// ---- Components made from them.
 	public static final Item TITANIUM_PLATE = simple("titanium_plate");

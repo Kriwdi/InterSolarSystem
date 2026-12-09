@@ -53,6 +53,7 @@ public final class SmokeTest {
 			checkGear(server);
 			checkDrone(server);
 			checkWing(server);
+			checkRefinery(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -104,6 +105,32 @@ public final class SmokeTest {
 			LOGGER.info("[SMOKETEST] ship wing OK: lab module built a research vessel, doorway kept after a repair");
 		}
 		state.setHullClass(before);
+	}
+
+	/** A recycler with a refinery module turns bitumen into fuel and plastic, into the chest beside it. */
+	private static void checkRefinery(MinecraftServer server) {
+		var level = server.overworld();
+		var pos = new BlockPos(4100, 200, 4000);
+		level.getChunk(pos);
+		level.setBlock(pos, hu.kriwdi.intersolarsystem.content.UrbanBlocks.RECYCLER.defaultBlockState(), 3);
+		level.setBlock(pos.east(), hu.kriwdi.intersolarsystem.content.UrbanBlocks.REFINERY_MODULE.defaultBlockState(), 3);
+		level.setBlock(pos.west(), net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(), 3);
+		boolean refined = true;
+		for (int i = 0; i < 20; i++) {
+			refined &= hu.kriwdi.intersolarsystem.salvage.Machines.refine(level, pos,
+					new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.content.ModItems.BITUMEN));
+		}
+		boolean ignores = !hu.kriwdi.intersolarsystem.salvage.Machines.refine(level, pos,
+				new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE));
+		var chest = (net.minecraft.world.Container) level.getBlockEntity(pos.west());
+		int fuel = chest.countItem(hu.kriwdi.intersolarsystem.content.ModItems.REFINED_FUEL);
+		int plastic = chest.countItem(hu.kriwdi.intersolarsystem.content.ModItems.PLASTIC);
+		if (!refined || !ignores || fuel == 0 || plastic == 0) {
+			LOGGER.error("[SMOKETEST-FAIL] refinery: refined {}, ignores stone {}, fuel {}, plastic {}", refined, ignores,
+					fuel, plastic);
+		} else {
+			LOGGER.info("[SMOKETEST] refinery OK: 20 bitumen gave {} fuel and {} plastic", fuel, plastic);
+		}
 	}
 
 	/** A repaired, charged mining drone digs an ore below it into the chest under it and spends a step of charge. */

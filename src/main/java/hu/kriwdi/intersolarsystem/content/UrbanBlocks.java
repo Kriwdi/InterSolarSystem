@@ -281,6 +281,10 @@ public final class UrbanBlocks {
 			p -> new SalvageMachineBlock(p, new double[] {1, 0, 1, 15, 13, 15}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
+	public static final Block REFINERY_MODULE = register("refinery_module",
+			p -> new SalvageMachineBlock(p, new double[] {1, 0, 1, 15, 16, 15}),
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+
 	public static final Block SORTER_MODULE = register("sorter_module",
 			p -> new SalvageMachineBlock(p, new double[] {0, 0, 1, 16, 15, 15}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());

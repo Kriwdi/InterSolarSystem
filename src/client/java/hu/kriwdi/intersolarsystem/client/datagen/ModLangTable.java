@@ -5494,6 +5494,30 @@ public final class ModLangTable {
 				"The mothership is expanded with modules at the space crane, not with kits.",
 				"Das Mutterschiff wird am Weltraumkran mit Modulen erweitert, nicht mit Bausätzen.",
 				"Az anyahajót az űrdarunál, modulokkal lehet bővíteni, nem készletekkel.");
+		add(rows, "block.intersolarsystem.refinery_module",
+				"Refinery Module",
+				"Raffineriemodul",
+				"Finomítómodul");
+		add(rows, "item.intersolarsystem.refined_fuel",
+				"Refined Fuel",
+				"Raffinierter Treibstoff",
+				"Finomított üzemanyag");
+		add(rows, "item.intersolarsystem.plastic",
+				"Plastic Sheets",
+				"Kunststoffplatten",
+				"Műanyaglapok");
+		add(rows, "machine.intersolarsystem.module.refinery_module",
+				"Refinery: bitumen, oil shale and tar sand fed to the recycler come out as fuel and plastic",
+				"Raffinerie: Bitumen, Ölschiefer und Teersand im Recycler werden zu Treibstoff und Kunststoff",
+				"Finomító: a bontógépbe tett bitumenből, olajpalából és kátrányhomokból üzemanyag és műanyag lesz");
+		add(rows, "message.intersolarsystem.ship.refueled",
+				"Refuelled: fuel and energy at %s%%.",
+				"Aufgetankt: Treibstoff und Energie bei %s%%.",
+				"Tankolva: üzemanyag és energia %s%%.");
+		add(rows, "message.intersolarsystem.ship.fuel_full",
+				"The tanks are full.",
+				"Die Tanks sind voll.",
+				"A tankok tele vannak.");
 		check(rows);
 		return List.copyOf(rows);
 	}

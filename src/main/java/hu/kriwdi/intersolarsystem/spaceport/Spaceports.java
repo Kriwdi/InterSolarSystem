@@ -271,7 +271,8 @@ public final class Spaceports {
 			return;
 		}
 		if (facility == Facility.FUEL) {
-			int add = held.getItem() == ModItems.BITUMEN ? 2 : held.is(item("intersolarsystem:helium3_regolith")) ? 12 : 0;
+			int add = held.getItem() == ModItems.BITUMEN ? 2 : held.getItem() == ModItems.REFINED_FUEL ? 8
+					: held.is(item("intersolarsystem:helium3_regolith")) ? 12 : 0;
 			if (add > 0 && site.propellant < PROPELLANT_MAX) {
 				int n = Math.min(held.getCount(), (PROPELLANT_MAX - site.propellant + add - 1) / add);
 				held.shrink(n);

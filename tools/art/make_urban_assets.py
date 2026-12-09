@@ -657,6 +657,17 @@ def m_smelter_module():
             e((0, 5, 6), (2, 7, 10), "metal_grey"), e((14, 5, 6), (16, 7, 10), "metal_grey")]
 
 
+def m_refinery_module():
+    """A small distillation column: a tank on a skid, the column with its trays, a condenser pipe and a drum."""
+    els = [e((1, 0, 1), (15, 2, 15), "metal_dark"), e((2, 2, 2), (10, 10, 10), "metal_grey"),
+           e((3, 10, 3), (9, 26, 9), "chrome"), e((2.5, 14, 2.5), (9.5, 15, 9.5), "metal_dark"),
+           e((2.5, 19, 2.5), (9.5, 20, 9.5), "metal_dark"), e((2.5, 24, 2.5), (9.5, 25, 9.5), "metal_dark"),
+           e((5, 26, 5), (7, 28, 7), "rust"), e((7, 26, 5.5), (13, 27, 6.5), "rust"),
+           e((12, 9, 5.5), (13, 27, 6.5), "rust"), e((10, 2, 9), (15, 9, 14), "yellow", faces={"up": "metal_dark"}),
+           e((4, 5, 1.5), (8, 7, 2), "lamp_amber"), e((0, 3, 6), (2, 5, 10), "metal_grey")]
+    return els
+
+
 def m_sorter_module():
     els = [e((0, 0, 1), (16, 6, 15), "metal_grey"), e((0, 6, 3), (16, 7, 13), "rubber")]
     for x in (2, 7, 12):
@@ -957,6 +968,7 @@ BLOCKS = {
     "recycler": (P(m_recycler, FULL, cls="SalvageMachineBlock"), "Recycler", "Recycler", "Bontógép"),
     "shredder_module": (P(m_shredder_module, (1, 0, 1, 15, 13, 15), cls="SalvageMachineBlock"), "Shredder Module", "Schreddermodul", "Darálómodul"),
     "smelter_module": (P(m_smelter_module, (1, 0, 1, 15, 13, 15), cls="SalvageMachineBlock"), "Smelter Module", "Schmelzmodul", "Olvasztómodul"),
+    "refinery_module": (P(m_refinery_module, (1, 0, 1, 15, 16, 15), cls="SalvageMachineBlock"), "Refinery Module", "Raffineriemodul", "Finomítómodul"),
     "sorter_module": (P(m_sorter_module, (0, 0, 1, 16, 15, 15), cls="SalvageMachineBlock"), "Sorter Module", "Sortiermodul", "Szétválogató modul"),
     "battery_bank": (P(m_battery_bank, (1, 0, 2, 15, 16, 15), cls="SalvageMachineBlock"), "Battery Bank", "Batteriebank", "Akkumulátortelep"),
     "blast_door": (P(m_blast_door, (0, 0, 12, 16, 16, 16)), "Blast Door", "Druckschutztür", "Robbanásbiztos ajtó"),

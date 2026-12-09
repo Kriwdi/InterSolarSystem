@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "intersolarsystem:plastic",
+    "G": "minecraft:glass_pane"
+  },
+  "pattern": [
+    "PGP",
+    "P P",
+    "PPP"
+  ],
+  "result": {
+    "id": "intersolarsystem:water_canister",
+    "count": 2
+  }
+}

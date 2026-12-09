@@ -241,7 +241,7 @@ A vanilla ércek (vas, szén, gyémánt stb.) **nem generálódnak**. A barlango
 | **Uraninitérc** (zöld, halványan világít) | mélyen, a sugárzó kráterben bőven | vas | nyers urán | kemencében → **dúsított urán** |
 | **Spodumenérc** (rózsaszín) | -16–96 között | kő | lítiumpor (2–4) | – |
 | **Monazitérc** (narancssárga) | mélyen, -64–20 között | vas | ritkaföldfém-por (1–3) | – |
-| **Olajpala** | föld alatt, az olajmezőn sok | kő | bitumen | (később üzemanyag) |
+| **Olajpala** | föld alatt, az olajmezőn sok | kő | bitumen | finomítva üzemanyag és műanyag |
 | **Lítiumos sókéreg** | a sósivatag felszínén | kézzel/ásóval | lítiumpor | – |
 | **Kvarchomok** | a hamusivatagban | ásó | kvarchomok blokk | kemencében → **szilíciumlapka** |
 
@@ -328,7 +328,7 @@ Majdnem minden ládatípusban van esély egy, a helyhez illő feljegyzésre, sza
 | Áramforrás | Teljesítmény | Mire figyelj |
 |---|---|---|
 | **Napelem** | 2 kW | csak nappal, szabad ég alatt |
-| **Dízelaggregátor** | 8 kW | üzemanyag kell (jobb klikk vele): szén/faszén, bitumen, szénblokk, fa; csak akkor éget, ha kell az áram |
+| **Dízelaggregátor** | 8 kW | üzemanyag kell (jobb klikk vele): szén/faszén, bitumen, finomított üzemanyag (a legtovább ég), szénblokk, fa; csak akkor éget, ha kell az áram |
 | **Akkumulátortelep** | tárol | a felesleges napenergiát eltárolja, és hiánykor visszaadja |
 
 Jobb klikk üres kézzel bármelyikre: állapot (üzemanyag, töltöttség).
@@ -350,6 +350,13 @@ Minden kattintás egy lépés, és mindegyik ad alkatrészeket. Ha rossz a szers
   - **olvasztó**: +15% kihozatal, a fémhulladék rögtön vasként jön ki;
   - **szétválogató**: +10% kihozatal, és kijönnek a ritka anyagok is (ritkaföldfém, arany, izzópor stb.).
 - Mindhárom modullal közel 100% a kihozatal.
+
+**Olajfinomítás.** A **finomítómodul** (2 vasrúd, 1 titánlemez, 2 vödör, 1 kohó, 1 áramkör, a bontógép mellé téve) a bontógépbe töltött **bitument**, **olajpalát** és **kátrányhomokot** lepárolja: bitumenenként fele eséllyel **finomított üzemanyag** és fele eséllyel **műanyag** jön ki (egy olajpala vagy kátrányhomok két bitumennek számít). Mellette az olvasztó több üzemanyagot, a szétválogató több műanyagot ad.
+
+| Termék | Mire jó |
+|---|---|
+| **Finomított üzemanyag** | a hajó **javítóállomásán** jobb klikkel tankolsz vele: az üzemanyag- és energiarendszer +25%; a dízelaggregátorban a legtovább ég; az űrkikötő üzemanyagtelepén +8 hajtóanyag |
+| **Műanyag** | 2 víztartály (7 műanyag, 1 üveglap), hátizsák (5 műanyag, 2 fonal, 1 láda), 2 légszűrő (2 műanyag, 1 faszén) |
 
 ### Kármán-űrkikötő és az anyahajó
 
@@ -375,7 +382,7 @@ Világonként 3 hatalmas űrkikötő van, a középponttól kb. 6–8 km-re (460
 | 4 | **Üzemanyagtelep** | a gyártócsarnok mögött, a nagy tartályoknál | 16 cső, 16 fémhulladék, 8 alumínium, 2 áramkör | alumínium: bauxit olvasztása |
 | 5 | **Szerelődaru** (benne a **darukonzol**) | a nagy szerelőcsarnokban, középen | 8 kábel, 8 titánlemez, 4 akkumulátor, 2 mágnes | |
 
-Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és időnként **meghibásodik**: ilyenkor javítókészlettel kattints a szekrényre, és jön egy szelepes minijáték. Ha az erőmű áll, az egész űrkikötő leáll. Az **üzemanyagtelep** a helyreállítás után **hajtóanyagot** tárol: bitumen +2, hélium-3 regolit +12 egység (a szekrényre kattintva adod le).
+Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és időnként **meghibásodik**: ilyenkor javítókészlettel kattints a szekrényre, és jön egy szelepes minijáték. Ha az erőmű áll, az egész űrkikötő leáll. Az **üzemanyagtelep** a helyreállítás után **hajtóanyagot** tárol: bitumen +2, finomított üzemanyag +8, hélium-3 regolit +12 egység (a szekrényre kattintva adod le).
 
 > A vezérlőszekrények máshol (bunkerekben, kolóniákon, az anyahajón) csak díszek; ott a szekrény ezt meg is mondja. Az anyahajó fedélzetén a szekrény az anyahajó állapotát mutatja.
 
@@ -399,7 +406,7 @@ Az **erőmű** urán fűtőelemet éget (egy rúd kb. három napig tart), és id
 - Ha mind a tíz kész, és a telepen legalább 600 hajtóanyag van: **guggolás + jobb klikk üres kézzel a darukonzolra = indulás**. A közelben állók a fedélzetre kerülnek.
 - **A fedélzeten:**
   - A hídon áll a **kormányállás**: guggolva lapozod a célokat (Föld és Hold körüli pálya, majd a Merkúr, a Vénusz, a Mars, a kisbolygóöv és a Jupiter körüli pálya), és kiírja az út hosszát; sima kattintással indulsz. A Föld–Hold rendszeren belül kb. 10 perc az út, a távoli bolygókhoz a valódi átviteli idők szerint hosszabb; közben események történnek, néha **meghibásodás** (hűtőkör, energiabusz, légtisztítók): a hajó megáll, amíg valaki **javítókészlettel a kormányhoz** nem megy és meg nem oldja a javítótáblát.
-  - **Az anyahajó a mozgó bázis.** A kishajó csak a Föld–Hold rendszerben repül (Föld, Föld körüli pálya, Hold). Minden, ami ennél távolabb van, az anyahajóval érhető el: az anyahajó leparkol a bolygó körüli pályán, a kishajó a navigációs konzolon a **„Anyahajó”** céllal **kiköt a kapu-körcikk dokkolóportján** (a gyűrű déli külső falán), onnan pedig leszáll a bolygóra (vagy annak holdjára), és vissza.
+  - **Az anyahajó a mozgó bázis.** A kishajó csak a Föld–Hold rendszerben repül (Föld, Föld körüli pálya, Hold). Minden, ami ennél távolabb van, az anyahajóval érhető el: az anyahajó leparkol a bolygó körüli pályán, a kishajó a navigációs konzolon a **„Anyahajó”** céllal **kiköt a kapu-körcikk dokkolóportján**: a gyűrű déli külső falából egy üvegfalú, kivilágított **beszállóhíd** nyúlik ki, a hajó ennek a végén áll, kilenc blokkra a keréktől. Ha a hajó elmegy, a híd marad, a végét üveg zárja le. Kívülről a hajó osztálya is látszik: a teherhajó oldalán konténer, a kutatóhajón üvegház, a felderítőn üvegbuborék, onnan pedig leszáll a bolygóra (vagy annak holdjára), és vissza.
   - **Hajtómű:** az anyahajó fúziós hajtóművel (3-as szint) indul; ezzel a Merkúr, a Vénusz, a Mars és a kisbolygóöv érhető el. A Jupiter rendszeréhez 4-es szint kell: a **plazmahajtómű-készletet** (irídium a kisbolygóövből) kézben tartva kattints a kormányra.
   - A hangárban a **hangárlift** levisz a pálya alatti égitestre. A **kutatókomppal** a holdakra is leszállhatsz (lásd [A kutatókomp](#a-kutatókomp)). Egy lerakott hangárlift (recept: titán, antenna, áramkör, mágnes, akkumulátor) bárhonnan visszavisz a hangárba.
   - **A körcikkek:**
@@ -1107,7 +1114,6 @@ Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszat
 
 ## 17. Ami még nincs kész
 
-- Olajfinomítás: a bitumen most csak tömítőanyaghoz kell.
 - Kézi próba után finomhangolás: nehézség, ritkaság, a struktúrák elhelyezése.
 
 A fejlesztés állapota a [`docs/roadmap.md`](docs/roadmap.md)-ben követhető.

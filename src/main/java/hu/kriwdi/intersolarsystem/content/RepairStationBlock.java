@@ -28,6 +28,17 @@ public class RepairStationBlock extends ShipFacingBlock {
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 			InteractionHand hand, BlockHitResult hit) {
+		if (stack.getItem() == ModItems.REFINED_FUEL) {
+			if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+				if (!isInsideShip(level)) {
+					ShipRepair.showOutsideShip(serverPlayer);
+				} else {
+					ShipRepair.refuel(serverLevel.getServer(), serverPlayer, stack);
+				}
+				return InteractionResult.SUCCESS_SERVER;
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (stack.getItem() != ModItems.REPAIR_KIT) {
 			return stack.isEmpty() ? InteractionResult.TRY_WITH_EMPTY_HAND : InteractionResult.PASS;
 		}

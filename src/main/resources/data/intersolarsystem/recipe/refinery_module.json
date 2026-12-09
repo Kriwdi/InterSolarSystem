@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "T": "intersolarsystem:titanium_plate",
+    "B": "minecraft:bucket",
+    "F": "minecraft:blast_furnace",
+    "S": "intersolarsystem:salvaged_circuit"
+  },
+  "pattern": [
+    "ITI",
+    "BFB",
+    "ISI"
+  ],
+  "result": {
+    "id": "intersolarsystem:refinery_module",
+    "count": 1
+  }
+}

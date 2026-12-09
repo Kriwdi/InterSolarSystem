@@ -119,9 +119,9 @@ public final class Machines {
 		gone.forEach(store::remove);
 	}
 
-	private record Modules(boolean shredder, boolean smelter, boolean sorter) {
+	private record Modules(boolean shredder, boolean smelter, boolean sorter, boolean refinery) {
 		int count() {
-			return (shredder ? 1 : 0) + (smelter ? 1 : 0) + (sorter ? 1 : 0);
+			return (shredder ? 1 : 0) + (smelter ? 1 : 0) + (sorter ? 1 : 0) + (refinery ? 1 : 0);
 		}
 	}
 
@@ -129,13 +129,15 @@ public final class Machines {
 		boolean shredder = false;
 		boolean smelter = false;
 		boolean sorter = false;
+		boolean refinery = false;
 		for (Direction d : Direction.values()) {
 			Block b = level.getBlockState(recycler.relative(d)).getBlock();
 			shredder |= b == UrbanBlocks.SHREDDER_MODULE;
 			smelter |= b == UrbanBlocks.SMELTER_MODULE;
 			sorter |= b == UrbanBlocks.SORTER_MODULE;
+			refinery |= b == UrbanBlocks.REFINERY_MODULE;
 		}
-		return new Modules(shredder, smelter, sorter);
+		return new Modules(shredder, smelter, sorter, refinery);
 	}
 
 	private static void work(ServerLevel level, BlockPos pos, MachineStore.Machine m, float power) {
@@ -157,6 +159,9 @@ public final class Machines {
 		ItemStack one = head.split(1);
 		if (head.isEmpty()) {
 			m.queue.remove(0);
+		}
+		if (mods.refinery() && refine(level, pos, one)) {
+			return;
 		}
 		if (outputs == null) {
 			emit(level, pos, one);
@@ -189,6 +194,50 @@ public final class Machines {
 			}
 		}
 		level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.25F, 1.6F);
+	}
+
+	/**
+	 * The refinery module distils bitumen (and the oily blocks it comes in): each bitumen gives fuel or plastic in
+	 * turn, and a little more with a smelter heating the column. Returns false for anything else.
+	 */
+	public static boolean refine(ServerLevel level, BlockPos pos, ItemStack one) {
+		int bitumen = refinedBitumen(one);
+		if (bitumen == 0) {
+			return false;
+		}
+		Modules mods = modules(level, pos);
+		int fuel = 0;
+		int plastic = 0;
+		for (int i = 0; i < bitumen; i++) {
+			if (level.getRandom().nextFloat() < (mods.smelter() ? 0.7F : 0.5F)) {
+				fuel++;
+			}
+			if (level.getRandom().nextFloat() < (mods.sorter() ? 0.7F : 0.5F)) {
+				plastic++;
+			}
+		}
+		if (fuel > 0) {
+			emit(level, pos, new ItemStack(ModItems.REFINED_FUEL, fuel));
+		}
+		if (plastic > 0) {
+			emit(level, pos, new ItemStack(ModItems.PLASTIC, plastic));
+		}
+		level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 4, 0.2, 0.1, 0.2, 0.01);
+		level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4F, 0.8F);
+		return true;
+	}
+
+	/** How much bitumen an item stands for in the refinery: bitumen 1, oil shale and tar sand 2, a tar puddle 1. */
+	public static int refinedBitumen(ItemStack stack) {
+		if (stack.is(ModItems.BITUMEN)) {
+			return 1;
+		}
+		String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+		return switch (id) {
+			case "intersolarsystem:oil_shale", "intersolarsystem:tar_sand" -> 2;
+			case "intersolarsystem:tar_puddle" -> 1;
+			default -> 0;
+		};
 	}
 
 	/** Into a container next to the machine, or out on top. */
@@ -297,6 +346,9 @@ public final class Machines {
 		}
 		if (stack.getItem() == ModItems.BITUMEN) {
 			return 2400;
+		}
+		if (stack.getItem() == ModItems.REFINED_FUEL) {
+			return 8000;
 		}
 		if (stack.is(net.minecraft.tags.ItemTags.LOGS) || stack.is(net.minecraft.tags.ItemTags.PLANKS)) {
 			return 300;

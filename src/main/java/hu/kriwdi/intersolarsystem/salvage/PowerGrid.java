@@ -60,7 +60,8 @@ public final class PowerGrid {
 		if (b == UrbanBlocks.RECYCLER) {
 			return Role.RECYCLER;
 		}
-		if (b == UrbanBlocks.SHREDDER_MODULE || b == UrbanBlocks.SMELTER_MODULE || b == UrbanBlocks.SORTER_MODULE) {
+		if (b == UrbanBlocks.SHREDDER_MODULE || b == UrbanBlocks.SMELTER_MODULE || b == UrbanBlocks.SORTER_MODULE
+				|| b == UrbanBlocks.REFINERY_MODULE) {
 			return Role.MODULE;
 		}
 		return Role.NONE;

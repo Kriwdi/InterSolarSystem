@@ -23,6 +23,26 @@ public final class ShipRepair {
 		return map;
 	}
 
+	/** Refined fuel at the repair station tops up the fuel and energy system (one canister, +{@value #REFUEL}). */
+	public static final int REFUEL = 25;
+
+	public static void refuel(MinecraftServer server, ServerPlayer player, ItemStack fuel) {
+		ShipState state = ShipStateAccess.get(server);
+		if (state.isReadOnly()) {
+			player.sendSystemMessage(Component.translatable("command.intersolarsystem.ship.read_only"));
+			return;
+		}
+		int before = state.condition(ShipSubsystem.FUEL_ENERGY);
+		if (before >= ShipState.MAX_CONDITION) {
+			player.sendOverlayMessage(Component.translatable("message.intersolarsystem.ship.fuel_full"));
+			return;
+		}
+		state.setCondition(ShipSubsystem.FUEL_ENERGY, before + REFUEL);
+		fuel.consume(1, player);
+		player.sendSystemMessage(Component.translatable("message.intersolarsystem.ship.refueled",
+				state.condition(ShipSubsystem.FUEL_ENERGY)));
+	}
+
 	/** Uses one kit. The kit is consumed (creative mode excepted) only if something was actually repaired. */
 	public static void useKit(MinecraftServer server, ServerPlayer player, ItemStack kit) {
 		ShipState state = ShipStateAccess.get(server);
