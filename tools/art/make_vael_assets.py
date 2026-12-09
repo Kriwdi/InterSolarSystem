@@ -342,18 +342,14 @@ def loot(name, drop=None):
     if drop:
         item, lo, hi = drop
         entry = {"type": "minecraft:alternatives", "children": [
-            {"type": "minecraft:item", "name": NS + name, "conditions": [{"condition": "minecraft:match_tool",
-                                                                          "predicate": {"predicates": {
-                                                                              "minecraft:enchantments": [{
-                                                                                  "enchantments": "minecraft:silk_touch",
-                                                                                  "levels": {"min": 1}}]}}}]},
+            {"type": "minecraft:item", "name": NS + name, "condition": "minecraft:tool/can_silk_touch"},
             {"type": "minecraft:item", "name": NS + item, "functions": [
                 {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
                 {"function": "minecraft:explosion_decay"}]}]}
     else:
         entry = {"type": "minecraft:item", "name": NS + name}
     data = {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [entry],
-                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}],
+                                                  "condition": {"type": "minecraft:survives_explosion"}}],
             "random_sequence": NS + "blocks/" + name}
     if drop:
         data["pools"][0].pop("conditions")

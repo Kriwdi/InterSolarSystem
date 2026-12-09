@@ -10,11 +10,9 @@
           "name": "intersolarsystem:vael_panel"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "intersolarsystem:blocks/vael_panel"

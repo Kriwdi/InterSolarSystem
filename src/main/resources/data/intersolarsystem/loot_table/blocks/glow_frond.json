@@ -10,11 +10,9 @@
           "name": "intersolarsystem:glow_frond"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "intersolarsystem:blocks/glow_frond"
