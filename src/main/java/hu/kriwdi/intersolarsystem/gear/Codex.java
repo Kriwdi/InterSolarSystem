@@ -1,0 +1,298 @@
+package hu.kriwdi.intersolarsystem.gear;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+
+import hu.kriwdi.intersolarsystem.core.ModIds;
+import hu.kriwdi.intersolarsystem.ship.ShipDimensions;
+import hu.kriwdi.intersolarsystem.space.Worlds;
+
+/**
+ * The codex: a book every player carries in a slot of its own (see {@link Gear}). It lists what the player has come
+ * across: the mod's items, the worlds and the creatures. An entry is discovered when the item is first in the
+ * inventory, the world first visited, the creature first seen; it is researched when the item is studied at a lab
+ * bench, the world visited (at once), the creature killed. A researched item shows what it is made from, what it
+ * goes into and what it smelts into, read from the recipes themselves.
+ */
+public final class Codex {
+	public static final AttachmentType<CodexData> DATA = AttachmentRegistry.create(ModIds.id("codex"),
+			b -> b.persistent(CodexData.CODEC).copyOnDeath().initializer(CodexData::new));
+
+	private static final List<String> NEAR_WORLDS = List.of("earth", "earth_orbit", "moon", "mars");
+
+	private Codex() {
+	}
+
+	public static CodexData of(ServerPlayer player) {
+		return player.getAttachedOrCreate(DATA);
+	}
+
+	// ---------------------------------------------------------------- the entries that exist
+	/** Every key the codex knows about, in book order: items, worlds, creatures. */
+	public static List<String> allKeys() {
+		List<String> out = new ArrayList<>();
+		for (Item item : BuiltInRegistries.ITEM) {
+			Identifier id = BuiltInRegistries.ITEM.getKey(item);
+			if (id.getNamespace().equals(ModIds.MOD_ID) && !(item instanceof SpawnEggItem) && item != Gear.CODEX) {
+				out.add("item:" + id);
+			}
+		}
+		for (String body : worlds()) {
+			out.add("world:" + body);
+		}
+		for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+			Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+			if (id.getNamespace().equals(ModIds.MOD_ID) && DefaultAttributes.hasSupplier(type)) {
+				out.add("creature:" + id);
+			}
+		}
+		return out;
+	}
+
+	static List<String> worlds() {
+		List<String> out = new ArrayList<>(NEAR_WORLDS);
+		Worlds.ALL.forEach(w -> out.add(w.body()));
+		return out;
+	}
+
+	// ---------------------------------------------------------------- learning
+	/** Returns whether the entry was new; tells the player. */
+	public static boolean discover(ServerPlayer player, String key) {
+		CodexData d = of(player);
+		if (!d.discovered.add(key)) {
+			return false;
+		}
+		player.setAttached(DATA, d);
+		player.sendOverlayMessage(Component.translatable("codex.intersolarsystem.new_entry", name(key))
+				.withStyle(ChatFormatting.AQUA));
+		return true;
+	}
+
+	public static boolean research(ServerPlayer player, String key) {
+		CodexData d = of(player);
+		boolean fresh = d.discovered.add(key) | d.researched.add(key);
+		if (fresh) {
+			player.setAttached(DATA, d);
+		}
+		return fresh;
+	}
+
+	/** Every second or so: what the player carries, where they are, what lives near them. */
+	static void look(ServerPlayer player) {
+		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+			ItemStack stack = player.getInventory().getItem(i);
+			if (!stack.isEmpty()) {
+				Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+				if (id.getNamespace().equals(ModIds.MOD_ID) && stack.getItem() != Gear.CODEX) {
+					discover(player, "item:" + id);
+				}
+			}
+		}
+		String body = bodyOf(player);
+		if (body != null && !of(player).researched("world:" + body)) {
+			research(player, "world:" + body);
+			player.sendOverlayMessage(Component.translatable("codex.intersolarsystem.new_entry", name("world:" + body))
+					.withStyle(ChatFormatting.AQUA));
+		}
+		for (var e : player.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+				player.getBoundingBox().inflate(20), m -> !m.isInvisible())) {
+			Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+			if (id.getNamespace().equals(ModIds.MOD_ID) && player.hasLineOfSight(e)) {
+				discover(player, "creature:" + id);
+			}
+		}
+	}
+
+	static String bodyOf(ServerPlayer player) {
+		var dim = player.level().dimension();
+		if (dim.equals(net.minecraft.world.level.Level.OVERWORLD)) {
+			return "earth";
+		}
+		if (dim.equals(ShipDimensions.ORBIT)) {
+			return "earth_orbit";
+		}
+		if (dim.equals(ShipDimensions.MOON)) {
+			return "moon";
+		}
+		if (dim.equals(ShipDimensions.MARS)) {
+			return "mars";
+		}
+		return Worlds.byDimension(dim).map(Worlds.World::body).orElse(null);
+	}
+
+	public static Component name(String key) {
+		String id = key.substring(key.indexOf(':') + 1);
+		if (key.startsWith("item:")) {
+			return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).map(i -> new ItemStack(i).getHoverName())
+					.orElse(Component.literal(id));
+		}
+		if (key.startsWith("world:")) {
+			return Component.translatable("body.intersolarsystem." + id);
+		}
+		return BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(id)).map(EntityType::getDescription)
+				.orElse(Component.literal(id));
+	}
+
+	// ---------------------------------------------------------------- the book, as sent
+	public static GearPayloads.Codex book(ServerPlayer player) {
+		CodexData d = of(player);
+		MinecraftServer server = player.level().getServer();
+		Recipes recipes = Recipes.of(server);
+		List<GearPayloads.Entry> out = new ArrayList<>();
+		for (String key : allKeys()) {
+			int state = d.researched(key) ? 2 : d.discovered(key) ? 1 : 0;
+			if (state < 2) {
+				out.add(new GearPayloads.Entry(key, state, List.of(), List.of(), "", List.of()));
+				continue;
+			}
+			String id = key.substring(key.indexOf(':') + 1);
+			if (key.startsWith("item:")) {
+				out.add(new GearPayloads.Entry(key, 2, recipes.madeFrom.getOrDefault(id, List.of()),
+						recipes.usedIn.getOrDefault(id, List.of()), recipes.smelts.getOrDefault(id, ""), List.of()));
+			} else if (key.startsWith("world:")) {
+				out.add(new GearPayloads.Entry(key, 2, List.of(), List.of(), "", worldFacts(id)));
+			} else {
+				out.add(new GearPayloads.Entry(key, 2, List.of(), List.of(), "", creatureFacts(id)));
+			}
+		}
+		return new GearPayloads.Codex(out);
+	}
+
+	/** For the smoke test: what an item is made from and goes into, as the codex reads it. */
+	public static List<String> madeFrom(MinecraftServer server, String id) {
+		return Recipes.of(server).madeFrom.getOrDefault(id, List.of());
+	}
+
+	public static List<String> usedIn(MinecraftServer server, String id) {
+		return Recipes.of(server).usedIn.getOrDefault(id, List.of());
+	}
+
+	private static List<Component> worldFacts(String body) {
+		List<Component> facts = new ArrayList<>();
+		var world = Worlds.byBody(body);
+		double gravity = switch (body) {
+			case "earth" -> 1.0;
+			case "earth_orbit" -> 0.0;
+			case "moon" -> 0.165;
+			case "mars" -> 0.38;
+			default -> world.map(w -> 1.0 + w.gravity()).orElse(1.0);
+		};
+		boolean zeroG = body.equals("earth_orbit") || world.map(Worlds.World::zeroG).orElse(false);
+		facts.add(Component.translatable("codex.intersolarsystem.gravity", zeroG ? "0"
+				: String.format(java.util.Locale.ROOT, "%.2f", gravity)));
+		boolean air = body.equals("earth") || world.map(Worlds::breathable).orElse(false);
+		facts.add(Component.translatable(air ? "codex.intersolarsystem.air_yes" : "codex.intersolarsystem.air_no"));
+		world.ifPresent(w -> facts.add(Component.translatable("codex.intersolarsystem.size", w.size())));
+		world.ifPresent(w -> facts.add(Component.translatable("codex.intersolarsystem.sites", w.sites().size())));
+		return facts;
+	}
+
+	private static List<Component> creatureFacts(String id) {
+		List<Component> facts = new ArrayList<>();
+		BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(id)).ifPresent(type -> {
+			@SuppressWarnings("unchecked")
+			var cast = (EntityType<? extends net.minecraft.world.entity.LivingEntity>) type;
+			if (DefaultAttributes.hasSupplier(type)) {
+				var attrs = DefaultAttributes.getSupplier(cast);
+				facts.add(Component.translatable("codex.intersolarsystem.health",
+						Math.round(attrs.getValue(Attributes.MAX_HEALTH))));
+				if (attrs.hasAttribute(Attributes.ATTACK_DAMAGE)) {
+					facts.add(Component.translatable("codex.intersolarsystem.attack",
+							Math.round(attrs.getValue(Attributes.ATTACK_DAMAGE))));
+				}
+			}
+			facts.add(Component.translatable(type.getCategory() == MobCategory.MONSTER
+					? "codex.intersolarsystem.hostile" : "codex.intersolarsystem.peaceful"));
+		});
+		return facts;
+	}
+
+	/** What every item is made from, goes into and smelts into, read once from the server's recipes. */
+	static final class Recipes {
+		final Map<String, List<String>> madeFrom = new LinkedHashMap<>();
+		final Map<String, List<String>> usedIn = new LinkedHashMap<>();
+		final Map<String, String> smelts = new LinkedHashMap<>();
+		private static Recipes cached;
+		private static Object cachedFor;
+
+		static synchronized Recipes of(MinecraftServer server) {
+			var manager = server.getRecipeManager();
+			if (cached == null || cachedFor != manager) {
+				cached = new Recipes(manager.getRecipes());
+				cachedFor = manager;
+			}
+			return cached;
+		}
+
+		private Recipes(java.util.Collection<RecipeHolder<?>> all) {
+			Map<String, Set<String>> uses = new LinkedHashMap<>();
+			for (RecipeHolder<?> holder : all) {
+				Recipe<?> recipe = holder.value();
+				String result = result(recipe);
+				if (result == null) {
+					continue;
+				}
+				List<String> inputs = new ArrayList<>();
+				if (!recipe.placementInfo().isImpossibleToPlace()) {
+					for (Ingredient ing : recipe.placementInfo().ingredients()) {
+						ing.items().findFirst().ifPresent(h -> {
+							String in = BuiltInRegistries.ITEM.getKey(h.value()).toString();
+							if (!inputs.contains(in)) {
+								inputs.add(in);
+							}
+						});
+					}
+				}
+				if (recipe instanceof AbstractCookingRecipe && !inputs.isEmpty()) {
+					smelts.putIfAbsent(inputs.getFirst(), result);
+				} else if (!inputs.isEmpty()) {
+					madeFrom.putIfAbsent(result, inputs);
+				}
+				for (String in : inputs) {
+					uses.computeIfAbsent(in, k -> new LinkedHashSet<>()).add(result);
+				}
+			}
+			uses.forEach((k, v) -> usedIn.put(k, new ArrayList<>(v).subList(0, Math.min(24, v.size()))));
+		}
+
+		private static String result(Recipe<?> recipe) {
+			for (RecipeDisplay display : recipe.display()) {
+				SlotDisplay r = display.result();
+				if (r instanceof SlotDisplay.ItemStackSlotDisplay s) {
+					return BuiltInRegistries.ITEM.getKey(s.stack().item().value()).toString();
+				}
+				if (r instanceof SlotDisplay.ItemSlotDisplay s) {
+					return BuiltInRegistries.ITEM.getKey(s.item().value()).toString();
+				}
+			}
+			return null;
+		}
+	}
+}

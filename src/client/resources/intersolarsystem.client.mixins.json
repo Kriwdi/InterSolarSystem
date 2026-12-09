@@ -5,7 +5,12 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "GameRendererMixin",
-    "SkyRendererMixin"
+    "SkyRendererMixin",
+    "GearClickMixin",
+    "InventoryGearMixin",
+    "AbstractContainerScreenAccessor",
+    "CreativeGearMixin",
+    "CreativeScreenInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

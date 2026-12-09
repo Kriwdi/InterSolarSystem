@@ -81,6 +81,67 @@ public class SceneScreenshots implements FabricClientGameTest {
 				}
 			});
 
+			// The codex and the backpack: the gear slots in the inventory (survival and creative), the codex open on
+			// an item and on a world, a worn backpack open.
+			game.getServer().runCommand("execute as @a run iss codex discover");
+			game.getServer().runOnServer(server -> {
+				for (var p : server.getPlayerList().getPlayers()) {
+					var bag = new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.gear.Gear.BACKPACK);
+					hu.kriwdi.intersolarsystem.gear.BackpackMenu.roundTrip(bag,
+							new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD, 12));
+					p.inventoryMenu.getSlot(hu.kriwdi.intersolarsystem.gear.Gear.BACKPACK_SLOT).setByPlayer(bag);
+					for (String key : java.util.List.of("item:intersolarsystem:aluminium_ingot",
+							"item:intersolarsystem:repair_kit", "world:mars", "world:proxima_b")) {
+						hu.kriwdi.intersolarsystem.gear.Codex.research(p, key);
+					}
+				}
+			});
+			game.getServer().runCommand("gamemode survival @a");
+			context.waitTicks(10);
+			context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(
+					net.minecraft.client.Minecraft.getInstance().player));
+			context.waitTicks(10);
+			context.takeScreenshot("06z_inventory_gear");
+			context.setScreen(() -> null);
+			game.getServer().runCommand("gamemode creative @a");
+			context.waitTicks(10);
+			context.runOnClient(client -> client.setScreenAndShow(
+					new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(client.player,
+							client.player.connection.enabledFeatures(), false)));
+			context.waitTicks(5);
+			context.runOnClient(client -> {
+				if (client.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
+						screen) {
+					hu.kriwdi.intersolarsystem.client.gear.GearClient.selectInventoryTab(screen);
+				}
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("06z_creative_gear");
+			context.setScreen(() -> null);
+			context.runOnClient(client -> net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
+					new hu.kriwdi.intersolarsystem.gear.GearPayloads.Open(0)));
+			context.waitTicks(20);
+			context.runOnClient(client -> {
+				if (client.gui.screen() instanceof hu.kriwdi.intersolarsystem.client.gear.CodexScreen codex) {
+					codex.show(0, "item:intersolarsystem:aluminium_ingot");
+				}
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("06z_codex_item");
+			context.runOnClient(client -> {
+				if (client.gui.screen() instanceof hu.kriwdi.intersolarsystem.client.gear.CodexScreen codex) {
+					codex.show(1, "world:proxima_b");
+				}
+			});
+			context.waitTicks(10);
+			context.takeScreenshot("06z_codex_world");
+			context.setScreen(() -> null);
+			context.runOnClient(client -> net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
+					new hu.kriwdi.intersolarsystem.gear.GearPayloads.Open(1)));
+			context.waitTicks(20);
+			context.takeScreenshot("06z_backpack");
+			context.setScreen(() -> null);
+
 			// The advancements: the journey up to the launch, then both lives at Proxima.
 			game.getServer().runCommand("advancement grant @a until intersolarsystem:story/mars");
 			game.getServer().runCommand("advancement grant @a through intersolarsystem:redwell/root");

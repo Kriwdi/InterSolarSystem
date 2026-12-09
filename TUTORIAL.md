@@ -140,6 +140,18 @@ A vanilla előrelépések ki vannak kapcsolva (egy halott Földön úgysem lehet
 
 **Mindkettő is lehet:** aki ingázik a két hely között, mindkét fület megnyithatja, és jár neki a rejtett **Két világ polgára** kihívás is (ágy a Proxima b-n + lakosztály a Halón).
 
+### A kódex és a hátizsák
+
+Az eszköztárban a pajzsslot fölött két új hely van:
+
+- **Kódex** (a felső): ez a könyv **mindig nálad van**, és nem lehet kivenni, eldobni vagy elveszíteni (halálkor is megmarad). Kattints rá, vagy nyomd meg a **K** gombot, és megnyílik. Három füle van: **Tárgyak**, **Világok**, **Lények**, mindegyiknél látszik, mennyit találtál meg az összesből. Amit még nem láttál, az „???”.
+  - Egy tárgy akkor kerül a kódexbe (**felfedezve**), amikor először nálad van; egy lény, amikor először meglátod; egy világ, amikor rálépsz.
+  - **Kikutatva** (✦): a világ azonnal az, amint rálépsz (gravitáció, levegő, méret, felfedezhető helyek). Egy lény akkor, ha legyőzöl egyet (életerő, támadás, ellenséges-e). Egy tárgyat **laborpadon** kell megvizsgálni: használd a padot a tárggyal a kezedben, vagy **guggolva, üres kézzel**, és akkor mindent megvizsgál, ami nálad van.
+  - Egy kikutatott tárgynál látszik, **miből készül**, **mivé olvasztható** és **mibe használható fel**. Ezt a játék a receptekből olvassa ki, és ha az egeret egy ikon fölé viszed, látszik a neve.
+- **Hátizsák** (az alsó): ide egy hátizsákot tehetsz (csak azt). **Jobb klikk** a slotra, és megnyílik, nem kell kézbe venni. Kézben jobb klikkel is nyílik. 27 helye van, a tartalma a táskában marad, ha kiveszed vagy átadod. Táskát táskába nem lehet tenni. A hordott hátizsák halálkor is megmarad. Recept: `S L S / L C L / L L L` (S: fonal, L: bőr, C: láda).
+
+Kreatív módban az eszköztár fülén a két slot a páncél jobb oldalán van.
+
 ---
 
 ## 4. A halott Föld
@@ -1027,6 +1039,16 @@ A Föld–Hold rendszeren túl az **anyahajó hajtóműve** számít (alapból 3
 | `/iss ship meteors` | operátor | meteorraj indítása repülés közben (tesztelésre) |
 | `/iss goto <égitest>` | operátor | azonnal az égitest leszállóhelyére visz, hajó és utazás nélkül (tesztelésre); a célokat a Tab kiegészíti |
 | `/iss difficulty [szint]` | mindenki megnézheti, operátor állíthatja | nehézség: `easy`, `normal`, `realistic` |
+| `/iss mothership summon <állomás> [szint 3-7] [felszereltség]` | operátor | lehívja és megépíti az anyahajót az állomásra, és felvisz rá. Alapból 7-es hajtómű és minden modul. Felszereltség: `all`, `none`, vagy `+`-szal összefűzve `shielding`, `tanks`, `dome`, `wing`, `shuttle` (pl. `tanks+dome+shuttle`). A rejtett állomások égitestjei is felfedeződnek |
+| `/iss mothership tier <1-7>` | operátor | az anyahajó hajtóműszintje |
+| `/iss mothership board` | operátor | felvisz az anyahajóra |
+| `/iss unlock` | operátor | minden rejtett égitest felfedezése (Proxima, Umbra…) |
+| `/iss objectives complete <cél / all>` | operátor | cél (vagy minden cél) teljesítése |
+| `/iss objectives reset` | operátor | a célok elfelejtése |
+| `/iss kit <suit / tools / drives / materials / vael / all>` | operátor | felszerelés-csomag: űrruha és modulok, szerszámok, hajtóművek, alapanyagok, vael cuccok |
+| `/iss codex <research / discover / reset>` | operátor | a kódexben minden kikutatva / felfedezve / elfelejtve |
+
+Bármelyik világba a `/iss goto <égitest>` visz el (a Tab kiegészíti, a rejtetteket is).
 
 Alrendszer nevek: `engine`, `fuel_energy`, `hull_armor`, `life_support`, `navigation_comms`, `stabilizer`, `landing_launch`, `cargo`.
 

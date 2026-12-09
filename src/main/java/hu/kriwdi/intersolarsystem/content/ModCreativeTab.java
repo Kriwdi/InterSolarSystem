@@ -25,7 +25,8 @@ public final class ModCreativeTab {
 				.title(Component.translatable("itemGroup." + ModIds.MOD_ID))
 				.icon(() -> new ItemStack(ModItems.SPACE_HELMET))
 				.displayItems((parameters, output) -> BuiltInRegistries.ITEM.forEach(item -> {
-					if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ModIds.MOD_ID)) {
+					if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ModIds.MOD_ID)
+							&& item != hu.kriwdi.intersolarsystem.gear.Gear.CODEX) {
 						output.accept(item);
 					}
 				}))

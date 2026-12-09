@@ -120,6 +120,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				InputConstants.KEY_O, category));
 		KeyMapping editor = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.hud_editor",
 				InputConstants.KEY_H, category));
+		hu.kriwdi.intersolarsystem.client.gear.GearClient.initialize(category);
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (journal.consumeClick()) {
 				if (client.gui.screen() == null && client.player != null) {

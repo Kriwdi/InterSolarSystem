@@ -6,7 +6,9 @@
   "mixins": [
     "ChunkGeneratorMixin",
     "BarrenGrowthMixin",
-    "BarrenBonemealMixin"
+    "BarrenBonemealMixin",
+    "InventoryMenuMixin",
+    "CreativeGearSlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1

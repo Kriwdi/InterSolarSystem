@@ -102,6 +102,11 @@ public final class TestCommands {
 						.then(Commands.literal("unlock")
 								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 								.executes(TestCommands::unlock))
+						.then(Commands.literal("codex")
+								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+								.then(Commands.literal("research").executes(c -> codex(c, 2)))
+								.then(Commands.literal("discover").executes(c -> codex(c, 1)))
+								.then(Commands.literal("reset").executes(c -> codex(c, 0))))
 						.then(Commands.literal("objectives")
 								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 								.then(Commands.literal("complete")
@@ -135,6 +140,22 @@ public final class TestCommands {
 		List<String> out = new ArrayList<>(List.of("all"));
 		ObjectiveList.ALL.forEach(o -> out.add(o.id()));
 		return out;
+	}
+
+	/** Every codex entry researched (2), discovered (1) or forgotten (0), for the player running it. */
+	private static int codex(CommandContext<CommandSourceStack> ctx, int state) throws CommandSyntaxException {
+		ServerPlayer player = ctx.getSource().getPlayerOrException();
+		var data = new hu.kriwdi.intersolarsystem.gear.CodexData();
+		if (state > 0) {
+			data.discovered.addAll(hu.kriwdi.intersolarsystem.gear.Codex.allKeys());
+		}
+		if (state > 1) {
+			data.researched.addAll(hu.kriwdi.intersolarsystem.gear.Codex.allKeys());
+		}
+		player.setAttached(hu.kriwdi.intersolarsystem.gear.Codex.DATA, data);
+		ctx.getSource().sendSuccess(() -> Component.literal("Codex: " + (state == 2 ? "everything researched"
+				: state == 1 ? "everything discovered" : "forgotten")), true);
+		return 1;
 	}
 
 	private static List<String> kits() {

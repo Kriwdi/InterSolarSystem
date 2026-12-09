@@ -50,6 +50,7 @@ public final class SmokeTest {
 			checkSpaceportGuide(server);
 			checkSpaceCrane(server);
 			checkTestCommands(server);
+			checkGear(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -69,6 +70,27 @@ public final class SmokeTest {
 	 * research ship's berth clear, the consoles' places free on a floor, the boarding spot free, and the docking port's
 	 * gangway opening into the gateway sector.
 	 */
+	/** The codex knows the mod's items, worlds and creatures and reads the recipes; a backpack keeps what goes in. */
+	private static void checkGear(MinecraftServer server) {
+		var keys = hu.kriwdi.intersolarsystem.gear.Codex.allKeys();
+		long items = keys.stream().filter(k -> k.startsWith("item:")).count();
+		long worlds = keys.stream().filter(k -> k.startsWith("world:")).count();
+		long creatures = keys.stream().filter(k -> k.startsWith("creature:")).count();
+		var made = hu.kriwdi.intersolarsystem.gear.Codex.madeFrom(server, "intersolarsystem:backpack");
+		var used = hu.kriwdi.intersolarsystem.gear.Codex.usedIn(server, "intersolarsystem:aluminium_ingot");
+		boolean kept = hu.kriwdi.intersolarsystem.gear.BackpackMenu.roundTrip(
+				new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.gear.Gear.BACKPACK),
+				new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 7));
+		if (items < 100 || worlds < 25 || creatures < 9 || !made.contains("minecraft:leather") || used.isEmpty()
+				|| !kept || keys.contains("item:intersolarsystem:codex")) {
+			LOGGER.error("[SMOKETEST-FAIL] codex: {} items {} worlds {} creatures, backpack from {}, aluminium into {},"
+					+ " backpack keeps {}", items, worlds, creatures, made, used, kept);
+		} else {
+			LOGGER.info("[SMOKETEST] codex OK: {} items, {} worlds, {} creatures; aluminium goes into {} things;"
+					+ " backpack keeps its contents", items, worlds, creatures, used.size());
+		}
+	}
+
 	/** The test commands do what they say (run last: they change the mothership). */
 	private static void checkTestCommands(MinecraftServer server) {
 		var source = server.createCommandSourceStack().withSuppressedOutput();

@@ -5334,6 +5334,122 @@ public final class ModLangTable {
 				"Fall off the Halo and get caught by its tractor field",
 				"Falle vom Halo und lass dich von seinem Traktorfeld auffangen",
 				"Ess le a Halóról, és hagyd, hogy a vonósugár elkapjon");
+		add(rows, "item.intersolarsystem.codex",
+				"Codex",
+				"Kodex",
+				"Kódex");
+		add(rows, "item.intersolarsystem.backpack",
+				"Backpack",
+				"Rucksack",
+				"Hátizsák");
+		add(rows, "key.intersolarsystem.codex",
+				"Open the codex",
+				"Kodex öffnen",
+				"Kódex megnyitása");
+		add(rows, "codex.intersolarsystem.new_entry",
+				"New in the codex: %s",
+				"Neu im Kodex: %s",
+				"Új a kódexben: %s");
+		add(rows, "codex.intersolarsystem.researched",
+				"Researched: %s",
+				"Erforscht: %s",
+				"Kikutatva: %s");
+		add(rows, "codex.intersolarsystem.studied",
+				"Studied at the lab bench: %s new entries in the codex",
+				"Am Labortisch untersucht: %s neue Kodex-Einträge",
+				"Megvizsgálva a laborpadon: %s új kódex-bejegyzés");
+		add(rows, "codex.intersolarsystem.nothing_new",
+				"The lab bench has nothing new to tell about this",
+				"Der Labortisch weiß dazu nichts Neues",
+				"A laborpad nem tud erről újat mondani");
+		add(rows, "codex.intersolarsystem.gravity",
+				"Gravity: %s g",
+				"Schwerkraft: %s g",
+				"Gravitáció: %s g");
+		add(rows, "codex.intersolarsystem.air_yes",
+				"Breathable air",
+				"Atembare Luft",
+				"Belélegezhető levegő");
+		add(rows, "codex.intersolarsystem.air_no",
+				"No air: a sealed suit is needed",
+				"Keine Luft: ein dichter Anzug ist nötig",
+				"Nincs levegő: zárt űrruha kell");
+		add(rows, "codex.intersolarsystem.size",
+				"World size: %s blocks",
+				"Weltgröße: %s Blöcke",
+				"A világ mérete: %s blokk");
+		add(rows, "codex.intersolarsystem.sites",
+				"Places to explore: %s",
+				"Orte zu erkunden: %s",
+				"Felfedezhető helyek: %s");
+		add(rows, "codex.intersolarsystem.health",
+				"Health: %s",
+				"Lebenspunkte: %s",
+				"Életerő: %s");
+		add(rows, "codex.intersolarsystem.attack",
+				"Attack: %s",
+				"Angriff: %s",
+				"Támadás: %s");
+		add(rows, "codex.intersolarsystem.hostile",
+				"Hostile",
+				"Feindlich",
+				"Ellenséges");
+		add(rows, "codex.intersolarsystem.peaceful",
+				"Peaceful",
+				"Friedlich",
+				"Békés");
+		add(rows, "codex.intersolarsystem.tab.item",
+				"Items %s/%s",
+				"Gegenstände %s/%s",
+				"Tárgyak %s/%s");
+		add(rows, "codex.intersolarsystem.tab.world",
+				"Worlds %s/%s",
+				"Welten %s/%s",
+				"Világok %s/%s");
+		add(rows, "codex.intersolarsystem.tab.creature",
+				"Creatures %s/%s",
+				"Lebewesen %s/%s",
+				"Lények %s/%s");
+		add(rows, "codex.intersolarsystem.pick",
+				"Choose an entry on the left",
+				"Wähle links einen Eintrag",
+				"Válassz egy bejegyzést a bal oldalon");
+		add(rows, "codex.intersolarsystem.state.researched",
+				"Researched",
+				"Erforscht",
+				"Kikutatva");
+		add(rows, "codex.intersolarsystem.state.discovered",
+				"Discovered, not yet researched",
+				"Entdeckt, noch nicht erforscht",
+				"Felfedezve, még nincs kikutatva");
+		add(rows, "codex.intersolarsystem.hint.item",
+				"Study it at a lab bench (use the bench with the item in hand; sneak with an empty hand to study everything you carry) to learn what it is made from and what it goes into.",
+				"Untersuche es an einem Labortisch (mit dem Gegenstand in der Hand benutzen; schleichend mit leerer Hand wird alles Getragene untersucht), um zu erfahren, woraus es besteht und wofür es gebraucht wird.",
+				"Vizsgáld meg egy laborpadon (használd a padot a tárggyal a kezedben; guggolva, üres kézzel mindent megvizsgál, ami nálad van), hogy megtudd, miből készül és mire használható.");
+		add(rows, "codex.intersolarsystem.hint.world",
+				"Set foot on it to learn more.",
+				"Betritt sie, um mehr zu erfahren.",
+				"Lépj rá, hogy többet megtudj róla.");
+		add(rows, "codex.intersolarsystem.hint.creature",
+				"Defeat one to learn more about it.",
+				"Besiege eines, um mehr zu erfahren.",
+				"Győzz le egyet, hogy többet megtudj róla.");
+		add(rows, "codex.intersolarsystem.made_from",
+				"Made from",
+				"Hergestellt aus",
+				"Miből készül");
+		add(rows, "codex.intersolarsystem.smelts",
+				"Smelts into",
+				"Wird geschmolzen zu",
+				"Olvasztva");
+		add(rows, "codex.intersolarsystem.used_in",
+				"Used in",
+				"Verwendet für",
+				"Mire használható");
+		add(rows, "codex.intersolarsystem.no_recipes",
+				"Found, not made: no recipe uses it.",
+				"Gefunden, nicht hergestellt: kein Rezept verwendet es.",
+				"Találni kell, nem gyártani: egy recept sem használja.");
 		check(rows);
 		return List.copyOf(rows);
 	}
