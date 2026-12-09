@@ -138,7 +138,7 @@ public final class Charts extends SavedData {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, top(level, x, z), z);
 		BlockState state = level.getBlockState(pos);
 		MapColor colour = state.getMapColor(level, pos);
-		for (int k = 0; k < 8 && colour == MapColor.NONE && pos.getY() > level.getMinY(); k++) {
+		for (int k = 0; k < 48 && colour == MapColor.NONE && pos.getY() > level.getMinY(); k++) {
 			pos.move(0, -1, 0);
 			state = level.getBlockState(pos);
 			colour = state.getMapColor(level, pos);

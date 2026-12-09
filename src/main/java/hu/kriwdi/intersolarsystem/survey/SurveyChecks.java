@@ -56,7 +56,11 @@ public final class SurveyChecks {
 		int fresh = Charts.chartAround(earth, spawn, 1);
 		Charts charts = Charts.of(earth);
 		byte[] cell = charts.cell(net.minecraft.world.level.ChunkPos.pack(spawn.getX() >> 4, spawn.getZ() >> 4));
-		if (cell == null || cell[5] == 0) {
+		boolean blank = true;
+		for (int i = 0; cell != null && i < cell.length; i++) {
+			blank &= cell[i] == 0;
+		}
+		if (cell == null || blank) {
 			bad.append(" chart(").append(fresh).append(')');
 		}
 		var saved = Charts.CODEC.encodeStart(NbtOps.INSTANCE, charts).getOrThrow();
