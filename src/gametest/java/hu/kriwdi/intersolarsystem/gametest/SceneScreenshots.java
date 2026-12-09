@@ -96,7 +96,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 					}
 				}
 			});
-			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 			context.waitTicks(10);
 			context.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(
 					net.minecraft.client.Minecraft.getInstance().player));
@@ -260,7 +261,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=16]");
 			// The body panel: a dose of radiation sickness (read on a dosimeter), a chill, a splinted leg, weeks
 			// afloat, iodine working, and a worn-out suit.
-			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 			game.getServer().runOnServer(server -> {
 				for (var p : server.getPlayerList().getPlayers()) {
 					p.getInventory().add(new net.minecraft.world.item.ItemStack(
@@ -273,6 +275,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 							(byte) hu.kriwdi.intersolarsystem.body.Infection.Germ.ASHLUNG.ordinal(), 0));
 				}
 			});
+			game.getServer().runCommand("execute in minecraft:overworld run fill 10 220 -13 18 220 -5 minecraft:smooth_stone replace minecraft:air");
 			game.getServer().runCommand("execute in minecraft:overworld run tp @a 14.5 221 -9 0 10");
 			context.waitTicks(30);
 			context.takeScreenshot("06f7_body_panel");
@@ -325,7 +328,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ " " + (hab[2] + 6) + " facing " + (hab[0] + 3) + " " + (hab[1] + 2) + " " + (hab[2] - 5));
 			context.waitTicks(100);
 			context.takeScreenshot("06h1_moon_habitat");
-			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (hab[0] + 1.5) + " " + (hab[1] + 1)
 					+ " " + (hab[2] - 3.5) + " facing " + (hab[0] - 2) + " " + (hab[1] + 1.5) + " " + (hab[2] - 7));
 			context.waitTicks(60);
@@ -362,7 +366,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 					+ " " + (exp[1][2] - 8) + " facing " + exp[1][0] + " " + exp[1][1] + " " + exp[1][2]);
 			context.waitTicks(80);
 			context.takeScreenshot("06h4_expedition_camp");
-			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 			game.getServer().runCommand("execute in intersolarsystem:moon run tp @a " + (exp[3][0] + 0.5) + " " + exp[3][1]
 					+ " " + (exp[3][2] + 0.5) + " facing " + (exp[2][0] + 0.5) + " " + (exp[2][1] + 0.5) + " "
 					+ (exp[2][2] + 0.5));
@@ -669,7 +674,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
 			// The helmet display in survival, then a punctured suit, then an empty tank (hypoxia), then no helmet
 			// (decompression).
-			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 			game.getServer().runCommand("effect give @a minecraft:resistance infinite 4 true");
 			context.waitTicks(30);
 			context.takeScreenshot("11b_helmet_hud");
@@ -700,7 +706,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in intersolarsystem:orbit run tp @a 110 128 -30 -90 10");
 			context.waitTicks(40);
 			context.takeScreenshot("11g_halcyon_inside");
-			game.getServer().runCommand("gamemode survival @a");
+			game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 			game.getServer().runCommand("effect give @a minecraft:resistance infinite 4 true");
 			game.getServer().runCommand("give @a intersolarsystem:mmu_pack");
 			game.getServer().runCommand("give @a intersolarsystem:safety_tether");
@@ -947,7 +954,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 				context.waitTicks(140);
 				context.takeScreenshot("19v_umbra_city_street");
 				// Talking with a Vael as a Visitor: the greeting half in glyphs, half understood; then the primer.
-				game.getServer().runCommand("gamemode survival @a");
+				game.getServer().runCommand("gamemode survival @a"); // Survival only for the HUD and panels: never a death that would freeze every shot after it.
+			game.getServer().runCommand("effect give @a minecraft:resistance 300 4 true");
 				game.getServer().runCommand(um + (hx + 24.5) + " " + (hy + 1) + " " + (hz + 0.5) + " 90 5");
 				context.waitTicks(40);
 				game.getServer().runOnServer(server -> {
