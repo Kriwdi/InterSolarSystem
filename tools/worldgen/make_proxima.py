@@ -87,6 +87,9 @@ def umbra():
     t["attributes"]["minecraft:gameplay/bed_rule"] = dict(rule)
     t["attributes"]["minecraft:gameplay/straw_bed_rule"] = dict(rule)
     write("intersolarsystem/dimension_type/umbra.json", t)
+    # The Vael city round the station, generated chunk by chunk (worldgen/UmbraCityFeature.java).
+    feature("umbra_city", {"type": "umbra_city"})
+    add_to_biome("umbra", 2, ["umbra_city"])
 
 
 def main():

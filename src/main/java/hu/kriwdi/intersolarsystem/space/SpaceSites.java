@@ -136,9 +136,31 @@ public final class SpaceSites extends SavedData {
 	}
 
 	/** The sites of one of the worlds beyond Mars ({@link Worlds}), once. */
+	/**
+	 * Sites rebuilt in worlds that already have them, once per revision: a site at a fixed height is placed again over
+	 * the old one (the Halo station grew to a disc 236 blocks across with towers and the collector).
+	 */
+	private static final java.util.Map<String, Integer> REVISIONS = java.util.Map.of("umbra/halo_station", 2);
+
 	public static void ensureWorld(ServerLevel level, Worlds.World w) {
 		SpaceSites state = get(level.getServer());
 		if (state.placed.contains(w.body())) {
+			for (Worlds.Site s : w.sites()) {
+				Integer rev = REVISIONS.get(s.template());
+				String key = s.template() + "#" + rev;
+				if (rev != null && s.height() >= 0 && !state.placed.contains(key)) {
+					BlockPos at = new BlockPos(w.landX() + s.dx(), s.height(), w.landZ() + s.dz());
+					SiteTemplates.place(level, s.template(), at);
+					PLACED_AT.put(s.template(), at);
+					if (hu.kriwdi.intersolarsystem.vael.UmbraStation.STATION.equals(s.template())) {
+						// The city grows in new chunks by itself; the ones already generated round the station get it
+						// built in, a few per tick.
+						hu.kriwdi.intersolarsystem.vael.UmbraStation.retrofitCity(level);
+					}
+					state.placed.add(key);
+					state.setDirty();
+				}
+			}
 			return;
 		}
 		for (Worlds.Site s : w.sites()) {
@@ -156,6 +178,9 @@ public final class SpaceSites extends SavedData {
 				ProximaCity.populate(level, at);
 			}
 			hu.kriwdi.intersolarsystem.vael.UmbraStation.populate(level, s.template(), at);
+			if (REVISIONS.containsKey(s.template())) {
+				state.placed.add(s.template() + "#" + REVISIONS.get(s.template()));
+			}
 		}
 		state.placed.add(w.body());
 		state.setDirty();

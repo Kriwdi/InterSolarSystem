@@ -175,7 +175,7 @@ def array():
 
 
 # ---------------------------------------------------------------- Umbra: the Halo station
-R = 74          # the deck's radius
+R = 118         # the deck's radius
 R_DOCK = 15
 R_PROM = (20, 25)
 SUITES_R = (44, 58)
@@ -195,16 +195,19 @@ def halo_station():
             for y in range(1, depth + 1):
                 b.set(x, -y, z, HULL if (y < depth or (x + z) % 7) else TRIM)
             if d > R - 1.2:
+                # The rim opens onto the city's streets (UmbraCityFeature); railings only over the Reach, the open
+                # wedge north towards the black hole.
                 b.set(x, 0, z, TRIM)
-                b.set(x, 1, z, GLASS)
-                b.set(x, 2, z, GLASS)
+                if z < 0 and abs(x) < -z * 0.26 + 30:
+                    b.set(x, 1, z, GLASS)
+                    b.set(x, 2, z, GLASS)
     # Light lines in the floor: spokes and rings.
     for a in range(0, 360, 30):
         for t in range(R_DOCK + 1, R - 2):
             x, z = round(math.cos(math.radians(a)) * t), round(math.sin(math.radians(a)) * t)
             if t % 6 == 0:
                 b.set(x, 0, z, LIGHT)
-    for rr in (R_DOCK, R_PROM[0], R_PROM[1], SUITES_R[0] - 4, R - 6):
+    for rr in (R_DOCK, R_PROM[0], R_PROM[1], SUITES_R[0] - 4, 74, R - 6):
         for a in range(0, 720):
             x, z = round(math.cos(math.radians(a / 2)) * rr), round(math.sin(math.radians(a / 2)) * rr)
             b.set(x, 0, z, TRIM)
@@ -218,13 +221,153 @@ def halo_station():
     suites(b)
     garden(b)
     observatory(b)
+    towers(b)
+    collector(b)
     # Benches and planters round the promenade.
     for a in range(15, 360, 30):
         x, z = round(math.cos(math.radians(a)) * 22.5), round(math.sin(math.radians(a)) * 22.5)
         if b.get(x, 1, z) is None:
             b.set(x, 1, z, S("lumen_moss"))
             b.set(x, 2, z, S("glow_frond"))
+    # Clear air over the whole deck, so placing this over the old, smaller station sweeps its railing away.
+    air_above(b, R + 1, 8)
     return b
+
+
+TOWER_R = 96
+COLLECTOR_Z = -R - 96    # the collector ring's centre, out over the void towards the black hole
+COLLECTOR_Y = 34
+COLLECTOR_RING = 38
+
+
+def tower_spots():
+    """The residential towers round the outer deck, none in the north where the collector's boom leaves."""
+    spots = []
+    for i in range(12):
+        a = math.radians(i * 30 + 15)
+        x, z = round(math.cos(a) * TOWER_R), round(math.sin(a) * TOWER_R)
+        if z < -60 and abs(x) < 40:
+            continue
+        spots.append((i, x, z))
+    return spots
+
+
+def towers(b):
+    """The outer ring of the deck: Vael towers, octagonal, glass bands every floor, lit crowns, a lobby door facing
+    the centre; between them lumen-moss parks."""
+    for (i, cx, cz) in tower_spots():
+        r = 6
+        h = 30 + (i * 7) % 4 * 8
+        for x in range(cx - r, cx + r + 1):
+            for z in range(cz - r, cz + r + 1):
+                dx, dz = abs(x - cx), abs(z - cz)
+                if dx + dz > r * 1.45:
+                    continue
+                edge = max(dx, dz) == r or dx + dz > r * 1.45 - 1
+                b.set(x, 0, z, FLOOR)
+                for y in range(1, h + 1):
+                    floor = y % 5 == 0
+                    if edge:
+                        b.set(x, y, z, GLASS if y % 5 in (2, 3) else TRIM if floor else PANEL)
+                    else:
+                        b.set(x, y, z, FLOOR if floor else AIR)
+                b.set(x, h + 1, z, TRIM if edge else HULL)
+            # The crown: a lit rim and a spire.
+        for y in range(h + 2, h + 10):
+            b.set(cx, y, cz, pillar() if y < h + 9 else LIGHT)
+        for (dx, dz) in ((r, 0), (-r, 0), (0, r), (0, -r)):
+            b.set(cx + dx, h + 2, cz + dz, LIGHT)
+        # Each floor: a light, a ladder shaft in the middle.
+        for y in range(1, h + 1):
+            b.set(cx, y, cz, S("ladder", facing="north", waterlogged="false") if y % 5 else AIR)
+            b.set(cx, y, cz + 1, HULL)
+        for y in range(4, h, 5):
+            b.set(cx + 3, y, cz - 2, LIGHT)
+        # The lobby door, towards the station's centre.
+        d = math.hypot(cx, cz)
+        ux, uz = -cx / d, -cz / d
+        if abs(ux) > abs(uz):
+            dxs, dzs, f = (-r if ux < 0 else r), 0, "west" if ux < 0 else "east"
+        else:
+            dxs, dzs, f = 0, (-r if uz < 0 else r), "north" if uz < 0 else "south"
+        for y in (1, 2, 3):
+            for w in (-1, 0, 1):
+                b.set(cx + dxs + (w if dzs else 0), y, cz + dzs + (w if dxs else 0), AIR)
+        # A park beside it: moss and fronds round a light.
+        px, pz = round(cx * 0.82), round(cz * 0.82)
+        for x in range(px - 4, px + 5):
+            for z in range(pz - 4, pz + 5):
+                if math.hypot(x - px, z - pz) <= 4.2 and b.get(x, 1, z) is None:
+                    b.set(x, 0, z, S("lumen_moss"))
+                    if (x + z) % 3 == 0:
+                        b.set(x, 1, z, S("glow_frond"))
+        b.set(px, 1, pz, pillar())
+        b.set(px, 2, pz, LIGHT)
+
+
+def collector(b):
+    """What the Vael live on: a boom ninety blocks long from the north edge out towards the black hole, carrying
+    glowing conduits back to the power hall, and at its end the collector, a ring as tall as the towers standing
+    facing Umbra with a lens of glass in its heart, catching what the accretion disc throws off."""
+    zr = COLLECTOR_Z
+    # The power hall at the north edge, where the conduits come aboard.
+    x0, x1, z0, z1 = -9, 9, -R + 3, -R + 17
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            edge = x in (x0, x1) or z in (z0, z1)
+            b.set(x, 0, z, FLOOR)
+            for y in range(1, 9):
+                b.set(x, y, z, (GLASS if y in (3, 4, 5) and (x + z) % 3 else PANEL) if edge else AIR)
+            b.set(x, 9, z, TRIM if edge else GLASS)
+    for x in (-5, 0, 5):
+        for y in range(1, 8):
+            b.set(x, y, (z0 + z1) // 2, S("flare_crystal") if y % 2 else LIGHT)
+    for x in (-1, 0, 1):
+        for y in (1, 2, 3):
+            b.set(x, y, z1, AIR)
+            b.set(x, y, z0, AIR)
+    sign(b, 3, 1, z1 + 2, ["POWER HALL", "the collector", "feeds the station"], facing="south")
+    # The boom: a bridge five wide with glass rails and a conduit down its middle, trusses underneath.
+    z_end = zr + COLLECTOR_RING - 2
+    for z in range(z_end, -R + 3):
+        for x in range(-3, 4):
+            b.set(x, 0, z, TRIM if abs(x) == 3 else (LIGHT if x == 0 and z % 4 == 0 else FLOOR))
+            b.set(x, -1, z, HULL)
+        for x in (-3, 3):
+            b.set(x, 1, z, GLASS)
+        if z % 8 == 0:
+            for t in range(1, 6):
+                b.set(-3 + t // 3, -1 - t, z, TRIM)
+                b.set(3 - t // 3, -1 - t, z, TRIM)
+            b.set(0, -6, z, HULL)
+            for x in (-2, -1, 0, 1, 2):
+                b.set(x, -6, z, HULL)
+    # The ring, standing in the x-y plane, its face to the black hole in the north.
+    ring = COLLECTOR_RING
+    for x in range(-ring - 3, ring + 4):
+        for y in range(COLLECTOR_Y - ring - 3, COLLECTOR_Y + ring + 4):
+            d = math.hypot(x, y - COLLECTOR_Y)
+            if abs(d - ring) <= 2.6:
+                for dz in range(-3, 4):
+                    outer = abs(d - ring) > 1.6 or abs(dz) == 3
+                    a = math.atan2(y - COLLECTOR_Y, x)
+                    stud = outer and abs(dz) == 3 and int(math.degrees(a) + 360) % 15 < 3
+                    b.set(x, y, zr + dz, LIGHT if stud else TRIM if outer else HULL)
+            elif d < ring - 2.6:
+                # Four spokes to the lens.
+                a = math.degrees(math.atan2(y - COLLECTOR_Y, x)) % 90
+                if (a < 4 or a > 86) and d > 7:
+                    b.set(x, y, zr, S("flare_crystal"))
+                elif d <= 7:
+                    b.set(x, y, zr, GLASS if d > 5.5 else LIGHT if d < 2.5 else S("flare_crystal"))
+    # Where the boom meets the ring's foot: a platform to stand on and look at Umbra.
+    fy = COLLECTOR_Y - ring - 3
+    for x in range(-6, 7):
+        for z in range(zr - 4, zr + 5):
+            b.set(x, 0, z, FLOOR if abs(x) < 6 and abs(z - zr) < 4 else TRIM)
+    for y in range(fy, 0):
+        b.set(0, y, zr + 4, pillar())
+    sign(b, 4, 1, zr + 5, ["THE COLLECTOR", "it drinks the light", "falling into Umbra"], facing="south")
 
 
 def kiosk(b, cx, cz, facing, goods):

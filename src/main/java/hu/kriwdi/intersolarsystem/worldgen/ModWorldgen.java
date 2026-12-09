@@ -28,5 +28,6 @@ public final class ModWorldgen {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, ModIds.id("moon_terrain"), MoonTerrainFeature.CODEC);
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, ModIds.id("subsurface_ocean"), SubsurfaceOceanFeature.CODEC);
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, ModIds.id("icy_field"), IcyFieldFeature.CODEC);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, ModIds.id("umbra_city"), UmbraCityFeature.CODEC);
 	}
 }

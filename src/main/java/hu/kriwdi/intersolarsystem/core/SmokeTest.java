@@ -757,6 +757,25 @@ public final class SmokeTest {
 			if (o[0].equals("umbra") && (consoles < 12 || !hu.kriwdi.intersolarsystem.space.Worlds.breathable(w))) {
 				LOGGER.error("[SMOKETEST-FAIL] the Halo station has {} habitat consoles", consoles);
 			}
+			if (o[0].equals("umbra")) {
+				// The city round it: deck all the way out along the south-east, buildings standing on it.
+				int deck = 0;
+				int tall = 0;
+				for (int r = 125; r < 600; r += 5) {
+					var p = at.offset((int) (r * 0.7), 0, (int) (r * 0.7));
+					level.getChunk(p);
+					if (!level.getBlockState(p).isAir()) {
+						deck++;
+					}
+					if (!level.getBlockState(p.above(20)).isAir()) {
+						tall++;
+					}
+				}
+				LOGGER.info("[SMOKETEST] umbra city: deck in {} of 95 samples, buildings over 20 high in {}", deck, tall);
+				if (deck < 85 || tall < 5) {
+					LOGGER.error("[SMOKETEST-FAIL] the Umbra city is thin: deck {} / 95, tall {}", deck, tall);
+				}
+			}
 		}
 	}
 

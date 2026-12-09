@@ -728,8 +728,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 			if (halo != null) {
 				String um = "execute in intersolarsystem:umbra run tp @a ";
 				int hx = halo.getX(), hy = halo.getY(), hz = halo.getZ();
-				game.getServer().runCommand(um + hx + " " + (hy + 55) + " " + (hz + 110) + " facing " + hx + " " + hy + " "
-						+ (hz - 10));
+				game.getServer().runCommand(um + (hx + 60) + " " + (hy + 95) + " " + (hz + 210) + " facing " + hx + " "
+						+ (hy + 10) + " " + (hz - 60));
 				context.waitTicks(200);
 				context.takeScreenshot("19v_halo_aerial");
 				game.getServer().runCommand(um + (hx + 22) + " " + (hy + 2) + " " + hz + " facing " + (hx + 60) + " "
@@ -744,10 +744,24 @@ public class SceneScreenshots implements FabricClientGameTest {
 						+ (hy + 2) + " " + hz);
 				context.waitTicks(40);
 				context.takeScreenshot("19v_halo_garden");
-				// Above the station's north rim, looking north and up at the black hole.
-				game.getServer().runCommand(um + hx + " " + (hy + 30) + " " + (hz - 70) + " 180 -40");
-				context.waitTicks(40);
+				// A tower, the boom and the collector ring from the deck's north-east.
+				game.getServer().runCommand(um + (hx + 50) + " " + (hy + 12) + " " + (hz - 100) + " facing " + hx + " "
+						+ (hy + 30) + " " + (hz - 200));
+				context.waitTicks(100);
+				context.takeScreenshot("19v_halo_collector");
+				// On the collector's platform, looking north and up at the black hole through the ring.
+				game.getServer().runCommand(um + hx + " " + (hy + 2) + " " + (hz - 205) + " 180 -30");
+				context.waitTicks(60);
 				context.takeScreenshot("19v_umbra_black_hole");
+				// The Vael city round the station: from high over its south-east, then down on an avenue under the maglev.
+				game.getServer().runCommand(um + (hx + 380) + " " + (hy + 150) + " " + (hz + 380) + " facing " + (hx + 120)
+						+ " " + hy + " " + (hz + 120));
+				context.waitTicks(260);
+				context.takeScreenshot("19v_umbra_city_aerial");
+				game.getServer().runCommand(um + (hx + 200) + " " + (hy + 4) + " " + (hz + 263) + " facing " + (hx + 300)
+						+ " " + (hy + 20) + " " + (hz + 263));
+				context.waitTicks(140);
+				context.takeScreenshot("19v_umbra_city_street");
 			}
 			BlockPos foot = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get("venus/venera13");
 			if (foot != null) {

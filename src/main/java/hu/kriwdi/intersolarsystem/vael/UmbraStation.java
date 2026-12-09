@@ -22,7 +22,7 @@ public final class UmbraStation {
 	public static final String ARRAY = "proxima_c/vael_array";
 	/** The station deck's height (its floor). */
 	public static final int DECK_Y = 100;
-	private static final int DECK_R = 74;
+	private static final int DECK_R = 118;
 	/** How far below the deck the tractor field catches a falling player. */
 	private static final int CATCH = 24;
 	private static final int WANDERERS = 18;
@@ -62,6 +62,18 @@ public final class UmbraStation {
 		add(level, origin.offset(2, 1, 36), 4, 4, random);
 		// The archivist in the observatory.
 		add(level, origin.offset(0, 1, -60), 2, 5, random);
+		// Residents at the tower lobbies (vael_sites.tower_spots), and the engineers out on the collector.
+		for (int k = 0; k < 12; k++) {
+			double a = Math.toRadians(k * 30 + 15);
+			int x = (int) Math.round(Math.cos(a) * 96 * 0.82);
+			int z = (int) Math.round(Math.sin(a) * 96 * 0.82);
+			if (z < -60 && Math.abs(x) < 40) {
+				continue;
+			}
+			add(level, origin.offset(x + 2, 1, z), random.nextInt(Vael.ROLES.length), 12, random);
+		}
+		add(level, origin.offset(2, 1, -DECK_R - 96 + 2), 3, 4, random);
+		add(level, origin.offset(-2, 1, -DECK_R + 10), 3, 6, random);
 		// The crowd on the promenade and in the garden.
 		for (int n = 0; n < WANDERERS; n++) {
 			double a = random.nextDouble() * Math.PI * 2;
@@ -87,12 +99,34 @@ public final class UmbraStation {
 		level.addFreshEntity(vael);
 	}
 
-	private static void tick(MinecraftServer server) {
-		if (server.getTickCount() % 5 != 0) {
-			return;
+	/** Chunks of the city still to be built into a world that had Umbra before the city existed. */
+	private static final java.util.ArrayDeque<long[]> RETROFIT = new java.util.ArrayDeque<>();
+
+	/**
+	 * Queues the chunks within 300 blocks of the station for the city builder (where the old world was explored; the
+	 * build is the same plan worldgen follows, so a chunk built twice comes out the same).
+	 */
+	public static void retrofitCity(ServerLevel level) {
+		int r = 300 >> 4;
+		for (int cx = -r; cx <= r; cx++) {
+			for (int cz = -r; cz <= r; cz++) {
+				if (Math.hypot(cx * 16 + 8, cz * 16 + 8) <= 310) {
+					RETROFIT.add(new long[] {cx, cz});
+				}
+			}
 		}
+	}
+
+	private static void tick(MinecraftServer server) {
 		ServerLevel umbra = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.UMBRA.dimension());
 		if (umbra == null) {
+			return;
+		}
+		for (int n = 0; n < 2 && !RETROFIT.isEmpty(); n++) {
+			long[] c = RETROFIT.poll();
+			hu.kriwdi.intersolarsystem.worldgen.UmbraCityFeature.build(umbra, (int) c[0], (int) c[1], false);
+		}
+		if (server.getTickCount() % 5 != 0) {
 			return;
 		}
 		for (ServerPlayer player : umbra.players()) {

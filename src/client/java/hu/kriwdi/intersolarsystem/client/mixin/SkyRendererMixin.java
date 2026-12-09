@@ -362,10 +362,10 @@ public abstract class SkyRendererMixin {
 					intersolarsystem$fixed(renderPass, poseStack, "far/proxima_b", 2.5F, -44.0F, 18.0F, 1.0F);
 				}
 			}
-			// Umbra: the black hole fills a third of the northern sky, its ring of bent light round the dark; the red
+			// Umbra: the black hole, close now, fills half the northern sky down to the horizon, its ring of bent light round the dark; the red
 			// dwarf is a far ember and Alpha Centauri's pair still shines.
 			case "umbra" -> {
-				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 70.0F, -38.0F, 0.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 130.0F, -52.0F, 0.0F, 1.0F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/red_dwarf_far", 5.0F, 62.0F, 30.0F, 1.0F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 5.0F, 48.0F, -40.0F, 1.0F);
 			}
