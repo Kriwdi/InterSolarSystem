@@ -102,6 +102,58 @@ public abstract class SkyRendererMixin {
 		}
 	}
 
+	/**
+	 * The Sun's width falls with distance: from Jupiter it is a fifth of Earth's, from Neptune a bright point. Vanilla
+	 * draws it 30 wide everywhere; scaled here by 1 / distance in AU (never below a star-like 1.4).
+	 */
+	@org.spongepowered.asm.mixin.injection.ModifyArg(method = "renderSun", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/SkyRenderer;applyCelestialBodyTransform(Lcom/mojang/blaze3d/vertex/PoseStack;FF)Lorg/joml/Matrix4f;"),
+			index = 2)
+	private float intersolarsystem$sunSize(final float size) {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (mc.level == null) {
+			return size;
+		}
+		double au = intersolarsystem$au(mc.level.dimension().identifier().getPath());
+		return au <= 0 ? size : (float) Math.max(1.4, size / au);
+	}
+
+	/** Distance from the Sun in AU of a world's body (0: leave the Sun as it is). */
+	@Unique
+	private static double intersolarsystem$au(final String body) {
+		return switch (body) {
+			case "mercury" -> 0.39;
+			case "venus" -> 0.72;
+			case "mars" -> 1.52;
+			case "ceres", "asteroid_belt" -> 2.77;
+			case "jupiter", "io", "europa", "ganymede", "callisto" -> 5.2;
+			case "saturn", "saturn_rings", "titan", "enceladus" -> 9.5;
+			case "uranus", "miranda", "titania" -> 19.2;
+			case "neptune", "triton", "nameless" -> 30.1;
+			case "pluto", "charon" -> 39.5;
+			case "kuiper_belt" -> 45.0;
+			case "oort_cloud" -> 2000.0;
+			default -> 0.0;
+		};
+	}
+
+	/**
+	 * Vanilla paints an orange dawn and dusk glow around the Sun; on the gas giants and the airless worlds it stained
+	 * the whole horizon (Neptune turned orange). Only worlds with a real sky keep it.
+	 */
+	@Inject(method = "renderSunriseAndSunset", at = @At("HEAD"), cancellable = true)
+	private void intersolarsystem$noAlienDusk(final RenderPass renderPass, final PoseStack poseStack, final float sunAngle,
+			final org.joml.Vector4fc colour, final CallbackInfo ci) {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (mc.level == null) {
+			return;
+		}
+		var world = hu.kriwdi.intersolarsystem.space.Worlds.byDimension(mc.level.dimension());
+		if (world.isPresent() && !java.util.Set.of("proxima_b", "venus", "titan").contains(world.get().body())) {
+			ci.cancel();
+		}
+	}
+
 	@Unique
 	private static boolean intersolarsystem$atProxima() {
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();

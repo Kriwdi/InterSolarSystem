@@ -344,6 +344,41 @@ public final class Mothership extends SavedData {
 		return true;
 	}
 
+	/**
+	 * Testing ({@code /iss mothership summon}): the mothership as if it had been launched, parked at {@code station}
+	 * with exactly drive tier {@code tier}. Builds the wheel first if there is none.
+	 */
+	public static boolean testSummon(MinecraftServer server, String station, int tier) {
+		Mothership m = get(server);
+		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		if (space == null) {
+			return false;
+		}
+		if (!m.built || m.layout < LAYOUT) {
+			for (Section s : Section.values()) {
+				if (s.mothership()) {
+					buildBlueprint(space, s.id());
+				}
+			}
+			m.built = true;
+			m.layout = LAYOUT;
+			ResearchShip.ensureConsole(server);
+			SpaceCrane.ensureConsole(server);
+		}
+		m.location = station;
+		m.target = "";
+		m.driveTier = Math.clamp(tier, 1, 7);
+		m.setDirty();
+		return true;
+	}
+
+	/** Testing: the drive tier, up or down. */
+	public static void testTier(MinecraftServer server, int tier) {
+		Mothership m = get(server);
+		m.driveTier = Math.clamp(tier, 1, 7);
+		m.setDirty();
+	}
+
 	/** The bridge: where people arrive aboard. */
 	public static Vec3 bridge() {
 		// The command deck in the east sector, behind the helm.

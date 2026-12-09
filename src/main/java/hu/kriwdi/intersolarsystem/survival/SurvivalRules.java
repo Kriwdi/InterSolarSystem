@@ -53,8 +53,12 @@ public final class SurvivalRules {
 				return InteractionResult.PASS;
 			}
 			ItemStack stack = player.getItemInHand(hand);
-			if (canGrowHere(level)) {
+			if (level.dimension().equals(ShipDimensions.INTERIOR) || level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
 				return shipFarm(player, level, stack, hit);
+			}
+			if (canGrowHere(level)) {
+				// A living world: its soil is soil.
+				return InteractionResult.PASS;
 			}
 			boolean tilling = stack.is(ItemTags.HOES);
 			boolean planting = stack.getItem() instanceof BlockItem item && isPlant(item.getBlock());
@@ -136,9 +140,13 @@ public final class SurvivalRules {
 		}
 	}
 
-	/** Plants grow only aboard a ship (its interior dimension). */
+	/** Plants grow aboard a ship and on the living worlds (Proxima b, the Halo's garden); nowhere else. */
 	public static boolean canGrowHere(Level level) {
-		return level.dimension().equals(ShipDimensions.INTERIOR) || level.dimension().equals(ShipDimensions.MOTHERSHIP);
+		if (level.dimension().equals(ShipDimensions.INTERIOR) || level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
+			return true;
+		}
+		return hu.kriwdi.intersolarsystem.space.Worlds.ALL.stream()
+				.anyMatch(w -> w.dimension().equals(level.dimension()) && hu.kriwdi.intersolarsystem.space.Worlds.breathable(w));
 	}
 
 	static boolean isPlant(Block block) {

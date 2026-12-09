@@ -49,6 +49,7 @@ public final class SmokeTest {
 			checkResearchShip(server);
 			checkSpaceportGuide(server);
 			checkSpaceCrane(server);
+			checkTestCommands(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -68,6 +69,25 @@ public final class SmokeTest {
 	 * research ship's berth clear, the consoles' places free on a floor, the boarding spot free, and the docking port's
 	 * gangway opening into the gateway sector.
 	 */
+	/** The test commands do what they say (run last: they change the mothership). */
+	private static void checkTestCommands(MinecraftServer server) {
+		var source = server.createCommandSourceStack().withSuppressedOutput();
+		server.getCommands().performPrefixedCommand(source, "iss mothership summon saturn_orbit 6 all");
+		var m = hu.kriwdi.intersolarsystem.spaceport.Mothership.get(server);
+		int modules = hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.get(server).built().size();
+		var shuttle = hu.kriwdi.intersolarsystem.spaceport.ResearchShip.get(server).phase();
+		server.getCommands().performPrefixedCommand(source, "iss unlock");
+		boolean umbra = hu.kriwdi.intersolarsystem.travel.SolarSystem.discovered().contains("umbra");
+		if (!m.built() || !m.station().equals("saturn_orbit") || m.driveTier() != 6 || modules != 4 || !umbra
+				) {
+			LOGGER.error("[SMOKETEST-FAIL] test commands: built {} at {} tier {} modules {} shuttle {} umbra {}",
+					m.built(), m.station(), m.driveTier(), modules, shuttle, umbra);
+		} else {
+			LOGGER.info("[SMOKETEST] test commands OK: mothership at saturn_orbit, tier 6, 4 modules, shuttle {}",
+					shuttle);
+		}
+	}
+
 	private static void checkWheel(MinecraftServer server) {
 		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
 		if (space == null) {
@@ -354,6 +374,10 @@ public final class SmokeTest {
 					vanillaShown);
 		} else {
 			LOGGER.info("[SMOKETEST] advancements OK: {}", modAdvancements);
+		}
+		var missingKit = hu.kriwdi.intersolarsystem.ship.TestCommands.missingKitItems();
+		if (!missingKit.isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] kit items that do not exist: {}", missingKit);
 		}
 		var objectiveProblems = hu.kriwdi.intersolarsystem.progress.Objectives.selfTest(server);
 		if (objectiveProblems.isEmpty()) {

@@ -46,6 +46,8 @@ public final class Objectives extends SavedData {
 	private final Set<String> visited = new LinkedHashSet<>();
 	private final Set<String> held = new LinkedHashSet<>();
 	private final Set<String> marks = new LinkedHashSet<>();
+	/** Objectives a test command finished. */
+	private final Set<String> forced = new LinkedHashSet<>();
 	/** False until the first check: an old save then catches up silently instead of announcing everything at once. */
 	private boolean seeded;
 	private transient List<ObjectivesPayload.Entry> last = List.of();
@@ -89,6 +91,30 @@ public final class Objectives extends SavedData {
 		}));
 	}
 
+	/** Testing: mark objectives done ({@code "all"}: every one), announced as usual on the next check. */
+	public static int testComplete(MinecraftServer server, String id) {
+		Objectives o = get(server);
+		int n = 0;
+		for (ObjectiveList.Objective ob : ObjectiveList.ALL) {
+			if ((id.equals("all") || ob.id().equals(id)) && o.forced.add(ob.id())) {
+				n++;
+			}
+		}
+		o.setDirty();
+		return n;
+	}
+
+	/** Testing: forget every objective (what the world state still proves comes back on the next check). */
+	public static void testReset(MinecraftServer server) {
+		Objectives o = get(server);
+		o.done.clear();
+		o.forced.clear();
+		o.marks.clear();
+		o.visited.clear();
+		o.held.clear();
+		o.setDirty();
+	}
+
 	/** Something that is not in the world's state happened (a trade with the Vael...). */
 	public static void mark(MinecraftServer server, String id) {
 		Objectives o = get(server);
@@ -118,7 +144,7 @@ public final class Objectives extends SavedData {
 		Context c = new Context(server, this);
 		List<String> finished = new ArrayList<>();
 		for (ObjectiveList.Objective o : ObjectiveList.ALL) {
-			if (!done.contains(o.id()) && o.progress().applyAsInt(c) >= o.goal()) {
+			if (!done.contains(o.id()) && (forced.contains(o.id()) || o.progress().applyAsInt(c) >= o.goal())) {
 				done.add(o.id());
 				finished.add(o.id());
 				dirty = true;
@@ -234,6 +260,7 @@ public final class Objectives extends SavedData {
 		t.put("visited", list(visited));
 		t.put("held", list(held));
 		t.put("marks", list(marks));
+		t.put("forced", list(forced));
 		t.putBoolean("seeded", seeded);
 		return t;
 	}
@@ -244,6 +271,7 @@ public final class Objectives extends SavedData {
 		read(t, "visited", o.visited);
 		read(t, "held", o.held);
 		read(t, "marks", o.marks);
+		read(t, "forced", o.forced);
 		o.seeded = t.getBooleanOr("seeded", false);
 		return o;
 	}

@@ -4,7 +4,9 @@
   "package": "hu.kriwdi.intersolarsystem.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ChunkGeneratorMixin"
+    "ChunkGeneratorMixin",
+    "BarrenGrowthMixin",
+    "BarrenBonemealMixin"
   ],
   "injectors": {
     "defaultRequire": 1

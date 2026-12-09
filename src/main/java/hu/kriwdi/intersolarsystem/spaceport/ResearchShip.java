@@ -246,6 +246,21 @@ public final class ResearchShip extends SavedData {
 
 	// ---------------------------------------------------------------- the hangar console
 	/** The console aboard: build the ship from its kit, report where it is, recall it (sneak + empty hand). */
+	/** Testing: start assembling the shuttle in its berth, as if the kit had been handed in (no-op if it exists). */
+	public static boolean testAssemble(MinecraftServer server) {
+		ResearchShip r = get(server);
+		if (r.phase != Phase.NONE || !Mothership.get(server).built()) {
+			return false;
+		}
+		r.phase = Phase.BUILDING;
+		r.buildIndex = 0;
+		r.dimension = ShipDimensions.MOTHERSHIP.identifier().toString();
+		r.anchor = BERTH;
+		r.place = HANGAR;
+		r.setDirty();
+		return true;
+	}
+
 	public void hangarConsole(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack held) {
 		if (!level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
 			player.sendOverlayMessage(Component.translatable("research_ship.intersolarsystem.hangar.no_mothership"));

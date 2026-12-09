@@ -119,6 +119,25 @@ public final class SpaceCrane extends SavedData {
 		return get(server).built.contains(module);
 	}
 
+	/** Testing: the modules placed at once (modules already built stay; nothing is taken down). */
+	public static void testBuild(MinecraftServer server, java.util.Set<Module> modules) {
+		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		SpaceCrane c = get(server);
+		if (space == null || !Mothership.get(server).built()) {
+			return;
+		}
+		for (Module m : modules) {
+			if (c.built.add(m)) {
+				Mothership.buildBlueprint(space, m.blueprint());
+			}
+			if (c.building == m.ordinal()) {
+				c.building = -1;
+				c.buildIndex = 0;
+			}
+		}
+		c.setDirty();
+	}
+
 	public java.util.Set<Module> built() {
 		return java.util.Collections.unmodifiableSet(built);
 	}
