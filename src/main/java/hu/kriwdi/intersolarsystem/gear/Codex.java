@@ -272,6 +272,8 @@ public final class Codex {
 				}
 				if (recipe instanceof AbstractCookingRecipe && !inputs.isEmpty()) {
 					smelts.putIfAbsent(inputs.getFirst(), result);
+					// An ingot is made from its ore, by smelting: shown under "made from" as well.
+					madeFrom.putIfAbsent(result, inputs);
 				} else if (!inputs.isEmpty()) {
 					madeFrom.putIfAbsent(result, inputs);
 				}
