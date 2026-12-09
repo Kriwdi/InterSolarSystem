@@ -132,31 +132,31 @@ public final class UrbanBlocks {
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.WOOD).noOcclusion());
 
 	public static final Block CAR_WRECK_RED = register("car_wreck_red",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-7, 0, -15, 23, 12, 31}, new double[] {-5.5, 12, -1, 21.5, 23, 20}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block CAR_WRECK_BLUE = register("car_wreck_blue",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-7, 0, -15, 23, 12, 31}, new double[] {-5.5, 12, -1, 21.5, 23, 20}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block CAR_WRECK_WHITE = register("car_wreck_white",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-7, 0, -15, 23, 12, 31}, new double[] {-5.5, 12, -1, 21.5, 23, 20}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block TAXI_WRECK = register("taxi_wreck",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-7, 0, -15, 23, 12, 31}, new double[] {-5.5, 12, -1, 21.5, 23, 20}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block POLICE_CAR_WRECK = register("police_car_wreck",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-7, 0, -15, 23, 12, 31}, new double[] {-5.5, 12, -1, 21.5, 23, 20}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block AMBULANCE_WRECK = register("ambulance_wreck",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-7, 0, -15, 23, 12, 31}, new double[] {-5.5, 12, -1, 21.5, 23, 20}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block JET_ENGINE = register("jet_engine",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-8, 0, -12, 24, 30, 28}, new double[] {-2, 6, 28, 18, 24, 32}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block RUNWAY_LIGHT = register("runway_light",
@@ -168,7 +168,7 @@ public final class UrbanBlocks {
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block DINO_SKULL = register("dino_skull",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipFacingBlock(p, new double[] {-6, 0, -14, 22, 14, 30}),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.BONE_BLOCK).noOcclusion());
 
 	public static final Block RADIO_SET = register("radio_set",

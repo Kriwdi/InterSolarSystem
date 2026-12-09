@@ -540,18 +540,55 @@ def m_bench():
 
 
 def m_car(paint, siren=None):
-    # 3 blocks long (z -15..31), ~1.8 wide (x -6..22), a bit sunk and listing.
-    els = [e((-6, 2, -15), (22, 9, 31), paint, faces={"north": "metal_dark", "south": "metal_dark"}),
-           e((-5, 9, -6), (21, 16, 18), paint, faces={"north": "glass_dark", "south": "glass_dark", "east": "glass_dark", "west": "glass_dark"}),
-           e((-5.2, 9, -2), (21.2, 15.5, -1), paint), e((-5.2, 9, 8), (21.2, 15.5, 9), paint),
-           e((-6.5, 3, -15.5), (22.5, 5, -14.5), "chrome"), e((-6.5, 3, 30.5), (22.5, 5, 31.5), "chrome"),
-           e((-4, 5, -15.4), (0, 7, -15), "lamp_off"), e((16, 5, -15.4), (20, 7, -15), "lamp_off"),
-           e((-4, 5, 31), (0, 7, 31.4), "lamp_red"), e((16, 5, 31), (20, 7, 31.4), "lamp_red")]
-    for (x, z) in ((-7, -11), (19, -11), (-7, 21), (19, 21)):
-        els.append(e((x, 0, z), (x + 4, 6, z + 6), "rubber"))
+    """A wrecked car at its real size: three blocks long (z -15..31), nearly two wide (x -7..23), about one and a
+    half tall. Wheels with hubs, bumpers, grille, head and tail lamps, a glass cabin with its pillars, wing mirrors,
+    number plates, a rust patch on the bonnet; one wheel flat, so it lists a little."""
+    glass = {"north": "glass_dark", "south": "glass_dark", "east": "glass_dark", "west": "glass_dark"}
+    els = [
+        # Lower body: grille face at the front, boot face at the back.
+        e((-7, 3, -15), (23, 11, 31), paint, faces={"down": "metal_dark"}),
+        e((2, 5, -15.3), (14, 9.5, -15), "metal_dark"),
+        e((-6.5, 11, -14.5), (22.5, 12.5, -2), paint),                      # bonnet
+        e((1, 12.5, -12), (8, 12.7, -6), "rust"),                           # rust on the bonnet
+        e((-6.5, 11, 21), (22.5, 12.5, 30.5), paint),                      # boot lid
+        # The cabin: glass all round, the roof, the pillars.
+        e((-5.5, 12.5, -1), (21.5, 21.5, 20), paint, faces=glass),
+        e((-5.5, 21.5, 0), (21.5, 23, 19), paint),
+        e((-5.8, 12.5, -1.2), (21.8, 22, 0.3), paint, faces={"up": paint, "down": paint, "north": None, "south": None}),
+        e((-5.8, 12.5, 8.5), (21.8, 21.8, 10), paint, faces={"north": None, "south": None}),
+        e((-5.8, 12.5, 18.7), (21.8, 22, 20.2), paint, faces={"north": None, "south": None}),
+        # Bumpers, lamps, plates.
+        e((-7.5, 3, -15.8), (23.5, 5.5, -14.8), "chrome"), e((-7.5, 3, 30.8), (23.5, 5.5, 31.8), "chrome"),
+        e((-6, 7, -15.4), (-1, 10, -15), "lamp_off"), e((17, 7, -15.4), (22, 10, -15), "lamp_off"),
+        e((-6, 7, 31), (-1, 10, 31.4), "lamp_red"),
+        e((17, 7, 31), (22, 10, 31.4), "lamp_red"),
+        e((5, 5.6, -15.95), (11, 7.4, -15.8), "metal_white"), e((5, 6.5, 31.8), (11, 8.3, 31.95), "metal_white"),
+        # Wing mirrors.
+        e((-8.5, 14, -1), (-5.5, 16, 1), paint, faces={"north": "chrome"}), e((21.5, 14, -1), (24.5, 16, 1), paint, faces={"north": "chrome"}),
+        # Door seams and handles.
+        e((-7.1, 4, 9), (-7, 11, 9.6), "metal_dark"), e((23, 4, 9), (23.1, 11, 9.6), "metal_dark"),
+        e((-7.2, 9, 3), (-7, 9.8, 6), "chrome"), e((23, 9, 3), (23.2, 9.8, 6), "chrome"),
+        e((-7.2, 9, 13), (-7, 9.8, 16), "chrome"), e((23, 9, 13), (23.2, 9.8, 16), "chrome"),
+    ]
+    # Wheels (the rear left one flat), each with its hub.
+    for (x, z, flat) in ((-8, -12, False), (19, -12, False), (-8, 20, True), (19, 20, False)):
+        top = 6 if flat else 9
+        els.append(e((x, 0, z), (x + 5, top, z + 9), "rubber"))
+        hx = x - 0.2 if x < 0 else x + 5
+        els.append(e((hx, top / 2 - 2, z + 2.5), (hx + 0.2, top / 2 + 2, z + 6.5), "chrome"))
     if siren:
-        els += [e((1, 16, 4), (7, 18, 6), siren[0]), e((9, 16, 4), (15, 18, 6), siren[1]), e((-1, 16, 4.5), (17, 16.5, 5.5), "chrome")]
+        els += [e((1, 23, 7), (7, 25, 10), siren[0]), e((9, 23, 7), (15, 25, 10), siren[1]),
+                e((-1, 23, 7.5), (17, 23.5, 9.5), "chrome")]
     return els
+
+
+CAR_BOXES = ((-7, 0, -15, 23, 12, 31), (-5.5, 12, -1, 21.5, 23, 20))
+BIG_ITEM = {"gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
+            "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.15, 0.15, 0.15]},
+            "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.2, 0.2, 0.2]},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.2, 0.2, 0.2]},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.2, 0.2, 0.2]}}
 
 
 def m_jet_engine():
@@ -877,16 +914,16 @@ BLOCKS = {
     "street_lamp": (P(m_street_lamp, (6, 0, 6, 10, 16, 10)), "Street Lamp", "Straßenlaterne", "Utcai lámpa"),
     "fire_hydrant": (P(m_fire_hydrant, (4, 0, 4, 12, 12, 12)), "Fire Hydrant", "Hydrant", "Tűzcsap"),
     "park_bench": (P(m_bench, (0, 0, 6, 16, 14, 14), "wood"), "Park Bench", "Parkbank", "Pad"),
-    "car_wreck_red": (P(lambda: m_car("car_red"), (0, 0, 0, 16, 16, 16)), "Car Wreck", "Autowrack", "Autóroncs"),
-    "car_wreck_blue": (P(lambda: m_car("car_blue"), (0, 0, 0, 16, 16, 16)), "Car Wreck (Blue)", "Autowrack (blau)", "Autóroncs (kék)"),
-    "car_wreck_white": (P(lambda: m_car("car_white"), (0, 0, 0, 16, 16, 16)), "Car Wreck (White)", "Autowrack (weiß)", "Autóroncs (fehér)"),
-    "taxi_wreck": (P(lambda: m_car("car_yellow"), (0, 0, 0, 16, 16, 16)), "Taxi Wreck", "Taxiwrack", "Taxironcs"),
-    "police_car_wreck": (P(lambda: m_car("car_police", ("lamp_red", "prop_blue_dummy")), (0, 0, 0, 16, 16, 16)), "Police Car Wreck", "Polizeiwagenwrack", "Rendőrautó-roncs"),
-    "ambulance_wreck": (P(lambda: m_car("car_ambulance", ("lamp_red", "lamp_red")), (0, 0, 0, 16, 16, 16)), "Ambulance Wreck", "Krankenwagenwrack", "Mentőautó-roncs"),
-    "jet_engine": (P(m_jet_engine, FULL), "Jet Engine", "Strahltriebwerk", "Sugárhajtómű"),
+    "car_wreck_red": (P(lambda: m_car("car_red"), CAR_BOXES, display=BIG_ITEM), "Car Wreck", "Autowrack", "Autóroncs"),
+    "car_wreck_blue": (P(lambda: m_car("car_blue"), CAR_BOXES, display=BIG_ITEM), "Car Wreck (Blue)", "Autowrack (blau)", "Autóroncs (kék)"),
+    "car_wreck_white": (P(lambda: m_car("car_white"), CAR_BOXES, display=BIG_ITEM), "Car Wreck (White)", "Autowrack (weiß)", "Autóroncs (fehér)"),
+    "taxi_wreck": (P(lambda: m_car("car_yellow"), CAR_BOXES, display=BIG_ITEM), "Taxi Wreck", "Taxiwrack", "Taxironcs"),
+    "police_car_wreck": (P(lambda: m_car("car_police", ("lamp_red", "prop_blue_dummy")), CAR_BOXES, display=BIG_ITEM), "Police Car Wreck", "Polizeiwagenwrack", "Rendőrautó-roncs"),
+    "ambulance_wreck": (P(lambda: m_car("car_ambulance", ("lamp_red", "lamp_red")), CAR_BOXES, display=BIG_ITEM), "Ambulance Wreck", "Krankenwagenwrack", "Mentőautó-roncs"),
+    "jet_engine": (P(m_jet_engine, ((-8, 0, -12, 24, 30, 28), (-2, 6, 28, 18, 24, 32)), display=BIG_ITEM), "Jet Engine", "Strahltriebwerk", "Sugárhajtómű"),
     "runway_light": (P(m_runway_light, (5, 0, 5, 11, 4, 11), light=4, collide=False), "Runway Light", "Pistenfeuer", "Kifutófény"),
     "runway_bollard": (P(m_runway_bollard, (6, 0, 6, 10, 12, 10)), "Bollard", "Poller", "Terelőoszlop"),
-    "dino_skull": (P(m_dino_skull, FULL, "bone"), "Tyrannosaurus Skull", "Tyrannosaurus-Schädel", "Tyrannosaurus-koponya"),
+    "dino_skull": (P(m_dino_skull, ((-6, 0, -14, 22, 14, 30),), "bone", display=BIG_ITEM), "Tyrannosaurus Skull", "Tyrannosaurus-Schädel", "Tyrannosaurus-koponya"),
     "radio_set": (P(m_radio_set, (1, 0, 2, 15, 12, 13), cls="RadioSetBlock"), "Radio Set", "Funkgerät", "Rádió"),
     "power_cabinet": (P(m_cabinet, (1, 0, 2, 15, 16, 15), ctor="new FacilityCabinetBlock(p, FacilityCabinetBlock.Facility.POWER, {box})"),
                       "Power Plant Control Cabinet", "Kraftwerks-Schaltschrank", "Erőmű vezérlőszekrény"),
@@ -945,6 +982,11 @@ def write_models():
                 for i in range(3):
                     assert -16 <= el["from"][i] <= 32 and -16 <= el["to"][i] <= 32, (name, el)
             model("block/" + name, tex, els)
+            if opts.get("display"):
+                path = ASSETS / f"models/block/{name}.json"
+                data = json.loads(path.read_text())
+                data["display"] = opts["display"]
+                write(path, data)
             facing_blockstate(name, "block/" + name)
         item_from_block(name, "block/" + name)
 
@@ -969,9 +1011,10 @@ def write_java():
             props += ".noOcclusion()"
             if o.get("collide") is False:
                 props += ".noCollision()"
-            b = ", ".join(str(v) for v in box)
+            boxes = box if isinstance(box[0], tuple) else (box,)
+            b = ", ".join("new double[] {" + ", ".join(str(v) for v in bx) + "}" for bx in boxes)
             cls = o.get("cls", "ShipFacingBlock")
-            ctor = o.get("ctor", "new " + cls + "(p, {box})").replace("{box}", "new double[] {" + b + "}")
+            ctor = o.get("ctor", "new " + cls + "(p, {box})").replace("{box}", b)
             lines.append(f'\tpublic static final Block {const} = register("{name}",\n\t\t\tp -> {ctor},\n\t\t\t{props});')
     src = '''package hu.kriwdi.intersolarsystem.content;
 
