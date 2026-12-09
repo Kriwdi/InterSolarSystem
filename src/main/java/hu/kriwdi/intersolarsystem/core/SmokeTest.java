@@ -52,6 +52,7 @@ public final class SmokeTest {
 			checkTestCommands(server);
 			checkGear(server);
 			checkStartKit(server);
+			checkChestLoot(server);
 			hu.kriwdi.intersolarsystem.body.BodyChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.vehicle.RoverChecks.check(server, LOGGER);
 			hu.kriwdi.intersolarsystem.weather.WeatherChecks.check(server, LOGGER);
@@ -324,6 +325,40 @@ public final class SmokeTest {
 		} else {
 			LOGGER.info("[SMOKETEST] start kit: {} items, spaceport map marks {}", items.size(),
 					marks.decorations().values().iterator().next().x() + "," + marks.decorations().values().iterator().next().z());
+		}
+	}
+
+	/** Every chest table of the mod rolls without errors and gives something. */
+	private static void checkChestLoot(MinecraftServer server) {
+		var level = server.overworld();
+		var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+				.withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+						net.minecraft.world.phys.Vec3.atCenterOf(level.getRespawnData().pos()))
+				.create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+		var tables = server.reloadableRegistries().lookup().lookupOrThrow(net.minecraft.core.registries.Registries.LOOT_TABLE).listElements()
+				.filter(h -> h.key().identifier().getNamespace().equals(ModIds.MOD_ID)
+						&& h.key().identifier().getPath().startsWith("chests/"))
+				.toList();
+		java.util.List<String> bad = new java.util.ArrayList<>();
+		int stacks = 0;
+		for (var h : tables) {
+			try {
+				int got = 0;
+				for (long seed = 1; seed <= 4; seed++) {
+					got += h.value().getRandomItems(params, seed).size();
+				}
+				if (got == 0) {
+					bad.add(h.key().identifier().getPath() + " empty");
+				}
+				stacks += got;
+			} catch (RuntimeException e) {
+				bad.add(h.key().identifier().getPath() + " " + e);
+			}
+		}
+		if (tables.size() < 20 || !bad.isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] chest loot: {} tables, problems {}", tables.size(), bad);
+		} else {
+			LOGGER.info("[SMOKETEST] chest loot: {} tables roll, {} stacks in 4 rolls each", tables.size(), stacks);
 		}
 	}
 
