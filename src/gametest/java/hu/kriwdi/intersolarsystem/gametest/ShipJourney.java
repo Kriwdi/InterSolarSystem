@@ -128,6 +128,9 @@ public class ShipJourney implements FabricClientGameTest {
 
 			// The navigation console, clicked with the mouse: select the Moon, then LAUNCH.
 			game.getServer().runCommand("iss ship engine 4");
+			// Every world known, as late in a game: the star map's list is then longer than the screen and scrolls; the
+			// launch button must still take the click (it once lay over the list's rows, which took it instead).
+			game.getServer().runCommand("iss unlock");
 			tp(game, "intersolarsystem:ship_interior", 4.5, 65, 16.5, 4.5, 66, 20.5);
 			context.waitTicks(10);
 			// Opened like a player does: looking at the console and pressing the use key (right click).
@@ -160,6 +163,9 @@ public class ShipJourney implements FabricClientGameTest {
 			context.waitTicks(10);
 			String course = game.getServer().computeOnServer(server -> FlightControls.course());
 			LOGGER.info("[JOURNEY] after clicking SET COURSE the course is '{}'", course);
+			if (!"moon".equals(course)) {
+				throw new AssertionError("SET COURSE did not set the course to the Moon: '" + course + "'");
+			}
 			// The checklist: all switches on, sit in the pilot's seat, push the throttle three notches.
 			game.getServer().runOnServer(server -> {
 				var interior = server.getLevel(ShipDimensions.INTERIOR);
@@ -274,7 +280,7 @@ public class ShipJourney implements FabricClientGameTest {
 	private static void click(ClientGameTestContext context, boolean moonRow) {
 		double[] at = context.computeOnClient(client -> {
 			NavigationScreen screen = NavigationScreen.current;
-			int[] p = moonRow ? screen.rowCentre(2) : screen.launchCentre();
+			int[] p = moonRow ? screen.rowCentre(screen.rowOf("moon")) : screen.launchCentre();
 			double scale = (double) client.getWindow().getWidth() / client.getWindow().getGuiScaledWidth();
 			return new double[] {p[0] * scale, p[1] * scale};
 		});

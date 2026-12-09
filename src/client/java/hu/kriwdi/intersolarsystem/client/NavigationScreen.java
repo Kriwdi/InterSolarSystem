@@ -38,6 +38,9 @@ public class NavigationScreen extends Screen {
 	private int panelHeight = FULL_HEIGHT;
 	private int rowHeight = 12;
 	private int mapHeight = 36;
+	/** Rows shown at once; the list scrolls (wheel, arrow keys, scroll bar) when more worlds are known. */
+	private int visibleRows = 12;
+	private int scroll;
 	private static final Map<String, Integer> COLOURS = Map.ofEntries(
 			Map.entry("earth", 0xFF3D7BD9), Map.entry("earth_orbit", 0xFF9FC4FF), Map.entry("moon", 0xFFC9C9C9), Map.entry("venus", 0xFFE3C27A),
 			Map.entry("mercury", 0xFF9E8F80), Map.entry("mars", 0xFFD0603A), Map.entry("ceres", 0xFF8A857C),
@@ -106,9 +109,17 @@ public class NavigationScreen extends Screen {
 	private static final class Hit extends AbstractWidget {
 		private final Runnable action;
 
+		private final java.util.function.Consumer<MouseButtonEvent> clickAt;
+
 		Hit(int x, int y, int w, int h, Component label, Runnable action) {
+			this(x, y, w, h, label, action, null);
+		}
+
+		Hit(int x, int y, int w, int h, Component label, Runnable action,
+				java.util.function.Consumer<MouseButtonEvent> clickAt) {
 			super(x, y, w, h, label);
 			this.action = action;
+			this.clickAt = clickAt;
 		}
 
 		@Override
@@ -117,7 +128,11 @@ public class NavigationScreen extends Screen {
 
 		@Override
 		public void onClick(MouseButtonEvent event, boolean doubleClick) {
-			action.run();
+			if (clickAt != null) {
+				clickAt.accept(event);
+			} else {
+				action.run();
+			}
 		}
 
 		@Override
@@ -129,14 +144,44 @@ public class NavigationScreen extends Screen {
 	/** The open star map (for the client game test, which clicks its rows and button). */
 	public static NavigationScreen current;
 
-	/** Centre of a list row, in GUI pixels. */
+	/** Centre of a list row, in GUI pixels (the list is scrolled to show it first). */
 	public int[] rowCentre(int index) {
-		return new int[] {left() + 60, listY() + 2 + index * rowHeight + rowHeight / 2};
+		reveal(index);
+		return new int[] {left() + 60, listY() + 2 + (index - scroll) * rowHeight + rowHeight / 2};
+	}
+
+	/** Scrolls the list just enough to show a row. */
+	private void reveal(int index) {
+		if (index < scroll) {
+			scroll = index;
+		} else if (index >= scroll + visibleRows) {
+			scroll = index - visibleRows + 1;
+		}
+		scroll = Math.clamp(scroll, 0, Math.max(0, bodies.size() - visibleRows));
+	}
+
+	@Override
+	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		if (bodies.size() > visibleRows) {
+			scroll = Math.clamp(scroll - (int) Math.signum(scrollY) * 2, 0, bodies.size() - visibleRows);
+			return true;
+		}
+		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 	}
 
 	/** Centre of the launch button, in GUI pixels. */
 	public int[] launchCentre() {
 		return new int[] {launchX() + 47, launchY() + 9};
+	}
+
+	/** The list row of a body, -1 when it is not listed. */
+	public int rowOf(String id) {
+		for (int i = 0; i < bodies.size(); i++) {
+			if (bodies.get(i).id().equals(id)) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
 	public int selectedIndex() {
@@ -146,16 +191,24 @@ public class NavigationScreen extends Screen {
 	@Override
 	protected void init() {
 		current = this;
-		boolean compact = height < FULL_HEIGHT + 4;
+		// The panel is as tall as the screen allows: the header, the map, the list, two lines of details and the
+		// launch row around it; the list shows as many rows as fit and scrolls through the rest.
+		boolean compact = height < 260;
 		rowHeight = compact ? 10 : 12;
 		mapHeight = compact ? 20 : 36;
-		panelHeight = FULL_HEIGHT - (compact ? 16 + 2 * bodies.size() : 0);
+		int around = 38 + mapHeight + 8 + 4 + 10 + 24 + 30;
+		int room = (Math.min(height, 420) - 8 - around) / rowHeight;
+		visibleRows = Math.clamp(room, Math.min(4, bodies.size()), bodies.size());
+		panelHeight = around + visibleRows * rowHeight;
+		reveal(selected);
 		int x = left() + 10;
-		for (int i = 0; i < bodies.size(); i++) {
-			int index = i;
-			addRenderableWidget(new Hit(x, listY() + 2 + i * rowHeight, WIDTH - 20, rowHeight,
-					Component.translatable(bodies.get(i).translationKey()), () -> select(index)));
-		}
+		addRenderableWidget(new Hit(x, listY() + 2, WIDTH - 20 - 6, visibleRows * rowHeight,
+				Component.translatable("screen.intersolarsystem.nav.title"), () -> { }, event -> {
+					int row = scroll + (int) ((event.y() - (listY() + 2)) / rowHeight);
+					if (row >= 0 && row < bodies.size()) {
+						select(row);
+					}
+				}));
 		addRenderableWidget(new Hit(launchX(), launchY(), 94, 18,
 				Component.translatable("screen.intersolarsystem.nav.set_course"), this::launch));
 	}
@@ -213,6 +266,7 @@ public class NavigationScreen extends Screen {
 	public boolean keyPressed(KeyEvent event) {
 		if (event.isUp() || event.isDown()) {
 			select(Math.floorMod(selected + (event.isUp() ? -1 : 1), bodies.size()));
+			reveal(selected);
 			return true;
 		}
 		if (event.isConfirmation()) {
@@ -275,7 +329,7 @@ public class NavigationScreen extends Screen {
 				engineTier, TravelMath.multiplier(engineTier)));
 		drawMap(g, l + 10, mapY(), WIDTH - 20, mapHeight, partialTick);
 		drawList(g, l + 10, listY(), mouseX, mouseY);
-		drawDetails(g, l + 10, listY() + bodies.size() * rowHeight + 10);
+		drawDetails(g, l + 10, listY() + visibleRows * rowHeight + 4 + 6);
 		if (message != null) {
 			// Up to two lines left of the launch button.
 			List<String> lines = wrap(message.getString(), launchX() - l - 16);
@@ -342,11 +396,21 @@ public class NavigationScreen extends Screen {
 	}
 
 	private void drawList(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY) {
-		int w = WIDTH - 20;
-		ShipPanel.display(g, x, y, w, bodies.size() * rowHeight + 4);
-		for (int i = 0; i < bodies.size(); i++) {
+		boolean scrolls = bodies.size() > visibleRows;
+		int w = WIDTH - 20 - (scrolls ? 6 : 0);
+		ShipPanel.display(g, x, y, WIDTH - 20, visibleRows * rowHeight + 4);
+		if (scrolls) {
+			// The scroll bar: the track and a thumb as long as the visible share of the list.
+			int trackX = x + WIDTH - 20 - 5;
+			int trackH = visibleRows * rowHeight;
+			g.fill(trackX, y + 2, trackX + 3, y + 2 + trackH, 0xFF1A2026);
+			int thumbH = Math.max(8, trackH * visibleRows / bodies.size());
+			int thumbY = y + 2 + (trackH - thumbH) * scroll / (bodies.size() - visibleRows);
+			g.fill(trackX, thumbY, trackX + 3, thumbY + thumbH, 0xFF5C8A72);
+		}
+		for (int i = scroll; i < Math.min(bodies.size(), scroll + visibleRows); i++) {
 			CelestialBody b = bodies.get(i);
-			int ry = y + 2 + i * rowHeight;
+			int ry = y + 2 + (i - scroll) * rowHeight;
 			boolean hover = ShipPanel.inside(mouseX, mouseY, x, ry, w, rowHeight);
 			if (i == selected) {
 				g.fill(x + 1, ry, x + w - 1, ry + rowHeight, 0xFF1F3A2C);
