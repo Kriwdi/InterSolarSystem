@@ -40,6 +40,14 @@ public final class OrbitStation {
 
 	public static void register() {
 		ServerLifecycleEvents.SERVER_STARTED.register(OrbitStation::ensureCurrent);
+		// Whoever comes to Earth orbit finds the station there, however they came (the mothership's lift, a
+		// command, the ship): it is built on the first arrival, not only when the ship docks.
+		net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(
+				(player, from, to) -> {
+					if (to.dimension().equals(ShipDimensions.ORBIT) && !isCurrent(to)) {
+						build(to);
+					}
+				});
 	}
 
 	public static BlockPos dockHatch() {

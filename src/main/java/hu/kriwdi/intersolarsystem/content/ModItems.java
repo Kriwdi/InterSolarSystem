@@ -19,6 +19,10 @@ public final class ModItems {
 
 	public static final Item REPAIR_KIT = register("repair_kit", Item::new, new Item.Properties().stacksTo(16));
 
+	/** A can of spray paint: right click a wall to draw graffiti on it (see {@link Graffiti}); 24 pictures. */
+	public static final Item SPRAY_CAN = register("spray_can", Graffiti.SprayCanItem::new,
+			new Item.Properties().durability(24));
+
 	/** Salvaged technology (phase 3a): found in ruins, crafted into repair kits and ship parts. */
 	public static final Item SCRAP_METAL = register("scrap_metal", Item::new, new Item.Properties());
 

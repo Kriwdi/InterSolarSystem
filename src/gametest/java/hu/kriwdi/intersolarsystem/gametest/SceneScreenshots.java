@@ -318,6 +318,32 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 6 97 -20 facing 18 97 -20");
 			context.waitTicks(40);
 			context.takeScreenshot("06k1_mothership_hub_signs");
+			// Graffiti: the drawing panel, then a 2x2 mural (a ringed planet) sprayed on the hub's wall.
+			String[] mural = mural();
+			context.setScreen(() -> new hu.kriwdi.intersolarsystem.client.ui.GraffitiScreen(
+					new hu.kriwdi.intersolarsystem.content.Graffiti.Open(new BlockPos(16, 98, -24), 4, mural[0])));
+			context.waitTicks(10);
+			context.takeScreenshot("06k1b_graffiti_panel");
+			context.setScreen(() -> null);
+			game.getServer().runOnServer(server -> {
+				var space = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP);
+				int i = 0;
+				for (int dy : new int[] {1, 0}) {
+					for (int dz : new int[] {-1, 0}) {
+						BlockPos p = new BlockPos(16, 98 + dy, -24 + dz);
+						space.setBlock(p, hu.kriwdi.intersolarsystem.content.UrbanBlocks.GRAFFITI.defaultBlockState()
+								.setValue(hu.kriwdi.intersolarsystem.content.GraffitiBlock.FACING,
+										net.minecraft.core.Direction.WEST), 3);
+						if (space.getBlockEntity(p) instanceof hu.kriwdi.intersolarsystem.content.GraffitiBlockEntity g) {
+							g.setArt(mural[i]);
+						}
+						i++;
+					}
+				}
+			});
+			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 11 98 -24.5 facing 16 98.5 -24.5");
+			context.waitTicks(40);
+			context.takeScreenshot("06k1c_graffiti_mural");
 			// The deck directory and the helm's course panel.
 			game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.MothershipServices.directory(
 					server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP),
@@ -841,5 +867,43 @@ public class SceneScreenshots implements FabricClientGameTest {
 		return game.getServer().computeOnServer(server -> {
 			return MoonSites.surface(server.getLevel(ShipDimensions.MOON), x, z).getY();
 		});
+	}
+
+	/** A ringed planet on stars, 64 pixels square, cut into four 32-pixel pictures (top left, top right, ...). */
+	private static String[] mural() {
+		int n = 64;
+		int[] px = new int[n * n];
+		java.util.Random r = new java.util.Random(7);
+		for (int y = 0; y < n; y++) {
+			for (int x = 0; x < n; x++) {
+				double dx = x - 32;
+				double dy = y - 33;
+				double d = Math.hypot(dx, dy);
+				double ring = Math.hypot(dx / 28.0, (dy + dx * 0.25) / 7.0);
+				int c = r.nextInt(40) == 0 ? 7 : 4;
+				boolean front = dy + dx * 0.25 > 0;
+				if (d < 17) {
+					c = ((int) (dy + 17) / 4) % 2 == 0 ? 11 : 12;
+					if (d > 15) {
+						c = 10;
+					}
+				}
+				if (ring > 0.85 && ring < 1.05 && (front || d >= 17)) {
+					c = ring < 0.95 ? 6 : 7;
+				}
+				px[y * n + x] = c;
+			}
+		}
+		String[] out = new String[4];
+		for (int q = 0; q < 4; q++) {
+			StringBuilder sb = new StringBuilder();
+			for (int y = 0; y < 32; y++) {
+				for (int x = 0; x < 32; x++) {
+					sb.append(Character.forDigit(px[(y + (q / 2) * 32) * n + x + (q % 2) * 32], 16));
+				}
+			}
+			out[q] = sb.toString();
+		}
+		return out;
 	}
 }

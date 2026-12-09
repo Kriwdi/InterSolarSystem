@@ -35,6 +35,10 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		hu.kriwdi.intersolarsystem.client.creature.CreatureClient.register();
 		hu.kriwdi.intersolarsystem.client.gear.BackpackLayer.register();
 		hu.kriwdi.intersolarsystem.client.render.DeckSignRenderer.register();
+		hu.kriwdi.intersolarsystem.client.render.GraffitiRenderer.register();
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.content.Graffiti.Open.TYPE,
+				(payload, context) -> context.client().execute(() -> context.client().setScreenAndShow(
+						new hu.kriwdi.intersolarsystem.client.ui.GraffitiScreen(payload))));
 		// The server is the only source of truth: the client just stores the last status and draws it.
 		ClientPlayNetworking.registerGlobalReceiver(ShipStatusPayload.TYPE, (payload, context) -> {
 			Minecraft minecraft = context.client();

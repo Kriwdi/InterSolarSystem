@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "intersolarsystem:block/graffiti"
+    },
+    "facing=south": {
+      "model": "intersolarsystem:block/graffiti"
+    },
+    "facing=east": {
+      "model": "intersolarsystem:block/graffiti"
+    },
+    "facing=west": {
+      "model": "intersolarsystem:block/graffiti"
+    },
+    "facing=up": {
+      "model": "intersolarsystem:block/graffiti"
+    },
+    "facing=down": {
+      "model": "intersolarsystem:block/graffiti"
+    }
+  }
+}

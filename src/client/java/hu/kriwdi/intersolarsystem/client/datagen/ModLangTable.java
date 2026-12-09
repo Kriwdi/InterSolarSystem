@@ -5990,6 +5990,46 @@ public final class ModLangTable {
 				"Engage",
 				"Los",
 				"Indulás");
+		add(rows, "item.intersolarsystem.spray_can",
+				"Spray Can",
+				"Sprühdose",
+				"Festékszóró");
+		add(rows, "block.intersolarsystem.graffiti",
+				"Graffiti",
+				"Graffiti",
+				"Graffiti");
+		add(rows, "screen.intersolarsystem.graffiti",
+				"Graffiti",
+				"Graffiti",
+				"Graffiti");
+		add(rows, "screen.intersolarsystem.graffiti.hint",
+				"Left: paint · right: erase · Enter: spray",
+				"Links: malen · rechts: radieren · Enter: sprühen",
+				"Bal: festés · jobb: radír · Enter: fújás");
+		add(rows, "screen.intersolarsystem.graffiti.brush",
+				"Brush %s",
+				"Pinsel %s",
+				"Ecset %s");
+		add(rows, "screen.intersolarsystem.graffiti.clear",
+				"Clear",
+				"Leeren",
+				"Törlés");
+		add(rows, "screen.intersolarsystem.graffiti.cancel",
+				"Cancel",
+				"Abbrechen",
+				"Mégse");
+		add(rows, "screen.intersolarsystem.graffiti.spray",
+				"Spray",
+				"Sprühen",
+				"Fújás");
+		add(rows, "message.intersolarsystem.graffiti.no_surface",
+				"Nothing to spray on here: it needs a solid, clear face.",
+				"Hier kann nicht gesprüht werden: es braucht eine feste, freie Fläche.",
+				"Ide nem lehet fújni: szilárd, szabad felület kell.");
+		add(rows, "codex.intersolarsystem.use.spray_can",
+				"Right click a wall, floor or ceiling: a drawing panel opens; what you draw is sprayed there and stays. Spray a blank picture to wash a face clean. 24 pictures per can.",
+				"Rechtsklick auf eine Wand, einen Boden oder eine Decke: ein Zeichenfeld öffnet sich; was du zeichnest, wird dort aufgesprüht und bleibt. Ein leeres Bild wäscht die Fläche sauber. 24 Bilder pro Dose.",
+				"Jobb klikk falra, padlóra vagy mennyezetre: megnyílik egy rajzpanel; amit rajzolsz, oda kerül és ott marad. Üres képpel lemoshatod a felületet. Egy doboz 24 képre elég.");
 		check(rows);
 		return List.copyOf(rows);
 	}

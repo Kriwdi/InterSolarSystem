@@ -56,6 +56,7 @@ public final class SmokeTest {
 			checkRefinery(server);
 			checkGrowLights(server);
 			checkBlockstates();
+			checkGraffiti(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -182,6 +183,31 @@ public final class SmokeTest {
 	private static <T extends Comparable<T>> String name(net.minecraft.world.level.block.state.BlockState state,
 			net.minecraft.world.level.block.state.properties.Property<T> property) {
 		return property.getName(state.getValue(property));
+	}
+
+	/** A graffiti keeps its picture, and flakes off when the wall under it goes. */
+	private static void checkGraffiti(MinecraftServer server) {
+		var level = server.overworld();
+		BlockPos wall = new BlockPos(4300, 200, 4000);
+		BlockPos pos = wall.north();
+		level.getChunk(wall);
+		level.setBlock(wall, ModBlocks.STATION_HULL.defaultBlockState(), 3);
+		level.setBlock(pos, hu.kriwdi.intersolarsystem.content.UrbanBlocks.GRAFFITI.defaultBlockState()
+				.setValue(hu.kriwdi.intersolarsystem.content.GraffitiBlock.FACING, net.minecraft.core.Direction.NORTH), 3);
+		String art = "5".repeat(hu.kriwdi.intersolarsystem.content.GraffitiBlockEntity.PIXELS);
+		boolean kept = false;
+		if (level.getBlockEntity(pos) instanceof hu.kriwdi.intersolarsystem.content.GraffitiBlockEntity g) {
+			g.setArt(art);
+			kept = level.getBlockEntity(pos) instanceof hu.kriwdi.intersolarsystem.content.GraffitiBlockEntity again
+					&& again.art().equals(art);
+		}
+		level.setBlock(wall, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+		boolean flaked = level.getBlockState(pos).isAir();
+		if (!kept || !flaked) {
+			LOGGER.error("[SMOKETEST-FAIL] graffiti: picture kept {}, flaked off with the wall {}", kept, flaked);
+		} else {
+			LOGGER.info("[SMOKETEST] graffiti OK: the picture stays on the wall and goes with it");
+		}
 	}
 
 	/** Wheat sown in the dark aboard the mothership stays (grow lights); in the dark on Earth it would pop off. */

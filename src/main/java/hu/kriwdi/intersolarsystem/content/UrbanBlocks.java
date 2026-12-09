@@ -308,6 +308,17 @@ public final class UrbanBlocks {
 					new net.minecraft.world.level.block.entity.BlockEntityType<>(DeckSignBlockEntity::new,
 							java.util.Set.of(DECK_SIGN)));
 
+	/** Spray paint on a surface (see {@link Graffiti}). */
+	public static final Block GRAFFITI = register("graffiti", GraffitiBlock::new,
+			BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.WOOL).noOcclusion().noCollision()
+					.replaceable().noLootTable());
+
+	public static final net.minecraft.world.level.block.entity.BlockEntityType<GraffitiBlockEntity> GRAFFITI_ENTITY =
+			net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE,
+					hu.kriwdi.intersolarsystem.core.ModIds.id("graffiti"),
+					new net.minecraft.world.level.block.entity.BlockEntityType<>(GraffitiBlockEntity::new,
+							java.util.Set.of(GRAFFITI)));
+
 	private UrbanBlocks() {
 	}
 
