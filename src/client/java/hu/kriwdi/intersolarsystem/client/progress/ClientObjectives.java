@@ -19,6 +19,7 @@ public final class ClientObjectives {
 	public static final int MAIN = 0;
 	public static final int SHIP = 1;
 	public static final int VAEL = 2;
+	public static final int GEAR = 3;
 	/** How long a completion banner stays, in milliseconds. */
 	public static final long BANNER_MS = 4_500L;
 
@@ -124,6 +125,7 @@ public final class ClientObjectives {
 		return switch (track) {
 			case SHIP -> 0xFFF2B233;
 			case VAEL -> 0xFFB388FF;
+			case GEAR -> 0xFF81C784;
 			default -> 0xFF4FC3F7;
 		};
 	}

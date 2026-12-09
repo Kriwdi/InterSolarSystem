@@ -38,8 +38,7 @@ public final class Objectives extends SavedData {
 	public static final SavedDataType<Objectives> TYPE = new SavedDataType<>(ModIds.id("objectives"), Objectives::new,
 			CODEC, null);
 	/** Items whose first appearance in someone's inventory counts. */
-	private static final Set<String> WATCHED = Set.of("intersolarsystem:aluminium_ingot",
-			"intersolarsystem:titanium_plate");
+	private static final Set<String> WATCHED = ObjectiveList.HELD;
 	private static final int CHECK_TICKS = 40;
 
 	private final Set<String> done = new LinkedHashSet<>();
@@ -217,11 +216,17 @@ public final class Objectives extends SavedData {
 		if (list.size() != ObjectiveList.ALL.size()) {
 			problems.add("entries " + list.size());
 		}
+		for (String id : WATCHED) {
+			if (!BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.Identifier.parse(id))) {
+				problems.add("watched item " + id + " does not exist");
+			}
+		}
 		if (list.getFirst().state() == 0) {
 			problems.add("the first objective is not open");
 		}
 		for (ObjectivesPayload.Entry e : list) {
-			if (e.track() != 0 && e.state() != 0 && !o.done.contains("launch") && !o.done.contains("proxima_b")
+			if (e.track() != 0 && e.track() != ObjectiveList.Track.GEAR.ordinal() && e.state() != 0
+					&& !o.done.contains("launch") && !o.done.contains("proxima_b")
 					&& !o.done.contains("umbra_found")) {
 				problems.add(e.id() + " is open too early");
 			}

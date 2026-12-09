@@ -21,11 +21,14 @@ import hu.kriwdi.intersolarsystem.spaceport.SpaceportState;
  * reads the world's own state, so it follows what the players did however they did it.
  */
 public final class ObjectiveList {
-	public enum Track { MAIN, SHIP, VAEL }
+	public enum Track { MAIN, SHIP, VAEL, GEAR }
 
 	/** {@code progress} is clamped to {@code goal}; the objective is done when it reaches it. */
 	public record Objective(String id, Track track, String chapter, int goal, ToIntFunction<Objectives.Context> progress) {
 	}
+
+	/** Items whose holding an objective watches (Objectives tracks these in the players' inventories). */
+	static final java.util.Set<String> HELD = new java.util.HashSet<>();
 
 	private ObjectiveList() {
 	}
@@ -43,7 +46,19 @@ public final class ObjectiveList {
 	}
 
 	private static ToIntFunction<Objectives.Context> held(String item) {
-		return c -> c.held("intersolarsystem:" + item) ? 1 : 0;
+		String id = item.contains(":") ? item : "intersolarsystem:" + item;
+		HELD.add(id);
+		return c -> c.held(id) ? 1 : 0;
+	}
+
+	/** How many of these items have been held (each counts once). */
+	private static ToIntFunction<Objectives.Context> heldAll(String... items) {
+		List<ToIntFunction<Objectives.Context>> each = java.util.Arrays.stream(items).map(ObjectiveList::held).toList();
+		return c -> each.stream().mapToInt(f -> f.applyAsInt(c)).sum();
+	}
+
+	private static Objective gear(String id, int goal, ToIntFunction<Objectives.Context> p) {
+		return new Objective(id, Track.GEAR, "gear", goal, p);
 	}
 
 	private static ToIntFunction<Objectives.Context> shipTier(int tier) {
@@ -61,11 +76,15 @@ public final class ObjectiveList {
 	public static final List<Objective> ALL = List.of(
 			// The dead Earth.
 			main("board_ship", "earth", 1, visit(ShipDimensions.INTERIOR)),
+			main("salvage", "earth", 3, heldAll("scrap_metal", "salvaged_wiring", "salvaged_circuit")),
 			main("aluminium", "earth", 1, held("aluminium_ingot")),
 			main("titanium", "earth", 1, held("titanium_plate")),
+			main("suit", "earth", 2, heldAll("space_helmet", "space_suit")),
+			main("ion_parts", "earth", 3, heldAll("rare_earth_magnet", "battery_cell", "solar_cell")),
 			main("ion_drive", "earth", 1, shipTier(2)),
 			main("orbit", "earth", 1, visit(ShipDimensions.ORBIT)),
 			main("moon", "earth", 1, visit(ShipDimensions.MOON)),
+			main("fusion_parts", "earth", 2, heldAll("helium3_regolith", "uranium_fuel_rod")),
 			main("fusion_drive", "earth", 1, shipTier(3)),
 			// The Kármán spaceport and the mothership.
 			main("spaceport", "spaceport", 1, c -> SpaceportState.get(c.server()).sites().isEmpty() ? 0 : 1),
@@ -78,15 +97,20 @@ public final class ObjectiveList {
 			// The inner planets.
 			main("mars", "inner", 1, visit(ShipDimensions.MARS)),
 			main("belt", "inner", 1, visit("asteroid_belt")),
+			main("iridium", "inner", 1, held("iridium_ingot")),
 			main("plasma_drive", "inner", 1, driveTier(4)),
 			// The giants.
+			main("pressure_suit", "giants", 1, held("pressure_module")),
 			main("jupiter", "giants", 1, visit("jupiter")),
+			main("metallic_hydrogen", "giants", 1, held("metallic_hydrogen")),
 			main("hydrogen_drive", "giants", 1, driveTier(5)),
 			main("saturn", "giants", 1, visit("saturn")),
+			main("deuterium", "giants", 2, heldAll("deuterium_ice", "tholin_resin")),
 			main("deuterium_drive", "giants", 1, driveTier(6)),
 			main("ice_giants", "giants", 2, c -> visit("uranus").applyAsInt(c) + visit("neptune").applyAsInt(c)),
 			// The edge of the Solar System.
 			main("pluto", "edge", 1, visit("pluto")),
+			main("silent_crystal", "edge", 1, held("silent_crystal")),
 			main("turbo_drive", "edge", 1, driveTier(7)),
 			main("oort", "edge", 1, visit("oort_cloud")),
 			main("proxima_found", "edge", 1, found("proxima_b")),
@@ -98,6 +122,13 @@ public final class ObjectiveList {
 					c -> ResearchShip.get(c.server()).phase() == ResearchShip.Phase.NONE ? 0 : 1),
 			new Objective("modules", Track.SHIP, "ship", SpaceCrane.Module.values().length,
 					c -> SpaceCrane.get(c.server()).built().size()),
+			// Survival gear (open once aboard): better tools, the suit's modules, field repairs.
+			gear("titanium_tools", 1, held("titanium_pickaxe")),
+			gear("multitool", 1, held("multitool")),
+			gear("repair_kit", 1, held("repair_kit")),
+			gear("suit_modules", 3, heldAll("thermal_module", "pressure_module", "radiation_module")),
+			gear("eva", 2, heldAll("safety_tether", "mmu_pack")),
+			gear("graffiti", 1, held("spray_can")),
 			// The Vael (open once Proxima b is reached).
 			new Objective("umbra_found", Track.VAEL, "vael", 1, found("umbra")),
 			new Objective("umbra_visit", Track.VAEL, "vael", 1, visit("umbra")),
@@ -111,6 +142,7 @@ public final class ObjectiveList {
 			case MAIN -> true;
 			case SHIP -> done.contains("launch");
 			case VAEL -> done.contains("proxima_b") || done.contains("umbra_found");
+			case GEAR -> done.contains("board_ship");
 		};
 	}
 }

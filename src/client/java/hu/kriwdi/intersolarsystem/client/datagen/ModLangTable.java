@@ -6030,6 +6030,130 @@ public final class ModLangTable {
 				"Right click a wall, floor or ceiling: a drawing panel opens; what you draw is sprayed there and stays. Spray a blank picture to wash a face clean. 24 pictures per can.",
 				"Rechtsklick auf eine Wand, einen Boden oder eine Decke: ein Zeichenfeld öffnet sich; was du zeichnest, wird dort aufgesprüht und bleibt. Ein leeres Bild wäscht die Fläche sauber. 24 Bilder pro Dose.",
 				"Jobb klikk falra, padlóra vagy mennyezetre: megnyílik egy rajzpanel; amit rajzolsz, oda kerül és ott marad. Üres képpel lemoshatod a felületet. Egy doboz 24 képre elég.");
+		add(rows, "objective.intersolarsystem.chapter.gear",
+				"Side: Survival Gear",
+				"Neben: Überlebensausrüstung",
+				"Mellék: Túlélőfelszerelés");
+		add(rows, "objective.intersolarsystem.salvage",
+				"Salvage the dead world",
+				"Plündere die tote Welt",
+				"Gyűjts roncsanyagot a halott világból");
+		add(rows, "objective.intersolarsystem.salvage.desc",
+				"Break into wrecked cars, ruins and dead machines for scrap metal, salvaged wiring and circuits: the ship, the suit and every drive are built from them.",
+				"Brich Autowracks, Ruinen und tote Maschinen auf: Schrott, Kabel und Schaltkreise. Schiff, Anzug und jeder Antrieb werden daraus gebaut.",
+				"Törj fel autóroncsokat, romokat és halott gépeket fémhulladékért, kábelért és áramkörért: ezekből épül a hajó, a szkafander és minden hajtómű.");
+		add(rows, "objective.intersolarsystem.suit",
+				"Make a space suit",
+				"Baue einen Raumanzug",
+				"Készíts szkafandert");
+		add(rows, "objective.intersolarsystem.suit.desc",
+				"Craft the helmet (scrap, a circuit, wool, glass) and the suit (scrap, wiring, iron, wool). Without them orbit is death; the oxygen bar shows how long you last.",
+				"Stelle Helm (Schrott, Schaltkreis, Wolle, Glas) und Anzug (Schrott, Kabel, Eisen, Wolle) her. Ohne sie ist der Orbit tödlich; die Sauerstoffleiste zeigt, wie lange du durchhältst.",
+				"Készítsd el a sisakot (fémhulladék, áramkör, gyapjú, üveg) és a ruhát (fémhulladék, kábel, vas, gyapjú). Nélkülük a pálya halálos; az oxigénsáv mutatja, meddig bírod.");
+		add(rows, "objective.intersolarsystem.ion_parts",
+				"Gather the ion drive's parts",
+				"Sammle die Teile des Ionenantriebs",
+				"Gyűjtsd össze az ionhajtómű alkatrészeit");
+		add(rows, "objective.intersolarsystem.ion_parts.desc",
+				"A rare-earth magnet (rare-earth dust and iron), a battery cell (copper, aluminium, lithium from the salt flats) and a solar cell (silicon, aluminium, wiring, glass).",
+				"Ein Seltenerdmagnet (Seltenerdstaub und Eisen), eine Batteriezelle (Kupfer, Aluminium, Lithium aus den Salzebenen) und eine Solarzelle (Silizium, Aluminium, Kabel, Glas).",
+				"Egy ritkaföldfém mágnes (ritkaföldfém por és vas), egy akkucella (réz, alumínium, lítium a sósivatagból) és egy napelemcella (szilícium, alumínium, kábel, üveg).");
+		add(rows, "objective.intersolarsystem.fusion_parts",
+				"Fuel for a small sun",
+				"Brennstoff für eine kleine Sonne",
+				"Üzemanyag egy kis naphoz");
+		add(rows, "objective.intersolarsystem.fusion_parts.desc",
+				"Dig helium-3 regolith on the Moon and make a uranium fuel rod (a titanium plate round uranium ingots): with a circuit and a magnet they make the fusion drive.",
+				"Grabe Helium-3-Regolith auf dem Mond und baue einen Uran-Brennstab (Titanplatte um Uranbarren): mit Schaltkreis und Magnet ergeben sie den Fusionsantrieb.",
+				"Bányássz hélium-3 regolitot a Holdon, és készíts urán fűtőelemet (titánlemez az uránrudak körül): áramkörrel és mágnessel ezekből lesz a fúziós hajtómű.");
+		add(rows, "objective.intersolarsystem.iridium",
+				"Smelt iridium",
+				"Schmilz Iridium",
+				"Olvassz irídiumot");
+		add(rows, "objective.intersolarsystem.iridium.desc",
+				"Iridium ore glows faintly in the asteroids of the belt. Every drive from the plasma drive on needs it, and so does the radiation module.",
+				"Iridiumerz glimmt schwach in den Asteroiden des Gürtels. Jeder Antrieb ab dem Plasmaantrieb braucht es, ebenso das Strahlungsmodul.",
+				"Az irídiumérc halványan dereng a kisbolygóövben. A plazmahajtóműtől kezdve minden hajtóműhöz kell, és a sugárzásvédő modulhoz is.");
+		add(rows, "objective.intersolarsystem.pressure_suit",
+				"Ready for the crush",
+				"Bereit für den Druck",
+				"Készülj a nyomásra");
+		add(rows, "objective.intersolarsystem.pressure_suit.desc",
+				"Below Jupiter's middle cloud deck the pressure kills. Make a pressure module (titanium plate, magnet, circuit) and fit it to the suit before you dive.",
+				"Unter Jupiters mittlerer Wolkendecke tötet der Druck. Baue ein Druckmodul (Titanplatte, Magnet, Schaltkreis) und setze es in den Anzug, bevor du tauchst.",
+				"A Jupiter középső felhőrétege alatt megöl a nyomás. Készíts nyomásmodult (titánlemez, mágnes, áramkör), és tedd a szkafanderbe, mielőtt lemerülsz.");
+		add(rows, "objective.intersolarsystem.metallic_hydrogen",
+				"Mine metallic hydrogen",
+				"Baue metallischen Wasserstoff ab",
+				"Bányássz fémes hidrogént");
+		add(rows, "objective.intersolarsystem.metallic_hydrogen.desc",
+				"Glowing crystals grow under the water clouds and in the deep murk beneath them. Go down with the pressure and thermal modules, and do not go below the murk.",
+				"Leuchtende Kristalle wachsen unter den Wasserwolken und im tiefen Dunst darunter. Steig mit Druck- und Hitzemodul hinab, und nicht tiefer als der Dunst.",
+				"Világító kristályok nőnek a vízfelhők alján és az alattuk lévő mély ködben. Nyomás- és hővédő modullal ereszkedj le, és a ködnél mélyebbre ne menj.");
+		add(rows, "objective.intersolarsystem.deuterium",
+				"Heavy water and tholins",
+				"Schweres Wasser und Tholine",
+				"Nehézvíz és tolinok");
+		add(rows, "objective.intersolarsystem.deuterium.desc",
+				"Cut deuterium ice from Saturn's rings and smelt tholin resin from Titan's orange dunes.",
+				"Schneide Deuteriumeis aus Saturns Ringen und schmilz Tholinharz aus Titans orangen Dünen.",
+				"Vágj deutériumjeget a Szaturnusz gyűrűiből, és olvassz tolingyantát a Titán narancs dűnéiből.");
+		add(rows, "objective.intersolarsystem.silent_crystal",
+				"Find the silent crystal",
+				"Finde den stillen Kristall",
+				"Találd meg a néma kristályt");
+		add(rows, "objective.intersolarsystem.silent_crystal.desc",
+				"In the craters of Pluto and on Charon lie crystals that hum with nothing at all. With deuterium ice and a diamond one becomes the turbo drive.",
+				"In Plutos Kratern und auf Charon liegen Kristalle, die von nichts summen. Mit Deuteriumeis und einem Diamanten wird einer zum Turboantrieb.",
+				"A Plútó krátereiben és a Charonon kristályok hevernek, amelyek a semmitől zümmögnek. Deutériumjéggel és gyémánttal egyikből turbóhajtómű lesz.");
+		add(rows, "objective.intersolarsystem.titanium_tools",
+				"Titanium tools",
+				"Titanwerkzeug",
+				"Titán szerszámok");
+		add(rows, "objective.intersolarsystem.titanium_tools.desc",
+				"A titanium pickaxe digs faster and lasts longer than iron, and it cuts the harder ores of the outer worlds.",
+				"Eine Titanspitzhacke gräbt schneller und hält länger als Eisen und schafft die härteren Erze der äußeren Welten.",
+				"A titáncsákány gyorsabban ás és tovább bírja, mint a vas, és elbírja a külső világok keményebb érceit.");
+		add(rows, "objective.intersolarsystem.multitool",
+				"The multitool",
+				"Das Multitool",
+				"A multitool");
+		add(rows, "objective.intersolarsystem.multitool.desc",
+				"One tool for wiring, panels and machines: most ship and station repairs ask for it.",
+				"Ein Werkzeug für Kabel, Paneele und Maschinen: die meisten Reparaturen an Schiff und Station brauchen es.",
+				"Egy szerszám kábelekhez, panelekhez és gépekhez: a hajó és az állomás legtöbb javításához kell.");
+		add(rows, "objective.intersolarsystem.repair_kit",
+				"A repair kit",
+				"Ein Reparaturset",
+				"Javítókészlet");
+		add(rows, "objective.intersolarsystem.repair_kit.desc",
+				"Keep one aboard: damaged ship systems are mended with it at the repair station.",
+				"Hab eins an Bord: beschädigte Schiffssysteme werden damit an der Reparaturstation instand gesetzt.",
+				"Tarts egyet a fedélzeten: a sérült hajórendszereket ezzel javítod meg a javítóállomáson.");
+		add(rows, "objective.intersolarsystem.suit_modules",
+				"Every suit module",
+				"Alle Anzugmodule",
+				"Minden szkafandermodul");
+		add(rows, "objective.intersolarsystem.suit_modules.desc",
+				"Thermal for Venus and Mercury, pressure for the giants, radiation for Jupiter's moons. The HUD says which one a world asks for.",
+				"Hitze für Venus und Merkur, Druck für die Riesen, Strahlung für Jupiters Monde. Das HUD sagt, welches eine Welt verlangt.",
+				"Hővédő a Vénuszhoz és a Merkúrhoz, nyomásálló az óriásokhoz, sugárzásvédő a Jupiter holdjaihoz. A HUD megmondja, melyik világ melyiket kéri.");
+		add(rows, "objective.intersolarsystem.eva",
+				"Spacewalk kit",
+				"Weltraumspaziergang",
+				"Űrséta-felszerelés");
+		add(rows, "objective.intersolarsystem.eva.desc",
+				"A safety tether keeps you on the hull; an MMU pack lets you fly free in orbit.",
+				"Ein Sicherungsseil hält dich am Rumpf; ein MMU-Rucksack lässt dich frei im Orbit fliegen.",
+				"A biztosítókötél a hajótesten tart; az MMU-hátizsákkal szabadon repülhetsz a pályán.");
+		add(rows, "objective.intersolarsystem.graffiti",
+				"Leave your mark",
+				"Hinterlasse deine Spur",
+				"Hagyd ott a nyomod");
+		add(rows, "objective.intersolarsystem.graffiti.desc",
+				"Craft a spray can and paint on any wall: the picture you draw stays where you sprayed it.",
+				"Stelle eine Sprühdose her und male auf jede Wand: das Bild bleibt, wo du es gesprüht hast.",
+				"Készíts festékszórót, és fess bármelyik falra: a rajzod ott marad, ahova fújtad.");
 		check(rows);
 		return List.copyOf(rows);
 	}
