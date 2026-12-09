@@ -150,7 +150,7 @@ public final class ShipFlightController {
 					return;
 				}
 				removeHatch(server, state);
-				state.applyWear(ShipWear.forTransition(to, kind));
+				state.applyWear(ShipWear.forTransition(to, kind, state.hullClass()));
 				state.advancePhase(now);
 				playInterior(server, SoundEvents.FIREWORK_ROCKET_LAUNCH);
 				if (kind == ShipFlightKind.TEST) {
@@ -158,13 +158,13 @@ public final class ShipFlightController {
 				}
 			}
 			case LANDING -> {
-				state.applyWear(ShipWear.forTransition(to, kind));
+				state.applyWear(ShipWear.forTransition(to, kind, state.hullClass()));
 				state.advancePhase(now);
 				playInterior(server, SoundEvents.BEACON_ACTIVATE);
 			}
 			case LANDED -> {
 				ShipLanding.Landing landing = ShipLanding.place(server, state);
-				state.applyWear(ShipWear.forTransition(to, kind));
+				state.applyWear(ShipWear.forTransition(to, kind, state.hullClass()));
 				state.addFaults(ShipFaultRules.rollLandingFaults(state.hazards().seed(), ShipRepair.conditions(state),
 						faultySubsystems(state)));
 				state.advancePhase(now);

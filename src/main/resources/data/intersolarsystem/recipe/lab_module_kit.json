@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "intersolarsystem:titanium_plate",
+    "G": "minecraft:glass",
+    "S": "intersolarsystem:salvaged_circuit",
+    "B": "minecraft:brewing_stand",
+    "F": "minecraft:wheat_seeds",
+    "A": "intersolarsystem:repair_kit"
+  },
+  "pattern": [
+    "PGP",
+    "SBF",
+    "PAP"
+  ],
+  "result": {
+    "id": "intersolarsystem:lab_module_kit",
+    "count": 1
+  }
+}

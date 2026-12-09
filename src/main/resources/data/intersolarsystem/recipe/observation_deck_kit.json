@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass",
+    "P": "intersolarsystem:titanium_plate",
+    "S": "intersolarsystem:salvaged_circuit",
+    "A": "intersolarsystem:repair_kit"
+  },
+  "pattern": [
+    "GGG",
+    "PSP",
+    "PAP"
+  ],
+  "result": {
+    "id": "intersolarsystem:observation_deck_kit",
+    "count": 1
+  }
+}

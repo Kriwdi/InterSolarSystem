@@ -46,7 +46,7 @@ public final class ShipInteriorBuilder {
 	public static void paintSpace(ServerLevel interior) {
 		var server = interior.getServer();
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
-				"execute in " + ShipDimensions.INTERIOR.identifier() + " run fillbiome 0 56 0 15 79 31 "
+				"execute in " + ShipDimensions.INTERIOR.identifier() + " run fillbiome 0 56 0 31 79 31 "
 						+ "intersolarsystem:orbital_void");
 	}
 
@@ -105,6 +105,8 @@ public final class ShipInteriorBuilder {
 		reconnectConduits(interior);
 		fillIfAir(interior, layout.console(), stateFor(Piece.DIAGNOSTIC_CONSOLE));
 		fillIfAir(interior, layout.navigation(), stateFor(Piece.NAVIGATION_CONSOLE));
+		// The wing's shell and its doorway in the right wall (the loop above put the wall panels back).
+		ShipWing.restore(interior);
 	}
 
 	/** Joins every pipe and cable of the ship to its neighbours (blocks placed in order do not see later neighbours). */

@@ -82,6 +82,18 @@ Ahol a hajó leszáll, ott **állva** áll a **kutatóhajó**, mint egy rakéta 
 
 A falak, az ablakok, a konzolok és az ajtó **belülről nem bonthatók** (kreatívban sem). A ládákba, hordókba nyugodtan pakolhatsz: ez a hajó raktára, és veled utazik. Ha valahogy mégis kikerülsz a hajó terén kívülre, a játék visszatesz.
 
+### Hajóosztályok és bővítés
+
+A mentőkapszulát egy **bővítőkészlettel** másik hajóosztállyá alakíthatod. A készlettel a hajó belsejében bárhol **jobb klikkelj**: a lakórész jobb oldali falán ajtó nyílik, mögötte egy új, 7 × 5 × 10-es szárny épül. Egy hajónak egy bővítése lehet (a második készletet a hajó visszautasítja), az anyahajót pedig továbbra is az űrdarunál, modulokkal bővíted.
+
+| Készlet | Hajóosztály | A szárnyban | Hatás a kopásra |
+|---|---|---|---|
+| Raktérbővítő készlet | Teher-/bányászhajó | 4 dupla láda, hordók, szállítóládák, barkácsasztal | a megerősített raktér miatt a **hajótest** fele annyit kopik |
+| Labormodul-készlet | Kutatóhajó | **laborpad** (kódex-kutatás), főzőállvány, könyvespolcok, öntözött üvegházi ágyások növénylámpával, komposztáló | a növények tartják a levegőt: az **életfenntartás** nem kopik |
+| Megfigyelőfedélzet-készlet | Felderítő | üvegfal és üvegtető, űrhajós ülések, olvasópult, cserepes növények | a kilátás miatt a **navigáció** és a **stabilizátor** fele annyit kopik |
+
+A szárny falai, padlója és teteje belülről nem bonthatók, a berendezést viszont átrendezheted. Javításkor a szárny és az ajtó is megmarad. A `/iss ship info` megmutatja a hajó osztályát.
+
 ### Ülés
 
 Az űrhajós ülésbe **jobb klikkel ülsz le**, és **guggolással (Shift) állsz fel**, mint a csónakból. Az ülésből a konzolok felé nézel. Saját ülést is gyárthatsz (3 gyapjú, 1 bőr, 2 fémhulladék, 1 vasrúd), bárhová lerakhatod.
@@ -450,6 +462,9 @@ A receptek a receptkönyvben is megjelennek. Az alábbi táblázatok a pontos ho
 | Navigációs konzol | 3 fémhulladék, 2 üveglap, 1 iránytű, 2 áramkör, 1 vezeték |
 | Multiszerszám | 2 vasrúd, 1 áramkör, 1 vezeték, 3 fémhulladék |
 | Rozsdás panel (2 db) | 4 fémhulladék |
+| Raktérbővítő készlet | 4 titánlemez, 1 láda, 1 hordó, 2 alumíniumrúd, 1 javítókészlet |
+| Labormodul-készlet | 4 titánlemez, 1 üveg, 1 áramkör, 1 főzőállvány, 1 búzamag, 1 javítókészlet |
+| Megfigyelőfedélzet-készlet | 3 üveg, 4 titánlemez, 1 áramkör, 1 javítókészlet |
 
 ### Űrruha
 
@@ -1048,6 +1063,7 @@ A Föld–Hold rendszeren túl az **anyahajó hajtóműve** számít (alapból 3
 | `/iss objectives reset` | operátor | a célok elfelejtése |
 | `/iss kit <suit / tools / drives / materials / vael / all>` | operátor | felszerelés-csomag: űrruha és modulok, szerszámok, hajtóművek, alapanyagok, vael cuccok |
 | `/iss codex <research / discover / reset>` | operátor | a kódexben minden kikutatva / felfedezve / elfelejtve |
+| `/iss wing <cargo / lab / observation>` | operátor | a hajó szárnyának megépítése (a régi osztályt lecseréli): raktér, labor, megfigyelőfedélzet |
 
 Bármelyik világba a `/iss goto <égitest>` visz el (a Tab kiegészíti, a rejtetteket is).
 
@@ -1091,7 +1107,6 @@ Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszat
 
 ## 17. Ami még nincs kész
 
-- **Több hajóosztály** és bővíthető belső tér: most egy alap hajó van (a nagy bővítés az anyahajó).
 - Olajfinomítás: a bitumen most csak tömítőanyaghoz kell.
 - Kézi próba után finomhangolás: nehézség, ritkaság, a struktúrák elhelyezése.
 

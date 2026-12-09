@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "intersolarsystem:titanium_plate",
+    "C": "minecraft:chest",
+    "T": "intersolarsystem:aluminium_ingot",
+    "B": "minecraft:barrel",
+    "A": "intersolarsystem:repair_kit"
+  },
+  "pattern": [
+    "PCP",
+    "TBT",
+    "PAP"
+  ],
+  "result": {
+    "id": "intersolarsystem:cargo_bay_kit",
+    "count": 1
+  }
+}

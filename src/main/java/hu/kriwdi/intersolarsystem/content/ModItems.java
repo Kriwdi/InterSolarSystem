@@ -105,6 +105,14 @@ public final class ModItems {
 	public static final Item RADIATION_MODULE = register("radiation_module", Item::new, new Item.Properties().stacksTo(1));
 	public static final Item TANK_MODULE = register("tank_module", Item::new, new Item.Properties().stacksTo(1));
 
+	/** Ship expansion kits: used inside the ship, they build a wing onto it and change its class (see ship.ShipWing). */
+	public static final Item CARGO_BAY_KIT = register("cargo_bay_kit", Item::new,
+			new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+	public static final Item LAB_MODULE_KIT = register("lab_module_kit", Item::new,
+			new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+	public static final Item OBSERVATION_DECK_KIT = register("observation_deck_kit", Item::new,
+			new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+
 	/** Tier 4, for the mothership (installed at the helm): built from the asteroid belt's metals. */
 	public static final Item PLASMA_DRIVE_KIT = register("plasma_drive_kit", Item::new,
 			new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));

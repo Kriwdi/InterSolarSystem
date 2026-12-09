@@ -348,6 +348,17 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.takeScreenshot("06t_cargo_hold");
 			game.getServer().runCommand("gamemode creative @a");
 
+			// The ship's wings (ship classes): each kit's room, from its doorway corner, and the doorway from the ship.
+			for (String wing : new String[] {"cargo", "lab", "observation"}) {
+				game.getServer().runCommand("iss wing " + wing);
+				game.getServer().runCommand("execute in intersolarsystem:ship_interior run tp @a 9.5 65 5.5 facing 15 65 13");
+				context.waitTicks(40);
+				context.takeScreenshot("06t2_ship_wing_" + wing);
+			}
+			game.getServer().runCommand("execute in intersolarsystem:ship_interior run tp @a 4.5 65 9.5 facing 12 65.5 10");
+			context.waitTicks(30);
+			context.takeScreenshot("06t3_ship_wing_doorway");
+
 			// Earth orbit: the ISS, the Earth below, and the night sky.
 			game.getServer().runOnServer(server -> OrbitStation.build(server.getLevel(ShipDimensions.ORBIT)));
 			game.getServer().runCommand("time set noon");

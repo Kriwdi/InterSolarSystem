@@ -40,6 +40,7 @@ public class InterSolarSystem implements ModInitializer {
 		hu.kriwdi.intersolarsystem.travel.Discoveries.register();
 		ShipFlightController.register();
 		hu.kriwdi.intersolarsystem.ship.ShipInteriorGuard.register();
+		hu.kriwdi.intersolarsystem.ship.ShipWing.register();
 		hu.kriwdi.intersolarsystem.space.OrbitStation.register();
 		hu.kriwdi.intersolarsystem.ship.ShipShell.register();
 		SpaceEnvironment.register();

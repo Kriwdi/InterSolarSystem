@@ -5470,6 +5470,30 @@ public final class ModLangTable {
 				"Polluted Water Canister",
 				"Kanister mit verseuchtem Wasser",
 				"Szennyezett vizes kanna");
+		add(rows, "item.intersolarsystem.cargo_bay_kit",
+				"Cargo Bay Kit",
+				"Frachtraum-Bausatz",
+				"Raktérbővítő készlet");
+		add(rows, "item.intersolarsystem.lab_module_kit",
+				"Lab Module Kit",
+				"Labormodul-Bausatz",
+				"Labormodul-készlet");
+		add(rows, "item.intersolarsystem.observation_deck_kit",
+				"Observation Deck Kit",
+				"Beobachtungsdeck-Bausatz",
+				"Megfigyelőfedélzet-készlet");
+		add(rows, "message.intersolarsystem.wing.built",
+				"%s installed: the ship is now a %s. The new wing is through the doorway in the right wall.",
+				"%s eingebaut: das Schiff ist jetzt ein %s. Der neue Flügel liegt hinter der Tür in der rechten Wand.",
+				"%s beépítve: a hajó mostantól %s. Az új szárny a jobb oldali falon nyíló ajtón át érhető el.");
+		add(rows, "message.intersolarsystem.wing.has_one",
+				"The ship already has a wing (%s).",
+				"Das Schiff hat schon einen Flügel (%s).",
+				"A hajónak már van bővítése (%s).");
+		add(rows, "message.intersolarsystem.wing.mothership",
+				"The mothership is expanded with modules at the space crane, not with kits.",
+				"Das Mutterschiff wird am Weltraumkran mit Modulen erweitert, nicht mit Bausätzen.",
+				"Az anyahajót az űrdarunál, modulokkal lehet bővíteni, nem készletekkel.");
 		check(rows);
 		return List.copyOf(rows);
 	}

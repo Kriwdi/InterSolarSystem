@@ -25,6 +25,7 @@ import hu.kriwdi.intersolarsystem.content.ModBlocks;
  */
 public final class ShipInteriorGuard {
 	private static final Set<ShipInteriorLayout.Cell> PROTECTED = ShipInteriorLayout.capsule().protectedCells();
+	private static final Set<ShipInteriorLayout.Cell> WING = ShipWing.protectedCells();
 
 	private ShipInteriorGuard() {
 	}
@@ -38,7 +39,11 @@ public final class ShipInteriorGuard {
 			net.minecraft.world.level.block.entity.BlockEntity blockEntity) {
 		if (level.dimension().equals(ShipDimensions.INTERIOR)) {
 			BlockPos rel = pos.subtract(ShipDimensions.ANCHOR);
-			return !PROTECTED.contains(new ShipInteriorLayout.Cell(rel.getX(), rel.getY(), rel.getZ()));
+			ShipInteriorLayout.Cell cell = new ShipInteriorLayout.Cell(rel.getX(), rel.getY(), rel.getZ());
+			if (PROTECTED.contains(cell)) {
+				return false;
+			}
+			return !(WING.contains(cell) && level.getServer() != null && ShipWing.of(level.getServer()) != null);
 		}
 		if (state.is(ModBlocks.SHIP_PLATING) || state.is(ModBlocks.SHIP_PORTHOLE) || state.is(ModBlocks.SHIP_THRUSTER)) {
 			return player.isCreative() && player.isShiftKeyDown();
@@ -54,12 +59,14 @@ public final class ShipInteriorGuard {
 		if (interior == null) {
 			return;
 		}
+		boolean wing = ShipWing.of(server) != null;
 		for (ServerPlayer player : java.util.List.copyOf(interior.players())) {
 			if (player.isSpectator()) {
 				continue;
 			}
 			BlockPos rel = player.blockPosition().subtract(ShipDimensions.ANCHOR);
-			if (!ShipInteriorLayout.inside(rel.getX(), rel.getY(), rel.getZ())) {
+			if (!ShipInteriorLayout.inside(rel.getX(), rel.getY(), rel.getZ())
+					&& !(wing && ShipWing.inside(rel.getX(), rel.getY(), rel.getZ()))) {
 				ShipInteriorLayout.Cell entry = ShipInteriorLayout.capsule().entry();
 				Vec3 target = Vec3.atBottomCenterOf(ShipInteriorBuilder.at(entry));
 				player.teleport(new TeleportTransition(interior, target, Vec3.ZERO, player.getYRot(), 0.0F,

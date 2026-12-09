@@ -52,6 +52,7 @@ public final class SmokeTest {
 			checkTestCommands(server);
 			checkGear(server);
 			checkDrone(server);
+			checkWing(server);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),
@@ -67,10 +68,44 @@ public final class SmokeTest {
 	}
 
 	/**
-	 * The mothership wheel: every section and module built in the mothership dimension; the helm on the bridge, the
-	 * research ship's berth clear, the consoles' places free on a floor, the boarding spot free, and the docking port's
-	 * gangway opening into the gateway sector.
+	 * Ship classes: the lab module builds the wing (shell, doorway open, lab bench), the ship becomes a research
+	 * vessel whose life support no longer wears, a second kit is refused, and a repair of the ship keeps the doorway.
 	 */
+	private static void checkWing(MinecraftServer server) {
+		ServerLevel interior = server.getLevel(ShipDimensions.INTERIOR);
+		var state = hu.kriwdi.intersolarsystem.ship.ShipStateAccess.get(server);
+		var before = state.hullClass();
+		hu.kriwdi.intersolarsystem.ship.ShipInteriorBuilder.build(interior, true);
+		state.setHullClass(hu.kriwdi.intersolarsystem.ship.ShipHullClass.RESCUE_CAPSULE);
+		var refused = hu.kriwdi.intersolarsystem.ship.ShipWing.install(interior,
+				hu.kriwdi.intersolarsystem.ship.ShipWing.Kind.LAB);
+		var again = hu.kriwdi.intersolarsystem.ship.ShipWing.install(interior,
+				hu.kriwdi.intersolarsystem.ship.ShipWing.Kind.CARGO);
+		// A repair re-places the wall; the wing's doorway must come back.
+		hu.kriwdi.intersolarsystem.ship.ShipInteriorBuilder.build(interior, false);
+		hu.kriwdi.intersolarsystem.ship.ShipInteriorBuilder.ensureStation(interior);
+		BlockPos door = ShipDimensions.ANCHOR.offset(hu.kriwdi.intersolarsystem.ship.ShipWing.X0, 1, 9);
+		BlockPos bench = ShipDimensions.ANCHOR.offset(12, 1, 14);
+		BlockPos outer = ShipDimensions.ANCHOR.offset(hu.kriwdi.intersolarsystem.ship.ShipWing.X1, 3, 9);
+		boolean doorOpen = interior.getBlockState(door).isAir() && interior.getBlockState(door.above()).isAir();
+		boolean hasBench = interior.getBlockState(bench).is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.LAB_BENCH);
+		boolean walled = !interior.getBlockState(outer).isAir();
+		var hull = state.hullClass();
+		var wear = hu.kriwdi.intersolarsystem.ship.ShipWear.forTransition(
+				hu.kriwdi.intersolarsystem.ship.ShipFlightPhase.LANDING,
+				hu.kriwdi.intersolarsystem.ship.ShipFlightKind.NORMAL, hull);
+		if (refused != null || again == null || !doorOpen || !hasBench || !walled
+				|| hull != hu.kriwdi.intersolarsystem.ship.ShipHullClass.RESEARCH_VESSEL
+				|| wear.containsKey(hu.kriwdi.intersolarsystem.ship.ShipSubsystem.LIFE_SUPPORT)) {
+			LOGGER.error("[SMOKETEST-FAIL] ship wing: refused {}, second kit refused {}, doorway open {}, lab bench {}"
+					+ ", outer wall {}, class {}, wear {}", refused, again != null, doorOpen,
+					hasBench, walled, hull, wear);
+		} else {
+			LOGGER.info("[SMOKETEST] ship wing OK: lab module built a research vessel, doorway kept after a repair");
+		}
+		state.setHullClass(before);
+	}
+
 	/** A repaired, charged mining drone digs an ore below it into the chest under it and spends a step of charge. */
 	private static void checkDrone(MinecraftServer server) {
 		var level = server.overworld();
@@ -145,6 +180,11 @@ public final class SmokeTest {
 		}
 	}
 
+	/**
+	 * The mothership wheel: every section and module built in the mothership dimension; the helm on the bridge, the
+	 * research ship's berth clear, the consoles' places free on a floor, the boarding spot free, and the docking port's
+	 * gangway opening into the gateway sector.
+	 */
 	private static void checkWheel(MinecraftServer server) {
 		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
 		if (space == null) {

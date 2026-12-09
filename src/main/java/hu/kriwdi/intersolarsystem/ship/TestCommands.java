@@ -102,6 +102,12 @@ public final class TestCommands {
 						.then(Commands.literal("unlock")
 								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 								.executes(TestCommands::unlock))
+						.then(Commands.literal("wing")
+								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+								.then(Commands.argument("kind", StringArgumentType.word())
+										.suggests((c, b) -> SharedSuggestionProvider.suggest(
+												java.util.Arrays.stream(ShipWing.Kind.values()).map(ShipWing.Kind::id), b))
+										.executes(TestCommands::wing)))
 						.then(Commands.literal("codex")
 								.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 								.then(Commands.literal("research").executes(c -> codex(c, 2)))
@@ -123,6 +129,33 @@ public final class TestCommands {
 								.then(Commands.argument("name", StringArgumentType.word())
 										.suggests((c, b) -> SharedSuggestionProvider.suggest(kits(), b))
 										.executes(TestCommands::kit)))));
+	}
+
+	/** Builds a wing onto the ship (removing the class it had), as the expansion kit would. */
+	private static int wing(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c) {
+		String id = StringArgumentType.getString(c, "kind");
+		ShipWing.Kind kind = null;
+		for (ShipWing.Kind k : ShipWing.Kind.values()) {
+			if (k.id().equals(id)) {
+				kind = k;
+			}
+		}
+		if (kind == null) {
+			c.getSource().sendFailure(Component.literal("Unknown wing: " + id));
+			return 0;
+		}
+		var server = c.getSource().getServer();
+		var interior = server.getLevel(ShipDimensions.INTERIOR);
+		ShipInteriorBuilder.ensureStation(interior);
+		ShipStateAccess.get(server).setHullClass(ShipHullClass.RESCUE_CAPSULE);
+		Component refused = ShipWing.install(interior, kind);
+		if (refused != null) {
+			c.getSource().sendFailure(refused);
+			return 0;
+		}
+		ShipWing.Kind built = kind;
+		c.getSource().sendSuccess(() -> Component.literal("Wing built: " + built.id()), true);
+		return 1;
 	}
 
 	/** Every mothership station: the two near Earth, then each body's (hidden ones too). */
