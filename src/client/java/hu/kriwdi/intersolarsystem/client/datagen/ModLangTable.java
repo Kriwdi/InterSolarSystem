@@ -743,9 +743,9 @@ public final class ModLangTable {
 				"Tag 412. Hydrokultur fällt aus. Wir sind noch drei. Wer das liest: die Codes für den Saatgutbunker stehen im Svalbard-Logbuch. Nimm das Helium. Flieg.",
 				"412. nap. Leáll a hidrokultúra. Hárman maradtunk. Ha ezt olvasod: a magbank kódjai a svalbardi naplóban vannak. Vidd a héliumot. Indulj.");
 		add(rows, "itemGroup.intersolarsystem",
-				"InterSolarSystem",
-				"InterSolarSystem",
-				"InterSolarSystem");
+				"InterSolarSystem: Materials",
+				"InterSolarSystem: Materialien",
+				"InterSolarSystem: Anyagok");
 		add(rows, "block.intersolarsystem.ash",
 				"Ash",
 				"Asche",
@@ -6186,6 +6186,26 @@ public final class ModLangTable {
 				"Build a scout rover (titanium plates, a battery cell, circuits and salvaged tyres): W/S drive, A/D steer, space brakes, sneak to get out. Four crew? Upgrade it to a hauler.",
 				"Baue einen Erkundungsrover (Titanplatten, eine Batteriezelle, Schaltkreise, geborgene Reifen): W/S fahren, A/D lenken, Leertaste bremst, Schleichen zum Aussteigen. Vier Leute? Rüste ihn zum Transportrover auf.",
 				"Építs felderítő rovert (titánlemezek, akkucella, áramkörök, kibontott gumi): W/S menet, A/D kormány, szóköz fék, lopakodással szállsz ki. Négyen vagytok? Fejleszd szállító roverré.");
+		add(rows, "itemGroup.intersolarsystem.gear",
+				"InterSolarSystem: Gear",
+				"InterSolarSystem: Ausrüstung",
+				"InterSolarSystem: Felszerelés");
+		add(rows, "itemGroup.intersolarsystem.ship",
+				"InterSolarSystem: Ship & Technology",
+				"InterSolarSystem: Schiff & Technik",
+				"InterSolarSystem: Hajó és technika");
+		add(rows, "itemGroup.intersolarsystem.earth",
+				"InterSolarSystem: The Dead Earth",
+				"InterSolarSystem: Die tote Erde",
+				"InterSolarSystem: A halott Föld");
+		add(rows, "itemGroup.intersolarsystem.worlds",
+				"InterSolarSystem: Planets & Moons",
+				"InterSolarSystem: Planeten & Monde",
+				"InterSolarSystem: Bolygók és holdak");
+		add(rows, "itemGroup.intersolarsystem.life",
+				"InterSolarSystem: Life & Civilisations",
+				"InterSolarSystem: Leben & Zivilisationen",
+				"InterSolarSystem: Élet és civilizációk");
 		check(rows);
 		return List.copyOf(rows);
 	}
