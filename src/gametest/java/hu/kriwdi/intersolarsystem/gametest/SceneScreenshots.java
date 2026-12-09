@@ -297,6 +297,8 @@ public class SceneScreenshots implements FabricClientGameTest {
 			context.waitTicks(60);
 			context.takeScreenshot("06k_mothership_bridge");
 			context.runOnClient(client -> client.options.renderDistance().set(12));
+			// The server sends chunks only within its own view distance: widen it for the far shot.
+			game.getServer().runOnServer(server -> server.getPlayerList().setViewDistance(12));
 			game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a 88 140 70 facing 5 94 -20");
 			// The whole wheel is a long way off: give the far chunks time to load and mesh.
 			context.waitTicks(200);
@@ -374,7 +376,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 				game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.Mothership.dockShip(
 						server.getLevel(ShipDimensions.MOTHERSHIP)));
 				BlockPos dock = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockingPort();
-				game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (dock.getX() - 22) + " "
+				game.getServer().runCommand("execute in intersolarsystem:mothership run tp @a " + (dock.getX() + 22) + " "
 						+ (dock.getY() + 12) + " " + (dock.getZ() + 18) + " facing " + dock.getX() + " " + (dock.getY() + 8)
 						+ " " + (dock.getZ() + 3));
 				context.waitTicks(40);

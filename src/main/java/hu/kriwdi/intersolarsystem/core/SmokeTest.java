@@ -91,16 +91,22 @@ public final class SmokeTest {
 		boolean doorOpen = interior.getBlockState(door).isAir() && interior.getBlockState(door.above()).isAir();
 		boolean hasBench = interior.getBlockState(bench).is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.LAB_BENCH);
 		boolean walled = !interior.getBlockState(outer).isAir();
+		// The research vessel docked at the mothership carries its greenhouse pod on the starboard (east) side.
+		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		BlockPos dock = hu.kriwdi.intersolarsystem.spaceport.Mothership.dockShip(space);
+		boolean pod = space.getBlockState(dock.offset(6, 9, 3)).is(ModBlocks.SHIP_WINDOW)
+				&& space.getBlockState(dock.offset(4, 6, 3)).is(ModBlocks.SHIP_PLATING);
+		hu.kriwdi.intersolarsystem.ship.ShipShell.remove(space, dock, net.minecraft.core.Direction.NORTH);
 		var hull = state.hullClass();
 		var wear = hu.kriwdi.intersolarsystem.ship.ShipWear.forTransition(
 				hu.kriwdi.intersolarsystem.ship.ShipFlightPhase.LANDING,
 				hu.kriwdi.intersolarsystem.ship.ShipFlightKind.NORMAL, hull);
-		if (refused != null || again == null || !doorOpen || !hasBench || !walled
+		if (refused != null || again == null || !doorOpen || !hasBench || !walled || !pod
 				|| hull != hu.kriwdi.intersolarsystem.ship.ShipHullClass.RESEARCH_VESSEL
 				|| wear.containsKey(hu.kriwdi.intersolarsystem.ship.ShipSubsystem.LIFE_SUPPORT)) {
 			LOGGER.error("[SMOKETEST-FAIL] ship wing: refused {}, second kit refused {}, doorway open {}, lab bench {}"
-					+ ", outer wall {}, class {}, wear {}", refused, again != null, doorOpen,
-					hasBench, walled, hull, wear);
+					+ ", outer wall {}, class {}, wear {}, hull pod {}", refused, again != null, doorOpen,
+					hasBench, walled, hull, wear, pod);
 		} else {
 			LOGGER.info("[SMOKETEST] ship wing OK: lab module built a research vessel, doorway kept after a repair");
 		}
