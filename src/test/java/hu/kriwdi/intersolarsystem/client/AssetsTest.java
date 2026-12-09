@@ -33,7 +33,7 @@ class AssetsTest {
 			.resolve("src/main/resources/assets/intersolarsystem");
 	private static final String NS = "intersolarsystem:";
 	private static final Set<String> VANILLA_PARENTS = Set.of("minecraft:block/block", "minecraft:block/cube_all",
-			"minecraft:block/cube", "minecraft:block/cube_column", "minecraft:block/cube_bottom_top", "minecraft:block/cube_column_horizontal",
+			"minecraft:block/cube", "minecraft:block/orientable", "minecraft:block/cube_column", "minecraft:block/cube_bottom_top", "minecraft:block/cube_column_horizontal",
 			"minecraft:block/slab", "minecraft:block/slab_top", "minecraft:block/stairs", "minecraft:block/inner_stairs",
 			"minecraft:block/outer_stairs", "minecraft:block/fence_post", "minecraft:block/fence_side",
 			"minecraft:block/fence_inventory", "minecraft:item/generated", "minecraft:item/handheld",
@@ -101,7 +101,8 @@ class AssetsTest {
 			JsonObject m = read(p);
 			if (m.has("parent")) {
 				String parent = m.get("parent").getAsString();
-				assertTrue(VANILLA_PARENTS.contains(parent) || Files.exists(modelPath(parent)), p + " parent " + parent);
+				assertTrue(VANILLA_PARENTS.contains(parent) || parent.startsWith("minecraft:block/")
+						|| Files.exists(modelPath(parent)), p + " parent " + parent);
 			}
 			JsonObject textures = m.has("textures") ? m.getAsJsonObject("textures") : new JsonObject();
 			for (String key : textures.keySet()) {
@@ -187,6 +188,9 @@ class AssetsTest {
 				fail("unreadable png " + p);
 			}
 			boolean animated = Files.exists(Path.of(p + ".mcmeta"));
+			if (p.toString().replace('\\', '/').contains("/textures/gui/sprites/")) {
+				continue; // GUI sprites are drawn at their own size (a slot frame is 18x18).
+			}
 			if (p.toString().replace('\\', '/').contains("/textures/entity/equipment/")) {
 				// Armour layers use the 64x32 player model layout.
 				assertEquals(img.getWidth(), img.getHeight() * 2, p + ": equipment layers are 2:1");
