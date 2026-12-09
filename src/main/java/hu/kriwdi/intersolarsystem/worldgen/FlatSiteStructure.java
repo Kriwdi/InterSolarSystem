@@ -54,7 +54,8 @@ public final class FlatSiteStructure extends Structure {
 			Codec.intRange(0, 64).optionalFieldOf("clear_height", 24).forGetter(s -> s.clearHeight),
 			Codec.BOOL.optionalFieldOf("guaranteed", false).forGetter(s -> s.guaranteed),
 			Codec.BOOL.optionalFieldOf("foundation", true).forGetter(s -> s.foundation),
-			Codec.intRange(0, 12).optionalFieldOf("blend", 8).forGetter(s -> s.blend))
+			Codec.intRange(0, 12).optionalFieldOf("blend", 8).forGetter(s -> s.blend),
+			Codec.intRange(0, 32).optionalFieldOf("basin_depth", 0).forGetter(s -> s.basinDepth))
 			.apply(i, FlatSiteStructure::new));
 
 	public static final StructureType<FlatSiteStructure> TYPE = () -> CODEC;
@@ -73,9 +74,10 @@ public final class FlatSiteStructure extends Structure {
 	private final boolean guaranteed;
 	private final boolean foundation;
 	private final int blend;
+	private final int basinDepth;
 
 	public FlatSiteStructure(StructureSettings settings, Holder<Structure> layout, int checkRadius, int maxVariation,
-			int groundOffset, int clearHeight, boolean guaranteed, boolean foundation, int blend) {
+			int groundOffset, int clearHeight, boolean guaranteed, boolean foundation, int blend, int basinDepth) {
 		super(settings);
 		this.layout = layout;
 		this.checkRadius = checkRadius;
@@ -85,6 +87,7 @@ public final class FlatSiteStructure extends Structure {
 		this.guaranteed = guaranteed;
 		this.foundation = foundation;
 		this.blend = blend;
+		this.basinDepth = basinDepth;
 	}
 
 	public static void register() {
@@ -108,7 +111,12 @@ public final class FlatSiteStructure extends Structure {
 			// Start at the candidate itself, then spread outwards.
 			int ox = OFFSETS[i % SEARCH_GRID];
 			int oz = OFFSETS[i / SEARCH_GRID];
-			int variation = variation(context, ((chunkX + ox) << 4) + 8, ((chunkZ + oz) << 4) + 8, bestVariation);
+			int x = ((chunkX + ox) << 4) + 8;
+			int z = ((chunkZ + oz) << 4) + 8;
+			int variation = variation(context, x, z, bestVariation);
+			if (basinDepth > 0 && variation < bestVariation && !basin(context, x, z)) {
+				continue;
+			}
 			if (variation < bestVariation) {
 				bestVariation = variation;
 				bestX = chunkX + ox;
@@ -122,6 +130,26 @@ public final class FlatSiteStructure extends Structure {
 				context.biomeSource(), context.climateSampler(), context.randomState(), context.structureTemplateManager(),
 				context.seed(), new ChunkPos(bestX, bestZ), context.heightAccessor(), context.validBiome());
 		return layout.value().findValidGenerationPoint(moved);
+	}
+
+	/**
+	 * True if (x, z) lies in a hollow: at least {@code basin_depth} below the average ground a good way around it
+	 * (a wreck rests on the floor of a dried-out sea, not on a rise of it).
+	 */
+	private boolean basin(GenerationContext context, int x, int z) {
+		int centre = height(context, x, z);
+		int reach = Math.max(48, checkRadius * 2 + 24);
+		int sum = 0;
+		for (int i = 0; i < 8; i++) {
+			double a = i * Math.PI / 4;
+			sum += height(context, x + (int) Math.round(Math.cos(a) * reach), z + (int) Math.round(Math.sin(a) * reach));
+		}
+		return centre * 8 <= sum - basinDepth * 8;
+	}
+
+	private static int height(GenerationContext context, int x, int z) {
+		return context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
+				context.heightAccessor(), context.randomState());
 	}
 
 	/** Height difference over a 3 x 3 grid spanning the check radius (stops early once it exceeds {@code limit}). */

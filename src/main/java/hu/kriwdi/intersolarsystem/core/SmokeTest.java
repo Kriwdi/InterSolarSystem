@@ -954,6 +954,22 @@ public final class SmokeTest {
 					structures.put(h.key().identifier().getPath(), at == null ? "MISSING" : at.toShortString());
 				});
 		LOGGER.info("[SMOKETEST] Earth structures nearest to spawn: {}", structures);
+		// No two surface ruins inside each other (the underground networks may run under anything).
+		java.util.List<String> names = new java.util.ArrayList<>(structures.keySet());
+		names.removeIf(n -> n.equals("metro") || n.equals("bunker_network") || structures.get(n).equals("MISSING")
+				|| n.startsWith("umbra") || n.startsWith("redwell"));
+		for (int i = 0; i < names.size(); i++) {
+			for (int j = i + 1; j < names.size(); j++) {
+				String[] a = structures.get(names.get(i)).split(", ");
+				String[] b = structures.get(names.get(j)).split(", ");
+				long dx = Long.parseLong(a[0]) - Long.parseLong(b[0]);
+				long dz = Long.parseLong(a[2]) - Long.parseLong(b[2]);
+				if (dx * dx + dz * dz < 64 * 64) {
+					LOGGER.error("[SMOKETEST-FAIL] {} and {} overlap ({} / {})", names.get(i), names.get(j),
+							structures.get(names.get(i)), structures.get(names.get(j)));
+				}
+			}
+		}
 		LOGGER.info("[SMOKETEST] Earth border {}", earth.getWorldBorder().getSize());
 		StringBuilder blueprints = new StringBuilder();
 		for (hu.kriwdi.intersolarsystem.spaceport.Section section : hu.kriwdi.intersolarsystem.spaceport.Section.values()) {

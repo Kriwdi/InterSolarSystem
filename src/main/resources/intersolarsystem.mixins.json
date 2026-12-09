@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ChunkGeneratorMixin",
+    "RingSeedMixin",
+    "SiteSpacingMixin",
     "BarrenGrowthMixin",
     "BarrenBonemealMixin",
     "ShipGrowLightMixin",

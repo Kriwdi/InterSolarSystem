@@ -1014,8 +1014,8 @@ FLAT = {"airport": (110, 12, 0, 24), "hospital": (48, 12, 6, 24), "dead_city": (
 
 # The Earth is 20 000 blocks across (1250 chunks). Rare and important ruins are placed on concentric rings so every
 # world has them: (count, ring distance in chunks (the first ring lies at about 4x this), sites in the first ring).
-# Every ring set starts at the same angle (vanilla seeds the rings with the world seed only), so the distances are all
-# different: the sites of different kinds then lie at least ~250 blocks apart along that direction.
+# Each set is laid out with its own seed (RingSeedMixin), and SiteSpacing.java drops a site that would stand within
+# 16 chunks of a more important one.
 RINGS = {"oasis_refuge": (8, 16, 4), "colony_frozen": (3, 20, 3), "colony_overgrown": (3, 28, 3),
          "colony_burnt": (3, 34, 3), "seed_bank": (3, 40, 3), "dam": (3, 46, 3), "hospital": (5, 50, 5),
          "dead_city": (6, 62, 6), "airport": (4, 72, 4), "space_center": (3, 80, 3), "bunker_network": (3, 24, 3),
@@ -1055,10 +1055,37 @@ def structure(name, pool_name, biomes, spacing, separation, salt, depth=0, size=
         biomes = list(dict.fromkeys(biomes + ALL))
     else:
         placement = {"type": "minecraft:random_spread", "salt": salt, "separation": separation, "spacing": spacing}
+    if name in BASINS:
+        data["basin_depth"] = BASINS[name]
+        data.setdefault("check_radius", 16)
+        data.setdefault("max_variation", 8)
     write(f"intersolarsystem/worldgen/structure/{name}.json", data)
-    write(f"intersolarsystem/worldgen/structure_set/{name}.json", {
-        "placement": placement, "structures": [{"structure": NS + name, "weight": 1}]})
+    if name in EARTH_SITES:
+        # One shared set (see write_earth_sites).
+        (DATA / f"intersolarsystem/worldgen/structure_set/{name}.json").unlink(missing_ok=True)
+    else:
+        write(f"intersolarsystem/worldgen/structure_set/{name}.json", {
+            "placement": placement, "structures": [{"structure": NS + name, "weight": 1}]})
     write(f"intersolarsystem/tags/worldgen/biome/has_structure/{name}.json", {"values": [NS + b for b in biomes]})
+
+
+# The common ruins share one structure set: one site per cell of the grid (11 chunks, at least 5 apart), its kind
+# picked by weight among those whose biome fits (vanilla tries the next kind when one cannot stand there). So two of
+# them never stand inside each other, and the landscape gets an even sprinkle instead of clumps and empty stretches.
+EARTH_SITES = {"farmhouse": 6, "oil_pumpjack": 6, "bunker_small": 4, "cargo_capsule": 4, "crashed_satellite": 3,
+               "rocket_stage": 3, "whale_skeleton": 3, "dry_shipwreck": 4, "radio_tower": 3, "solar_farm": 3,
+               "research_station": 2, "research_lab": 2, "barracks": 2, "bunker_large": 2, "drone_site": 2,
+               "terraformer": 2}
+EARTH_SPACING = (11, 5, 70100)
+# Wrecks of sea ships only lie in a hollow of the dried seabed, this many blocks below the ground around it.
+BASINS = {"dry_shipwreck": 3}
+
+
+def write_earth_sites():
+    spacing, separation, salt = EARTH_SPACING
+    write("intersolarsystem/worldgen/structure_set/earth_sites.json", {
+        "placement": {"type": "minecraft:random_spread", "salt": salt, "separation": separation, "spacing": spacing},
+        "structures": [{"structure": NS + n, "weight": w} for n, w in EARTH_SITES.items()]})
 
 
 LAND = ["ash_desert", "petrified_forest", "frozen_megalopolis", "acid_swamp", "junk_mountains", "salt_flats",
@@ -1153,6 +1180,7 @@ def main():
               80, 30, 70050, -7, adaptation="beard_box", ground_offset=6)
     import wheel_ship
     wheel_ship.main()
+    write_earth_sites()
     loot_tables()
     for k, v in sizes.items():
         print(f"{k:28s} {v}")

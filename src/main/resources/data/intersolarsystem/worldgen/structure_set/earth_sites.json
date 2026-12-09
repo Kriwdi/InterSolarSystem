@@ -1,0 +1,74 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 70100,
+    "separation": 5,
+    "spacing": 11
+  },
+  "structures": [
+    {
+      "structure": "intersolarsystem:farmhouse",
+      "weight": 6
+    },
+    {
+      "structure": "intersolarsystem:oil_pumpjack",
+      "weight": 6
+    },
+    {
+      "structure": "intersolarsystem:bunker_small",
+      "weight": 4
+    },
+    {
+      "structure": "intersolarsystem:cargo_capsule",
+      "weight": 4
+    },
+    {
+      "structure": "intersolarsystem:crashed_satellite",
+      "weight": 3
+    },
+    {
+      "structure": "intersolarsystem:rocket_stage",
+      "weight": 3
+    },
+    {
+      "structure": "intersolarsystem:whale_skeleton",
+      "weight": 3
+    },
+    {
+      "structure": "intersolarsystem:dry_shipwreck",
+      "weight": 4
+    },
+    {
+      "structure": "intersolarsystem:radio_tower",
+      "weight": 3
+    },
+    {
+      "structure": "intersolarsystem:solar_farm",
+      "weight": 3
+    },
+    {
+      "structure": "intersolarsystem:research_station",
+      "weight": 2
+    },
+    {
+      "structure": "intersolarsystem:research_lab",
+      "weight": 2
+    },
+    {
+      "structure": "intersolarsystem:barracks",
+      "weight": 2
+    },
+    {
+      "structure": "intersolarsystem:bunker_large",
+      "weight": 2
+    },
+    {
+      "structure": "intersolarsystem:drone_site",
+      "weight": 2
+    },
+    {
+      "structure": "intersolarsystem:terraformer",
+      "weight": 2
+    }
+  ]
+}
