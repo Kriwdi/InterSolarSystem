@@ -56,7 +56,7 @@ public final class ModCreativeTab {
 			"safety_tether", "tether_spool", "mmu_pack", "thermal_module", "pressure_module", "radiation_module",
 			"scout_rover", "hauler_rover", "space_helmet", "space_suit", "space_pants", "space_boots", "medkit", "splint",
 			"iodine_tablets", "prussian_blue", "rad_injector", "antibiotics", "heat_pack", "cooling_pack", "exercise_band",
-			"dosimeter", "hospital_bed", "medical_cabinet");
+			"dosimeter", "hospital_bed", "medical_cabinet", "rover_charger", "garage_door", "rover_drill", "rover_winch");
 	private static final Set<String> SHIP = Set.of("astronaut_seat", "flight_panel", "throttle", "reactor", "rtg",
 			"life_support_unit", "coolant_tank", "battery_bank", "solar_panel", "cable", "pipe", "truss", "recycler",
 			"fabricator", "cryo_pod", "specimen_tank", "lab_bench", "fume_hood", "deck_sign", "repair_station",

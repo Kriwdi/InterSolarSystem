@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "intersolarsystem:scrap_metal",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "SSS",
+    "III"
+  ],
+  "result": {
+    "id": "intersolarsystem:garage_door",
+    "count": 4
+  }
+}

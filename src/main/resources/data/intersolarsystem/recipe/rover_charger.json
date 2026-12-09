@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "intersolarsystem:salvaged_circuit",
+    "B": "intersolarsystem:battery_cell",
+    "W": "intersolarsystem:salvaged_wiring"
+  },
+  "pattern": [
+    "ICI",
+    "BWB",
+    "III"
+  ],
+  "result": {
+    "id": "intersolarsystem:rover_charger",
+    "count": 1
+  }
+}

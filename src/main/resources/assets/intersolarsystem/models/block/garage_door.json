@@ -1,0 +1,66 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "door": "intersolarsystem:block/garage_door",
+    "drum": "intersolarsystem:block/garage_door_drum",
+    "particle": "intersolarsystem:block/garage_door"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        6.5
+      ],
+      "to": [
+        16,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#door"
+        },
+        "south": {
+          "texture": "#door"
+        },
+        "east": {
+          "texture": "#drum",
+          "uv": [
+            6,
+            0,
+            9,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#drum",
+          "uv": [
+            6,
+            0,
+            9,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#drum",
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#drum",
+          "uv": [
+            0,
+            6,
+            16,
+            9
+          ]
+        }
+      }
+    }
+  ]
+}

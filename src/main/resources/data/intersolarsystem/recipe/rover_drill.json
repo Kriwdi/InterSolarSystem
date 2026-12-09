@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "P": "minecraft:iron_pickaxe",
+    "I": "minecraft:iron_ingot",
+    "B": "intersolarsystem:battery_cell"
+  },
+  "pattern": [
+    " T ",
+    "TPT",
+    "IBI"
+  ],
+  "result": {
+    "id": "intersolarsystem:rover_drill",
+    "count": 1
+  }
+}

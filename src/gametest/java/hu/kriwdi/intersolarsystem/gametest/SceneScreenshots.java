@@ -244,6 +244,17 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in minecraft:overworld run tp @a 27.5 221.8 -1 90 8");
 			context.waitTicks(20);
 			context.takeScreenshot("06f6_hauler_side");
+			// The dashboard from the scout's passenger seat, headlights on, with a charging station and a roller
+			// garage door ahead.
+			game.getServer().runCommand("setblock 9 220 6 intersolarsystem:rover_charger[facing=north]");
+			game.getServer().runCommand("fill 6 220 9 11 222 9 intersolarsystem:garage_door[facing=north]");
+			game.getServer().runCommand("data merge entity @e[type=intersolarsystem:scout_rover,limit=1] "
+					+ "{lights:1b,charge:0.62f,Rotation:[0f,0f]}");
+			game.getServer().runCommand("ride @p mount @e[type=intersolarsystem:scout_rover,limit=1]");
+			context.waitTicks(30);
+			context.takeScreenshot("06f8_rover_dashboard");
+			game.getServer().runCommand("ride @p dismount");
+			game.getServer().runCommand("fill 6 220 6 11 222 9 minecraft:air");
 			game.getServer().runCommand("kill @e[type=!player,x=0,y=215,z=-8,dx=32,dy=10,dz=16]");
 			// The body panel: a dose of radiation sickness (read on a dosimeter), a chill, a splinted leg, weeks
 			// afloat, iodine working, and a worn-out suit.

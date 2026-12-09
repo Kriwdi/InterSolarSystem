@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,open=false,top=true": {
+      "model": "intersolarsystem:block/garage_door"
+    },
+    "facing=north,open=true,top=true": {
+      "model": "intersolarsystem:block/garage_door_drum"
+    },
+    "facing=north,open=false,top=false": {
+      "model": "intersolarsystem:block/garage_door"
+    },
+    "facing=north,open=true,top=false": {
+      "model": "intersolarsystem:block/garage_door_rolled"
+    },
+    "facing=east,open=false,top=true": {
+      "model": "intersolarsystem:block/garage_door",
+      "y": 90
+    },
+    "facing=east,open=true,top=true": {
+      "model": "intersolarsystem:block/garage_door_drum",
+      "y": 90
+    },
+    "facing=east,open=false,top=false": {
+      "model": "intersolarsystem:block/garage_door",
+      "y": 90
+    },
+    "facing=east,open=true,top=false": {
+      "model": "intersolarsystem:block/garage_door_rolled",
+      "y": 90
+    },
+    "facing=south,open=false,top=true": {
+      "model": "intersolarsystem:block/garage_door",
+      "y": 180
+    },
+    "facing=south,open=true,top=true": {
+      "model": "intersolarsystem:block/garage_door_drum",
+      "y": 180
+    },
+    "facing=south,open=false,top=false": {
+      "model": "intersolarsystem:block/garage_door",
+      "y": 180
+    },
+    "facing=south,open=true,top=false": {
+      "model": "intersolarsystem:block/garage_door_rolled",
+      "y": 180
+    },
+    "facing=west,open=false,top=true": {
+      "model": "intersolarsystem:block/garage_door",
+      "y": 270
+    },
+    "facing=west,open=true,top=true": {
+      "model": "intersolarsystem:block/garage_door_drum",
+      "y": 270
+    },
+    "facing=west,open=false,top=false": {
+      "model": "intersolarsystem:block/garage_door",
+      "y": 270
+    },
+    "facing=west,open=true,top=false": {
+      "model": "intersolarsystem:block/garage_door_rolled",
+      "y": 270
+    }
+  }
+}

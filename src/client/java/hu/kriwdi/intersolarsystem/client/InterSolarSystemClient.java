@@ -86,7 +86,11 @@ public class InterSolarSystemClient implements ClientModInitializer {
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.MMU_PACK ? "mmu_pack"
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.NITROGEN_TANK ? "nitrogen_tank"
 					: item == hu.kriwdi.intersolarsystem.content.ModItems.OXYGEN_CANISTER ? "oxygen_canister"
-					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core" : null;
+					: item == hu.kriwdi.intersolarsystem.content.ModItems.ROVER_MEMORY_CORE ? "rover_memory_core"
+					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.ROVER_DRILL ? "rover_drill"
+					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.ROVER_WINCH ? "rover_winch"
+					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.SCOUT_ROVER_ITEM ? "scout_rover"
+					: item == hu.kriwdi.intersolarsystem.vehicle.Rovers.HAULER_ROVER_ITEM ? "hauler_rover" : null;
 			if (item instanceof hu.kriwdi.intersolarsystem.body.MedicalItems.MedicalItem medical) {
 				key = medical.kind().id();
 			} else if (item == hu.kriwdi.intersolarsystem.body.MedicalItems.DOSIMETER) {
@@ -137,6 +141,9 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		HudLayout.add("body", ModIds.id("body"), new hu.kriwdi.intersolarsystem.client.body.BodyHudElement(),
 				hu.kriwdi.intersolarsystem.client.body.BodyHudElement::box,
 				hu.kriwdi.intersolarsystem.client.body.BodyHudElement::live);
+		HudLayout.add("rover", ModIds.id("rover"), new hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement(),
+				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::box,
+				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::live);
 		HudLayout.registerVanilla();
 		HudLayout.load();
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.TYPE,
@@ -147,6 +154,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		KeyMapping editor = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.hud_editor",
 				InputConstants.KEY_H, category));
 		hu.kriwdi.intersolarsystem.client.gear.GearClient.initialize(category);
+		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.keys(category);
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (journal.consumeClick()) {
 				if (client.gui.screen() == null && client.player != null) {

@@ -152,6 +152,7 @@ public final class ShipFlightController {
 					ShipDisaster.failTakeoff(server, state, now);
 					return;
 				}
+				stowRovers(server, state);
 				removeHatch(server, state);
 				state.applyWear(ShipWear.forTransition(to, kind, state.hullClass()));
 				state.advancePhase(now);
@@ -167,6 +168,15 @@ public final class ShipFlightController {
 			}
 			case LANDED -> {
 				ShipLanding.Landing landing = ShipLanding.place(server, state);
+				if (!landing.docked() && !landing.mothership()) {
+					state.landingSite().ifPresent(site -> {
+						ServerLevel level = ShipBoarding.levelOf(server, site);
+						if (level != null) {
+							hu.kriwdi.intersolarsystem.vehicle.RoverBay.unload(level, landing.hatch(),
+									net.minecraft.core.Direction.NORTH);
+						}
+					});
+				}
 				state.applyWear(ShipWear.forTransition(to, kind, state.hullClass()));
 				state.addFaults(ShipFaultRules.rollLandingFaults(state.hazards().seed(), ShipRepair.conditions(state),
 						faultySubsystems(state)));
@@ -210,6 +220,16 @@ public final class ShipFlightController {
 		if (!all.isEmpty()) {
 			playInterior(server, SoundEvents.BEACON_DEACTIVATE);
 		}
+	}
+
+	/** Empty rovers parked by the hatch go into the vehicle hold (see vehicle.RoverBay). */
+	private static void stowRovers(MinecraftServer server, ShipState state) {
+		state.landingSite().ifPresent(site -> {
+			ServerLevel level = ShipBoarding.levelOf(server, site);
+			if (level != null) {
+				hu.kriwdi.intersolarsystem.vehicle.RoverBay.stow(level, new BlockPos(site.x(), site.y(), site.z()));
+			}
+		});
 	}
 
 	/** The hatch leaves with the ship. Only the ship's own hatch block is removed, never anything else. */

@@ -6550,6 +6550,154 @@ public final class ModLangTable {
 				"Suit integrity %s%%",
 				"Anzugzustand %s%%",
 				"Ruha épsége %s%%");
+		add(rows, "block.intersolarsystem.rover_charger",
+				"Rover Charging Station",
+				"Rover-Ladestation",
+				"Rover-töltőállomás");
+		add(rows, "block.intersolarsystem.garage_door",
+				"Roller Garage Door",
+				"Rolltor",
+				"Redőnyös garázskapu");
+		add(rows, "rover.intersolarsystem.charged",
+				"Battery: %s%%",
+				"Akku: %s%%",
+				"Akkumulátor: %s%%");
+		add(rows, "rover.intersolarsystem.flat",
+				"The rover's battery is flat. Plug in a battery cell, park it by a charging station, or (the hauler) leave it in the sun.",
+				"Der Akku des Rovers ist leer. Batteriezelle einsetzen, an einer Ladestation parken oder (Transporter) in die Sonne stellen.",
+				"Lemerült a rover akkumulátora. Tegyél bele akkucellát, állj meg töltőállomás mellett, vagy (a teherrovert) hagyd a napon.");
+		add(rows, "rover.intersolarsystem.cargo.scout",
+				"Scout Rover Locker",
+				"Spähroverfach",
+				"Felderítő rover csomagtartója");
+		add(rows, "rover.intersolarsystem.cargo.hauler",
+				"Hauler Cargo Bed",
+				"Transporter-Ladefläche",
+				"Teherrover platója");
+		add(rows, "rover.intersolarsystem.charger.none",
+				"No rover within %s blocks.",
+				"Kein Rover im Umkreis von %s Blöcken.",
+				"Nincs rover %s blokkon belül.");
+		add(rows, "rover.intersolarsystem.charger.state",
+				"%s: %s%% charged",
+				"%s: %s%% geladen",
+				"%s: %s%% töltve");
+		add(rows, "rover.intersolarsystem.bay.stowed",
+				"%s rover(s) winched into the vehicle hold.",
+				"%s Rover in den Fahrzeugraum gezogen.",
+				"%s rover a járműtérbe csörlőzve.");
+		add(rows, "rover.intersolarsystem.bay.unloaded",
+				"%s rover(s) rolled out beside the ship.",
+				"%s Rover neben dem Schiff abgesetzt.",
+				"%s rover kigördítve a hajó mellé.");
+		add(rows, "key.intersolarsystem.rover_lights",
+				"Rover headlights",
+				"Rover-Scheinwerfer",
+				"Rover fényszóró");
+		add(rows, "key.intersolarsystem.rover_horn",
+				"Rover horn",
+				"Rover-Hupe",
+				"Rover duda");
+		add(rows, "hud.intersolarsystem.slot.rover",
+				"Rover dashboard",
+				"Rover-Armaturen",
+				"Rover műszerfal");
+		add(rows, "hud.intersolarsystem.rover.kmh",
+				"km/h",
+				"km/h",
+				"km/h");
+		add(rows, "hud.intersolarsystem.rover.lights",
+				"◉ Lights",
+				"◉ Licht",
+				"◉ Lámpa");
+		add(rows, "hud.intersolarsystem.rover.cargo",
+				"Cargo %s/%s",
+				"Ladung %s/%s",
+				"Rakomány %s/%s");
+		add(rows, "hud.intersolarsystem.rover.keys",
+				"N lights · G horn · V drill · B tow · ⇧+RMB cargo",
+				"N Licht · G Hupe · V Bohrer · B Schlepp · ⇧+RK Ladung",
+				"N lámpa · G duda · V fúró · B vontatás · ⇧+jobb klikk: raktér");
+		add(rows, "item.intersolarsystem.rover_drill",
+				"Rover Drill",
+				"Rover-Bohrer",
+				"Rover fúrófej");
+		add(rows, "item.intersolarsystem.rover_winch",
+				"Rover Winch",
+				"Rover-Seilwinde",
+				"Rover csörlő");
+		add(rows, "tooltip.intersolarsystem.rover_drill",
+				"Right click a rover to fit it. V while driving: bores through what is ahead, into the cargo.",
+				"Rechtsklick auf einen Rover zum Anbauen. V beim Fahren: bohrt sich durch, was vorne ist, in die Ladung.",
+				"Jobb klikk a roverre: felszerelés. Vezetés közben V: átfúrja, ami előtte van, a raktérbe.");
+		add(rows, "tooltip.intersolarsystem.rover_winch",
+				"Right click a rover to fit it. B while driving: tows the nearest rover.",
+				"Rechtsklick auf einen Rover zum Anbauen. B beim Fahren: schleppt den nächsten Rover.",
+				"Jobb klikk a roverre: felszerelés. Vezetés közben B: elvontatja a legközelebbi rovert.");
+		add(rows, "rover.intersolarsystem.gear.already",
+				"Already fitted.",
+				"Schon angebaut.",
+				"Már fel van szerelve.");
+		add(rows, "rover.intersolarsystem.gear.fitted.drill",
+				"Drill fitted (V to run it).",
+				"Bohrer angebaut (V zum Bohren).",
+				"Fúrófej felszerelve (V: fúrás).");
+		add(rows, "rover.intersolarsystem.gear.fitted.winch",
+				"Winch fitted (B to tow).",
+				"Seilwinde angebaut (B zum Schleppen).",
+				"Csörlő felszerelve (B: vontatás).");
+		add(rows, "rover.intersolarsystem.gear.none.drill",
+				"No drill fitted.",
+				"Kein Bohrer angebaut.",
+				"Nincs fúrófej felszerelve.");
+		add(rows, "rover.intersolarsystem.gear.none.winch",
+				"No winch fitted.",
+				"Keine Seilwinde angebaut.",
+				"Nincs csörlő felszerelve.");
+		add(rows, "rover.intersolarsystem.drill.not_here",
+				"Not aboard a ship.",
+				"Nicht an Bord eines Schiffs.",
+				"Hajó fedélzetén nem.");
+		add(rows, "rover.intersolarsystem.tow.on",
+				"Cable hooked on: towing.",
+				"Seil eingehakt: Schleppen.",
+				"Kötél beakasztva: vontatás.");
+		add(rows, "rover.intersolarsystem.tow.off",
+				"Cable unhooked.",
+				"Seil ausgehakt.",
+				"Kötél kiakasztva.");
+		add(rows, "rover.intersolarsystem.tow.none",
+				"No rover within 10 blocks to tow.",
+				"Kein Rover im Umkreis von 10 Blöcken.",
+				"Nincs vontatható rover 10 blokkon belül.");
+		add(rows, "rover.intersolarsystem.tow.lost",
+				"The tow cable has come loose.",
+				"Das Schleppseil hat sich gelöst.",
+				"Leoldódott a vontatókötél.");
+		add(rows, "key.intersolarsystem.rover_drill",
+				"Rover drill",
+				"Rover-Bohrer",
+				"Rover fúró");
+		add(rows, "key.intersolarsystem.rover_tow",
+				"Rover winch",
+				"Rover-Seilwinde",
+				"Rover csörlő");
+		add(rows, "hud.intersolarsystem.rover.drill",
+				"Drill",
+				"Bohrer",
+				"Fúró");
+		add(rows, "hud.intersolarsystem.rover.tow",
+				"Tow",
+				"Schlepp",
+				"Vontat");
+		add(rows, "tooltip.intersolarsystem.scout_rover",
+				"2 seats, 9-slot locker. ⇧+right click: cargo; a battery cell charges it.",
+				"2 Sitze, 9 Fächer. ⇧+Rechtsklick: Ladung; eine Batteriezelle lädt ihn.",
+				"2 ülés, 9 helyes csomagtartó. ⇧+jobb klikk: raktér; akkucellával tölthető.");
+		add(rows, "tooltip.intersolarsystem.hauler_rover",
+				"4 seats, 27-slot cargo bed, solar roof. Parked by the ship, it flies along.",
+				"4 Sitze, 27 Fächer, Solardach. Neben dem Schiff geparkt, fliegt er mit.",
+				"4 ülés, 27 helyes plató, napelemes tető. A hajó mellett parkolva vele repül.");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -90,6 +90,8 @@
     "intersolarsystem:vael_pillar",
     "intersolarsystem:flare_crystal",
     "intersolarsystem:cryo_pearl_ice",
-    "intersolarsystem:habitat_console"
+    "intersolarsystem:habitat_console",
+    "intersolarsystem:garage_door",
+    "intersolarsystem:rover_charger"
   ]
 }

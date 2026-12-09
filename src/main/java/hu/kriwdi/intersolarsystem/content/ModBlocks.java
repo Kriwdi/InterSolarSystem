@@ -371,7 +371,7 @@ public final class ModBlocks {
 	}
 
 	/** Registration for the generated block sets (see {@link UrbanBlocks}). */
-	static Block registerExternal(String name, Function<BlockBehaviour.Properties, Block> factory,
+	public static Block registerExternal(String name, Function<BlockBehaviour.Properties, Block> factory,
 			BlockBehaviour.Properties properties) {
 		return register(name, factory, properties);
 	}

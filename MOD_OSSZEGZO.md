@@ -17,7 +17,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Advancementek | 51 |
 | Célok (objectives) | 47 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
-| Járművek | 2 rover (2 és 4 személyes), saját hajó, anyahajó, kutatóhajó |
+| Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
 | Nyelvek | angol, német, magyar (~1625 szöveg) |
 | Kód | ~45 000 sor Java |
 
@@ -100,3 +100,5 @@ Miért nem osztódik egyenesen a létszámmal:
 - A **célpanel** (Objectives) végigvezet, a **H** gombbal a HUD átrendezhető.
 - A Kódex könyv tud mindent az itemekről és a világokról.
 - A rover a Holdon és a Marson csúszósabb, mert kisebb a gravitáció.
+- A rover akkuja fogy (sebesség, lámpa, fúró): töltőállomás 4 blokkon belül, akkucella, vagy a 4 személyes napelemes teteje tölti. Vezetés közben N lámpa, G duda, V fúró, B vontatás, ⇧+jobb klikk raktér.
+- Az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (max. 2), leszálláskor a hajó mellé gurulnak.
