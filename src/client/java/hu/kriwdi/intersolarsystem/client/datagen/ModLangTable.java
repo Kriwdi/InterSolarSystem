@@ -9590,6 +9590,14 @@ public final class ModLangTable {
 				"whale skeleton",
 				"Walskelett",
 				"bálnacsontváz");
+		add(rows, "objective.intersolarsystem.scrap_sensor",
+				"Ears for the ruins",
+				"Ohren für die Ruinen",
+				"Fül a romokhoz");
+		add(rows, "objective.intersolarsystem.scrap_sensor.desc",
+				"Build a scrap sensor (a compass, salvaged wiring, two scrap metal, a battery cell). A click names the nearest ruin within about 640 blocks and sets the compass strip on it.",
+				"Baue einen Schrottsensor (Kompass, geborgene Leitung, zwei Schrott, Akkuzelle). Ein Klick nennt die nächste Ruine im Umkreis von etwa 640 Blöcken und stellt den Kompassstreifen darauf ein.",
+				"Építs roncsérzékelőt (iránytű, kibontott vezeték, két fémhulladék, akkucella). Egy kattintás megnevezi a legközelebbi romot kb. 640 blokkon belül, és ráállítja az iránytűsávot.");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -1460,6 +1460,8 @@
   "objective.intersolarsystem.saturn.desc": "A gyűrűkben nehézvíz-jég, a Titánon tolingyanta van: mindkettő a deutériumfáklyába kell.",
   "objective.intersolarsystem.scanner": "Ami a kő alatt van",
   "objective.intersolarsystem.scanner.desc": "Építs nyersanyag-szkennert és tartsd a jobb klikket egy másodpercig: kiolvassa a kőzetet körülötted és listázza a lelőhelyeket, a választotthoz irányt mutat. Minden impulzus hallatszik: ami odalent él, megnézi, ki az.",
+  "objective.intersolarsystem.scrap_sensor": "Fül a romokhoz",
+  "objective.intersolarsystem.scrap_sensor.desc": "Építs roncsérzékelőt (iránytű, kibontott vezeték, két fémhulladék, akkucella). Egy kattintás megnevezi a legközelebbi romot kb. 640 blokkon belül, és ráállítja az iránytűsávot.",
   "objective.intersolarsystem.sections": "Építsd meg az anyahajót",
   "objective.intersolarsystem.sections.desc": "A gyártógépen készülnek a szekciókészletek; sorban add őket a darukonzolnak. A daru blokkról blokkra építi fel a kereket.",
   "objective.intersolarsystem.silent_crystal": "Találd meg a néma kristályt",

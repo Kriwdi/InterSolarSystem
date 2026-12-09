@@ -1460,6 +1460,8 @@
   "objective.intersolarsystem.saturn.desc": "Die Ringe enthalten Schwerwassereis, Titan enthält Tholinharz: beides kommt in die Deuteriumfackel.",
   "objective.intersolarsystem.scanner": "Was unter dem Fels liegt",
   "objective.intersolarsystem.scanner.desc": "Baue einen Ressourcenscanner und halte Rechtsklick eine Sekunde: er liest den Fels um dich und listet die Vorkommen, mit Führung zum gewählten. Jeder Impuls ist hörbar: was dort unten lebt, kommt nachsehen.",
+  "objective.intersolarsystem.scrap_sensor": "Ohren für die Ruinen",
+  "objective.intersolarsystem.scrap_sensor.desc": "Baue einen Schrottsensor (Kompass, geborgene Leitung, zwei Schrott, Akkuzelle). Ein Klick nennt die nächste Ruine im Umkreis von etwa 640 Blöcken und stellt den Kompassstreifen darauf ein.",
   "objective.intersolarsystem.sections": "Baue das Mutterschiff",
   "objective.intersolarsystem.sections.desc": "Stelle die Sektionssätze am Fertiger her und gib sie der Reihe nach an die Kran-Konsole. Der Kran baut das Rad Block für Block.",
   "objective.intersolarsystem.silent_crystal": "Finde den stillen Kristall",

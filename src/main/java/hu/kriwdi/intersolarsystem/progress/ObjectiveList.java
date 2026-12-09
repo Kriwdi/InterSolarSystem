@@ -127,6 +127,7 @@ public final class ObjectiveList {
 			new Objective("modules", Track.SHIP, "ship", SpaceCrane.Module.values().length,
 					c -> SpaceCrane.get(c.server()).built().size()),
 			// Survival gear (open once aboard): better tools, the suit's modules, field repairs.
+			gear("scrap_sensor", 1, held("scrap_sensor")),
 			gear("titanium_tools", 1, held("titanium_pickaxe")),
 			gear("multitool", 1, held("multitool")),
 			gear("repair_kit", 1, held("repair_kit")),

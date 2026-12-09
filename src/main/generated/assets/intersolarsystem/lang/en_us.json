@@ -1460,6 +1460,8 @@
   "objective.intersolarsystem.saturn.desc": "The rings hold heavy-water ice, Titan holds tholin resin: both go into the deuterium torch.",
   "objective.intersolarsystem.scanner": "What lies under the rock",
   "objective.intersolarsystem.scanner.desc": "Build a resource scanner and hold right-click for a second: it reads the rock round you and lists the deposits, with a guide to the one you pick. Every pulse is heard: what lives down there comes to look.",
+  "objective.intersolarsystem.scrap_sensor": "Ears for the ruins",
+  "objective.intersolarsystem.scrap_sensor.desc": "Build a scrap sensor (a compass, salvaged wiring, two scrap metal, a battery cell). A click names the nearest ruin within about 640 blocks and sets the compass strip on it.",
   "objective.intersolarsystem.sections": "Build the mothership",
   "objective.intersolarsystem.sections.desc": "Make the section kits at the fabricator and hand them to the crane console in order. The crane builds the wheel block by block.",
   "objective.intersolarsystem.silent_crystal": "Find the silent crystal",

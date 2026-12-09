@@ -15,7 +15,7 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 | Receptek | ~147 |
 | Loot táblák | ~210 |
 | Advancementek | 75 |
-| Célok (objectives) | 54 (4 sávban: fő, anyahajó, felszerelés, Vael) |
+| Célok (objectives) | 55 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
 | Nyelvek | angol, német, magyar (~2350 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
