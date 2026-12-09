@@ -20,7 +20,7 @@ Ez az útmutató végigvezet a mod jelenlegi tartalmán: hogyan indulj, mit csin
 10. [Navigáció és utazás](#10-navigáció-és-utazás)
 11. [Űrruha és oxigén](#11-űrruha-és-oxigén)
 12. [Föld körüli pálya és az ISS](#12-föld-körüli-pálya-és-az-iss) · [Lakómodulok és áramhálózat](#12b-lakómodulok-és-áramhálózat)
-13. [A Hold](#13-a-hold) · [A Mars](#13b-a-mars) · [A Vénusz](#13c-a-vénusz) · [A Merkúr](#13d-a-merkúr) · [Kisbolygóöv és Ceres](#13e-a-kisbolygóöv-és-a-ceres) · [A Jupiter](#13f-a-jupiter) · [Io és Európa](#13g-az-io-és-az-európa) · [Űrruha-modulok](#13h-űrruha-modulok)
+13. [A Hold](#13-a-hold) · [A Mars](#13b-a-mars) · [A Vénusz](#13c-a-vénusz) · [A Merkúr](#13d-a-merkúr) · [Kisbolygóöv és Ceres](#13e-a-kisbolygóöv-és-a-ceres) · [A Jupiter](#13f-a-jupiter) · [Io és Európa](#13g-az-io-és-az-európa) · [Űrruha-modulok](#13h-űrruha-modulok) · [Umbra és a vaelek](#13p-mellékküldetés-umbra-a-fekete-lyuk-és-a-vaelek) · [Vael hírnév és nyelv](#13q-a-vaelek-hírnév-és-nyelv)
 14. [Hajtómű-fejlesztés](#14-hajtómű-fejlesztés)
 15. [Parancsok](#15-parancsok)
 16. [Tippek és gyakori kérdések](#16-tippek-és-gyakori-kérdések)
@@ -148,7 +148,7 @@ A vanilla előrelépések ki vannak kapcsolva (egy halott Földön úgysem lehet
 
 - **InterSolarSystem:** az egész út a hajótól az Umbráig, elágazva: a hajó és a hajtóművek, a Hold, az űrkikötő és az anyahajó, a bolygók sorban, a Proxima, oldalt a kutatókomp és a kerék bezárása. Ezek a célokkal együtt teljesülnek, és a világ minden játékosa megkapja őket (aki később csatlakozik, belépéskor). A fontosabbak tapasztalatot is adnak.
 - **Földi lét** *(rejtett fül)*: akkor nyílik meg, ha **ágyban alszol a Proxima b-n**, vagyis Vöröskutat választod otthonnak. Benne: kereskedés egy lakossal, búzavetés, állattenyésztés, macska szelídítése, horgászat, kenyér a vörös nap alatt, a kapitány naplója a harangtoronyban, az alapítók archívuma a Magvetőben, és a kihívás: **Vöröskút polgára** (az első hat egyszerre).
-- **Vael lét** *(rejtett fül)*: akkor nyílik meg, ha **lakosztályt foglalsz a Halón**. Benne: gravitonzseton, kereskedés egy vaellel, vael építőanyag, szingularitáslencse és az első ugrás vele, lumengyümölcs, fénypáfrány ültetése, az obszervatórium naplója, és egy rejtett kihívás (mi történik, ha leesel a peremről?).
+- **Vael lét** *(rejtett fül)*: akkor nyílik meg, ha **lakosztályt foglalsz a Halón**. Benne: gravitonzseton, kereskedés egy vaellel, vael építőanyag, szingularitáslencse és az első ugrás vele, lumengyümölcs, fénypáfrány ültetése, az obszervatórium naplója, a hírnév szintjei (Látogató, Vendég, Barát, Rokon), harminc vael szó, a három nagy feladat (adatmagok, kollektor, Tessaral), a dupla ugrás gravitációs talppal, és két rejtett: mi történik, ha leesel a peremről, és ha kitaszítanak.
 
 **Mindkettő is lehet:** aki ingázik a két hely között, mindkét fület megnyithatja, és jár neki a rejtett **Két világ polgára** kihívás is (ágy a Proxima b-n + lakosztály a Halón).
 
@@ -1124,21 +1124,92 @@ A Proxima-rendszer szélén egy **fekete lyuk** kering, amit a Földről sosem l
 - az északi peremen az **obszervatórium**, ahonnan az Umbra fénygyűrűjét látod (50. napló, egy távcső és egy láda).
 - Ha leesel a peremről, az állomás **vonósugara** elkap, és visszatesz a dokkra.
 
-**A vaelek** magas, vékony, palástos alakok világító jelekkel. Öt szerep van, a nevük felett látszik:
+**A vaelek** magas, vékony, palástos alakok világító jelekkel. Jobb klikkre a **vael panel** nyílik meg (köszönés, hírnév, csere, beszéd, ajándék, teendők, lásd [13q](#13q-a-vaelek-hírnév-és-nyelv)). Öt szerep van, a nevük felett látszik, és ezek az árak a Látogató szintre vonatkoznak:
 
 | Szerep | Mit ad | Mit vesz |
 |---|---|---|
 | **Ellátó** | lumengyümölcs (6 éhség), fénypáfrány, lumenföld és -moha, lazac | kenyér, alma, méz, biominták (1 minta = 3 zseton) |
-| **Mester** | **szingularitáslencse** (16 zseton) | flerszilánk (4 = 1 zseton), kriogyöngy (2 = 1), deutériumjég, gyémántjég, irídium |
-| **Archivárius** | 1 zseton = 4 smaragd | 6 smaragd = 1 zseton |
+| **Mester** | vas, gyémánt, oxigénpatron; Vendégnek **szingularitáslencse** (16), **gravitációs talp** (24), **vael szövet** (18); Barátnak **gravitációs emelő** (32), **szingularitáscella** (40) | flerszilánk (4 = 1 zseton), kriogyöngy (2 = 1), deutériumjég, gyémántjég, irídium |
+| **Archivárius** | 1 zseton = 4 smaragd, tapasztalat, névcédula, **vael szótár** (2); napi lecke | 6 smaragd = 1 zseton, könyvek; Vendégtől adatmag (4 zseton) |
 | **Építő** | vael blokkok: hajótestburkolat, panel, fényvarrat, fénylap, hatszögpadló, színezett üveg, oszlop | |
-| **Portás** | **lakosztálykulcs** (20 zseton), világoskék ágy, láda, lakosztálykonzol | |
+| **Portás** | **lakosztálykulcs** (20 zseton, Látogatótól), világoskék ágy, láda, lakosztálykonzol | |
 
 A pénz a **gravitonzseton**. Smaragdból az archiváriusnál, vagy flerszilánkból és kriogyöngyből a mesternél lesz.
 
 **Ott élni:** vegyél egy **lakosztálykulcsot** a portástól, és jobb klikkelj vele egy szabad lakosztály ajtaja melletti **lakosztálykonzolra**. A lakosztály a tiéd lesz, és **ott fogsz újraéledni**. Üres kézzel a konzol kinyitja és bezárja az ajtót (csak a tulajdonosnak). Belülről az ajtó melletti gombbal mész ki. Más konzolja megmutatja, kié a szoba. Ágyban aludni is lehet az Umbrán. Így választhatod a **„földi” életet** Vöröskútban, vagy a **vael életet** a Halón, és ingázhatsz is a kettő között.
 
 **Szingularitáslencse:** jobb klikkre 10 blokkot ugrasz a nézésed irányába (2 mp töltés, 96 használat).
+
+## 13q. A vaelek: hírnév és nyelv
+
+A vaelek nem bíznak meg egy idegenben. Amit adnak, amit mondanak, és amit egyáltalán érthetsz belőle, az mind attól függ, mennyire ismernek. **A hírnév játékosonként** jár.
+
+**Szintek**
+
+| Szint | Hírnév | Mit hoz |
+|---|---|---|
+| **Kitaszított** | −30 alatt | nincs csere, őrök jönnek érted; csak a vezeklés segít |
+| **Idegen** | 0 | +25% ár (negatív hírnévnél +50%), csak glifákat látsz |
+| **Látogató** | 20 | a legegyszerűbb szavak, lakosztálykulcs, lecke, az első nagy feladat |
+| **Vendég** | 60 | a szavak nagy része, −10% ár, gravitációs talp, vael szövet, szingularitáslencse, a kollektor feladata |
+| **Barát** | 140 | szinte minden szó, −20% ár, gravitációs emelő, szingularitáscella, a Tessaral feladata |
+| **Rokon (Vael'shi)** | 260 + a három feladat + a Tanács esküje | minden szó, −30% ár, penthouse |
+
+**A vael panel** (jobb klikk egy vaelen):
+- a köszönés úgy, ahogy érted;
+- a hírneved csíkja a következő szintig, a napi plafonok (csere 6, ajándék 8), az áraid és hogy mit hoz a következő szint;
+- **Csere**: a vanília kereskedőfelület, a szintednek megfelelő kínálattal és árakkal;
+- **Beszéd**: amit a vael mond, plusz egy pletyka a nagy feladatokról. Ha már tudod a „sha” és a „ves” szót, **köszönhetsz a nyelvükön** (+2 hírnév naponta). Az archivistánál itt kérhetsz **leckét**;
+- **Ajándék**: a kezedben lévő tárgyból egyet ad oda;
+- **Teendők**: a napi kérések és a nagy feladatok.
+
+**Hogyan nő a hírnév**
+- **Csere**: +1 cserénként, naponta legfeljebb 6.
+- **Ajándék**: tárgyanként 1–5, a kedvencekért dupla, naponta legfeljebb 8.
+  - Ellátó: földi étel, biominta, virág.
+  - Mester: lángszilánk, krioperla, irídium, gyémánt.
+  - Archivista: könyv, adatszalag, jegyzet, térkép.
+  - Építő: titánlemez, mágnes, réz.
+  - Portás: földi zenelemez (mindenki szereti, ő duplán).
+  - Amit ők maguk készítenek (zseton, lumengyümölcs, vael blokk), az nem ajándék.
+- **Napi kérések**: minden nap 3 kérés (lángszilánk, krioperla, deutériumjég, irídium, adatszalag, titánlemez, kenyér, könyv…), egyenként +4–6 hírnév és 3–4 zseton. A *Teendők* gombnál egyszerre adod le, amire megvan az anyag.
+- **Nagy feladatok**: +30, +40 és +60.
+
+**Hogyan fogy**
+- Egy ütés −15, egy vael megölése −60.
+- **Lopás:** ha a Halón vagy a városban (a peremen belül) egy vael látja, hogy tárolót (−8) vagy vael építményt (−3) törsz fel. Az első alkalommal naponta csak figyelmeztetnek. A saját lakosztályodban és penthouse-odban nyugodtan bonthatsz.
+- **Kitaszítva** egy vael sem kereskedik veled, a panelen csak a **vezeklés** marad (16 gravitonzseton, vagy 8 lángszilánk és 4 krioperla). Amíg a Halón vagy, percenként két **vael őr** lép ki a fényből, és rád támad. Vezeklés után újra Idegen vagy, és az őrök visszavonulnak.
+
+**A nyelv: Vael'eth**
+- 61 szó, öt nehézségi fokban, saját írással (egy glifa egy betű).
+- Amit nem értesz, **lila glifaként** látod, amit értesz, **kékkel** a saját nyelveden. Ha egy mondat minden szavát érted, az egész mondatot látod.
+- A szinted adja, meddig érted a szavakat: Látogató 1. fok, Vendég 3., Barát 4., Rokon 5.
+- **Hallásból tanulsz:** a vaelek elhaladtodban beszélnek (a chatben látod). Egy szót ötször hallva megtanulsz, ha legfeljebb egy fokkal nehezebb annál, amit a szinted ért. Idegenként tehát már az 1. fok szavait is felszedheted.
+- **Lecke:** az archivista naponta egyszer 3 zsetonért 3 új szót tanít.
+- **Vael szótár** (az archivistától 2 zsetonért): fokonként minden szó. A megtanultakat jelentéssel mutatja, a többinél azt, hányszor hallottad.
+
+**A három nagy feladat** (a *Teendők* gombnál vállalod, bármelyik vaelnél)
+1. **Az elveszettek emléke** (Látogatótól): öt komp nem érte el a Halót, és most a **város peremén túl** sodródik (kb. 690–740 blokkra a középponttól, nem északon).
+   - Mindegyikhez **törmeléksáv** vezet a peremtől (2 × 2-es darabok, egy ugrásnyira egymástól), és a korláton rés nyílik ott, ahol indul.
+   - A még meg nem látogatott roncs fölött **fényoszlop** áll, a *Hol?* gomb pedig irányt és távolságot ad.
+   - A roncs **emlékfoglalatából** (jobb klikk) egy **adatmagot** veszel ki (roncsonként egyet, játékosonként). A roncsban egy hordó is van: zseton, lángszilánk, lumengyümölcs.
+   - Három mag kell: +30 hírnév, 6 zseton.
+2. **A kollektor** (Vendégtől): a gém végén álló kollektor haldoklik. Az alkatrészeket a **gémen dolgozó mérnököknek** kell átadni (az erőműcsarnoktól északra): 4 ritkaföldfém-mágnes, 8 kiszerelt áramkör, 6 titánlemez, 2 urán-fűtőelem. Részletekben is leadhatod. Jutalom: +40, 8 zseton és egy **vael szövet**.
+3. **A Tessaral** (Baráttól): az egy emberöltővel ezelőtt elveszett hosszú hajó **kb. 820–850 blokkra** sodródik.
+   - A törmeléksáv itt hosszabb, és a darabok közt nagyobb a rés: **gravitációs talppal** sokkal könnyebb. Ha leesel, a vonósugár visszavisz a dokkra.
+   - A **megrepedt reaktor** kb. 20 blokkon belül erősen sugároz: vael szövet vagy sugármodul, és légy gyors.
+   - A repülésrögzítő a hajó hídján, az emlékfoglalatban van, és egy **archivistának** kell átadni. Jutalom: +60, 12 zseton és egy **szingularitáscella**.
+
+**Rokonság és a Tanács.** A három feladat után, 260 hírnévvel egy **archivista vagy portás** a Tanács elé visz.
+- Összegyűlnek a vaelek, elhangzik az eskü, és **Rokon (Vael'shi)** leszel.
+- A Halo egy **penthouse-t** ad egy torony tetején: üvegfal és üvegtető, fénypáfrány-kert, ágy, láda, konzol.
+- A torony előcsarnokában álló **vael lift** felvisz, a penthouse liftje visszahoz. Más liftje nem visz fel.
+
+**Vael technológia**
+- **Gravitációs talp**: jobb klikkel a viselt csizmádra szereled (a szkafander csizmájára is). A levegőben újra ugorhatsz. Ha 3 blokknál többet esel, lelassít, guggolva viszont zuhansz.
+- **Vael szövet**: szkafander-modul, a hő- és a sugármodul egyben.
+- **Gravitációs emelő**: jobb klikk egy blokkra (láda és más tároló nem, és nagyon kemény blokk sem), és az emelő maga előtt viszi. Jobb klikkre leteszi, guggolva elhajítja. Lopásnak számít, ha a Halón vael blokkot emelsz el.
+- **Szingularitáscella**: generátor az áramhálózatra. 6 kW, éjjel-nappal, bárhol, levegő nélkül is.
 
 ## 13h. Űrruha-modulok
 
@@ -1214,6 +1285,10 @@ A Föld–Hold rendszeren túl az **anyahajó hajtóműve** számít (alapból 3
 | `/iss weather <front> [perc]` | operátor | front indítása most: `clear`, `acid_rain`, `ash_storm`, `blizzard`, `fallout` |
 | `/iss camp standing <érték>` | operátor | a hírneved beállítása a legközelebbi túlélőtáborban |
 | `/iss camp raid` | operátor | támadás indítása a legközelebbi túlélőtábor ellen |
+| `/iss vael standing <érték>` | operátor | a vael hírneved beállítása (−100…400) |
+| `/iss vael stage <0-7>` | operátor | a nagy feladatok állása (1 magok, 3 kollektor, 5 Tessaral, 6 kész, 7 Rokon) |
+| `/iss vael wreck <0-5>` | operátor | elvisz egy roncshoz (5 a Tessaral); ha kell, előbb megépíti |
+| `/iss vael forget` | operátor | a vaelek elfelejtenek (hírnév, szavak, feladatok) |
 
 Bármelyik világba a `/iss goto <égitest>` visz el (a Tab kiegészíti, a rejtetteket is).
 
@@ -1255,6 +1330,12 @@ Hamutüdő vagy sebláz: antibiotikum vagy kórházi ágy kell. Hamuviharban hor
 
 **Kiszabadultam a hajóból, és a semmiben lebegek.**
 Ha a hajó terén kívülre kerülsz, a játék fél másodpercen belül visszatesz a beszállási pontra.
+
+**A vaelek csak glifákat mondanak, nem értem őket.**
+Idegenként senki nem érti őket. Kereskedj, ajándékozz, és teljesítsd a napi kéréseket. A vaelek közelében maradva hallásból is tanulsz, és az archivista leckét ad. Látogató szinttől (20) már tisztulnak a szavak, Vendégként (60) a többségüket érted (lásd [13q](#13q-a-vaelek-hírnév-és-nyelv)).
+
+**Őrök támadnak meg az Umbrán.**
+Kitaszított lettél (ütés, gyilkosság vagy lopás miatt). Bármelyik vael paneljén vezekelhetsz: 16 zseton, vagy 8 lángszilánk és 4 krioperla.
 
 ---
 

@@ -6,20 +6,20 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 
 | | |
 |---|---|
-| Itemek és blokk-itemek | ~420 |
-| Blokkok | ~300 |
+| Itemek és blokk-itemek | ~430 |
+| Blokkok | ~303 |
 | Dimenziók (világok) | 32: 24 bejárható égitest, plusz pálya, hajóbelső, anyahajó és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
 | Generált struktúrák a Földön | 31 fajta (136 építmény-darab), köztük lakott túlélőtáborok |
 | Fix helyszínek a bolygókon | ISS, holdbázis, Mars-helyszínek, Umbra-állomás és -város, Redwell falu stb. |
 | Receptek | ~142 |
 | Loot táblák | ~210 |
-| Advancementek | 51 |
-| Célok (objectives) | 47 (4 sávban: fő, anyahajó, felszerelés, Vael) |
+| Advancementek | 61 |
+| Célok (objectives) | 51 (4 sávban: fő, anyahajó, felszerelés, Vael) |
 | Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~1885 szöveg) |
-| Kód | ~45 000 sor Java |
+| Nyelvek | angol, német, magyar (~2160 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
+| Kód | ~47 000 sor Java |
 
 ## Tartalom röviden
 
@@ -101,6 +101,28 @@ A romok be vannak bútorozva, és lootot tartalmaznak. Roncsokból szerszámmal 
 - Proxima c és d.
 - Umbra: egy fekete lyuk melletti hatalmas város a Vael civilizációval (kereskedés, lakhatás).
 
+**A Vael: hírnév és nyelv.**
+- **Hírnév** játékosonként, hat szinten: Kitaszított (−30 alatt) → Idegen → Látogató (20) → Vendég (60) → Barát (140) → Rokon (Vael'shi, a Tanács esküjével, 260-tól).
+- **Lassan nő, gyorsan fogy:**
+  - cserénként +1, napi 6;
+  - ajándék a kézből (kinek mi tetszik: a mester kristályt, az archivista könyvet, a portás földi zenét), napi 8;
+  - napi 3 kérés (anyag, adat), egyenként +4–6 és zseton.
+  - Egy ütés −15, egy vael megölése −60. Ha a Halón vagy a városban látják, hogy tárolót vagy vael építményt törsz fel, −8 / −3 (az első alkalommal naponta csak figyelmeztetnek).
+- **Nyelv (Vael'eth):** 61 szó öt nehézségi fokban, saját glifákkal.
+  - Amit nem értesz, glifaként látod, amit értesz, a saját nyelveden; ha minden szót értesz, az egész mondatot.
+  - A Látogató a legegyszerűbb szavakat érti, a Vendég a többségüket, a Barát szinte mindet, a Rokon az összeset.
+  - Egy szót ötször hallva megtanulsz, ha legfeljebb egy fokkal nehezebb annál, amit a szinted ért. A vaelek elhaladtodban beszélnek hozzád.
+  - Az archivista napi egy leckét ad (3 zseton, 3 szó). A **vael szótár** (item) mutatja, mit tudsz, és mit hallottál félig.
+- **Árak és áruk szintenként:** Idegennek +25% (bizalmatlanságnál +50%), Vendégnek −10%, Barátnak −20%, Rokonnak −30%. A jobb holmi csak bizalommal érhető el:
+  - Vendégnek: **gravitációs talp** (dupla ugrás, puha esés; guggolva zuhansz), **vael szövet** (hő- és sugármodul egyben), szingularitáslencse;
+  - Barátnak: **gravitációs emelő** (blokkot emel, cipel, letesz vagy elhajít), **szingularitáscella** (6 kW a hálózatra, éjjel-nappal, bárhol).
+- **A három nagy feladat:**
+  1. *Az elveszettek emléke* (Látogatótól): öt komproncs sodródik a város peremén túl. Törmeléksáv vezet ki hozzájuk, fényoszlop jelzi őket, az emlékfoglalatból adatmagot veszel ki. Három kell.
+  2. *A kollektor* (Vendégtől): alkatrészek a kollektor gémjén dolgozó mérnököknek (mágnes, áramkör, titánlemez, fűtőelem). A jutalom egy vael szövet.
+  3. *A Tessaral* (Baráttól): az egy emberöltővel ezelőtt elveszett hosszú hajó messze kint sodródik. Hosszú ugrások vezetnek oda, és a megrepedt reaktora sugároz. A repülésrögzítőt egy archivistának kell vinni. A jutalom szingularitáscella.
+- **Rokonság:** 260 hírnév és a három feladat után egy archivista vagy portás a **Tanács** elé visz. Eskü, ünnepség, és **penthouse** egy torony tetején: üvegfalak, kert, ágy, lift az előcsarnokból.
+- **Kitaszítva** senki nem kereskedik veled, és **őrök** jönnek érted (kettesével, amíg a Halón vagy). Vezekléssel (16 zseton, vagy 8 lángszilánk és 4 krioperla) újra Idegen leszel.
+
 **Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover, rádió.
 
 ## Várható játékidő
@@ -114,15 +136,16 @@ A becslés átlagos tempót feltételez, túlélő módban, normál nehézségen
 | Belső bolygók (Mars, kisbolygóöv, irídium, plazmahajtás) | 4–6 ó | 3–4 ó | 2–3 ó |
 | Óriásbolygók (Jupiter, Szaturnusz, jégóriások, 2 hajtómű) | 8–12 ó | 5–8 ó | 4–6 ó |
 | A Naprendszer pereme (Plútó, Oort, turbóhajtás) | 4–6 ó | 3–4 ó | 2–3 ó |
-| Proxima és Umbra (Vael-szál) | 4–7 ó | 3–5 ó | 3–4 ó |
-| **Fő szál összesen** | **≈ 40–55 ó** | **≈ 26–38 ó** | **≈ 20–29 ó** |
-| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, 51 advancement | +30–48 ó | +18–30 ó | +12–21 ó |
-| **Teljes kijátszás (100%)** | **≈ 70–103 ó** | **≈ 44–68 ó** | **≈ 32–50 ó** |
+| Proxima és Umbra (Vael-szál a Vendég szintig) | 6–9 ó | 4–6 ó | 3–5 ó |
+| **Fő szál összesen** | **≈ 42–57 ó** | **≈ 27–39 ó** | **≈ 20–30 ó** |
+| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), 61 advancement | +38–58 ó | +23–36 ó | +16–25 ó |
+| **Teljes kijátszás (100%)** | **≈ 80–115 ó** | **≈ 50–75 ó** | **≈ 36–55 ó** |
 
 Miért nem osztódik egyenesen a létszámmal:
 - A hajó és az anyahajó állapota a szerveren közös.
 - A gyűjtögetés (anyagok, alkatrészek) jól párhuzamosítható. Az utazás, a felszállás és a közös javítások viszont nem.
 - Az advancementek és a célpanel játékosonként haladnak.
+- A Vael-hírnév és a nyelvtudás is játékosonként jár, és a napi plafonok miatt (csere, ajándék, kérések, lecke) nem gyorsul a létszámmal: a Rokon szint egyedül is, csapatban is legalább 7–10 játéknap.
 
 ## Tippek az induláshoz
 
@@ -133,3 +156,4 @@ Miért nem osztódik egyenesen a létszámmal:
 - Az üres, a hajó mellett (12 blokkon belül) parkoló roverek felszálláskor a raktérbe kerülnek (max. 2), leszálláskor a hajó mellé gurulnak.
 - A **túlélőtábor** jó első cél: víz, gyógyszer és csere. A hirdetőtábla feladataiból gyorsan lesz hírneved, és a **kézi rádió** (Megbízható szinten cserébe, vagy receptből) a 96.8-on megmutatja a közeli táborokat.
 - A **Holdon** egy lakómodul a legjobb bázis: két RTG az áramportra, egy kanna víz a generátorba, és bent levehető a sisak. A generátor panelje (jobb klikk) megmutatja a nyomást, a vizet, az áramot és a szivárgást.
+- Az **Umbrán** jobb klikkel beszélj a vaelekkel. Az első napokban vigyél nekik ajándékot (a mesternek lángszilánkot, az archivistának könyvet), és teljesítsd a napi kéréseket. Az archivista leckéje és a vael szótár gyorsítja a nyelvet. Soha ne törj fel ládát, ha vael van a közelben.
