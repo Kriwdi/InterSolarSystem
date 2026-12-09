@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:day",
-    "intersolarsystem:space_stars"
+    "intersolarsystem:space_stars",
+    "intersolarsystem:no_sunrise"
   ]
 }
