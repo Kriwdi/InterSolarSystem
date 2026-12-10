@@ -96,6 +96,11 @@ public final class Climate {
 		return switch (body) {
 			case "proxima_b" -> mix(8.0F, 22.0F, light);
 			case "umbra" -> 21.0F;
+			// Helios: in the sunshield's shadow the station is cold; in the Sun's glare anything melts.
+			case "sun" -> open ? 900.0F : 18.0F;
+			case "rime" -> y < 70 ? 2.0F : open ? -210.0F : -50.0F;
+			// Hollow: a thin cold air above, warm and damp in the caverns (the burrowers' heat).
+			case "hollow" -> open ? mix(-40.0F, 5.0F, light) : 14.0F;
 			case "venus" -> y < PlanetHazards.VENUS_CLOUD_BASE ? 465.0F : open ? 45.0F : 25.0F;
 			case "mercury" -> open ? mix(-180.0F, 430.0F, light) : 20.0F;
 			case "jupiter", "saturn", "uranus", "neptune" -> y < PlanetHazards.JUPITER_HEAT ? 300.0F

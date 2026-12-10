@@ -105,6 +105,12 @@ public final class Exposure {
 			case "mercury" -> day ? new Reading(2.0F * wind, Source.SOLAR_WIND) : new Reading(0.3F, Source.COSMIC);
 			// Thick air or deep cloud decks: nothing gets through.
 			case "venus", "titan", "jupiter", "saturn", "uranus", "neptune" -> Reading.NONE;
+			// Helios, a tenth of an AU from the Sun: the wind is a gale of protons wherever the hull does not stop it.
+			case "sun" -> new Reading(18.0F * wind, Source.SOLAR_WIND);
+			// Rime orbits inside Toliman's magnetosphere; under the ice the sea shields everything.
+			case "rime" -> pos.getY() < 70 ? Reading.NONE : new Reading(1.2F, Source.BELTS);
+			// Hollow: a thin air and a strong field; the caverns are safe.
+			case "hollow" -> open ? new Reading(0.08F, Source.COSMIC) : Reading.NONE;
 			case "ceres", "asteroid_belt" -> day ? new Reading(0.18F * wind, Source.SOLAR_WIND)
 					: new Reading(0.12F, Source.COSMIC);
 			// Far from the Sun the wind is a breeze, but nothing stops the cosmic rays.

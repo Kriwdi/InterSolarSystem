@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/cave_moss"
+      },
+      {
+        "model": "intersolarsystem:block/cave_moss",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/cave_moss",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/cave_moss",
+        "y": 270
+      }
+    ]
+  }
+}

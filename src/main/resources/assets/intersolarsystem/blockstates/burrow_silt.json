@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/burrow_silt"
+      },
+      {
+        "model": "intersolarsystem:block/burrow_silt",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/burrow_silt",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/burrow_silt",
+        "y": 270
+      }
+    ]
+  }
+}

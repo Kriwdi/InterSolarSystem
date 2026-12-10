@@ -108,6 +108,14 @@
     "intersolarsystem:worn_gray_concrete",
     "intersolarsystem:stained_white_concrete",
     "intersolarsystem:weathered_bricks",
-    "intersolarsystem:scorched_hull"
+    "intersolarsystem:scorched_hull",
+    "intersolarsystem:sunshield_tile",
+    "intersolarsystem:scorched_sunshield",
+    "intersolarsystem:heliostat_mirror",
+    "intersolarsystem:rime_ice",
+    "intersolarsystem:brine_vein_ice",
+    "intersolarsystem:glow_reef",
+    "intersolarsystem:hollow_basalt",
+    "intersolarsystem:singing_crystal"
   ]
 }

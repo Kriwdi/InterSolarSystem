@@ -76,6 +76,11 @@
     "intersolarsystem:miranda_grey_regolith",
     "intersolarsystem:titania_dark_regolith",
     "intersolarsystem:triton_pink_frost",
-    "intersolarsystem:lumen_soil"
+    "intersolarsystem:lumen_soil",
+    "intersolarsystem:rime_frost",
+    "intersolarsystem:abyssal_ooze",
+    "intersolarsystem:cave_moss",
+    "intersolarsystem:glowcap",
+    "intersolarsystem:burrow_silt"
   ]
 }

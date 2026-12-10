@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "intersolarsystem:sunshield_tile"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

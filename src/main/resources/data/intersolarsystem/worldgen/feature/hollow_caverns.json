@@ -1,0 +1,9 @@
+{
+  "type": "intersolarsystem:hollow_caverns",
+  "moss": "intersolarsystem:cave_moss",
+  "glow": "intersolarsystem:glowcap",
+  "crystal": "intersolarsystem:singing_crystal",
+  "silt": "intersolarsystem:burrow_silt",
+  "floor_y": 6,
+  "roof": 12
+}

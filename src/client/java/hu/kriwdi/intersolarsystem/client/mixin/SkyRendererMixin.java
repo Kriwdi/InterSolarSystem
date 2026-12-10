@@ -369,6 +369,26 @@ public abstract class SkyRendererMixin {
 				intersolarsystem$fixed(renderPass, poseStack, "far/red_dwarf_far", 5.0F, 62.0F, 30.0F, 1.0F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 5.0F, 48.0F, -40.0F, 1.0F);
 			}
+			// Helios: the Sun itself, a hundred times wider than from Earth, sunspots and all, filling the east.
+			case "sun" -> intersolarsystem$fixed(renderPass, poseStack, "far/sun_disc", 150.0F, 0.0F, -62.0F, 1.0F);
+			// Rime: Toliman, its giant, fixed in the sky; Alpha Centauri A crosses it as the sun, B a bright second star.
+			case "rime" -> {
+				intersolarsystem$fixed(renderPass, poseStack, "far/toliman", 58.0F, -36.0F, 14.0F, 1.0F);
+				poseStack.pushPose();
+				poseStack.rotateDegrees(Axis.XP, sunDegrees);
+				intersolarsystem$sprite(renderPass, poseStack, "far/alpha_a", 100.0F, 10.0F, 1.0F);
+				poseStack.popPose();
+				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_b", 4.0F, 48.0F, -30.0F, 1.0F);
+			}
+			// Hollow: B is its orange sun, A a dazzling star in the day and night; Proxima a faint ember.
+			case "hollow" -> {
+				poseStack.pushPose();
+				poseStack.rotateDegrees(Axis.XP, sunDegrees);
+				intersolarsystem$sprite(renderPass, poseStack, "far/alpha_b", 100.0F, 20.0F, 1.0F);
+				poseStack.popPose();
+				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_a", 6.0F, 52.0F, -28.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/red_dwarf_far", 2.5F, -58.0F, 36.0F, 0.8F);
+			}
 			case "kuiper_belt" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 1.5F, -60.0F, 30.0F, 0.6F);
 			default -> {
 			}

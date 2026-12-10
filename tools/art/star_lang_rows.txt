@@ -1,0 +1,15 @@
+block.intersolarsystem.sunshield_tile|Sunshield Tile|Sonnenschild-Kachel|Napvédő csempe
+block.intersolarsystem.scorched_sunshield|Scorched Sunshield Tile|Versengte Sonnenschild-Kachel|Megperzselt napvédő csempe
+block.intersolarsystem.heliostat_mirror|Heliostat Mirror|Heliostat-Spiegel|Heliosztát-tükör
+block.intersolarsystem.rime_ice|Rime Ice|Raureif-Eis|Zúzmarajég
+block.intersolarsystem.rime_frost|Rime Frost|Raureif|Zúzmara
+block.intersolarsystem.brine_vein_ice|Brine-Veined Ice|Soleadriges Eis|Sóeres jég
+block.intersolarsystem.abyssal_ooze|Abyssal Ooze|Tiefseeschlamm|Mélytengeri iszap
+block.intersolarsystem.glow_reef|Glow Reef|Leuchtriff|Világító zátony
+block.intersolarsystem.hollow_basalt|Hollow Basalt|Höhlenbasalt|Üregbazalt
+block.intersolarsystem.cave_moss|Cave Moss|Höhlenmoos|Barlangi moha
+block.intersolarsystem.glowcap|Glowcap|Leuchtkappe|Fénykalap
+block.intersolarsystem.singing_crystal|Singing Crystal|Singender Kristall|Éneklő kristály
+block.intersolarsystem.burrow_silt|Burrow Silt|Grabschlick|Járatiszap
+item.intersolarsystem.singing_crystal_shard|Singing Crystal Shard|Splitter des singenden Kristalls|Éneklő kristályszilánk
+item.intersolarsystem.reef_polyp|Glow Reef Polyp|Leuchtriff-Polyp|Világító zátonypolip

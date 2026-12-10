@@ -9962,6 +9962,98 @@ public final class ModLangTable {
 				"the Sun",
 				"die Sonne",
 				"a Nap");
+		add(rows, "body.intersolarsystem.rime",
+				"Rime (Toliman's moon)",
+				"Rime (Tolimans Mond)",
+				"Rime (a Toliman holdja)");
+		add(rows, "body.intersolarsystem.hollow",
+				"Hollow (Alpha Centauri B)",
+				"Hollow (Alpha Centauri B)",
+				"Hollow (Alfa Centauri B)");
+		add(rows, "mothership.intersolarsystem.place.sun_orbit",
+				"close solar orbit",
+				"enge Sonnenumlaufbahn",
+				"szoros napkörüli pálya");
+		add(rows, "mothership.intersolarsystem.place.rime_orbit",
+				"Rime orbit",
+				"Rime-Umlaufbahn",
+				"Rime pálya");
+		add(rows, "mothership.intersolarsystem.place.hollow_orbit",
+				"Hollow orbit",
+				"Hollow-Umlaufbahn",
+				"Hollow pálya");
+		add(rows, "site.intersolarsystem.sun.helios_observatory",
+				"Helios Observatory",
+				"Helios-Observatorium",
+				"Héliosz obszervatórium");
+		add(rows, "site.intersolarsystem.rime.ice_well",
+				"Ice Well",
+				"Eisbrunnen",
+				"Jégkút");
+		add(rows, "site.intersolarsystem.hollow.worm_watch",
+				"Worm Watch",
+				"Wurmwacht",
+				"Féregőrség");
+		add(rows, "block.intersolarsystem.sunshield_tile",
+				"Sunshield Tile",
+				"Sonnenschild-Kachel",
+				"Napvédő csempe");
+		add(rows, "block.intersolarsystem.scorched_sunshield",
+				"Scorched Sunshield Tile",
+				"Versengte Sonnenschild-Kachel",
+				"Megperzselt napvédő csempe");
+		add(rows, "block.intersolarsystem.heliostat_mirror",
+				"Heliostat Mirror",
+				"Heliostat-Spiegel",
+				"Heliosztát-tükör");
+		add(rows, "block.intersolarsystem.rime_ice",
+				"Rime Ice",
+				"Raureif-Eis",
+				"Zúzmarajég");
+		add(rows, "block.intersolarsystem.rime_frost",
+				"Rime Frost",
+				"Raureif",
+				"Zúzmara");
+		add(rows, "block.intersolarsystem.brine_vein_ice",
+				"Brine-Veined Ice",
+				"Soleadriges Eis",
+				"Sóeres jég");
+		add(rows, "block.intersolarsystem.abyssal_ooze",
+				"Abyssal Ooze",
+				"Tiefseeschlamm",
+				"Mélytengeri iszap");
+		add(rows, "block.intersolarsystem.glow_reef",
+				"Glow Reef",
+				"Leuchtriff",
+				"Világító zátony");
+		add(rows, "block.intersolarsystem.hollow_basalt",
+				"Hollow Basalt",
+				"Höhlenbasalt",
+				"Üregbazalt");
+		add(rows, "block.intersolarsystem.cave_moss",
+				"Cave Moss",
+				"Höhlenmoos",
+				"Barlangi moha");
+		add(rows, "block.intersolarsystem.glowcap",
+				"Glowcap",
+				"Leuchtkappe",
+				"Fénykalap");
+		add(rows, "block.intersolarsystem.singing_crystal",
+				"Singing Crystal",
+				"Singender Kristall",
+				"Éneklő kristály");
+		add(rows, "block.intersolarsystem.burrow_silt",
+				"Burrow Silt",
+				"Grabschlick",
+				"Járatiszap");
+		add(rows, "item.intersolarsystem.singing_crystal_shard",
+				"Singing Crystal Shard",
+				"Splitter des singenden Kristalls",
+				"Éneklő kristályszilánk");
+		add(rows, "item.intersolarsystem.reef_polyp",
+				"Glow Reef Polyp",
+				"Leuchtriff-Polyp",
+				"Világító zátonypolip");
 		check(rows);
 		return List.copyOf(rows);
 	}

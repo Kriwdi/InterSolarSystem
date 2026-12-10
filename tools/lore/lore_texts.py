@@ -433,6 +433,10 @@ from vael_logs import VAEL_TERMINALS  # noqa: E402
 
 TERMINALS.update(VAEL_TERMINALS)
 
+from star_logs import STAR_TERMINALS  # noqa: E402
+
+TERMINALS.update(STAR_TERMINALS)
+
 MANUALS = {
     "nav_console": {
         "en": {"title": "Navigation console", "subtitle": "Manual N-1, Aurora tender class", "pages": [

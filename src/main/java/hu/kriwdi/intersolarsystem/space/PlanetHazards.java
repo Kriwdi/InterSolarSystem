@@ -124,6 +124,10 @@ public final class PlanetHazards {
 					: y < JUPITER_HEAT ? Zone.JUPITER_HEAT : y < JUPITER_CRUSH ? Zone.JUPITER_PRESSURE : Zone.NONE;
 			case "titan", "enceladus", "miranda", "titania" -> open ? Zone.CRYO_COLD : Zone.NONE;
 			case "triton", "nameless", "pluto", "charon", "kuiper_belt", "oort_cloud", "proxima_c" -> open ? Zone.EXTREME_COLD : Zone.NONE;
+			// Helios: outside the sunshield's shadow the glare cooks a suit without a thermal module.
+			case "sun" -> open ? Zone.SUN_HEAT : Zone.NONE;
+			case "rime" -> open ? Zone.EXTREME_COLD : Zone.NONE;
+			case "hollow" -> open ? Zone.CRYO_COLD : Zone.NONE;
 			case "saturn_rings" -> {
 				int s = ringStorm(time);
 				yield s == 2 && open ? Zone.RING_STORM : s == 0 ? Zone.NONE : Zone.RING_STORM_WARNING;

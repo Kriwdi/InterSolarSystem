@@ -112,6 +112,14 @@ public final class Worlds {
 	/** Umbra, the black hole at the edge of the system, and the Vael's Halo station round it (vael_sites.py). */
 	public static final World UMBRA = new World("umbra", dim("umbra"), 2_000, 0.0, false, 0, 0, hu.kriwdi.intersolarsystem.vael.UmbraStation.DECK_Y,
 			List.of(new Site(hu.kriwdi.intersolarsystem.vael.UmbraStation.STATION, 0, 0, hu.kriwdi.intersolarsystem.vael.UmbraStation.DECK_Y)));
+	// ---- Round the stars (tools/worldgen/make_alpha.py, star_sites.py): the Sun's abandoned observatory, weightless in
+	// its glare (the pad 30 blocks west of the station); Rime, Toliman's ice moon over a dark sea; Hollow, the cave world.
+	public static final World SUN = new World("sun", dim("sun"), 2_000, -1.0, true, 0, 0, 120, List.of(
+			new Site("sun/helios_observatory", 30, 0, 120)));
+	public static final World RIME = new World("rime", dim("rime"), 6_000, -0.86, false, 0, 0, 0, List.of(
+			new Site("rime/ice_well", 0, 0, -1)));
+	public static final World HOLLOW = new World("hollow", dim("hollow"), 8_000, 0.15, false, 0, 0, 0, List.of(
+			new Site("hollow/worm_watch", 0, 0, -1)));
 	/** Gas giants: decks at the same heights as Jupiter's ({@link CloudDeckFeature}). */
 	public static final List<World> GAS_GIANTS = List.of(JUPITER, SATURN, URANUS, NEPTUNE);
 
@@ -121,7 +129,7 @@ public final class Worlds {
 
 	public static final List<World> ALL = List.of(VENUS, MERCURY, CERES, BELT, JUPITER, IO, EUROPA, GANYMEDE, CALLISTO,
 			SATURN, RINGS, TITAN, ENCELADUS, URANUS, MIRANDA, TITANIA, NEPTUNE, TRITON, NAMELESS,
-			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D, UMBRA);
+			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D, UMBRA, SUN, RIME, HOLLOW);
 	private static final Map<String, World> BY_BODY = ALL.stream()
 			.collect(java.util.stream.Collectors.toUnmodifiableMap(World::body, w -> w));
 
@@ -169,13 +177,14 @@ public final class Worlds {
 	/** Weightless places: Earth orbit and the asteroid belt (floating, handholds, tether, the manoeuvring unit). */
 	public static boolean weightless(ResourceKey<Level> key) {
 		return key.equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.ORBIT) || key.equals(BELT.dimension())
-				|| key.equals(RINGS.dimension()) || key.equals(KUIPER.dimension()) || key.equals(OORT.dimension());
+				|| key.equals(RINGS.dimension()) || key.equals(KUIPER.dimension()) || key.equals(OORT.dimension())
+				|| key.equals(SUN.dimension());
 	}
 
 	/** Airless places where the stars show by day (the client's sky). */
 	public static boolean starry(ResourceKey<Level> key) {
 		return byDimension(key).map(w -> w != VENUS && w != TITAN && w != PROXIMA_B && w != PROXIMA_C
-				&& !GAS_GIANTS.contains(w)).orElse(false);
+				&& w != HOLLOW && !GAS_GIANTS.contains(w)).orElse(false);
 	}
 
 	/** Worlds with air to breathe: Proxima b, where the Seed Sower's library took root, and the Vael's Halo station. */

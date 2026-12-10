@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/glowcap"
+      },
+      {
+        "model": "intersolarsystem:block/glowcap",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/glowcap",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/glowcap",
+        "y": 270
+      }
+    ]
+  }
+}

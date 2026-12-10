@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/scorched_sunshield"
+      },
+      {
+        "model": "intersolarsystem:block/scorched_sunshield",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/scorched_sunshield",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/scorched_sunshield",
+        "y": 270
+      }
+    ]
+  }
+}

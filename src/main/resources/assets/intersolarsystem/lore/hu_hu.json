@@ -170,96 +170,6 @@
     "A kapunál álló katonák kedvesek. Vizet hoznak nekünk. Parancsuk is van: lőjenek mindenkire, aki átmászik a drótkerítésen.",
     "Most már én is köhögök. Addig írom a színeket, amíg tartani tudom a tollat."
    ]
-  },
-  "exp_selene4_0": {
-   "title": "SELENE-4 - küldetésnapló, 3. nap",
-   "subtitle": "Ilse Brandt parancsnok",
-   "pages": [
-    "0412 UTC-kor leszálltunk a peremen, ahogy terveztük. Aztán megnyílt a talaj. A bal hátsó láb átszakította egy lávacső-tetőablak kérgét, amit senki sem térképezett fel. Tizennégy fokban dőlünk, és az emelkedőfokozat ilyen lejtőn nem élesíthető.",
-    "Az Aurora irányítás harmincegy órája hallgat. Nkem szerint a relé rendben van; egyszerűen nem válaszolnak. Az Exodus-startok elsőbbséget élveznek, mondták indulás előtt. Nem hittem, hogy ezt jelenti.",
-    "A robotelőőrs négyszáz méterrel arrébb fúrótábort állított fel, nyomás alatti sátorral és oxigénraktárral. Holnap átgyalogolunk. A naplót és a jeladót bekapcsolva hagyom a leszállóegységben, hogy aki jön, tudja, merre mentünk."
-   ]
-  },
-  "exp_selene4_1": {
-   "title": "SELENE-4 - 17. fúrómag",
-   "subtitle": "Tomás Ortega, geológus",
-   "pages": [
-    "Kilenc méteren jégbe ért a fúró. Tiszta vízjég, méterszám, több, mint amit az orbitális radar ígért. Egy egész tó a regolit alatt. Megcsináltuk. A Holdon lehet élni.",
-    "Két dolgot nem tudok megmagyarázni. A fúrómagok melegen jönnek fel, néhány fokkal melegebben, mint amilyen a kőzet lehetne. És negyvenpercenként zúg a talaj, egy mély, egyenletes hang a fúrószáron át, mintha valahol lent egy gép járna. Nkem szerint hőciklus. Nkem sem hiszi el.",
-    "A raktárban hat oxigénpalackból kettő volt. Valaki járt itt előttünk, és elvitte a többit. A felmérés szerint lent a lávacsőben van egy régebbi Aurora-menedék. Lemegyünk."
-   ]
-  },
-  "exp_ares7_0": {
-   "title": "ARES-7 - felderítőnapló, 212. szol",
-   "subtitle": "Yusuf Kaya parancsnok",
-   "pages": [
-    "A Bárka-2 küldött ki minket, hogy felderítsük a deltát egy második településhez. Kilenc szollal ezelőtt a kolónia elhallgatott. Se hibaüzenet, se jeladó. Semmi.",
-    "Aztán a dűnéken elkapott a vihar. Egy lökés megemelte a rover orrát és a hátára fordította. Rafael sisakjának tömítése megrepedt; Mei leragasztotta. A rover nem áll vissza, az akkuk a homok alatt vannak.",
-    "A régi Jezero-felmérés szerint háromszáz méterrel arrébb van egy meteorológiai állomás és egy ellátmányraktár. Pirkadatkor indulunk, ha lesz pirkadat. A jeladót bekapcsolva hagytuk."
-   ]
-  },
-  "exp_ares7_1": {
-   "title": "ARES-7 - orvosi feljegyzések",
-   "subtitle": "Dr. Mei Lin",
-   "pages": [
-    "Rafael szivárgását a ragasztószalag és a makacsság tartja. Az állomás barométere szerint a vihar negyven szolig tart. A raktárban oxigéngyertyák, kéthétnyi élelem és egy rádió van, amely csak a Bárka-2 vivőhangját fogja. Hangokat nem.",
-    "A vihar előtt a kanyonfal tövében, egy szivárgásnál sötét gyepeket mintáztam a nedves sziklán. A terepmikroszkóp alatt osztódnak. Óvatos voltam. Nem hiszem, hogy tőlünk származnak.",
-    "A régi felmérés egy száraz barlangot jelöl a kanyonfalban, széltől védve. Ott várjuk ki a vihart. Ha a Bárka-2 hív, a gerincről halljuk."
-   ]
-  },
-  "exp_vega_0": {
-   "title": "CRYOBOT VEGA - felszíni napló",
-   "subtitle": "Dr. Anja Petrova, vezető kutató",
-   "pages": [
-    "Az olvasztószonda elindult. Három kilométer jég az óceán fölött, mögötte üvegszálas kötél, az orrában hidrofon. A mostani ütemben tizenegy nap múlva ér folyékony vízhez.",
-    "Itt a Jupiter betölti az ég felét. A doziméterek egész nap kattognak; a víztartályok mögött alszunk. Hana tartja a kapcsolatot a ganümédészi relével. Kofi úgy beszél a csörlőhöz, mint egy lóhoz.",
-    "A jeladó megy. Ha üres a tábor, mire ideérsz, a fúrólyuknál vagyunk."
-   ]
-  },
-  "exp_vega_1": {
-   "title": "CRYOBOT VEGA - fúrólyuk-jegyzetek",
-   "subtitle": "Kofi Mensah, fúrómérnök",
-   "pages": [
-    "11. nap: átjutottunk. A szonda az óceánban van. Nyomás és sótartalom pont, ahogy előre jeleztük. Aztán a hidrofon. Kattogás. Ritmikus, ereszkedő és emelkedő, nem jégrepedés, nem kürtő.",
-    "12. nap: Anja a szonda szonárjával pingelt. Három ping. Valami három kattanással válaszolt. Megismételtük öttel. Öt jött vissza.",
-    "13. nap: kilencszáz méteren elszakadt a kötél. Nem kopott el. Simán elvágták. A szonda vészbójájának át kell olvadnia a vékony jégen a déli barlangban. Hana szerint elmegyünk érte. Megyünk."
-   ]
-  },
-  "exp_kraken_0": {
-   "title": "KRAKEN-PART - léggömbnapló",
-   "subtitle": "Jun Park, léggömbös",
-   "pages": [
-    "Azt mondták, a léghajó a legbiztonságosabb módja a Titán átszelésének. A Földénél négyszer sűrűbb levegőben könnyű a felhajtóerő. Aztán egy metánzivatar leszakította a burkot az orrnál, és lehulltunk, mint egy falevél.",
-    "A gondola összetört, de a héj kitartott. Lars beindította a fűtést a tartalék cellával. Amara kihozta a mintahálóit, mielőtt megállíthattam volna.",
-    "A Kraken-tenger közel van; a leszállóegység által ledobott parti tábor gyalog elérhető. Visszük a csónakkészletet és a fűtőket. A jeladó bekapcsolva."
-   ]
-  },
-  "exp_kraken_1": {
-   "title": "KRAKEN-PART - kémiai jegyzetek",
-   "subtitle": "Dr. Amara Okafor",
-   "pages": [
-    "A tenger pezseg. Ahogy egy tört fokkal melegszik, nitrogén válik ki a metánból; a felszín egész foltjai felforrnak és eltűnnek. A régi radar „varázsszigetei”. Áthajóztunk az egyiken.",
-    "A hálókban: hártyák. Membránok, de nem zsírból. Akrilnitril, azt hiszem, baktériumnyi üreges gömbökké görbülve. A modellek szerint az itteni élet így nézne ki. A modelleknek igazuk volt.",
-    "A második zivatarban felborult a csónak. A minták nagy része megmaradt. A nyugati dombon van egy előre ledobott menedék. Odamegyünk, és melegen tartjuk magunkat."
-   ]
-  },
-  "exp_longnight_0": {
-   "title": "HOSSZÚ ÉJ - kapszulanapló",
-   "subtitle": "Odile Marchand parancsnok",
-   "pages": [
-    "A Magvető felderítőkapszulájával jöttünk, hárman, egy évtizeddel maga a Magvető előtt. A Proxima d kötött forgású: egyik arca a csillag felé néz, ez a sötétbe. Leszálláskor eltört a talp. A kapszula nem repül többé.",
-    "A láthatáron fények vannak. Nem csillagok. Egy városnyi gép mászik a terminátor mentén, vágja a sziklát és elnyeli. Nem vesz észre minket.",
-    "Ravi közelebb akar menni. Én is. Visszük a felmérőkészletet. A jeladó bekapcsolva."
-   ]
-  },
-  "exp_longnight_1": {
-   "title": "HOSSZÚ ÉJ - megfigyelési jegyzetek",
-   "subtitle": "Dr. Ravi Iyer, nyelvész",
-   "pages": [
-    "Az aratógép fényei nem véletlenszerűek. Csoportokban ismétlődnek. Tizennyolcat már lerajzoltam alakzatként; némelyik elég gyakran tér vissza ahhoz, hogy szó legyen.",
-    "Egy csoport mindig akkor jön, amikor a gép a tábor felé fordul. Az alakja után nevezem el: két horog és egy vonal. Senna szerint úgy hangzik, mint „sha”. Nem tudom, hogyan hall egy fényt.",
-    "Tegnap éjjel valami elsétált a tábor mellett. Magas. Csendes. Sokáig nézte a jegyzetfüzetet a kezemben. Átköltözünk a gerincbeli menedékbe."
-   ]
   }
  },
  "tapes": {
@@ -441,286 +351,6 @@
      "at": 420,
      "who": "",
      "text": "[a szalag vége]"
-    }
-   ]
-  },
-  "exp_selene4_2": {
-   "title": "Szalag: SELENE-4, a csőbeli menedék",
-   "subtitle": "Utolsó felvétel",
-   "lines": [
-    {
-     "at": 0,
-     "who": "",
-     "text": "[egy lezárt szoba sziszegése; ventilátor]"
-    },
-    {
-     "at": 40,
-     "who": "Brandt",
-     "text": "Csőbeli menedék, kilencedik nap. Az RTG még megy. Valaki feltöltötte ezt a helyet, aztán elment."
-    },
-    {
-     "at": 130,
-     "who": "Adeyemi",
-     "text": "A felszíni relén bejött egy földi adás. A holdprogramot törölték."
-    },
-    {
-     "at": 220,
-     "who": "Adeyemi",
-     "text": "Törölték. Mint egy vonatot."
-    },
-    {
-     "at": 300,
-     "who": "Ortega",
-     "text": "Akkor senki sem jön. Harminc napra van levegőnk, ha átalusszuk a nagyját."
-    },
-    {
-     "at": 390,
-     "who": "Brandt",
-     "text": "Lezárjuk az ajtót és várunk. Valaki visszajön a jégért. Muszáj nekik."
-    },
-    {
-     "at": 480,
-     "who": "Ortega",
-     "text": "Aki ezt hallja: a jég valódi. Mondd meg nekik, hogy a jég valódi."
-    },
-    {
-     "at": 570,
-     "who": "",
-     "text": "[hosszú, mély zúgás a falakon át]"
-    },
-    {
-     "at": 660,
-     "who": "Adeyemi",
-     "text": "...Tessék. Negyven perc. Most közelebb van."
-    },
-    {
-     "at": 750,
-     "who": "Brandt",
-     "text": "Napló ki. Kíméljük az akkut."
-    },
-    {
-     "at": 820,
-     "who": "",
-     "text": "[zúgás]"
-    }
-   ]
-  },
-  "exp_ares7_2": {
-   "title": "Szalag: ARES-7, a kanyonbarlang",
-   "subtitle": "Utolsó felvétel",
-   "lines": [
-    {
-     "at": 0,
-     "who": "",
-     "text": "[szél, messze, a sziklán át]"
-    },
-    {
-     "at": 40,
-     "who": "Duarte",
-     "text": "Fogtam valamit. A Bárka-2 frekvenciája. Egy felvétel."
-    },
-    {
-     "at": 120,
-     "who": "Bárka-2 (automata)",
-     "text": "A Bárka-2 karantén alatt áll. Ne térjenek vissza. Ne közelítsenek. A Bárka-2 karantén"
-    },
-    {
-     "at": 210,
-     "who": "Kaya",
-     "text": "Kapcsold ki."
-    },
-    {
-     "at": 270,
-     "who": "Lin",
-     "text": "Karantén. Mitől? Nincs kórokozó a Marson. Nem volt."
-    },
-    {
-     "at": 360,
-     "who": "Lin",
-     "text": "Hacsak nem várt itt valami arra, hogy meleget és vizet hozzunk neki."
-    },
-    {
-     "at": 450,
-     "who": "Kaya",
-     "text": "Maradunk. Senkihez sem visszük vissza. Ez a döntés."
-    },
-    {
-     "at": 540,
-     "who": "Lin",
-     "text": "Aki megtalálja: a mintáim a tokban vannak. Tartsátok lezárva."
-    },
-    {
-     "at": 620,
-     "who": "Lin",
-     "text": "A gyepek nem tőlünk vannak. A Mars sosem volt halott. Csak várt."
-    },
-    {
-     "at": 720,
-     "who": "",
-     "text": "[zúgás]"
-    }
-   ]
-  },
-  "exp_vega_2": {
-   "title": "Szalag: VEGA, a jégbarlang",
-   "subtitle": "Utolsó felvétel",
-   "lines": [
-    {
-     "at": 0,
-     "who": "",
-     "text": "[kattogás, lassú, a jég alatt]"
-    },
-    {
-     "at": 50,
-     "who": "Sato",
-     "text": "Itt a bója. Még mindig rögzít. Lejátszom az utolsó órát."
-    },
-    {
-     "at": 140,
-     "who": "",
-     "text": "[kattanások: egy, kettő, három... válasz: egy, kettő, három]"
-    },
-    {
-     "at": 230,
-     "who": "Petrova",
-     "text": "Megismétli a pingjeinket. Megtanulja őket."
-    },
-    {
-     "at": 320,
-     "who": "Mensah",
-     "text": "Nyög a jég. Tegnap nem volt ilyen szűk a barlang."
-    },
-    {
-     "at": 410,
-     "who": "Sato",
-     "text": "Negyven perc múlva nyílik a reléablak. Mindent el tudok küldeni."
-    },
-    {
-     "at": 500,
-     "who": "Petrova",
-     "text": "Küldd el. Az egészet. Valakinek tudnia kell, hogy van ott lent valaki."
-    },
-    {
-     "at": 590,
-     "who": "",
-     "text": "[mély reccsenés; elmozduló jég]"
-    },
-    {
-     "at": 650,
-     "who": "Petrova",
-     "text": "Maradunk és hallgatjuk. Ez a legszebb, amit valaha hallottunk."
-    },
-    {
-     "at": 740,
-     "who": "",
-     "text": "[kattogás, közelebb. Aztán semmi.]"
-    }
-   ]
-  },
-  "exp_kraken_2": {
-   "title": "Szalag: KRAKEN-PART, a dombi menedék",
-   "subtitle": "Utolsó felvétel",
-   "lines": [
-    {
-     "at": 0,
-     "who": "",
-     "text": "[egy fűtő kattogása; sűrű, lassú szél]"
-    },
-    {
-     "at": 40,
-     "who": "Ekdahl",
-     "text": "A cella tizenkét százalékon. A fűtők négy napig bírják."
-    },
-    {
-     "at": 120,
-     "who": "Okafor",
-     "text": "Akkor kitesszük a mintákat. A hidegben örökké elállnak."
-    },
-    {
-     "at": 200,
-     "who": "Park",
-     "text": "A Titán mindent megőriz. Jeget, esőt, minket."
-    },
-    {
-     "at": 290,
-     "who": "Okafor",
-     "text": "Aki megtalálja a tokot: ne melegítse fel. Mínusz száznyolcvan fokon élnek."
-    },
-    {
-     "at": 380,
-     "who": "Ekdahl",
-     "text": "Jun, játszd el megint azt a dalt. Amelyik a tengerről szól."
-    },
-    {
-     "at": 450,
-     "who": "Park",
-     "text": "[dúdolás]"
-    },
-    {
-     "at": 560,
-     "who": "Ekdahl",
-     "text": "Rögzítsd az időt. Rögzítsd, hogy itt voltunk. Rögzítsd, hogy gyönyörű volt."
-    },
-    {
-     "at": 650,
-     "who": "",
-     "text": "[zúgás]"
-    }
-   ]
-  },
-  "exp_longnight_2": {
-   "title": "Szalag: HOSSZÚ ÉJ, a gerinc menedéke",
-   "subtitle": "Utolsó felvétel",
-   "lines": [
-    {
-     "at": 0,
-     "who": "",
-     "text": "[halk, emelkedő hang, nem emberi]"
-    },
-    {
-     "at": 40,
-     "who": "Holt",
-     "text": "Bejöttek. Hárman. Magasabbak az ajtónál."
-    },
-    {
-     "at": 120,
-     "who": "Iyer",
-     "text": "Sha ren. Sha ren. Azt hiszem, azt jelenti... üdv. Jó találkozást."
-    },
-    {
-     "at": 210,
-     "who": "",
-     "text": "[megint a hang: „sha ren”]"
-    },
-    {
-     "at": 290,
-     "who": "Iyer",
-     "text": "Elvette a füzetemet. Ezt adta érte: egy gömböt, meleg, csupa fény."
-    },
-    {
-     "at": 380,
-     "who": "Marchand",
-     "text": "Felfelé mutatnak. Kifelé. A peremen lévő fekete csillag felé."
-    },
-    {
-     "at": 460,
-     "who": "Holt",
-     "text": "Azt akarják, hogy menjünk velük."
-    },
-    {
-     "at": 540,
-     "who": "Marchand",
-     "text": "Rögzítsd. Kapcsolatfelvétel, Proxima d. A legénység önként tart velük."
-    },
-    {
-     "at": 620,
-     "who": "Iyer",
-     "text": "Aki utánunk jön: tanulja meg a szavakat. Arra figyelnek, aki megtanulja a szavakat."
-    },
-    {
-     "at": 720,
-     "who": "",
-     "text": "[a hang, elhalkulva]"
     }
    ]
   }
@@ -1134,6 +764,34 @@
     "> archivum\nAz Umbrát nézed. A sötétség körüli fénygyűrű csillagfény, amelyet a fekete lyuk egészen körbehajlít; a közepén a sötét egy ajtó, ami csak egy irányba nyílik.",
     "> archivum\nMi is olyanok voltunk egykor, mint a bárka gyermekei, egy saját, rég elveszett világon. Megtanultunk világ nélkül élni. Te is megtanulhatod: a sétány portása kulcsot ad a lakosztályokhoz. A kulcs a tiéddé teszi a szobát, a benne lévő ágyat pedig az ébredésed helyévé.",
     "> archivum\nKereskedj az ellátóval ételért, a mesterrel eszközökért, az építővel a paneljeinkért és fényeinkért. Az archivárius gravitonzsetonra váltja a zöld köveidet. Hozz nekünk flerszilánkot, kriogyöngyöt és élő világok mintáit; sosem unjuk meg őket. Isten hozott a Halón."
+   ]
+  },
+  "terminal_51": {
+   "title": "HÉLIOSZ OBSZERVATÓRIUM",
+   "subtitle": "utolsó bejegyzések, hatfős legénység",
+   "pages": [
+    "> naplo 2081-03-02\nA Föld kilencedike óta nem válaszol. A vénuszi relé sem mond semmit. A pajzsot a Nap felé tartjuk, a koronográf fut, mert ez a munka, és mert könnyebb, mint gondolkodni.",
+    "> naplo 2081-04-17\nA 41-es napfoltcsoport ma vonult át a korongon, a legnagyobb, amit valaha katalogizáltunk. Ana ragaszkodik hozzá, hogy naplózzuk őket. Naplózzuk. Ez még mindig a valaha épített legjobb távcső, és rajtunk kívül senki sem maradt, aki belenézzen.",
+    "> naplo 2081-06-30\nMás célpont híján az Alfa Centaurira fordítottuk a koronográfot. Két világ, ami megéri a nevet: egy jéghold az A óriása körül, alatta tenger, ami tükörként veri vissza a radart; és a B körül egy bolygó, ami üregesen kong a szeizmikus modellünkben. A pályák csatolva.",
+    "> naplo 2081-09-12\nNegyven napra elég levegő. Lefekszünk a podokba, és hagyjuk, hogy az állomás döntsön. Ha ezt olvasod, a pályák már a navigátorodban vannak. Menj, és nézd meg őket helyettünk.\n\nPÁLYAADATOK ÁTKÜLDVE: RIME, HOLLOW (ALFA CENTAURI)"
+   ]
+  },
+  "terminal_52": {
+   "title": "JÉGKÚT",
+   "subtitle": "vael relé, a hajó számítógépének fordítása",
+   "pages": [
+    "> rele\n[FORDÍTÁS: alacsony megbízhatóság]\nKilenc kilométernyi jégen olvasztottuk át ezt a kutat, hogy halljuk a tengert. A tenger nem néma. Valami énekel benne, apálykor, amikor a Toliman a legerősebben húz.",
+    "> rele\nMély Kórusnak hívjuk, bár szerintünk egyetlen állat. Az éneke hosszabb az állomásunknál. Láttuk a hátát elúszni a harang alatt; a végét nem láttuk.",
+    "> rele\nNe ússz messze a harangtól. A Kórus nem kegyetlen, de kíváncsi, és nagyon nagy. Ha hajóval szállsz le a jégre, fegyverezd fel; a Kórus már tört át alulról a kérgen."
+   ]
+  },
+  "terminal_53": {
+   "title": "FÉREGŐRSÉG",
+   "subtitle": "vael relé, a hajó számítógépének fordítása",
+   "pages": [
+    "> rele\nEnnek a világnak a talaja több üreg, mint kő. A fúrók tették ilyenné: az anyahajódnál hosszabb férgek, amelyek megeszik a követ, és iszapot hagynak maguk után.",
+    "> rele\nA szeizmográfok számolják őket. Ebben az évszakban három haladt el a poszt alatt; egy feljött az északi síkságon, aztán újra lebukott. Érzik a lépteket; a hajtóműveket még jobban.",
+    "> rele\nHa a talaj zümmög, menj onnan. Ha a hajód a síkságon áll, adj neki hangot: a fúrók elfordulnak az éles hangtól és a tűztől. A kristály, amit hagynak, énekel, amikor elhaladnak. Figyelj rá."
    ]
   }
  },

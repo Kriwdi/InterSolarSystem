@@ -304,6 +304,35 @@
       "min_tier": 7,
       "via_mothership": true,
       "hidden": true
+    },
+    {
+      "id": "sun",
+      "kind": "planet",
+      "transfer_days": 120,
+      "synodic_days": 0,
+      "status": "landing",
+      "min_tier": 5,
+      "via_mothership": true
+    },
+    {
+      "id": "rime",
+      "kind": "moon",
+      "transfer_days": 25600,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
+    },
+    {
+      "id": "hollow",
+      "kind": "planet",
+      "transfer_days": 25600,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
     }
   ]
 }

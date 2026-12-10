@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:sun",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "intersolarsystem:sun_surface"
+    },
+    "settings": "intersolarsystem:sun"
+  }
+}

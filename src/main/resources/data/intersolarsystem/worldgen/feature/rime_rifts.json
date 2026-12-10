@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "canyons",
+  "primary": "intersolarsystem:rime_ice",
+  "secondary": "intersolarsystem:brine_vein_ice",
+  "accent": "intersolarsystem:rime_frost",
+  "height": 22
+}

@@ -393,5 +393,20 @@
   -119,
   -15,
   -218
+ ],
+ "sun/helios_observatory": [
+  -39,
+  -20,
+  -31
+ ],
+ "rime/ice_well": [
+  -20,
+  -32,
+  -18
+ ],
+ "hollow/worm_watch": [
+  -16,
+  -14,
+  -37
  ]
 }

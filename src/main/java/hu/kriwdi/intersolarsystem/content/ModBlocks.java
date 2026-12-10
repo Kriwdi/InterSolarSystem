@@ -391,5 +391,6 @@ public final class ModBlocks {
 		OuterBlocks.initialize();
 		VaelBlocks.initialize();
 		WeatheredBlocks.initialize();
+		StarBlocks.initialize();
 	}
 }

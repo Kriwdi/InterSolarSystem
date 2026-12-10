@@ -1,0 +1,14 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "intersolarsystem:hollow_basalt",
+  "top": "intersolarsystem:burrow_silt",
+  "alt": "intersolarsystem:cave_moss",
+  "alt_chance": 0.05,
+  "under": "intersolarsystem:burrow_silt",
+  "depth": 2,
+  "ore": "minecraft:deepslate_iron_ore",
+  "ore_chance": 50,
+  "patch": "intersolarsystem:cave_moss",
+  "patch_scale": 40,
+  "patch_cut": 0.74
+}

@@ -196,6 +196,11 @@ public final class ModItems {
 	/** Scoops corona plasma on a Sun flyby (eight dives); the crystals it brings back fuel a reactor in full. */
 	public static final Item CORONA_SAMPLER = register("corona_sampler", Item::new, new Item.Properties().durability(8));
 
+	/** Hollow: the shard of a singing crystal (it hums; the lab reads it, the Vael pay for it). */
+	public static final Item SINGING_CRYSTAL_SHARD = register("singing_crystal_shard", Item::new,
+			new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	/** Rime: a polyp of the glowing reef on the sea floor (light, and food for the lab's cultures). */
+	public static final Item REEF_POLYP = register("reef_polyp", Item::new, new Item.Properties());
 	public static final Item SOLAR_PLASMA_CRYSTAL = register("solar_plasma_crystal", Item::new,
 			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE));
 

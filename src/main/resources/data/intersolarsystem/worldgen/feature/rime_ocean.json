@@ -1,0 +1,9 @@
+{
+  "type": "intersolarsystem:subsurface_ocean",
+  "floor": "intersolarsystem:abyssal_ooze",
+  "life": "intersolarsystem:glow_reef",
+  "colony": "intersolarsystem:glow_reef",
+  "vent": "minecraft:magma_block",
+  "floor_y": 8,
+  "shell": 24
+}

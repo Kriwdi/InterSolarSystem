@@ -1,0 +1,12 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "intersolarsystem:rime_ice",
+  "top": "intersolarsystem:rime_frost",
+  "alt": "intersolarsystem:rime_ice",
+  "alt_chance": 0.12,
+  "under": "intersolarsystem:rime_ice",
+  "depth": 2,
+  "patch": "intersolarsystem:brine_vein_ice",
+  "patch_scale": 60,
+  "patch_cut": 0.7
+}

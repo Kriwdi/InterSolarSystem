@@ -68,7 +68,11 @@ public final class CommsDelay {
 			Map.entry("proxima_d", new Orbit(0.029, 0.0140, 1.0, true)),
 			Map.entry("proxima_b", new Orbit(0.049, 0.0307, 2.5, true)),
 			Map.entry("proxima_c", new Orbit(1.49, 5.21, 4.0, true)),
-			Map.entry("umbra", new Orbit(42.0, 210.0, 0.4, true)));
+			Map.entry("umbra", new Orbit(42.0, 210.0, 0.4, true)),
+			Map.entry("sun", new Orbit(0.12, 0.04, 2.0, false)),
+			// Alpha Centauri is 0.2 light years from Proxima: from Earth, about as far.
+			Map.entry("rime", new Orbit(1.3, 1.4, 0.8, true)),
+			Map.entry("hollow", new Orbit(0.9, 0.85, 3.1, true)));
 
 	/** Moons (and orbits, rings) from their planet, in light-seconds. */
 	static final Map<String, Double> MOONS = Map.ofEntries(

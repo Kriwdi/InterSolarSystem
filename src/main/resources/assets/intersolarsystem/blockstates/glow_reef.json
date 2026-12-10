@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/glow_reef"
+      },
+      {
+        "model": "intersolarsystem:block/glow_reef",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/glow_reef",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/glow_reef",
+        "y": 270
+      }
+    ]
+  }
+}
