@@ -280,6 +280,17 @@ public final class Mothership extends SavedData {
 		return fault;
 	}
 
+	/** Clears the open fault (the vent drone cleared the ducts). */
+	public void clearFault(MinecraftServer server) {
+		if (fault.isEmpty()) {
+			return;
+		}
+		broadcast(server, Component.translatable("mothership.intersolarsystem.fault_fixed",
+				Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.GREEN));
+		fault = "";
+		setDirty();
+	}
+
 	/** Breaks something aboard (a fault from {@code coolant}, {@code power}, {@code air}) unless one is already open. */
 	public void breakDown(MinecraftServer server, String what) {
 		if (!fault.isEmpty()) {
@@ -549,6 +560,10 @@ public final class Mothership extends SavedData {
 	// ---------------------------------------------------------------- helm
 	public void helm(ServerLevel level, BlockPos pos, ServerPlayer player) {
 		long now = level.getServer().overworld().getGameTime();
+		if (fault.equals("vents")) {
+			VentDrone.launch(level, player, this);
+			return;
+		}
 		if (!fault.isEmpty()) {
 			net.minecraft.world.item.ItemStack held = player.getMainHandItem();
 			if (!held.is(hu.kriwdi.intersolarsystem.content.ModItems.REPAIR_KIT)) {
@@ -580,6 +595,15 @@ public final class Mothership extends SavedData {
 							Component.translatable("mothership.intersolarsystem.place." + target),
 							Math.max(0, (arrival - now) / 1200)));
 			Flyby.helmLines(level.getServer(), this, panel, player, now);
+			if (VoyageEvents.cabinWaiting() || VoyageEvents.cabinAlongside()) {
+				panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.INFO,
+						Component.translatable("voyage.intersolarsystem.helm_distress"));
+				panel.button(Component.translatable("voyage.intersolarsystem.helm_board"), () -> VoyageEvents.board(player));
+			}
+			if (VoyageEvents.storming(now) || VoyageEvents.stormWarning(now)) {
+				panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.BAD,
+						Component.translatable("voyage.intersolarsystem.helm_storm"));
+			}
 			panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
 		}
@@ -699,6 +723,7 @@ public final class Mothership extends SavedData {
 		long left = arrival - now;
 		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
 		if (!fault.isEmpty()) {
+			VoyageEvents.stormOnly(server, now);
 			// Holding course until the fault is fixed: the arrival moves back with the clock.
 			arrival += 20;
 			setDirty();
@@ -708,29 +733,8 @@ public final class Mothership extends SavedData {
 			}
 			return;
 		}
-		if (space != null && left > 0 && now % 2400 < 20) {
-			// Something happens on the way; sometimes it breaks something that needs hands.
-			String event = List.of("micrometeors", "solar_flare", "drift", "systems")
-					.get(space.getRandom().nextInt(4));
-			broadcast(server, Component.translatable("mothership.intersolarsystem.event." + event)
-					.withStyle(ChatFormatting.GOLD));
-			boolean shielded = SpaceCrane.has(server, SpaceCrane.Module.SHIELDING)
-					&& (event.equals("micrometeors") || event.equals("solar_flare"));
-			if (shielded) {
-				broadcast(server, Component.translatable("space_crane.intersolarsystem.shielded")
-						.withStyle(ChatFormatting.AQUA));
-			}
-			if (!event.equals("drift") && !shielded && space.getRandom().nextFloat() < 0.5F && !space.players().isEmpty()) {
-				List<String> faults = SpaceCrane.has(server, SpaceCrane.Module.WING)
-						? FAULTS.stream().filter(f -> !f.equals("power")).toList() : FAULTS;
-				fault = faults.get(space.getRandom().nextInt(faults.size()));
-				setDirty();
-				broadcast(server, Component.translatable("mothership.intersolarsystem.fault_new",
-						Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.RED));
-				space.players().forEach(p -> space.playSound(null, p.blockPosition(),
-						hu.kriwdi.intersolarsystem.content.ModSounds.OXYGEN_ALARM, SoundSource.PLAYERS, 0.8F, 0.6F));
-			}
-		}
+		// Something may happen on the way: how likely and what depends on where along the leg (VoyageEvents).
+		VoyageEvents.tick(server, this, now);
 		if (left <= 0) {
 			hu.kriwdi.intersolarsystem.progress.ShipLog.record(server, "arrive",
 					"@mothership.intersolarsystem.place." + target);

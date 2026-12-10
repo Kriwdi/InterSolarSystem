@@ -61,6 +61,7 @@ DROPS = {"singing_crystal": ("singing_crystal_shard", 1, 3), "glow_reef": ("reef
 ITEMS = {
     "singing_crystal_shard": ("Singing Crystal Shard", "Splitter des singenden Kristalls", "Éneklő kristályszilánk"),
     "reef_polyp": ("Glow Reef Polyp", "Leuchtriff-Polyp", "Világító zátonypolip"),
+    "resonator_crystal": ("Resonator Crystal", "Resonatorkristall", "Rezonátorkristály"),
 }
 
 
@@ -74,6 +75,13 @@ def icon(name):
             for x in range(8 - half, 8 + half + 1):
                 if 0 <= x - (y - 8) // 3 < 16:
                     px[x - (y - 8) // 3, y] = mix(hexc("f0e8ff"), hexc("5a4a8a"), abs(x - 8) / 3 + (y - 2) / 30)
+    elif name == "resonator_crystal":
+        # A clear hexagonal prism, violet at the core, with the growth bands of the cell.
+        for y in range(1, 15):
+            half = 3 if 3 <= y <= 12 else 2 if y in (2, 13) else 1
+            for x in range(8 - half, 8 + half):
+                c = mix(hexc("f4eeff"), hexc("8a6ad0"), abs(x - 7.5) / 3.5)
+                px[x, y] = mix(c, hexc("c8b0ff"), 0.5) if y % 3 == 0 else c
     else:
         for y in range(9, 15):
             px[7, y] = px[8, y] = hexc("2a5a5a")

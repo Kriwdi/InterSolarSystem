@@ -304,6 +304,10 @@ public final class ModBlocks {
 	public static final Block WATER_RECYCLER = register("water_recycler", WaterRecyclerBlock::new,
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable());
 
+	/** The collar on a derelict brought alongside the mothership: back to the hangar (spaceport.VoyageEvents). */
+	public static final Block RETURN_COLLAR = register("return_collar", ReturnCollarBlock::new,
+			BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F).sound(SoundType.METAL).lightLevel(s -> 6)
+					.noLootTable());
 	public static final Block POWER_PANEL = register("power_panel", PowerPanelBlock::new,
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable()
 					.lightLevel(s -> 4));

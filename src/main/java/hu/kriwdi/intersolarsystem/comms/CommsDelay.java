@@ -118,6 +118,22 @@ public final class CommsDelay {
 		return ShipNavigation.placeOf(dim.identifier().toString());
 	}
 
+	/**
+	 * How far from the Sun a place is (AU; a mothership station by its body): Proxima's and Alpha Centauri's worlds are
+	 * interstellar, the Oort cloud deep.
+	 */
+	public static double sunDistance(String place) {
+		String body = place.endsWith("_orbit") && !place.equals("earth_orbit") ? place.replace("_orbit", "") : place;
+		if (body.equals("earth_orbit") || body.equals("moon")) {
+			return 1.0;
+		}
+		Orbit o = ORBITS.get(root(body));
+		if (o == null) {
+			return 1.0;
+		}
+		return o.proxima() ? PROXIMA_AU : o.au();
+	}
+
 	/** The body whose orbit a place moves on ("moon" goes with "earth"). */
 	static String root(String place) {
 		String p = place;

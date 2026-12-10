@@ -37,6 +37,9 @@ public class ShipJourney implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		if (System.getenv("ISS_QUICK") != null) {
+			return;
+		}
 		try (TestSingleplayerContext game = context.worldBuilder().setUseConsistentSettings(false).create()) {
 			context.waitTicks(60);
 			game.getServer().runCommand("gamemode creative @a");

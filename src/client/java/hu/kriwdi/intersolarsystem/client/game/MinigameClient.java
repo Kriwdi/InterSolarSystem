@@ -23,6 +23,10 @@ public final class MinigameClient {
 
 	public static void register() {
 		add("flyby", FlybyScreen::new);
+		add("spectrum", SpectrumScreen::new);
+		add("crystal", CrystalScreen::new);
+		add("telescope", TelescopeScreen::new);
+		add("vent_drone", VentDroneScreen::new);
 		ClientPlayNetworking.registerGlobalReceiver(Minigames.Open.TYPE, (payload, context) -> context.client().execute(() -> {
 			Function<Minigames.Open, Screen> make = SCREENS.get(payload.kind());
 			if (make != null) {

@@ -201,6 +201,11 @@ public final class ModItems {
 			new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
 	/** Rime: a polyp of the glowing reef on the sea floor (light, and food for the lab's cultures). */
 	public static final Item REEF_POLYP = register("reef_polyp", Item::new, new Item.Properties());
+	/** The vent drone: goes into the mothership's ducts after crawlers (spaceport.VentDrone); three lost runs break it. */
+	public static final Item VENT_DRONE = register("vent_drone", Item::new, new Item.Properties().durability(3));
+	/** Grown at the lab bench from three singing crystal shards: the heart of the ship's sonic deterrent. */
+	public static final Item RESONATOR_CRYSTAL = register("resonator_crystal", Item::new,
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE));
 	public static final Item SOLAR_PLASMA_CRYSTAL = register("solar_plasma_crystal", Item::new,
 			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE));
 

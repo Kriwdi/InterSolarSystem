@@ -793,6 +793,51 @@
     "> relay\nThe seismographs count them. Three passed this season under the post; one came up through the plain to the north and went down again. They feel footsteps; they feel engines more.",
     "> relay\nIf the ground hums, leave it. If your ship sits on the plain, give it a voice: the burrowers turn from a sharp sound, and from fire. The crystal they leave sings when they pass. Listen to it."
    ]
+  },
+  "terminal_54": {
+   "title": "CABIN 7-KESTREL",
+   "subtitle": "escape cabin, beacon on since 2082",
+   "pages": [
+    "> log day 1\nThe tender broke up past Ceres. I got the cabin clear. Air for a year if I sit still, water for longer. Beacon on. Somebody will come; people always came.",
+    "> log day 190\nI have planted the seed packet from the emergency kit in the filter tray. Four beans came up. I talk to them. They are doing better than I am.",
+    "> log day 340\nIf you are reading this I did not make it, and that is fine. Take the beans. They are the hardiest thing I ever met. Grow them somewhere with a sky."
+   ]
+  },
+  "terminal_55": {
+   "title": "CABIN ORPHEUS-2",
+   "subtitle": "survey pod, automatic beacon",
+   "pages": [
+    "> log\nThe main ship went on to the Kuiper belt without us when the reactor scrammed. Captain's orders: save the many. She was right. We waved.",
+    "> log\nMarta and I mapped thirty-one comets from this window. Their orbits are in the cabin's memory, corrected to the day. They were going to be the first map of the dark.",
+    "> log\nMarta went first, peacefully. I finished the map for both of us. It is yours now; the next ship to come this way will not have to fly blind. That was the whole point."
+   ]
+  },
+  "terminal_56": {
+   "title": "CABIN LULLABY",
+   "subtitle": "family cabin, beacon looping a recording",
+   "pages": [
+    "> recording\n(a child's voice) Hello ship! This is Pip. Mum says I should record a message for whoever finds us, so: hello. We have a game where we count stars. I got to nine thousand.",
+    "> log\nPip is asleep. The children's ark made it through the gate; we saw its engines from here. Three hundred kids, going to a green world. We stayed so the cabin's spare air could go with them.",
+    "> log\nWe are not sad. Tell anyone at Proxima that the Liu family sends their love, and that Pip counted to nine thousand and four."
+   ]
+  },
+  "terminal_57": {
+   "title": "CABIN HALCYON",
+   "subtitle": "maintenance cabin, beacon on low power",
+   "pages": [
+    "> log\nI was fixing the relay at the edge of the belt when the Fall came. The relay still works. I made sure of that before anything else.",
+    "> log\nThe relay talks to the cabin. Every week it says the same thing: somewhere out there a few stations are still answering. Mars. A camp on Earth. Not many, but not none.",
+    "> log\nSo it was worth it. If you are out here, you are proof. Keep the relays running, keep answering. The locker has the spares I did not get to use."
+   ]
+  },
+  "terminal_58": {
+   "title": "CABIN WAYFARER",
+   "subtitle": "courier cabin, beacon and letters",
+   "pages": [
+    "> log\nCourier run, Earth orbit to the outer stations. Forty-one letters aboard when the drive failed. I could not deliver them. I read none of them; that is the courier's oath.",
+    "> log\nI have copied every letter into the cabin's memory, with the addresses. Some of those people may still be out there. Some letters are just to the future, to whoever.",
+    "> log\nThe last one is mine, to you: thank you for stopping. Nobody stops for a beacon unless they still believe in something. Carry the letters on. Courier's oath."
+   ]
   }
  },
  "manuals": {

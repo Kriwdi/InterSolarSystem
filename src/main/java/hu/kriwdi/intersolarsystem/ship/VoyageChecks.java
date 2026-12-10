@@ -19,6 +19,51 @@ public final class VoyageChecks {
 	public static void check(MinecraftServer server, Logger log) {
 		checkLife(server, log);
 		checkFlyby(log);
+		checkEvents(server, log);
+	}
+
+	/**
+	 * Events by region (the belt busier than the inner system), every crawler nest reachable from the drone's panel,
+	 * and a distress cabin that stands with its log, its locker and the collar home.
+	 */
+	private static void checkEvents(MinecraftServer server, Logger log) {
+		var inner = hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.Region.at(1.0);
+		var belt = hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.Region.at(
+				hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.au("mars_orbit", "jupiter_orbit", 0.5));
+		var deep = hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.Region.at(
+				hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.au("pluto_orbit", "proxima_b_orbit", 0.5));
+		java.util.Set<String> picked = new java.util.TreeSet<>();
+		for (int i = 0; i < 40; i++) {
+			picked.add(hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.pick(belt, i / 40.0));
+		}
+		boolean reachable = true;
+		int crawlers = 0;
+		for (long seed = 1; seed <= 20; seed++) {
+			int[][] maze = hu.kriwdi.intersolarsystem.science.VentRules.maze(seed);
+			int[][] d = hu.kriwdi.intersolarsystem.science.VentRules.distances(maze, 1, 1);
+			int n = hu.kriwdi.intersolarsystem.science.VentRules.crawlers(seed, 4);
+			crawlers += n;
+			for (int[] nest : hu.kriwdi.intersolarsystem.science.VentRules.nests(seed, n)) {
+				reachable &= d[nest[1]][nest[0]] > 0;
+			}
+		}
+		ServerLevel space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		BlockPos c = hu.kriwdi.intersolarsystem.spaceport.Mothership.ORIGIN
+				.offset(hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.CABIN_OFFSET).offset(0, 40, 0);
+		hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.buildCabin(space, c, 55);
+		boolean terminal = space.getBlockState(c.offset(-1, 1, -3)).is(ModBlocks.DATA_TERMINAL);
+		boolean collar = space.getBlockState(c.offset(0, 1, 3)).is(ModBlocks.RETURN_COLLAR);
+		boolean chest = space.getBlockState(c.offset(3, 1, 2)).is(net.minecraft.world.level.block.Blocks.CHEST);
+		if (inner != hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.Region.INNER
+				|| belt != hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.Region.BELT
+				|| deep != hu.kriwdi.intersolarsystem.spaceport.VoyageEvents.Region.DEEP || belt.chance <= inner.chance
+				|| !picked.contains("micrometeors") || !reachable || !terminal || !collar || !chest) {
+			log.error("[SMOKETEST-FAIL] voyage events: regions {}/{}/{}, belt events {}, nests reachable {}, cabin"
+					+ " terminal {} collar {} chest {}", inner, belt, deep, picked, reachable, terminal, collar, chest);
+		} else {
+			log.info("[SMOKETEST] voyage events OK: inner {}/min, belt {}/min, belt events {}, {} crawlers over 20"
+					+ " ducts all reachable, distress cabin built", inner.chance, belt.chance, picked, crawlers);
+		}
 	}
 
 	/** Which legs offer a gravity assist, and that a matched pass saves time while a crash saves nothing. */

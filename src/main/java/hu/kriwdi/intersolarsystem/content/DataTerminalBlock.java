@@ -18,7 +18,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class DataTerminalBlock extends ShipFacingBlock {
 	/** Logs 0..3 are the Moon base's (told in chat); 4 and up are Earth logs, shown on the terminal's screen. */
-	public static final int LOGS = 54;
+	public static final int LOGS = 59;
 	/** Triton's outpost: reading it gives the orbit of the moon nobody names (see travel.Discoveries). */
 	public static final int HIDDEN_MOON_LOG = 35;
 	/** The Seed Sower's beacon in the Oort cloud: reading it gives the course to Proxima Centauri. */

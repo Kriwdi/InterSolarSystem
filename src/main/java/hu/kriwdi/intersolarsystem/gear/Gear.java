@@ -99,6 +99,10 @@ public final class Gear {
 			if (!player.isShiftKeyDown() && !isModItem(held)) {
 				return InteractionResult.PASS;
 			}
+			if (player instanceof ServerPlayer sp && !held.isEmpty()
+					&& hu.kriwdi.intersolarsystem.science.LabBench.use(sp, held)) {
+				return InteractionResult.SUCCESS;
+			}
 			if (player instanceof ServerPlayer sp) {
 				int learned = 0;
 				if (!held.isEmpty()) {
@@ -122,7 +126,8 @@ public final class Gear {
 	}
 
 	private static boolean study(ServerPlayer player, ItemStack stack) {
-		return isModItem(stack) && Codex.research(player, "item:" + BuiltInRegistries.ITEM.getKey(stack.getItem()));
+		// Samples are learnt at the spectrograph (science.LabBench), not by looking.
+		return isModItem(stack) && !hu.kriwdi.intersolarsystem.science.LabBench.isSample(stack) && Codex.research(player, "item:" + BuiltInRegistries.ITEM.getKey(stack.getItem()));
 	}
 
 	public static void openCodex(ServerPlayer player) {

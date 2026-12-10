@@ -13,3 +13,4 @@ block.intersolarsystem.singing_crystal|Singing Crystal|Singender Kristall|Énekl
 block.intersolarsystem.burrow_silt|Burrow Silt|Grabschlick|Járatiszap
 item.intersolarsystem.singing_crystal_shard|Singing Crystal Shard|Splitter des singenden Kristalls|Éneklő kristályszilánk
 item.intersolarsystem.reef_polyp|Glow Reef Polyp|Leuchtriff-Polyp|Világító zátonypolip
+item.intersolarsystem.resonator_crystal|Resonator Crystal|Resonatorkristall|Rezonátorkristály

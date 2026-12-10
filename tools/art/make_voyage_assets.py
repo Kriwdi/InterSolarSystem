@@ -128,13 +128,6 @@ def items():
     ], {"o": o, "B": hexc("3f76a8"), "w": hexc("e7eef2"), "W": hexc("9fc4d8")})
 
 
-if __name__ == "__main__":
-    water_recycler()
-    power_panel()
-    items()
-    print("voyage assets written")
-
-
 def flyby_items():
     o = OUTLINE
     item("corona_sampler", [
@@ -176,5 +169,57 @@ def flyby_items():
     ], {"o": hexc("5a2a08"), "Y": hexc("ffd34a"), "W": hexc("fffbe0"), "O": hexc("ff9a2c"), "R": hexc("e8461e")})
 
 
+def vent_drone():
+    o = OUTLINE
+    item("vent_drone", [
+        "................",
+        "................",
+        "..oo........oo..",
+        ".oPPo......oPPo.",
+        "..ooo.oooo.ooo..",
+        "....ooMMMMoo....",
+        "...oMMMMMMMMo...",
+        "..oMMLLMMRRMMo..",
+        "..oMMLLMMRRMMo..",
+        "...oMMMMMMMMo...",
+        "....oGGGGGGo....",
+        "...oGo.oo.oGo...",
+        "..oPPo....oPPo..",
+        "...oo......oo...",
+        "................",
+        "................",
+    ], {"o": o, "P": hexc("4a5056"), "M": hexc("c8cdd0"), "L": hexc("5dfa98"), "R": hexc("ff5a3c"),
+        "G": hexc("6a7076")})
+
+
+def return_collar():
+    """A docking collar seen from inside: a hull plate with a round hatch, a green lamp ring and a handle."""
+    img = metal_base(7171)
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d < 5.2:
+                px[x, y] = shade(hexc("5c646b"), 0.9 + 0.1 * math.sin(x + y))
+            elif d < 6.4:
+                px[x, y] = hexc("3a4046")
+            elif d < 7.2 and (x * 3 + y) % 4 == 0:
+                px[x, y] = hexc("5dfa98")
+    for x in range(5, 11):
+        px[x, 7] = hexc("e6e2d6")
+        px[x, 8] = hexc("a8a49a")
+    save(img, "block/return_collar")
+    write(ASSETS / "models/block/return_collar.json", {"parent": "minecraft:block/cube_all",
+                                                       "textures": {"all": NS + "block/return_collar"}})
+    write(ASSETS / "blockstates/return_collar.json", {"variants": {"": {"model": NS + "block/return_collar"}}})
+    item_from_block("return_collar", "block/return_collar")
+
+
 if __name__ == "__main__":
+    water_recycler()
+    power_panel()
+    items()
     flyby_items()
+    return_collar()
+    vent_drone()
+    print("voyage assets written")

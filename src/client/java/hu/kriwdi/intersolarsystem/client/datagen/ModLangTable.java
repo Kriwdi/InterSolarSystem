@@ -10054,6 +10054,330 @@ public final class ModLangTable {
 				"Glow Reef Polyp",
 				"Leuchtriff-Polyp",
 				"Világító zátonypolip");
+		add(rows, "item.intersolarsystem.resonator_crystal",
+				"Resonator Crystal",
+				"Resonatorkristall",
+				"Rezonátorkristály");
+		add(rows, "tooltip.intersolarsystem.resonator_crystal",
+				"Grown at the lab bench from 3 singing crystal shards. The heart of a sonic deterrent.",
+				"Am Labortisch aus 3 Splittern singenden Kristalls gezüchtet. Das Herz eines Schallabwehrgeräts.",
+				"A laborpadon növesztve 3 éneklő kristályszilánkból. A hangriasztó szíve.");
+		add(rows, "lab.intersolarsystem.need_shards",
+				"The growth cell needs %s singing crystal shards.",
+				"Die Zuchtzelle braucht %s Splitter singenden Kristalls.",
+				"A növesztő cellának %s éneklő kristályszilánk kell.");
+		add(rows, "lab.intersolarsystem.known",
+				"Already analysed: its codex entry is written.",
+				"Bereits analysiert: der Kodexeintrag steht.",
+				"Már elemezve: a kódexbejegyzés megvan.");
+		add(rows, "lab.intersolarsystem.spectrum_fail",
+				"The spectrum does not match: the sample burnt away for nothing. Try another.",
+				"Das Spektrum passt nicht: die Probe ist umsonst verbrannt. Versuch eine andere.",
+				"A spektrum nem egyezik: a minta hiába égett el. Próbálj egy másikat.");
+		add(rows, "lab.intersolarsystem.spectrum_exact",
+				"Analysis of %s: %s. Exact match, written to the codex.",
+				"Analyse von %s: %s. Genaue Übereinstimmung, im Kodex vermerkt.",
+				"%s elemzése: %s. Pontos egyezés, beírva a kódexbe.");
+		add(rows, "lab.intersolarsystem.spectrum_rough",
+				"Analysis of %s: %s. The elements are right, the calibration was off; written to the codex.",
+				"Analyse von %s: %s. Die Elemente stimmen, die Kalibrierung nicht; im Kodex vermerkt.",
+				"%s elemzése: %s. Az elemek stimmelnek, a kalibráció pontatlan volt; beírva a kódexbe.");
+		add(rows, "lab.intersolarsystem.vael_element",
+				"The lines of an element no Earth table knows. The ship's computer files it under Ψ, as the Vael write it.",
+				"Die Linien eines Elements, das keine irdische Tabelle kennt. Der Bordcomputer legt es unter Ψ ab, wie die Vael es schreiben.",
+				"Egy elem vonalai, amit egyetlen földi táblázat sem ismer. A hajó számítógépe Ψ alatt iktatja, ahogy a vaelek írják.");
+		add(rows, "lab.intersolarsystem.crystal_good",
+				"A clear resonator crystal (lattice %s%%). It hums in your hand.",
+				"Ein klarer Resonatorkristall (Gitter %s%%). Er summt in deiner Hand.",
+				"Tiszta rezonátorkristály (rács %s%%). Zümmög a kezedben.");
+		add(rows, "lab.intersolarsystem.crystal_cracked",
+				"The crystal cracked (lattice %s%%). One shard saved from the melt.",
+				"Der Kristall ist gesprungen (Gitter %s%%). Ein Splitter aus der Schmelze gerettet.",
+				"A kristály megrepedt (rács %s%%). Egy szilánkot sikerült kimenteni.");
+		add(rows, "lab.intersolarsystem.crystal_ruined",
+				"The melt went cloudy (lattice %s%%): the shards are lost.",
+				"Die Schmelze wurde trüb (Gitter %s%%): die Splitter sind verloren.",
+				"Az olvadék bezavarosodott (rács %s%%): a szilánkok elvesztek.");
+		add(rows, "lab.intersolarsystem.crystal_cancelled",
+				"Growth cell stopped before the melt: the shards are untouched.",
+				"Zuchtzelle vor dem Schmelzen gestoppt: die Splitter sind unberührt.",
+				"A növesztő cella leállítva olvasztás előtt: a szilánkok épek.");
+		add(rows, "screen.intersolarsystem.spectrum.title",
+				"Spectrograph",
+				"Spektrograph",
+				"Spektrográf");
+		add(rows, "screen.intersolarsystem.spectrum.hint",
+				"Match the reference lines to the sample's",
+				"Bring die Referenzlinien mit denen der Probe zur Deckung",
+				"Illeszd a referenciavonalakat a mintáéhoz");
+		add(rows, "screen.intersolarsystem.spectrum.sample",
+				"Sample (arc spectrum)",
+				"Probe (Bogenspektrum)",
+				"Minta (ívspektrum)");
+		add(rows, "screen.intersolarsystem.spectrum.reference",
+				"Reference, drift correction %s nm",
+				"Referenz, Driftkorrektur %s nm",
+				"Referencia, eltolás-korrekció %s nm");
+		add(rows, "screen.intersolarsystem.spectrum.match",
+				"Lines on the sample: %s%% of %s",
+				"Linien auf der Probe: %s%% von %s",
+				"Mintára eső vonalak: %s%% / %s");
+		add(rows, "screen.intersolarsystem.spectrum.time",
+				"Arc: %s s",
+				"Bogen: %s s",
+				"Ív: %s mp");
+		add(rows, "screen.intersolarsystem.spectrum.keys",
+				"1-0 - =: elements · ←/→: drift (Shift: fine) · Enter: write",
+				"1-0 - =: Elemente · ←/→: Drift (Umschalt: fein) · Enter: eintragen",
+				"1-0 - =: elemek · ←/→: eltolás (Shift: finom) · Enter: beírás");
+		add(rows, "screen.intersolarsystem.spectrum.sent",
+				"Analysis sent. Enter: close",
+				"Analyse gesendet. Enter: schließen",
+				"Elemzés elküldve. Enter: bezárás");
+		add(rows, "screen.intersolarsystem.crystal.title",
+				"Crystal growth cell",
+				"Kristallzuchtzelle",
+				"Kristálynövesztő cella");
+		add(rows, "screen.intersolarsystem.crystal.hint",
+				"Keep the melt in the band while it cools",
+				"Halte die Schmelze im Band, während sie abkühlt",
+				"Tartsd az olvadékot a sávban, amíg hűl");
+		add(rows, "screen.intersolarsystem.crystal.countdown",
+				"Melting the shards... %s",
+				"Splitter schmelzen... %s",
+				"Szilánkok olvasztása... %s");
+		add(rows, "screen.intersolarsystem.crystal.status",
+				"Melt %s °C (%s from the band's centre) · lattice %s%%",
+				"Schmelze %s °C (%s von der Bandmitte) · Gitter %s%%",
+				"Olvadék %s °C (%s a sáv közepétől) · rács %s%%");
+		add(rows, "screen.intersolarsystem.crystal.keys",
+				"↑: heater · ↓: cooling loop · Esc before the melt: cancel",
+				"↑: Heizung · ↓: Kühlkreis · Esc vor dem Schmelzen: abbrechen",
+				"↑: fűtés · ↓: hűtőkör · Esc olvasztás előtt: mégse");
+		add(rows, "screen.intersolarsystem.crystal.done",
+				"Growth finished: lattice %s%%. Enter: close",
+				"Zucht beendet: Gitter %s%%. Enter: schließen",
+				"Növesztés kész: rács %s%%. Enter: bezárás");
+		add(rows, "screen.intersolarsystem.scope.title",
+				"Telescope",
+				"Teleskop",
+				"Távcső");
+		add(rows, "screen.intersolarsystem.scope.hint",
+				"Aim, focus, expose, blink",
+				"Ausrichten, fokussieren, belichten, blinken",
+				"Célzás, élesítés, expozíció, villogtatás");
+		add(rows, "screen.intersolarsystem.scope.aim",
+				"Target's mark: %s fields away",
+				"Zielmarke: %s Felder entfernt",
+				"Célpont jele: %s mezőnyire");
+		add(rows, "screen.intersolarsystem.scope.keys_aim",
+				"Arrows: slew (Shift: fine) onto the yellow mark",
+				"Pfeile: schwenken (Umschalt: fein) auf die gelbe Marke",
+				"Nyilak: forgatás (Shift: finom) a sárga jelre");
+		add(rows, "screen.intersolarsystem.scope.focus",
+				"Focus %s: make the stars points",
+				"Fokus %s: mach die Sterne zu Punkten",
+				"Fókusz %s: tedd a csillagokat ponttá");
+		add(rows, "screen.intersolarsystem.scope.keys_focus",
+				"↑/↓: focus (Shift: fine) · Enter: lock",
+				"↑/↓: Fokus (Umschalt: fein) · Enter: festlegen",
+				"↑/↓: fókusz (Shift: finom) · Enter: rögzítés");
+		add(rows, "screen.intersolarsystem.scope.keys_expose",
+				"Hold Space to expose; release in the green band",
+				"Leertaste halten zum Belichten; im grünen Band loslassen",
+				"Tartsd a Szóközt az expozícióhoz; a zöld sávban engedd el");
+		add(rows, "screen.intersolarsystem.scope.blink",
+				"Two plates hours apart: click the one object that moved",
+				"Zwei Platten, Stunden auseinander: klick das eine Objekt, das sich bewegt hat",
+				"Két lemez órák különbséggel: kattints az egyetlen elmozdult objektumra");
+		add(rows, "screen.intersolarsystem.scope.blink_sun",
+				"Two plates of the disc: click the spot that moved",
+				"Zwei Platten der Scheibe: klick den Fleck, der gewandert ist",
+				"Két lemez a korongról: kattints az elvándorolt foltra");
+		add(rows, "screen.intersolarsystem.scope.keys_blink",
+				"Click it, or Tab through the objects and Enter",
+				"Klick es an, oder Tab durch die Objekte und Enter",
+				"Kattints rá, vagy Tab-bal lépkedj és Enter");
+		add(rows, "screen.intersolarsystem.scope.found",
+				"Found it: the plate goes to the log.",
+				"Gefunden: die Platte kommt ins Logbuch.",
+				"Megvan: a lemez a naplóba kerül.");
+		add(rows, "screen.intersolarsystem.scope.missed",
+				"That one stood still: only noise.",
+				"Das stand still: nur Rauschen.",
+				"Az egy helyben állt: csak zaj.");
+		add(rows, "screen.intersolarsystem.scope.close",
+				"Enter: close",
+				"Enter: schließen",
+				"Enter: bezárás");
+		add(rows, "space_crane.intersolarsystem.scope.observe",
+				"Observe",
+				"Beobachten",
+				"Megfigyelés");
+		add(rows, "scope.intersolarsystem.miss",
+				"No find on these plates.",
+				"Kein Fund auf diesen Platten.",
+				"Nincs találat ezeken a lemezeken.");
+		add(rows, "scope.intersolarsystem.again",
+				"Catalogued, but this part of the sky was already surveyed today.",
+				"Katalogisiert, aber dieser Himmelsteil wurde heute schon durchmustert.",
+				"Katalogizálva, de ezt az égrészt ma már átvizsgálták.");
+		add(rows, "scope.intersolarsystem.sunspot",
+				"Sunspot group %s catalogued, as Helios' crew did to the end.",
+				"Sonnenfleckengruppe %s katalogisiert, wie es die Helios-Besatzung bis zuletzt tat.",
+				"A(z) %s. napfoltcsoport katalogizálva, ahogy a Héliosz legénysége tette a végsőkig.");
+		add(rows, "scope.intersolarsystem.found",
+				"New small body: %s. Its orbit goes to the catalogue.",
+				"Neuer Kleinkörper: %s. Seine Bahn kommt in den Katalog.",
+				"Új kisbolygó: %s. A pályája a katalógusba kerül.");
+		add(rows, "log.intersolarsystem.lab",
+				"Spectral analysis of %s: %s.",
+				"Spektralanalyse von %s: %s.",
+				"%s spektrálelemzése: %s.");
+		add(rows, "log.intersolarsystem.crystal",
+				"A resonator crystal grown in the lab (lattice %s%%).",
+				"Ein Resonatorkristall im Labor gezüchtet (Gitter %s%%).",
+				"Rezonátorkristály növesztve a laborban (rács %s%%).");
+		add(rows, "log.intersolarsystem.scope_moon",
+				"Blink comparison from Neptune's orbit: a dark moon nobody catalogued. Its orbit is in the navigator.",
+				"Blinkvergleich von der Neptunbahn: ein dunkler Mond, den niemand katalogisiert hat. Seine Bahn ist im Navigator.",
+				"Villogó összehasonlítás a Neptunusz pályájáról: egy sötét hold, amit senki sem katalogizált. A pályája a navigátorban.");
+		add(rows, "log.intersolarsystem.scope_alpha",
+				"From Proxima, the telescope resolved two worlds at Alpha Centauri: Rime and Hollow.",
+				"Von Proxima aus löste das Teleskop zwei Welten bei Alpha Centauri auf: Rime und Hollow.",
+				"A Proximáról a távcső két világot bontott fel az Alfa Centaurinál: Rime-ot és Hollow-t.");
+		add(rows, "log.intersolarsystem.scope_sunspot",
+				"Sunspot group %s catalogued from Helios.",
+				"Sonnenfleckengruppe %s von Helios aus katalogisiert.",
+				"A(z) %s. napfoltcsoport katalogizálva a Hélioszról.");
+		add(rows, "log.intersolarsystem.scope_find",
+				"New small body %s found from %s.",
+				"Neuer Kleinkörper %s von %s aus gefunden.",
+				"Új kisbolygó (%s) felfedezve innen: %s.");
+		add(rows, "voyage.intersolarsystem.storm_warning",
+				"SOLAR STORM: a coronal mass ejection is coming. Get into the shielded core by the hangar within %s seconds.",
+				"SONNENSTURM: ein koronaler Massenauswurf kommt. In %s Sekunden in den abgeschirmten Kern beim Hangar!",
+				"NAPVIHAR: koronakidobódás érkezik. %s másodpercen belül menj a hangár melletti árnyékolt magba!");
+		add(rows, "voyage.intersolarsystem.storm_soon",
+				"The storm front arrives in %s seconds. Into the core!",
+				"Die Sturmfront trifft in %s Sekunden ein. In den Kern!",
+				"A viharfront %s másodperc múlva ér ide. Be a magba!");
+		add(rows, "voyage.intersolarsystem.storm_now",
+				"The storm is on the hull. Stay in the shielded core.",
+				"Der Sturm trifft den Rumpf. Bleibt im abgeschirmten Kern.",
+				"A vihar eléri a hajótestet. Maradj az árnyékolt magban.");
+		add(rows, "voyage.intersolarsystem.storm_exposed",
+				"Unshielded: the storm is irradiating you!",
+				"Ungeschützt: der Sturm bestrahlt dich!",
+				"Árnyékolatlan helyen vagy: a vihar besugároz!");
+		add(rows, "voyage.intersolarsystem.storm_over",
+				"The storm has passed. It is safe to leave the core.",
+				"Der Sturm ist vorüber. Der Kern kann verlassen werden.",
+				"A vihar elvonult. Elhagyhatod a magot.");
+		add(rows, "voyage.intersolarsystem.distress",
+				"A faint distress beacon: a small cabin drifting nearby. It can be boarded from the helm.",
+				"Ein schwaches Notsignal: eine kleine Kabine treibt in der Nähe. Vom Steuer aus andocken.",
+				"Halvány vészjelzés: egy kis kabin sodródik a közelben. A hídról át lehet szállni.");
+		add(rows, "voyage.intersolarsystem.boarded",
+				"You cross over to the drifting cabin. The return collar takes you back.",
+				"Du steigst in die treibende Kabine über. Der Rückkehrkragen bringt dich zurück.",
+				"Átszállsz a sodródó kabinba. A visszatérő gallér visz vissza.");
+		add(rows, "voyage.intersolarsystem.collar",
+				"Back aboard the mothership.",
+				"Zurück an Bord des Mutterschiffs.",
+				"Vissza az anyahajó fedélzetén.");
+		add(rows, "voyage.intersolarsystem.helm_distress",
+				"A distress cabin is drifting alongside.",
+				"Eine Notkabine treibt längsseits.",
+				"Egy vészjelző kabin sodródik mellettünk.");
+		add(rows, "voyage.intersolarsystem.helm_board",
+				"Board the cabin",
+				"Kabine betreten",
+				"Átszállás a kabinba");
+		add(rows, "voyage.intersolarsystem.helm_storm",
+				"Solar storm: crew to the shielded core!",
+				"Sonnensturm: Besatzung in den abgeschirmten Kern!",
+				"Napvihar: mindenki az árnyékolt magba!");
+		add(rows, "voyage.intersolarsystem.vents",
+				"Something is nesting in the ventilation ducts. Air flow is dropping: send a vent drone in from the helm.",
+				"In den Lüftungsschächten nistet etwas. Der Luftstrom sinkt: schick eine Schachtdrohne vom Steuer aus.",
+				"Valami fészkel a szellőzőcsatornákban. Csökken a légáramlás: küldj be egy szellőző-drónt a hídról.");
+		add(rows, "voyage.intersolarsystem.need_drone",
+				"Hold a vent drone in your main hand.",
+				"Halte eine Schachtdrohne in der Haupthand.",
+				"Tarts szellőző-drónt a főkezedben.");
+		add(rows, "voyage.intersolarsystem.vents_cleared",
+				"Ducts cleared: %s crawlers stunned and flushed out. Air flow restored.",
+				"Schächte gesäubert: %s Krabbler betäubt und ausgespült. Luftstrom wiederhergestellt.",
+				"A csatornák tiszták: %s mászó elkábítva és kiöblítve. A légáramlás helyreállt.");
+		add(rows, "voyage.intersolarsystem.drone_lost",
+				"The drone went dark in the ducts (%s of %s crawlers down). Build another.",
+				"Die Drohne ist in den Schächten verstummt (%s von %s Krabblern erledigt). Bau eine neue.",
+				"A drón elnémult a csatornákban (%s/%s mászó leszedve). Építs újat.");
+		add(rows, "voyage.intersolarsystem.drone_back",
+				"The drone came back with the job unfinished (%s of %s crawlers down).",
+				"Die Drohne kam zurück, die Arbeit unfertig (%s von %s Krabblern erledigt).",
+				"A drón visszajött, de a munka félbemaradt (%s/%s mászó leszedve).");
+		add(rows, "mothership.intersolarsystem.fault.vents",
+				"Ventilation ducts infested",
+				"Lüftungsschächte befallen",
+				"Fertőzött szellőzőcsatornák");
+		add(rows, "log.intersolarsystem.storm",
+				"A solar storm swept over the ship.",
+				"Ein Sonnensturm fegte über das Schiff.",
+				"Napvihar söpört végig a hajón.");
+		add(rows, "log.intersolarsystem.distress",
+				"A distress beacon picked up: a drifting cabin.",
+				"Ein Notsignal empfangen: eine treibende Kabine.",
+				"Vészjelzést fogtunk: egy sodródó kabin.");
+		add(rows, "log.intersolarsystem.vents_cleared",
+				"The vent drone cleared the ducts (%s crawlers).",
+				"Die Schachtdrohne säuberte die Schächte (%s Krabbler).",
+				"A szellőző-drón kitisztította a csatornákat (%s mászó).");
+		add(rows, "item.intersolarsystem.vent_drone",
+				"Vent Drone",
+				"Schachtdrohne",
+				"Szellőző-drón");
+		add(rows, "tooltip.intersolarsystem.vent_drone",
+				"Sent into infested ducts from the helm. Steer it, stun the crawlers, bring it home.",
+				"Wird vom Steuer aus in befallene Schächte geschickt. Steuern, Krabbler betäuben, heimbringen.",
+				"A hídról küldhető a fertőzött csatornákba. Irányítsd, kábítsd el a mászókat, hozd vissza.");
+		add(rows, "block.intersolarsystem.return_collar",
+				"Return Collar",
+				"Rückkehrkragen",
+				"Visszatérő gallér");
+		add(rows, "screen.intersolarsystem.vent.title",
+				"Vent Drone",
+				"Schachtdrohne",
+				"Szellőző-drón");
+		add(rows, "screen.intersolarsystem.vent.hint",
+				"Clear the ducts, then back to the green panel",
+				"Schächte säubern, dann zur grünen Klappe",
+				"Tisztítsd ki a csatornákat, aztán a zöld panelhez");
+		add(rows, "screen.intersolarsystem.vent.status",
+				"Crawlers %s / %s",
+				"Krabbler %s / %s",
+				"Mászók %s / %s");
+		add(rows, "screen.intersolarsystem.vent.keys",
+				"W/S drive · A/D turn · Space: stun bolt",
+				"W/S fahren · A/D drehen · Leertaste: Betäubung",
+				"W/S menet · A/D fordul · Szóköz: kábítás");
+		add(rows, "screen.intersolarsystem.vent.return",
+				"All down. Back to the green panel!",
+				"Alle erledigt. Zurück zur grünen Klappe!",
+				"Mind lent. Vissza a zöld panelhez!");
+		add(rows, "screen.intersolarsystem.vent.out",
+				"The drone climbs out. Enter to close.",
+				"Die Drohne klettert heraus. Enter zum Schließen.",
+				"A drón kimászik. Enter a bezáráshoz.");
+		add(rows, "screen.intersolarsystem.vent.lost",
+				"Signal lost. Enter to close.",
+				"Signal verloren. Enter zum Schließen.",
+				"Elveszett a jel. Enter a bezáráshoz.");
+		add(rows, "screen.intersolarsystem.vent.aborted",
+				"Battery flat. Enter to close.",
+				"Batterie leer. Enter zum Schließen.",
+				"Lemerült az akku. Enter a bezáráshoz.");
 		check(rows);
 		return List.copyOf(rows);
 	}

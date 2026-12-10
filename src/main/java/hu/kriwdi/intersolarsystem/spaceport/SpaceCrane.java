@@ -308,6 +308,11 @@ public final class SpaceCrane extends SavedData {
 	/** What the dome's telescope shows: the bodies here, then every station with its trip time and engine tier. */
 	public static void telescope(ServerLevel level, BlockPos pos, ServerPlayer player) {
 		MinecraftServer server = level.getServer();
+		// A telescope on a world (Helios' coronagraph) only observes; the deck's also shows the mothership's routes.
+		if (!level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP)) {
+			hu.kriwdi.intersolarsystem.science.Observatory.observe(level, player);
+			return;
+		}
 		Mothership m = Mothership.get(server);
 		long now = server.overworld().getGameTime();
 		if (!m.built()) {
@@ -346,6 +351,8 @@ public final class SpaceCrane extends SavedData {
 				panel.line(ConsolePanel.Tone.BAD, route);
 			}
 		}
+		panel.primary(Component.translatable("space_crane.intersolarsystem.scope.observe"),
+				() -> hu.kriwdi.intersolarsystem.science.Observatory.observe(level, player));
 		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}
 

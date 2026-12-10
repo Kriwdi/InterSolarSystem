@@ -33,6 +33,12 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("gamerule doDaylightCycle false");
 			game.getServer().runCommand("effect give @a minecraft:night_vision infinite 0 true");
 
+			// The played screens (Minigames) and the worlds round the stars; ISS_QUICK=1 stops after them.
+			minigames(context);
+			stars(context, game);
+			if (System.getenv("ISS_QUICK") != null) {
+				return;
+			}
 			// The ship's screens.
 			context.setScreen(() -> new NavigationScreen(1, 30_000L, "", "earth", ""));
 			context.waitTicks(20);
@@ -1185,5 +1191,107 @@ public class SceneScreenshots implements FabricClientGameTest {
 			out[q] = sb.toString();
 		}
 		return out;
+	}
+
+	private static void minigames(ClientGameTestContext context) {
+		Object[][] games = {
+				{"40_flyby", "flyby", java.util.List.of(1, 1)},
+				{"41_spectrum", "spectrum", java.util.List.of(
+						hu.kriwdi.intersolarsystem.science.SpectrumRules.composition("singing_crystal_shard"), 1, 90, 0)},
+				{"42_crystal", "crystal", java.util.List.of(1)},
+				{"43_telescope", "telescope", java.util.List.of(0)},
+				{"44_coronagraph", "telescope", java.util.List.of(1)},
+				{"49_vent_drone", "vent_drone", java.util.List.of(2, 6)}};
+		for (Object[] gm : games) {
+			@SuppressWarnings("unchecked")
+			var open = new hu.kriwdi.intersolarsystem.core.Minigames.Open((String) gm[1], 0, 42L,
+					(java.util.List<Integer>) gm[2]);
+			context.setScreen(() -> switch (open.kind()) {
+				case "flyby" -> new hu.kriwdi.intersolarsystem.client.game.FlybyScreen(open);
+				case "spectrum" -> new hu.kriwdi.intersolarsystem.client.game.SpectrumScreen(open);
+				case "crystal" -> new hu.kriwdi.intersolarsystem.client.game.CrystalScreen(open);
+				case "vent_drone" -> new hu.kriwdi.intersolarsystem.client.game.VentDroneScreen(open);
+				default -> new hu.kriwdi.intersolarsystem.client.game.TelescopeScreen(open);
+			});
+			// The spectrum with two elements switched on; the crystal part-grown; the telescope on its plates.
+			context.waitTicks(open.kind().equals("crystal") ? 220 : 10);
+			if (open.kind().equals("spectrum")) {
+				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_8);
+				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_5);
+				context.waitTicks(5);
+			}
+			if (open.kind().equals("telescope")) {
+				context.takeScreenshot(gm[0] + "_aim");
+				context.runOnClient(mc -> {
+					if (hu.kriwdi.intersolarsystem.client.game.GameScreen.current
+							instanceof hu.kriwdi.intersolarsystem.client.game.TelescopeScreen t) {
+						t.skipToBlinkForTest();
+					}
+				});
+				context.waitTicks(14);
+			}
+			if (open.kind().equals("vent_drone")) {
+				context.takeScreenshot(gm[0] + "_duct");
+				context.runOnClient(mc -> {
+					if (hu.kriwdi.intersolarsystem.client.game.GameScreen.current
+							instanceof hu.kriwdi.intersolarsystem.client.game.VentDroneScreen v) {
+						v.faceCrawlerForTest();
+					}
+				});
+				context.waitTicks(2);
+			}
+			context.takeScreenshot((String) gm[0]);
+		}
+		context.setScreen(() -> null);
+	}
+
+	/** Helios, Rime and Hollow: their sites from outside, and Hollow's caverns. */
+	private static void stars(ClientGameTestContext context, TestSingleplayerContext game) {
+		String[][] views = {{"sun", "sun/helios_observatory", "45_helios", "-40 6 30", "0 0 0"},
+				{"rime", "rime/ice_well", "46_rime_ice_well", "20 14 30", "-12 0 0"},
+				{"hollow", "hollow/worm_watch", "47_hollow_worm_watch", "-10 12 26", "12 0 -10"}};
+		for (String[] v : views) {
+			game.getServer().runOnServer(server -> {
+				var w = hu.kriwdi.intersolarsystem.space.Worlds.byBody(v[0]).orElseThrow();
+				hu.kriwdi.intersolarsystem.space.Worlds.ensureSites(server.getLevel(w.dimension()), w);
+			});
+			context.waitTicks(5);
+			net.minecraft.core.BlockPos at = hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT.get(v[1]);
+			if (at == null) {
+				continue;
+			}
+			String[] eye = v[3].split(" ");
+			String[] look = v[4].split(" ");
+			game.getServer().runCommand("execute in intersolarsystem:" + v[0] + " run tp @a "
+					+ (at.getX() + Integer.parseInt(eye[0])) + " " + (at.getY() + Integer.parseInt(eye[1])) + " "
+					+ (at.getZ() + Integer.parseInt(eye[2])) + " facing " + (at.getX() + Integer.parseInt(look[0])) + " "
+					+ (at.getY() + Integer.parseInt(look[1])) + " " + (at.getZ() + Integer.parseInt(look[2])));
+			context.waitTicks(160);
+			context.takeScreenshot(v[2]);
+		}
+		// Down in Hollow's caverns: find an open cavern under the plain near the landing site.
+		game.getServer().runOnServer(server -> {
+			var level = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.HOLLOW.dimension());
+			long seed = level.getSeed() ^ 0x401L;
+			outer:
+			for (int r = 20; r < 400; r += 7) {
+				for (int a = 0; a < 16; a++) {
+					int x = (int) (Math.cos(a * Math.PI / 8) * r);
+					int z = (int) (Math.sin(a * Math.PI / 8) * r);
+					for (int y = 30; y < 70; y++) {
+						if (hu.kriwdi.intersolarsystem.worldgen.HollowCavernsFeature.hollow(seed, x, y, z)
+								&& hu.kriwdi.intersolarsystem.worldgen.HollowCavernsFeature.hollow(seed, x, y + 1, z)
+								&& hu.kriwdi.intersolarsystem.worldgen.HollowCavernsFeature.hollow(seed, x + 6, y + 3, z)) {
+							server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+									"execute in intersolarsystem:hollow run tp @a " + x + " " + (y + 1) + " " + z
+											+ " -90 10");
+							break outer;
+						}
+					}
+				}
+			}
+		});
+		context.waitTicks(200);
+		context.takeScreenshot("48_hollow_caverns");
 	}
 }

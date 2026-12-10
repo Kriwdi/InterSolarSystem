@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "intersolarsystem:scrap_sensor",
+    "W": "intersolarsystem:salvaged_wiring",
+    "C": "intersolarsystem:salvaged_circuit",
+    "B": "intersolarsystem:battery_cell",
+    "T": "intersolarsystem:titanium_plate"
+  },
+  "pattern": [
+    " S ",
+    "WCW",
+    "BTB"
+  ],
+  "result": {
+    "id": "intersolarsystem:vent_drone",
+    "count": 1
+  }
+}
