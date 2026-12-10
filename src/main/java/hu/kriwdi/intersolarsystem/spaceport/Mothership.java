@@ -741,6 +741,7 @@ public final class Mothership extends SavedData {
 			location = target;
 			target = "";
 			setDirty();
+			hu.kriwdi.intersolarsystem.ship.Hibernation.wakeAll(server, "arrival");
 			// From Proxima the long-range scope resolves Alpha Centauri's planets, a fifth of a light year away.
 			if (location.startsWith("proxima") || location.equals("umbra_orbit")) {
 				hu.kriwdi.intersolarsystem.travel.Discoveries.discover(server, "rime");

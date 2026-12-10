@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "G": "minecraft:glass",
+    "C": "intersolarsystem:salvaged_circuit",
+    "B": "intersolarsystem:battery_cell",
+    "A": "intersolarsystem:air_filter"
+  },
+  "pattern": [
+    "TGT",
+    "CBC",
+    "TAT"
+  ],
+  "result": {
+    "id": "intersolarsystem:cryo_pod",
+    "count": 1
+  }
+}

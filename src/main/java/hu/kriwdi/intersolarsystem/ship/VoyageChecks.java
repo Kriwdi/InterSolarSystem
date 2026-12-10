@@ -20,6 +20,30 @@ public final class VoyageChecks {
 		checkLife(server, log);
 		checkFlyby(log);
 		checkEvents(server, log);
+		checkRest(server, log);
+	}
+
+	/** Pods remember wear per place and repair back to full; a good workout protects, a sloppy one does not. */
+	private static void checkRest(MinecraftServer server, Logger log) {
+		Hibernation.Pods pods = Hibernation.Pods.get(server);
+		BlockPos pod = new BlockPos(3, 64, 3);
+		int fresh = pods.condition(ShipDimensions.INTERIOR, pod);
+		pods.set(ShipDimensions.INTERIOR, pod, 12);
+		int worn = pods.condition(ShipDimensions.INTERIOR, pod);
+		int elsewhere = pods.condition(ShipDimensions.MOTHERSHIP, pod);
+		pods.set(ShipDimensions.INTERIOR, pod, 100);
+		int repaired = pods.condition(ShipDimensions.INTERIOR, pod);
+		int[] good = Exercise.effect(90);
+		int[] poor = Exercise.effect(10);
+		boolean nobody = !Hibernation.allAsleep(server) || !server.getPlayerList().getPlayers().isEmpty();
+		if (fresh != 100 || worn != 12 || elsewhere != 100 || repaired != 100 || good[0] < 1200 || poor[0] != 0
+				|| !nobody) {
+			log.error("[SMOKETEST-FAIL] rest: pod {} -> {} (elsewhere {}) -> {}, workout 90% {} / 10% {}", fresh, worn,
+					elsewhere, repaired, good, poor);
+		} else {
+			log.info("[SMOKETEST] rest OK: pod wear kept per place and repaired, a 90% workout protects {} min and"
+					+ " works off {} s, a 10% one nothing", good[0] / 60, good[1]);
+		}
 	}
 
 	/**

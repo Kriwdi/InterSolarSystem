@@ -10378,6 +10378,306 @@ public final class ModLangTable {
 				"Battery flat. Enter to close.",
 				"Batterie leer. Enter zum Schließen.",
 				"Lemerült az akku. Enter a bezáráshoz.");
+		add(rows, "hibernation.intersolarsystem.title",
+				"Hibernation pod",
+				"Hibernationskapsel",
+				"Hibernációs pod");
+		add(rows, "hibernation.intersolarsystem.sub",
+				"Cold sleep: a tenth of the air, a fraction of the food",
+				"Kälteschlaf: ein Zehntel der Luft, ein Bruchteil der Nahrung",
+				"Hidegalvás: a levegő tizede, az étel töredéke");
+		add(rows, "hibernation.intersolarsystem.condition",
+				"Pod condition: %s%%",
+				"Zustand der Kapsel: %s%%",
+				"A pod állapota: %s%%");
+		add(rows, "hibernation.intersolarsystem.worn",
+				"Worn: it may fault mid-sleep and throw the sleeper out sick. Repair it first.",
+				"Verschlissen: sie kann im Schlaf ausfallen und den Schläfer krank auswerfen. Erst reparieren.",
+				"Elhasznált: alvás közben meghibásodhat, és betegen dobja ki az alvót. Előbb javítsd meg.");
+		add(rows, "hibernation.intersolarsystem.at_rest",
+				"The mothership is at rest: sleeping only passes your own time.",
+				"Das Mutterschiff liegt still: Schlaf vertreibt nur deine eigene Zeit.",
+				"Az anyahajó áll: az alvás csak a saját idődet múlatja.");
+		add(rows, "hibernation.intersolarsystem.travelling",
+				"Under way: if everyone aboard sleeps, the voyage runs %s× as fast.",
+				"Unterwegs: schlafen alle an Bord, vergeht die Reise %s-mal so schnell.",
+				"Úton: ha mindenki alszik a fedélzeten, az út %s-szor gyorsabban telik.");
+		add(rows, "hibernation.intersolarsystem.asleep",
+				"Asleep: %s of %s aboard",
+				"Im Schlaf: %s von %s an Bord",
+				"Alszik: %s / %s fő");
+		add(rows, "hibernation.intersolarsystem.occupied",
+				"%s sleeps in this pod.",
+				"%s schläft in dieser Kapsel.",
+				"%s alszik ebben a podban.");
+		add(rows, "hibernation.intersolarsystem.wake",
+				"Wake %s",
+				"%s wecken",
+				"%s felébresztése");
+		add(rows, "hibernation.intersolarsystem.sleep",
+				"Lie down and sleep",
+				"Hinlegen und schlafen",
+				"Lefekvés és alvás");
+		add(rows, "hibernation.intersolarsystem.repair_needs",
+				"A repair kit restores the pod",
+				"Ein Reparaturset stellt die Kapsel wieder her",
+				"Egy javítókészlet helyrehozza a podot");
+		add(rows, "hibernation.intersolarsystem.repair",
+				"Repair (1 repair kit)",
+				"Reparieren (1 Reparaturset)",
+				"Javítás (1 javítókészlet)");
+		add(rows, "hibernation.intersolarsystem.repaired",
+				"The pod's seals and coolant lines are as good as new.",
+				"Dichtungen und Kühlleitungen der Kapsel sind wie neu.",
+				"A pod tömítései és hűtővezetékei újak lettek.");
+		add(rows, "hibernation.intersolarsystem.too_hungry",
+				"Too hungry to go under: eat first.",
+				"Zu hungrig für den Kälteschlaf: erst essen.",
+				"Túl éhes vagy a hidegalváshoz: előbb egyél.");
+		add(rows, "hibernation.intersolarsystem.sleeping",
+				"The lid seals and the cold comes in. Sneak to wake.",
+				"Der Deckel schließt, die Kälte kommt. Schleichen zum Aufwachen.",
+				"A fedél lezárul, jön a hideg. Lopakodj az ébredéshez.");
+		add(rows, "hibernation.intersolarsystem.overlay",
+				"Hibernating (%s min). Sneak to wake.",
+				"Im Kälteschlaf (%s min). Schleichen zum Aufwachen.",
+				"Hidegalvás (%s perc). Lopakodj az ébredéshez.");
+		add(rows, "hibernation.intersolarsystem.woke.woken",
+				"Someone opens your pod. You slept %s minutes.",
+				"Jemand öffnet deine Kapsel. Du hast %s Minuten geschlafen.",
+				"Valaki kinyitja a pododat. %s percet aludtál.");
+		add(rows, "hibernation.intersolarsystem.woke.self",
+				"You climb out of the cold after %s minutes.",
+				"Nach %s Minuten steigst du aus der Kälte.",
+				"%s perc után kimászol a hidegből.");
+		add(rows, "hibernation.intersolarsystem.woke.hurt",
+				"Pain drags you out of the sleep after %s minutes!",
+				"Schmerz reißt dich nach %s Minuten aus dem Schlaf!",
+				"A fájdalom %s perc után kiránt az alvásból!");
+		add(rows, "hibernation.intersolarsystem.woke.arrival",
+				"Arrival: the pod warms you up after %s minutes.",
+				"Ankunft: die Kapsel wärmt dich nach %s Minuten auf.",
+				"Megérkeztünk: a pod %s perc után felmelegít.");
+		add(rows, "hibernation.intersolarsystem.woke.fault",
+				"POD FAULT after %s minutes: you are thrown out sick and shaking.",
+				"KAPSELFEHLER nach %s Minuten: du wirst krank und zitternd ausgeworfen.",
+				"POD-HIBA %s perc után: betegen, reszketve kerülsz ki.");
+		add(rows, "hibernation.intersolarsystem.woke.power",
+				"POWER FAILURE after %s minutes: the pods dump their sleepers.",
+				"STROMAUSFALL nach %s Minuten: die Kapseln werfen ihre Schläfer aus.",
+				"ÁRAMSZÜNET %s perc után: a podok kidobják az alvókat.");
+		add(rows, "log.intersolarsystem.sleep",
+				"%s went into hibernation.",
+				"%s ging in den Kälteschlaf.",
+				"%s hibernálódott.");
+		add(rows, "log.intersolarsystem.wake",
+				"%s woke after %s minutes of cold sleep.",
+				"%s wachte nach %s Minuten Kälteschlaf auf.",
+				"%s felébredt %s perc hidegalvás után.");
+		add(rows, "log.intersolarsystem.pod_fault",
+				"A pod faulted: %s was thrown out sick.",
+				"Eine Kapsel fiel aus: %s wurde krank ausgeworfen.",
+				"Egy pod meghibásodott: %s betegen került ki.");
+		add(rows, "log.intersolarsystem.all_asleep",
+				"The whole crew is in cold sleep; the ship flies itself.",
+				"Die ganze Besatzung schläft; das Schiff fliegt allein.",
+				"Az egész legénység alszik; a hajó magától repül.");
+		add(rows, "log.intersolarsystem.radio",
+				"Radio: %s",
+				"Funk: %s",
+				"Rádió: %s");
+		add(rows, "block.intersolarsystem.treadmill",
+				"Harnessed Treadmill",
+				"Laufband mit Gurtzeug",
+				"Hevederes futópad");
+		add(rows, "block.intersolarsystem.exercise_rig",
+				"Resistance Rig",
+				"Widerstandsgerät",
+				"Ellenállásos edzőgép");
+		add(rows, "exercise.intersolarsystem.rest",
+				"Your muscles need rest: %s s.",
+				"Deine Muskeln brauchen Ruhe: %s s.",
+				"Az izmaidnak pihenés kell: %s mp.");
+		add(rows, "exercise.intersolarsystem.hungry",
+				"Too hungry to train.",
+				"Zu hungrig zum Trainieren.",
+				"Túl éhes vagy az edzéshez.");
+		add(rows, "exercise.intersolarsystem.poor",
+				"A sloppy session (%s%%): it did your body no good.",
+				"Eine schlampige Einheit (%s%%): sie hat dem Körper nichts gebracht.",
+				"Hanyag edzés (%s%%): semmit sem használt.");
+		add(rows, "exercise.intersolarsystem.done.0",
+				"A good run (%s%%): weightlessness wears you down far slower for %s minutes.",
+				"Ein guter Lauf (%s%%): die Schwerelosigkeit zehrt %s Minuten lang viel langsamer.",
+				"Jó futás (%s%%): %s percig sokkal lassabban gyengít a súlytalanság.");
+		add(rows, "exercise.intersolarsystem.done.1",
+				"A solid set (%s%%): weightlessness wears you down far slower for %s minutes.",
+				"Ein solider Satz (%s%%): die Schwerelosigkeit zehrt %s Minuten lang viel langsamer.",
+				"Erős sorozat (%s%%): %s percig sokkal lassabban gyengít a súlytalanság.");
+		add(rows, "screen.intersolarsystem.workout.title.0",
+				"Treadmill",
+				"Laufband",
+				"Futópad");
+		add(rows, "screen.intersolarsystem.workout.title.1",
+				"Resistance rig",
+				"Widerstandsgerät",
+				"Edzőgép");
+		add(rows, "screen.intersolarsystem.workout.hint.0",
+				"Stride with the belt: left, right, left...",
+				"Lauf mit dem Band: links, rechts, links...",
+				"Fuss a szalaggal: bal, jobb, bal...");
+		add(rows, "screen.intersolarsystem.workout.hint.1",
+				"Pull on the beat",
+				"Zieh im Takt",
+				"Húzz ütemre");
+		add(rows, "screen.intersolarsystem.workout.heart",
+				"Heart %s bpm",
+				"Puls %s",
+				"Pulzus %s");
+		add(rows, "screen.intersolarsystem.workout.status",
+				"Hits %s / %s · left %s · stumbles %s",
+				"Treffer %s / %s · übrig %s · Stolperer %s",
+				"Találat %s / %s · hátra %s · botlás %s");
+		add(rows, "screen.intersolarsystem.workout.ready",
+				"Get ready...",
+				"Bereit machen...",
+				"Készülj...");
+		add(rows, "screen.intersolarsystem.workout.keys.0",
+				"A: left foot · D: right foot, as each beat reaches the line",
+				"A: linker Fuß · D: rechter Fuß, wenn der Schlag die Linie erreicht",
+				"A: bal láb · D: jobb láb, amikor az ütem a vonalhoz ér");
+		add(rows, "screen.intersolarsystem.workout.keys.1",
+				"Space as each beat reaches the line",
+				"Leertaste, wenn der Schlag die Linie erreicht",
+				"Szóköz, amikor az ütem a vonalhoz ér");
+		add(rows, "screen.intersolarsystem.workout.done",
+				"Session over: %s%%. Enter to close.",
+				"Einheit vorbei: %s%%. Enter zum Schließen.",
+				"Edzés vége: %s%%. Enter a bezáráshoz.");
+		add(rows, "radio.intersolarsystem.head",
+				"[Radio · sent %s ago]",
+				"[Funk · vor %s gesendet]",
+				"[Rádió · %s ezelőtt küldték]");
+		add(rows, "radio.intersolarsystem.age.s",
+				"%s s",
+				"%s s",
+				"%s mp");
+		add(rows, "radio.intersolarsystem.age.min",
+				"%s min",
+				"%s min",
+				"%s perce");
+		add(rows, "radio.intersolarsystem.age.h",
+				"%s h",
+				"%s h",
+				"%s órája");
+		add(rows, "radio.intersolarsystem.age.d",
+				"%s days",
+				"%s Tagen",
+				"%s napja");
+		add(rows, "radio.intersolarsystem.age.y",
+				"%s years",
+				"%s Jahren",
+				"%s éve");
+		add(rows, "radio.intersolarsystem.msg.inner.0",
+				"Mission control: \"Telemetry nominal. The camp at the old dam says hello. Keep your filters clean.\"",
+				"Missionskontrolle: „Telemetrie nominal. Das Lager am alten Damm grüßt. Haltet die Filter sauber.“",
+				"Irányítás: „A telemetria rendben. A régi gátnál lévő tábor üdvözöl. Tartsátok tisztán a szűrőket.”");
+		add(rows, "radio.intersolarsystem.msg.inner.1",
+				"A child's voice, patched through the camp radio: \"Is it true you can see the whole Earth? Is it still blue?\"",
+				"Eine Kinderstimme über den Lagerfunk: „Stimmt es, dass ihr die ganze Erde seht? Ist sie noch blau?“",
+				"Gyerekhang a tábori rádión át: „Igaz, hogy látjátok az egész Földet? Még mindig kék?”");
+		add(rows, "radio.intersolarsystem.msg.inner.2",
+				"Weather bulletin from Earth: ash storms over the northern plains again. Nothing you can do from up there.",
+				"Wetterbericht von der Erde: wieder Aschestürme über den nördlichen Ebenen. Von dort oben könnt ihr nichts tun.",
+				"Időjárás a Földről: megint hamuviharok az északi síkságon. Onnan fentről úgysem tehettek semmit.");
+		add(rows, "radio.intersolarsystem.msg.inner.3",
+				"Mission control: \"Solar weather watch: the Sun is restless this week. Know where your shielded core is.\"",
+				"Missionskontrolle: „Weltraumwetter: die Sonne ist diese Woche unruhig. Wisst, wo euer abgeschirmter Kern ist.“",
+				"Irányítás: „Űridőjárás: a Nap nyugtalan a héten. Tudjátok, hol az árnyékolt mag.”");
+		add(rows, "radio.intersolarsystem.msg.inner.4",
+				"Someone at the camp plays a scratchy recording of an old song over the open channel, then signs off without a word.",
+				"Jemand im Lager spielt eine kratzige Aufnahme eines alten Liedes über den offenen Kanal und meldet sich wortlos ab.",
+				"Valaki a táborból lejátszik egy recsegő régi dalt a nyílt csatornán, aztán szó nélkül kilép.");
+		add(rows, "radio.intersolarsystem.msg.belt.0",
+				"Belt miners' net: \"Rock 2207 is ours, keep off. Unless you have coffee. Do you have coffee?\"",
+				"Netz der Gürtel-Bergleute: „Brocken 2207 gehört uns, bleibt weg. Außer ihr habt Kaffee. Habt ihr Kaffee?“",
+				"Övbányászok hálózata: „A 2207-es szikla a miénk, kerüljétek el. Hacsak nincs kávétok. Van kávétok?”");
+		add(rows, "radio.intersolarsystem.msg.belt.1",
+				"An automated beacon: \"Debris field ahead, bearing two-seven-zero. Navigation hazard. Repeat...\"",
+				"Eine automatische Bake: „Trümmerfeld voraus, Peilung zwei-sieben-null. Navigationsgefahr. Wiederhole...“",
+				"Automata jeladó: „Törmelékmező előttünk, irány kettő-hét-nulla. Navigációs veszély. Ismétlem...”");
+		add(rows, "radio.intersolarsystem.msg.belt.2",
+				"A tired miner: \"Third shift in a row. If anyone out there hears this, tell my sister in Lagos I'm fine.\"",
+				"Ein müder Bergmann: „Dritte Schicht am Stück. Wer das hört, sagt meiner Schwester in Lagos, mir geht's gut.“",
+				"Fáradt bányász: „Harmadik műszak egymás után. Ha valaki hallja, mondja meg a lagosi húgomnak, hogy jól vagyok.”");
+		add(rows, "radio.intersolarsystem.msg.belt.3",
+				"Mission control, faint: \"We lost the Ceres relay last night. You are on your own until it is back.\"",
+				"Missionskontrolle, schwach: „Wir haben letzte Nacht das Ceres-Relais verloren. Bis es wieder läuft, seid ihr auf euch gestellt.“",
+				"Irányítás, halkan: „Tegnap éjjel elvesztettük a Ceres-relét. Amíg vissza nem jön, magatokra vagytok utalva.”");
+		add(rows, "radio.intersolarsystem.msg.belt.4",
+				"Static, and under it someone counting slowly in a language nobody aboard knows.",
+				"Rauschen, und darunter zählt jemand langsam in einer Sprache, die niemand an Bord kennt.",
+				"Zúgás, alatta valaki lassan számol egy nyelven, amit senki sem ismer a fedélzeten.");
+		add(rows, "radio.intersolarsystem.msg.giants.0",
+				"Mission control: \"Your last report took forty minutes to reach us. We read it twice. Proud of you.\"",
+				"Missionskontrolle: „Euer letzter Bericht brauchte vierzig Minuten bis zu uns. Wir haben ihn zweimal gelesen. Wir sind stolz.“",
+				"Irányítás: „Az utolsó jelentésetek negyven perc alatt ért ide. Kétszer is elolvastuk. Büszkék vagyunk rátok.”");
+		add(rows, "radio.intersolarsystem.msg.giants.1",
+				"Jupiter's radio storms roar across every band for a minute: a sound like surf on a shore that does not exist.",
+				"Jupiters Radiostürme dröhnen eine Minute lang über alle Bänder: wie Brandung an einer Küste, die es nicht gibt.",
+				"A Jupiter rádióviharai egy percig minden sávon zúgnak: mint a hullámverés egy nem létező parton.");
+		add(rows, "radio.intersolarsystem.msg.giants.2",
+				"An old science buoy near Saturn, still dutifully sending ring-particle counts to an institute that closed long ago.",
+				"Eine alte Forschungsboje bei Saturn schickt noch pflichtbewusst Ringteilchen-Zählungen an ein längst geschlossenes Institut.",
+				"Egy régi kutatóbója a Szaturnusz mellett még mindig szorgalmasan küldi a gyűrűrészecske-számlálást egy rég bezárt intézetnek.");
+		add(rows, "radio.intersolarsystem.msg.giants.3",
+				"A survivors' broadcast from Earth, relayed by the camps: names and ages, read out one by one. It lasts a long time.",
+				"Eine Überlebenden-Sendung von der Erde, von den Lagern weitergeleitet: Namen und Alter, einer nach dem anderen. Es dauert lange.",
+				"Túlélők adása a Földről, a táborok továbbítják: nevek és életkorok, egyenként felolvasva. Sokáig tart.");
+		add(rows, "radio.intersolarsystem.msg.giants.4",
+				"Mission control: \"Check your pods before the long legs. A faulty pod is worse than no pod.\"",
+				"Missionskontrolle: „Prüft eure Kapseln vor den langen Etappen. Eine defekte Kapsel ist schlimmer als keine.“",
+				"Irányítás: „Ellenőrizzétek a podokat a hosszú szakaszok előtt. Egy hibás pod rosszabb, mint ha nincs.”");
+		add(rows, "radio.intersolarsystem.msg.kuiper.0",
+				"An ancient probe's carrier, barely above the noise: twenty watts from the other side of everything, still saying \"I am here\".",
+				"Der Träger einer uralten Sonde, kaum über dem Rauschen: zwanzig Watt vom anderen Ende von allem, und immer noch „Ich bin hier“.",
+				"Egy ősrégi szonda vivőjele, alig a zaj felett: húsz watt mindennek a túloldaláról, és még mindig azt mondja: „itt vagyok”.");
+		add(rows, "radio.intersolarsystem.msg.kuiper.1",
+				"Mission control, hours late: \"By the time you hear this we will have sent three more. Answer the last one.\"",
+				"Missionskontrolle, Stunden zu spät: „Wenn ihr das hört, haben wir drei weitere gesendet. Antwortet auf die letzte.“",
+				"Irányítás, órás késéssel: „Mire ezt halljátok, már hármat küldtünk utána. A legutolsóra válaszoljatok.”");
+		add(rows, "radio.intersolarsystem.msg.kuiper.2",
+				"A looping message from the Arcturus ark project: the boarding schedule for a launch that never happened.",
+				"Eine Endlosschleife vom Arcturus-Arche-Projekt: der Einstiegsplan für einen Start, der nie stattfand.",
+				"Végtelenített üzenet az Arcturus bárkaprojekttől: beszállási rend egy indításhoz, amely sosem történt meg.");
+		add(rows, "radio.intersolarsystem.msg.kuiper.3",
+				"A camp teacher reads a lesson about the Kuiper belt to her class, live, not knowing you are in it.",
+				"Eine Lagerlehrerin liest ihrer Klasse live eine Lektion über den Kuipergürtel vor und weiß nicht, dass ihr darin seid.",
+				"Egy tábori tanárnő élőben olvas fel egy leckét az osztályának a Kuiper-övről, nem tudva, hogy épp benne vagytok.");
+		add(rows, "radio.intersolarsystem.msg.kuiper.4",
+				"Nothing but the cosmic background, the oldest light there is, hissing softly in the speakers.",
+				"Nichts als der kosmische Hintergrund, das älteste Licht, das es gibt, leise zischend in den Lautsprechern.",
+				"Csak a kozmikus háttér, a létező legrégebbi fény, halkan sistereg a hangszórókban.");
+		add(rows, "radio.intersolarsystem.msg.deep.0",
+				"A message from home that left before you did: \"Good luck. We'll leave a light on.\" It is dated years ago.",
+				"Eine Nachricht von zu Hause, die vor euch aufbrach: „Viel Glück. Wir lassen ein Licht an.“ Sie ist Jahre alt.",
+				"Otthoni üzenet, amely még előttetek indult el: „Sok szerencsét. Égve hagyjuk a villanyt.” Évekkel ezelőtti.");
+		add(rows, "radio.intersolarsystem.msg.deep.1",
+				"A faint pulse from ahead, not from home: regular, patient, in a pattern the Vael would recognise.",
+				"Ein schwacher Puls von vorn, nicht von zu Hause: regelmäßig, geduldig, in einem Muster, das die Vael erkennen würden.",
+				"Halvány impulzus elölről, nem otthonról: szabályos, türelmes, olyan mintázatban, amit a vaelek felismernének.");
+		add(rows, "radio.intersolarsystem.msg.deep.2",
+				"Mission control, an old recording: the whole team singing badly at a launch party. Someone laughs at the end.",
+				"Missionskontrolle, eine alte Aufnahme: das ganze Team singt schief auf einer Startfeier. Am Ende lacht jemand.",
+				"Irányítás, régi felvétel: az egész csapat hamisan énekel egy indítási ünnepségen. A végén valaki nevet.");
+		add(rows, "radio.intersolarsystem.msg.deep.3",
+				"The receiver locks onto Earth's strongest beacon for a moment. By the time it left, the people who built it were already old.",
+				"Der Empfänger rastet kurz auf die stärkste Bake der Erde ein. Als sie sendete, waren ihre Erbauer schon alt.",
+				"A vevő egy pillanatra ráakad a Föld legerősebb jeladójára. Mire elindult, az építői már öregek voltak.");
+		add(rows, "radio.intersolarsystem.msg.deep.4",
+				"Silence on every band, for a long time. The ship's own hum has never sounded so loud.",
+				"Stille auf allen Bändern, lange. Das eigene Brummen des Schiffs klang noch nie so laut.",
+				"Csend minden sávon, sokáig. A hajó saját zúgása még sosem hallatszott ilyen hangosan.");
 		check(rows);
 		return List.copyOf(rows);
 	}

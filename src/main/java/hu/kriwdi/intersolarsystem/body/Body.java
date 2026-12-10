@@ -410,6 +410,17 @@ public final class Body {
 	}
 
 	/**
+	 * A workout on the treadmill or the resistance rig: protection against weightlessness for a while, and some of the
+	 * weightless time already taken worked back out of the body.
+	 */
+	public static void exercise(ServerPlayer player, int seconds, int recover) {
+		BodyState s = get(player);
+		set(player, new BodyState(s.dose(), s.temp(), Math.max(0, s.zeroG() - recover), s.fracture(), s.splinted(),
+				s.blocker(), s.purge(), Math.max(s.trained(), seconds), s.warmth(), s.rate(), s.source(), s.trend(),
+				s.ambient(), s.infection(), s.germ(), s.cure()));
+	}
+
+	/**
 	 * The infirmary: the medical cabinet splints a break and brings the temperature back; the hospital bed also
 	 * flushes radiation (a long decorporation course) and works the weightless months out of the body.
 	 */

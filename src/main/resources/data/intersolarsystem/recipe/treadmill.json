@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "intersolarsystem:titanium_plate",
+    "C": "intersolarsystem:salvaged_circuit",
+    "R": "intersolarsystem:rubber_scrap",
+    "B": "intersolarsystem:battery_cell"
+  },
+  "pattern": [
+    "T C",
+    "RRR",
+    "TBT"
+  ],
+  "result": {
+    "id": "intersolarsystem:treadmill",
+    "count": 1
+  }
+}

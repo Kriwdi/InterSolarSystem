@@ -1201,7 +1201,9 @@ public class SceneScreenshots implements FabricClientGameTest {
 				{"42_crystal", "crystal", java.util.List.of(1)},
 				{"43_telescope", "telescope", java.util.List.of(0)},
 				{"44_coronagraph", "telescope", java.util.List.of(1)},
-				{"49_vent_drone", "vent_drone", java.util.List.of(2, 6)}};
+				{"49_vent_drone", "vent_drone", java.util.List.of(2, 6)},
+				{"50_treadmill", "workout", java.util.List.of(0, 1)},
+				{"51_rig", "workout", java.util.List.of(1, 0)}};
 		for (Object[] gm : games) {
 			@SuppressWarnings("unchecked")
 			var open = new hu.kriwdi.intersolarsystem.core.Minigames.Open((String) gm[1], 0, 42L,
@@ -1211,10 +1213,11 @@ public class SceneScreenshots implements FabricClientGameTest {
 				case "spectrum" -> new hu.kriwdi.intersolarsystem.client.game.SpectrumScreen(open);
 				case "crystal" -> new hu.kriwdi.intersolarsystem.client.game.CrystalScreen(open);
 				case "vent_drone" -> new hu.kriwdi.intersolarsystem.client.game.VentDroneScreen(open);
+				case "workout" -> new hu.kriwdi.intersolarsystem.client.game.WorkoutScreen(open);
 				default -> new hu.kriwdi.intersolarsystem.client.game.TelescopeScreen(open);
 			});
 			// The spectrum with two elements switched on; the crystal part-grown; the telescope on its plates.
-			context.waitTicks(open.kind().equals("crystal") ? 220 : 10);
+			context.waitTicks(open.kind().equals("crystal") ? 220 : open.kind().equals("workout") ? 75 : 10);
 			if (open.kind().equals("spectrum")) {
 				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_8);
 				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_5);

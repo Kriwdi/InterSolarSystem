@@ -215,7 +215,89 @@ def return_collar():
     item_from_block("return_collar", "block/return_collar")
 
 
+def exercise_machines():
+    """The treadmill (belt, side rails, harness posts and a console) and the resistance rig (frame, weight stack,
+    cables, a padded seat)."""
+    belt = Image.new("RGBA", (16, 16))
+    px = belt.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = shade(hexc("26282b"), 0.85 + 0.15 * ((y % 3) == 0))
+    for y in range(16):
+        px[0, y] = px[15, y] = hexc("8d959c")
+        px[1, y] = px[14, y] = hexc("5c646b")
+    save(belt, "block/treadmill_belt")
+    frame = metal_base(9191, light=2)
+    f = frame.load()
+    for x in range(16):
+        f[x, 0] = hexc("d9a521") if x % 4 < 2 else hexc("1e1f21")
+    bevel(frame, 0, 0, 15, 15)
+    save(frame, "block/exercise_frame")
+    console = Image.new("RGBA", (16, 16))
+    c = console.load()
+    for y in range(16):
+        for x in range(16):
+            c[x, y] = shade(hexc("2b2f33"), 0.92 + 0.08 * ((x + y) % 2))
+    for y in range(3, 9):
+        for x in range(3, 13):
+            c[x, y] = mix(hexc("0e2a22"), hexc("1f5a44"), (y - 3) / 6)
+    for x in range(4, 12):
+        c[x, 7 - (x * 7 % 4) // 2] = hexc("5dfa98")
+    for i, col in enumerate(("ff5a3c", "f2b233", "5dfa98")):
+        c[4 + i * 3, 11] = c[5 + i * 3, 11] = hexc(col)
+    bevel(console, 0, 0, 15, 15, hi=1.3, lo=0.6)
+    save(console, "block/treadmill_console")
+    t = {"particle": "block/exercise_frame", "belt": "block/treadmill_belt", "frame": "block/exercise_frame",
+         "console": "block/treadmill_console"}
+    model("block/treadmill", t, [
+        box((1, 0, 0), (15, 3, 16), "frame"),
+        box((2, 3, 1), (14, 4, 15), {"up": "belt", "north": "frame", "south": "frame", "east": "frame",
+                                     "west": "frame", "down": "frame"}),
+        box((1, 3, 0), (2, 13, 2), "frame"),
+        box((14, 3, 0), (15, 13, 2), "frame"),
+        box((1, 12, 2), (2, 13, 10), "frame"),
+        box((14, 12, 2), (15, 13, 10), "frame"),
+        box((2, 11, 0), (14, 16, 2), {"south": "console", "north": "frame", "east": "frame", "west": "frame",
+                                      "up": "frame", "down": "frame"}),
+    ])
+    facing_blockstate("treadmill", "block/treadmill")
+    item_from_block("treadmill", "block/treadmill")
+
+    stack = Image.new("RGBA", (16, 16))
+    st = stack.load()
+    for y in range(16):
+        for x in range(16):
+            st[x, y] = shade(hexc("3a3f44"), 1.0 if y % 3 else 0.6)
+            if x in (7, 8):
+                st[x, y] = hexc("c8cdd0")
+    for y in range(16):
+        st[0, y] = st[15, y] = hexc("1e1f21")
+    save(stack, "block/exercise_weights")
+    pad = Image.new("RGBA", (16, 16))
+    pd = pad.load()
+    for y in range(16):
+        for x in range(16):
+            pd[x, y] = shade(hexc("2a4a6a"), 0.85 + 0.15 * ((x // 4 + y // 4) % 2))
+    save(pad, "block/exercise_pad")
+    t = {"particle": "block/exercise_frame", "frame": "block/exercise_frame", "weights": "block/exercise_weights",
+         "pad": "block/exercise_pad"}
+    model("block/exercise_rig", t, [
+        box((1, 0, 2), (15, 1, 14), "frame"),
+        box((1, 1, 11), (3, 16, 14), "frame"),
+        box((13, 1, 11), (15, 16, 14), "frame"),
+        box((1, 15, 11), (15, 16, 14), "frame"),
+        box((4, 1, 12), (12, 9, 14), "weights"),
+        box((7.5, 9, 12.5), (8.5, 15, 13.5), "frame"),
+        box((4, 4, 3), (12, 6, 10), "pad"),
+        box((5, 6, 9), (11, 14, 10), "pad"),
+        box((2, 10, 3), (14, 11, 4), "frame"),
+    ])
+    facing_blockstate("exercise_rig", "block/exercise_rig")
+    item_from_block("exercise_rig", "block/exercise_rig")
+
+
 if __name__ == "__main__":
+    exercise_machines()
     water_recycler()
     power_panel()
     items()

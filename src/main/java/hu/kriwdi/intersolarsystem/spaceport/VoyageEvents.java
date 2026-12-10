@@ -291,6 +291,9 @@ public final class VoyageEvents {
 		space.setBlock(c.offset(-1, 1, -3), terminal, 2);
 		space.setBlock(c.offset(1, 1, -3), UrbanBlocks.CRYO_POD.defaultBlockState()
 				.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH), 2);
+		// The pod kept its sleeper alive longer than anything else aboard; it has almost nothing left.
+		hu.kriwdi.intersolarsystem.ship.Hibernation.Pods.get(space.getServer()).set(space.dimension(), c.offset(1, 1, -3),
+				4 + space.getRandom().nextInt(8));
 		var skeleton = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
 				hu.kriwdi.intersolarsystem.core.ModIds.id("skeleton_sitting"));
 		if (skeleton != Blocks.AIR) {

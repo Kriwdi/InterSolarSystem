@@ -308,6 +308,13 @@ public final class ModBlocks {
 	public static final Block RETURN_COLLAR = register("return_collar", ReturnCollarBlock::new,
 			BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F).sound(SoundType.METAL).lightLevel(s -> 6)
 					.noLootTable());
+	/** Exercise aboard (ship.Exercise): a harnessed treadmill and a resistance rig. */
+	public static final Block TREADMILL = register("treadmill",
+			p -> new ShipFacingBlock(p, new double[] {1, 0, 0, 15, 5, 16}, new double[] {1, 5, 0, 15, 16, 3}),
+			BlockBehaviour.Properties.of().strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+	public static final Block EXERCISE_RIG = register("exercise_rig",
+			p -> new ShipFacingBlock(p, new double[] {1, 0, 2, 15, 16, 14}),
+			BlockBehaviour.Properties.of().strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 	public static final Block POWER_PANEL = register("power_panel", PowerPanelBlock::new,
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable()
 					.lightLevel(s -> 4));
