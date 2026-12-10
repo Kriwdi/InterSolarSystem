@@ -188,6 +188,15 @@ public final class ModItems {
 			new Item.Properties().durability(12));
 
 	/** CO2 scrubber cartridge for the life support unit (four flights). */
+	/** The arcade (arcade.Arcade): its parts and the three cartridges. */
+	public static final Item ARCADE_JOYSTICK = register("arcade_joystick", Item::new, new Item.Properties());
+	public static final Item CRT_SCREEN = register("crt_screen", Item::new, new Item.Properties().stacksTo(16));
+	public static final Item CARTRIDGE_ORBIT_COURIER = register("cartridge_orbit_courier", Item::new,
+			new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	public static final Item CARTRIDGE_WRECK_RUNNER = register("cartridge_wreck_runner", Item::new,
+			new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	public static final Item CARTRIDGE_HULL_PATCHER = register("cartridge_hull_patcher", Item::new,
+			new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
 	public static final Item AIR_FILTER = register("air_filter", Item::new, new Item.Properties().stacksTo(16));
 
 	/** Filter membrane for the ship's water recycler (four levels of the recycler). */

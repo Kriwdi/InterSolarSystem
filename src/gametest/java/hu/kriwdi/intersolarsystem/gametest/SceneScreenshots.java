@@ -1203,7 +1203,10 @@ public class SceneScreenshots implements FabricClientGameTest {
 				{"44_coronagraph", "telescope", java.util.List.of(1)},
 				{"49_vent_drone", "vent_drone", java.util.List.of(2, 6)},
 				{"50_treadmill", "workout", java.util.List.of(0, 1)},
-				{"51_rig", "workout", java.util.List.of(1, 0)}};
+				{"51_rig", "workout", java.util.List.of(1, 0)},
+				{"52_orbit_courier", "arcade_orbit_courier", java.util.List.of(1240)},
+				{"53_wreck_runner", "arcade_wreck_runner", java.util.List.of(860)},
+				{"54_hull_patcher", "arcade_hull_patcher", java.util.List.of(410)}};
 		for (Object[] gm : games) {
 			@SuppressWarnings("unchecked")
 			var open = new hu.kriwdi.intersolarsystem.core.Minigames.Open((String) gm[1], 0, 42L,
@@ -1214,10 +1217,14 @@ public class SceneScreenshots implements FabricClientGameTest {
 				case "crystal" -> new hu.kriwdi.intersolarsystem.client.game.CrystalScreen(open);
 				case "vent_drone" -> new hu.kriwdi.intersolarsystem.client.game.VentDroneScreen(open);
 				case "workout" -> new hu.kriwdi.intersolarsystem.client.game.WorkoutScreen(open);
+				case "arcade_orbit_courier" -> new hu.kriwdi.intersolarsystem.client.game.OrbitCourierScreen(open);
+				case "arcade_wreck_runner" -> new hu.kriwdi.intersolarsystem.client.game.WreckRunnerScreen(open);
+				case "arcade_hull_patcher" -> new hu.kriwdi.intersolarsystem.client.game.HullPatcherScreen(open);
 				default -> new hu.kriwdi.intersolarsystem.client.game.TelescopeScreen(open);
 			});
 			// The spectrum with two elements switched on; the crystal part-grown; the telescope on its plates.
-			context.waitTicks(open.kind().equals("crystal") ? 220 : open.kind().equals("workout") ? 75 : 10);
+			context.waitTicks(open.kind().equals("crystal") ? 220 : open.kind().equals("workout") ? 75
+					: open.kind().startsWith("arcade") ? 40 : 10);
 			if (open.kind().equals("spectrum")) {
 				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_8);
 				context.getInput().pressKey(com.mojang.blaze3d.platform.InputConstants.KEY_5);

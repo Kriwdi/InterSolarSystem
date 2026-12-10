@@ -10678,6 +10678,158 @@ public final class ModLangTable {
 				"Silence on every band, for a long time. The ship's own hum has never sounded so loud.",
 				"Stille auf allen Bändern, lange. Das eigene Brummen des Schiffs klang noch nie so laut.",
 				"Csend minden sávon, sokáig. A hajó saját zúgása még sosem hallatszott ilyen hangosan.");
+		add(rows, "block.intersolarsystem.arcade_cabinet",
+				"Arcade Cabinet",
+				"Spielautomat",
+				"Árkádgép");
+		add(rows, "item.intersolarsystem.arcade_joystick",
+				"Arcade Stick",
+				"Arcade-Steuerknüppel",
+				"Árkád-joystick");
+		add(rows, "item.intersolarsystem.crt_screen",
+				"CRT Screen",
+				"Röhrenbildschirm",
+				"Katódsugárcsöves képernyő");
+		add(rows, "item.intersolarsystem.cartridge_orbit_courier",
+				"Cartridge: Orbit Courier",
+				"Modul: Bahnkurier",
+				"Kazetta: Pályafutár");
+		add(rows, "item.intersolarsystem.cartridge_wreck_runner",
+				"Cartridge: Wreck Runner",
+				"Modul: Wrackläufer",
+				"Kazetta: Roncsfutó");
+		add(rows, "item.intersolarsystem.cartridge_hull_patcher",
+				"Cartridge: Hull Patcher",
+				"Modul: Hüllenflicker",
+				"Kazetta: Burokfoltozó");
+		add(rows, "arcade.intersolarsystem.title",
+				"Arcade",
+				"Spielautomat",
+				"Árkádgép");
+		add(rows, "arcade.intersolarsystem.sub",
+				"Slot a cartridge in by using the cabinet with it",
+				"Ein Modul einstecken: den Automaten damit benutzen",
+				"Kazettát úgy tehetsz be, hogy azzal a kezedben használod a gépet");
+		add(rows, "arcade.intersolarsystem.empty",
+				"No cartridges. They turn up in old stores, stations and wrecks.",
+				"Keine Module. Sie finden sich in alten Lagern, Stationen und Wracks.",
+				"Nincs kazetta. Régi raktárakban, állomásokon és roncsokban akadnak.");
+		add(rows, "arcade.intersolarsystem.game.orbit_courier",
+				"Orbit Courier",
+				"Bahnkurier",
+				"Pályafutár");
+		add(rows, "arcade.intersolarsystem.game.wreck_runner",
+				"Wreck Runner",
+				"Wrackläufer",
+				"Roncsfutó");
+		add(rows, "arcade.intersolarsystem.game.hull_patcher",
+				"Hull Patcher",
+				"Hüllenflicker",
+				"Burokfoltozó");
+		add(rows, "arcade.intersolarsystem.about.orbit_courier",
+				"Real orbits: burn to climb or drop and reach the beacons.",
+				"Echte Bahnen: zünden, um zu steigen oder zu sinken, und die Baken erreichen.",
+				"Valódi pályák: gyújts, hogy emelkedj vagy süllyedj, és érd el a jeladókat.");
+		add(rows, "arcade.intersolarsystem.about.wreck_runner",
+				"Thread a spinning wreck on a salvage sled.",
+				"Mit dem Bergeschlitten durch ein rotierendes Wrack.",
+				"Mentőszánnal át egy forgó roncson.");
+		add(rows, "arcade.intersolarsystem.about.hull_patcher",
+				"Patch the holes before the pressure is gone.",
+				"Flicke die Löcher, bevor der Druck weg ist.",
+				"Foltozd be a lyukakat, mielőtt elfogy a nyomás.");
+		add(rows, "arcade.intersolarsystem.no_scores",
+				"No scores yet in this world.",
+				"Noch keine Punkte in dieser Welt.",
+				"Ebben a világban még nincs eredmény.");
+		add(rows, "arcade.intersolarsystem.row",
+				"%s. %s · %s",
+				"%s. %s · %s",
+				"%s. %s · %s");
+		add(rows, "arcade.intersolarsystem.play",
+				"Play %s",
+				"%s spielen",
+				"%s indítása");
+		add(rows, "arcade.intersolarsystem.eject",
+				"Eject the cartridges",
+				"Module auswerfen",
+				"Kazetták kivétele");
+		add(rows, "arcade.intersolarsystem.inserted",
+				"%s slots into the cabinet.",
+				"%s rastet im Automaten ein.",
+				"A(z) %s a gépbe került.");
+		add(rows, "arcade.intersolarsystem.already",
+				"That cartridge is already in.",
+				"Dieses Modul steckt schon.",
+				"Ez a kazetta már benne van.");
+		add(rows, "arcade.intersolarsystem.record",
+				"NEW RECORD: %s scored %s in %s!",
+				"NEUER REKORD: %s erzielte %s in %s!",
+				"ÚJ REKORD: %s %s pontot ért el ebben: %s!");
+		add(rows, "arcade.intersolarsystem.placed",
+				"%s points: place %s on the %s table.",
+				"%s Punkte: Platz %s in der Tabelle von %s.",
+				"%s pont: %s. hely a(z) %s táblázatán.");
+		add(rows, "arcade.intersolarsystem.scored",
+				"%s points in %s.",
+				"%s Punkte in %s.",
+				"%s pont: %s.");
+		add(rows, "log.intersolarsystem.arcade_record",
+				"%s set a new %s record: %s.",
+				"%s stellte einen neuen Rekord in %s auf: %s.",
+				"%s új rekordot állított fel (%s): %s.");
+		add(rows, "screen.intersolarsystem.arcade.orbit.hint",
+				"Burn prograde to climb, retrograde to drop",
+				"Vorwärts zünden zum Steigen, rückwärts zum Sinken",
+				"Menetirányban gyújts az emelkedéshez, ellene a süllyedéshez");
+		add(rows, "screen.intersolarsystem.arcade.orbit.keys",
+				"←/→ turn · ↑ burn · best %s",
+				"←/→ drehen · ↑ zünden · Rekord %s",
+				"←/→ fordulás · ↑ hajtómű · rekord %s");
+		add(rows, "screen.intersolarsystem.arcade.orbit.status",
+				"%s pts · %s parcels · %s s · v %s",
+				"%s Pkt · %s Pakete · %s s · v %s",
+				"%s pont · %s csomag · %s mp · v %s");
+		add(rows, "screen.intersolarsystem.arcade.wreck.hint",
+				"The hull spins: everything falls to the floor",
+				"Der Rumpf rotiert: alles fällt zum Boden",
+				"A hajótest forog: minden a padlóra esik");
+		add(rows, "screen.intersolarsystem.arcade.wreck.keys",
+				"Space: lift jet · best %s",
+				"Leertaste: Hubdüse · Rekord %s",
+				"Szóköz: emelőfúvóka · rekord %s");
+		add(rows, "screen.intersolarsystem.arcade.wreck.status",
+				"%s pts · %s m · %s scrap",
+				"%s Pkt · %s m · %s Schrott",
+				"%s pont · %s m · %s roncs");
+		add(rows, "screen.intersolarsystem.arcade.hull.hint",
+				"Click the holes (or arrows and space)",
+				"Klicke die Löcher an (oder Pfeile und Leertaste)",
+				"Kattints a lyukakra (vagy nyilak és Szóköz)");
+		add(rows, "screen.intersolarsystem.arcade.hull.keys",
+				"A wide tear takes two patches · best %s",
+				"Ein breiter Riss braucht zwei Flicken · Rekord %s",
+				"A széles szakadáshoz két folt kell · rekord %s");
+		add(rows, "screen.intersolarsystem.arcade.hull.status",
+				"%s pts · %s patches · pressure %s%%",
+				"%s Pkt · %s Flicken · Druck %s%%",
+				"%s pont · %s folt · nyomás %s%%");
+		add(rows, "screen.intersolarsystem.arcade.over.time",
+				"Shift over: %s points. Enter to close.",
+				"Schicht vorbei: %s Punkte. Enter zum Schließen.",
+				"Vége a műszaknak: %s pont. Enter a bezáráshoz.");
+		add(rows, "screen.intersolarsystem.arcade.over.crash",
+				"Crashed: %s points. Enter to close.",
+				"Abgestürzt: %s Punkte. Enter zum Schließen.",
+				"Becsapódás: %s pont. Enter a bezáráshoz.");
+		add(rows, "screen.intersolarsystem.arcade.over.escape",
+				"Lost to deep space: %s points. Enter to close.",
+				"Im All verloren: %s Punkte. Enter zum Schließen.",
+				"Elveszett a mélyűrben: %s pont. Enter a bezáráshoz.");
+		add(rows, "screen.intersolarsystem.arcade.over.breach",
+				"Section lost: %s points. Enter to close.",
+				"Sektion verloren: %s Punkte. Enter zum Schließen.",
+				"Elveszett a szekció: %s pont. Enter a bezáráshoz.");
 		check(rows);
 		return List.copyOf(rows);
 	}

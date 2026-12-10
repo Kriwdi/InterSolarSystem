@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "intersolarsystem:plastic",
+    "S": "intersolarsystem:crt_screen",
+    "J": "intersolarsystem:arcade_joystick",
+    "C": "intersolarsystem:salvaged_circuit"
+  },
+  "pattern": [
+    "PSP",
+    "PJP",
+    "PCP"
+  ],
+  "result": {
+    "id": "intersolarsystem:arcade_cabinet",
+    "count": 1
+  }
+}

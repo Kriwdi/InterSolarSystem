@@ -315,6 +315,9 @@ public final class ModBlocks {
 	public static final Block EXERCISE_RIG = register("exercise_rig",
 			p -> new ShipFacingBlock(p, new double[] {1, 0, 2, 15, 16, 14}),
 			BlockBehaviour.Properties.of().strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
+	public static final Block ARCADE_CABINET = register("arcade_cabinet",
+			p -> new ShipFacingBlock(p, new double[] {2, 0, 1, 14, 16, 15}),
+			BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 7));
 	public static final Block POWER_PANEL = register("power_panel", PowerPanelBlock::new,
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable()
 					.lightLevel(s -> 4));

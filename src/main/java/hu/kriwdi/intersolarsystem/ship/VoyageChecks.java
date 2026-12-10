@@ -21,6 +21,35 @@ public final class VoyageChecks {
 		checkFlyby(log);
 		checkEvents(server, log);
 		checkRest(server, log);
+		checkArcade(server, log);
+	}
+
+	/** A cabinet holds each cartridge once and gives them back; the table keeps the best eight, best first. */
+	private static void checkArcade(MinecraftServer server, Logger log) {
+		var data = hu.kriwdi.intersolarsystem.arcade.Arcade.Data.get(server);
+		ServerLevel level = server.overworld();
+		BlockPos pos = new BlockPos(0, -60, 0);
+		boolean first = data.insert(level, pos, "wreck_runner");
+		boolean twice = data.insert(level, pos, "wreck_runner");
+		data.insert(level, pos, "hull_patcher");
+		int held = data.carts(level, pos).size();
+		int ejected = data.eject(level, pos).size();
+		int places = 0;
+		for (int i = 1; i <= 10; i++) {
+			places = data.record("smoke_test", "p" + i, i * 100);
+		}
+		var table = data.table("smoke_test");
+		int low = data.record("smoke_test", "low", 50);
+		boolean ok = first && !twice && held == 2 && ejected == 2 && data.carts(level, pos).isEmpty() && places == 1
+				&& table.size() == hu.kriwdi.intersolarsystem.arcade.Arcade.TABLE && table.get(0).score() == 1000
+				&& low == 0;
+		if (!ok) {
+			log.error("[SMOKETEST-FAIL] arcade: insert {} / again {}, held {}, ejected {}, last place {}, table {},"
+					+ " low {}", first, twice, held, ejected, places, table, low);
+		} else {
+			log.info("[SMOKETEST] arcade OK: cartridges in and out, the table keeps the best {} ({} on top)",
+					table.size(), table.get(0).score());
+		}
 	}
 
 	/** Pods remember wear per place and repair back to full; a good workout protects, a sloppy one does not. */

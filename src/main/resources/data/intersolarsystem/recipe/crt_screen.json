@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "C": "intersolarsystem:salvaged_circuit",
+    "P": "intersolarsystem:plastic",
+    "W": "intersolarsystem:salvaged_wiring"
+  },
+  "pattern": [
+    "GGG",
+    "GCG",
+    "PWP"
+  ],
+  "result": {
+    "id": "intersolarsystem:crt_screen",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "minecraft:red_dye",
+    "I": "minecraft:iron_ingot",
+    "P": "intersolarsystem:plastic"
+  },
+  "pattern": [
+    " R ",
+    " I ",
+    "PPP"
+  ],
+  "result": {
+    "id": "intersolarsystem:arcade_joystick",
+    "count": 1
+  }
+}
