@@ -132,7 +132,9 @@ public final class UmbraCityFeature implements Feature {
 
 	private static void column(Placer p, long seed, int x, int z) {
 		if (!deck(seed, x, z)) {
-			// Railings where the deck meets the Reach or the void at the rim are placed from the deck side.
+			// Railings where the deck meets the Reach or the void at the rim are placed from the deck side. Beyond
+			// the rim: the bridges and the Ring.
+			ring(p, seed, x, z);
 			return;
 		}
 		double r = Math.hypot(x, z);
@@ -194,6 +196,185 @@ public final class UmbraCityFeature implements Feature {
 			case PADS -> pads(p, x, z, lu, lv, w, d);
 			case ENERGY -> energy(p, x, z, lu, lv, w, d);
 			case MARKET -> market(p, x, z, lu, lv, w, d, h);
+		}
+	}
+
+	// ------------------------------------------------------------------ the Ring
+
+	/** The walkable ring round the whole city, a stretch of the Vael's innermost ring round Umbra. */
+	public static final double RING_IN = 920.0;
+	public static final int RING_WIDTH = 64;
+	/** The bridges out to it (degrees: clear of the Reach and of the wrecks round the rim, vael.VaelWrecks). */
+	static final double[] SPOKES = {57, 185, 245, 300};
+
+	static boolean onRing(double x, double z) {
+		double r = Math.hypot(x, z);
+		return r >= RING_IN && r < RING_IN + RING_WIDTH;
+	}
+
+	/** Which bridge (x, z) is on, and how far across it (-1: none). */
+	static double bridge(long seed, double x, double z) {
+		double r = Math.hypot(x, z);
+		if (r < CORE + 200 || r >= RING_IN + 1) {
+			return -1;
+		}
+		double a = Math.toDegrees(Math.atan2(z, x));
+		for (double spoke : SPOKES) {
+			double da = Math.toRadians(((a - spoke) % 360 + 540) % 360 - 180);
+			double across = Math.abs(Math.sin(da) * r);
+			if (Math.cos(da) > 0 && across <= 4.5) {
+				return across;
+			}
+		}
+		return -1;
+	}
+
+	private static void ring(Placer p, long seed, int x, int z) {
+		double r = Math.hypot(x, z);
+		double across = bridge(seed, x, z);
+		if (across >= 0 && !onRing(x, z)) {
+			// A bridge: a slab, lit edges, glass rails, lamps every so often.
+			p.set(x, DECK - 1, z, VaelBlocks.VAEL_HULL.defaultBlockState());
+			if (across > 3.6) {
+				p.set(x, DECK, z, VaelBlocks.VAEL_TRIM.defaultBlockState());
+				p.set(x, DECK + 1, z, VaelBlocks.VAEL_GLASS.defaultBlockState());
+				p.set(x, DECK + 2, z, VaelBlocks.VAEL_GLASS.defaultBlockState());
+			} else {
+				p.set(x, DECK, z, across < 0.6 && Math.floorMod((int) r, 6) < 2 ? VaelBlocks.VAEL_LIGHT.defaultBlockState()
+						: VaelBlocks.VAEL_FLOOR.defaultBlockState());
+			}
+			if (across > 2.6 && across <= 3.6 && Math.floorMod((int) r, 24) == 0) {
+				lamp(p, x, z);
+			}
+			return;
+		}
+		if (!onRing(x, z)) {
+			return;
+		}
+		int d = (int) (r - RING_IN);
+		double angle = Math.atan2(z, x);
+		int s = (int) Math.floor((angle + Math.PI) * RING_IN);
+		// The slab, lit underneath.
+		for (int y = DECK - 4; y < DECK; y++) {
+			p.set(x, y, z, y == DECK - 4 && Math.floorMod(s, 10) == 0 && d % 8 == 4
+					? VaelBlocks.VAEL_LIGHT.defaultBlockState() : VaelBlocks.VAEL_HULL.defaultBlockState());
+		}
+		boolean spokeEnd = across >= 0;
+		if (d == 0 && !spokeEnd) {
+			// The inner parapet: the city and the black hole beyond it.
+			p.set(x, DECK, z, VaelBlocks.VAEL_TRIM.defaultBlockState());
+			for (int y = DECK + 1; y <= DECK + 3; y++) {
+				p.set(x, y, z, VaelBlocks.VAEL_GLASS.defaultBlockState());
+			}
+		} else if (d < 18) {
+			promenade(p, x, z, d, s);
+		} else if (d < 56) {
+			arcology(p, seed, x, z, d - 18, s);
+		} else if (d < 58) {
+			p.set(x, DECK, z, VaelBlocks.VAEL_FLOOR.defaultBlockState());
+		} else {
+			// The outer shield wall, with a lit band every few metres.
+			for (int y = DECK; y <= DECK + 40; y++) {
+				p.set(x, y, z, y % 6 == 0 && d == 58 ? VaelBlocks.VAEL_LIGHT.defaultBlockState()
+						: VaelBlocks.VAEL_HULL.defaultBlockState());
+			}
+		}
+		// The ribs: every 48 blocks along the ring an arch springs from the parapet over to the shield wall.
+		if (Math.floorMod(s, 48) < 2 && d < 60) {
+			int top = DECK + 6 + (int) Math.round(52 * Math.sin(Math.PI * (d + 1) / 61.0));
+			p.set(x, top, z, VaelBlocks.VAEL_PILLAR.defaultBlockState());
+			p.set(x, top + 1, z, Math.floorMod(s, 48) == 0 && d % 4 == 0 ? VaelBlocks.VAEL_LIGHT.defaultBlockState()
+					: VaelBlocks.VAEL_TRIM.defaultBlockState());
+			if (d < 2) {
+				for (int y = DECK + 4; y < top; y++) {
+					p.set(x, y, z, VaelBlocks.VAEL_PILLAR.defaultBlockState());
+				}
+			}
+		}
+	}
+
+	/** The promenade along the inside of the Ring: a lit centre line, planters with glowing trees, benches. */
+	private static void promenade(Placer p, int x, int z, int d, int s) {
+		int along = Math.floorMod(s, 24);
+		BlockState floor = VaelBlocks.VAEL_FLOOR.defaultBlockState();
+		if (d == 9 && Math.floorMod(s, 6) < 3) {
+			floor = VaelBlocks.VAEL_LIGHT.defaultBlockState();
+		} else if (d == 1 || d == 17) {
+			floor = VaelBlocks.VAEL_TRIM.defaultBlockState();
+		}
+		p.set(x, DECK, z, floor);
+		boolean planter = along >= 9 && along <= 14 && d >= 3 && d <= 6;
+		if (planter) {
+			boolean rim = along == 9 || along == 14 || d == 3 || d == 6;
+			p.set(x, DECK + 1, z, rim ? VaelBlocks.VAEL_TRIM.defaultBlockState() : Blocks.MOSS_BLOCK.defaultBlockState());
+			if (!rim && along == 11 && d == 4) {
+				for (int y = DECK + 2; y <= DECK + 5; y++) {
+					p.set(x, y, z, Blocks.STRIPPED_WARPED_STEM.defaultBlockState());
+				}
+				for (int dx = -2; dx <= 2; dx++) {
+					for (int dz = -2; dz <= 2; dz++) {
+						if (Math.abs(dx) + Math.abs(dz) <= 3 && (dx != 0 || dz != 0)) {
+							p.set(x + dx, DECK + 6, z + dz, Blocks.WARPED_WART_BLOCK.defaultBlockState());
+						}
+					}
+				}
+				p.set(x, DECK + 6, z, Blocks.SHROOMLIGHT.defaultBlockState());
+				p.set(x, DECK + 7, z, Blocks.WARPED_WART_BLOCK.defaultBlockState());
+			} else if (!rim && (along + d) % 3 == 0) {
+				p.set(x, DECK + 2, z, Blocks.FLOWERING_AZALEA.defaultBlockState());
+			}
+		} else if (d == 14 && along == 3) {
+			lamp(p, x, z);
+		}
+	}
+
+	/** The arcology along the Ring: blocks 36 deep separated by plazas, glass to the inside, floors every four. */
+	private static void arcology(Placer p, long seed, int x, int z, int e, int s) {
+		int segment = Math.floorDiv(s, 40);
+		int u = Math.floorMod(s, 40);
+		p.set(x, DECK, z, VaelBlocks.VAEL_FLOOR.defaultBlockState());
+		if (u < 5 || e < 2 || e > 35) {
+			// A plaza between blocks, with a light in its middle.
+			if (u == 2 && e == 18) {
+				p.set(x, DECK, z, VaelBlocks.VAEL_LIGHT.defaultBlockState());
+			}
+			return;
+		}
+		double h = LunarTerrain.hash(seed ^ 0x77L, segment, 3);
+		int height = 16 + (int) (h * 28);
+		height -= height % 4;
+		BlockState[] f = FACADES[(int) (h * 1000) % FACADES.length];
+		boolean wallU = u == 5 || u == 39;
+		boolean wallE = e == 2 || e == 35;
+		for (int y = 1; y <= height; y++) {
+			BlockState b;
+			if (wallU || wallE) {
+				boolean door = e == 2 && y <= 3 && u >= 20 && u <= 23;
+				if (door) {
+					b = Blocks.AIR.defaultBlockState();
+				} else if (wallU && wallE) {
+					b = VaelBlocks.VAEL_PILLAR.defaultBlockState();
+				} else if (y % 4 == 0) {
+					b = f[2];
+				} else if ((wallE ? u : e) % 4 == 0) {
+					b = f[1];
+				} else {
+					b = f[0];
+				}
+			} else if (y == height) {
+				b = VaelBlocks.VAEL_PANEL.defaultBlockState();
+			} else if (y % 4 == 0) {
+				b = u == 22 && e == 18 ? Blocks.AIR.defaultBlockState() : VaelBlocks.VAEL_FLOOR.defaultBlockState();
+			} else if (u == 22 && e == 18) {
+				b = Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.NORTH);
+			} else if (u == 22 && e == 19) {
+				b = VaelBlocks.VAEL_HULL.defaultBlockState();
+			} else if (y % 4 == 3 && u % 6 == 2 && e % 6 == 2) {
+				b = VaelBlocks.VAEL_LIGHT.defaultBlockState();
+			} else {
+				b = Blocks.AIR.defaultBlockState();
+			}
+			p.set(x, DECK + y, z, b);
 		}
 	}
 

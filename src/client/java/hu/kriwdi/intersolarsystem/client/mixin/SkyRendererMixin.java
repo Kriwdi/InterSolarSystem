@@ -366,6 +366,10 @@ public abstract class SkyRendererMixin {
 			// dwarf is a far ember and Alpha Centauri's pair still shines.
 			case "umbra" -> {
 				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 130.0F, -52.0F, 0.0F, 1.0F);
+				// The Vael rings round it, each at its own tilt (the innermost is the one the city's ring belongs to).
+				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_0", 230.0F, -52.0F, 0.0F, 0.9F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_1", 285.0F, -52.0F, 0.0F, 0.8F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_2", 340.0F, -52.0F, 0.0F, 0.7F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/red_dwarf_far", 5.0F, 62.0F, 30.0F, 1.0F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 5.0F, 48.0F, -40.0F, 1.0F);
 			}

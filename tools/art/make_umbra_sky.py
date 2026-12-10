@@ -77,7 +77,65 @@ def red_dwarf_far(n=16):
     save(img, "environment/celestial/far/red_dwarf_far")
 
 
+def dyson_ring(name, k, phi, scale, n=384, seed=0):
+    """One of the Vael rings round Umbra, seen tilted: an ellipse of habitat segments with lit windows, structural
+    gaps every few segments, the far half dimmer and hidden where it passes behind the shadow (drawn at the same
+    place as the black hole sprite, which is at scale 130: the shadow's radius is 0.12 of that)."""
+    import random
+    rnd = random.Random(seed)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    px = img.load()
+    c = n / 2
+    a = n * 0.46
+    b = a * k
+    shadow = 0.12 * 130.0 / scale * n * 1.04
+    cos_p, sin_p = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    segments = 72
+    lit = [rnd.random() for _ in range(segments * 8)]
+    width = n * 0.016
+    for y in range(n):
+        for x in range(n):
+            dx, dy = x + 0.5 - c, y + 0.5 - c
+            # Into the ring's own frame.
+            u = dx * cos_p + dy * sin_p
+            v = -dx * sin_p + dy * cos_p
+            e = math.hypot(u / a, v / b)
+            # Distance from the ellipse, roughly, in pixels (scaled by the local radius).
+            theta = math.atan2(v / b, u / a)
+            dist = (e - 1.0) * math.hypot(u, v) / max(e, 1e-6)
+            band = abs(dist)
+            near = v > 0
+            if band > width * 1.6:
+                continue
+            if not near and math.hypot(dx, dy) < shadow:
+                continue
+            t = (theta / (2 * math.pi)) % 1.0
+            seg = int(t * segments)
+            frac = (t * segments) % 1.0
+            gap = seg % 6 == 0 and frac < 0.35
+            if band > width:
+                # The faint glow of the band.
+                g = 0.18 * (1 - (band - width) / (width * 0.6))
+                col = shade(hexc("6a8aa8"), g)
+            elif gap:
+                col = shade(hexc("3a4a5a"), 0.45)
+            else:
+                # The hull, with windows: rows across the band, lit at random.
+                row = int((dist / width + 1) * 2)
+                window = lit[(seg * 8 + int(frac * 8)) % len(lit)] < 0.55 and row in (1, 2)
+                col = hexc("ffd890") if window else shade(hexc("8aa0b8"), 0.55)
+                if seg % 12 == 6 and frac > 0.4 and frac < 0.6:
+                    col = hexc("9ff0ff")
+            if not near:
+                col = shade(col, 0.5)
+            px[x, y] = col
+    save(img, "environment/celestial/far/" + name)
+
+
 if __name__ == "__main__":
     black_hole()
+    dyson_ring("dyson_ring_0", 0.20, -10, 230, seed=1)
+    dyson_ring("dyson_ring_1", 0.42, 27, 285, seed=2)
+    dyson_ring("dyson_ring_2", 0.66, -58, 340, seed=3)
     red_dwarf_far()
     print("umbra sky written")

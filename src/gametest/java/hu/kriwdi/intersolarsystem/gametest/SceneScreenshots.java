@@ -1303,5 +1303,26 @@ public class SceneScreenshots implements FabricClientGameTest {
 		});
 		context.waitTicks(200);
 		context.takeScreenshot("48_hollow_caverns");
+		// Umbra's Ring: along the promenade, and from the parapet back over the city to the black hole.
+		game.getServer().runOnServer(server -> {
+			var w = hu.kriwdi.intersolarsystem.space.Worlds.byBody("umbra").orElseThrow();
+			hu.kriwdi.intersolarsystem.space.Worlds.ensureSites(server.getLevel(w.dimension()), w);
+		});
+		context.waitTicks(5);
+		double a = Math.toRadians(120);
+		int deck = hu.kriwdi.intersolarsystem.worldgen.UmbraCityFeature.DECK;
+		int px = (int) Math.round(Math.cos(a) * 930);
+		int pz = (int) Math.round(Math.sin(a) * 930);
+		int lx = (int) Math.round(Math.cos(a + 0.09) * 950);
+		int lz = (int) Math.round(Math.sin(a + 0.09) * 950);
+		game.getServer().runCommand("execute in intersolarsystem:umbra run tp @a " + px + " " + (deck + 2) + " " + pz
+				+ " facing " + lx + " " + (deck + 14) + " " + lz);
+		context.waitTicks(260);
+		context.takeScreenshot("55_umbra_ring_promenade");
+		double b = Math.toRadians(185);
+		game.getServer().runCommand("execute in intersolarsystem:umbra run tp @a " + (int) Math.round(Math.cos(b) * 880)
+				+ " " + (deck + 30) + " " + (int) Math.round(Math.sin(b) * 880) + " facing 0 " + (deck + 120) + " -400");
+		context.waitTicks(200);
+		context.takeScreenshot("56_umbra_ring_bridge");
 	}
 }

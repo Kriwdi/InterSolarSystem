@@ -894,6 +894,27 @@ public final class SmokeTest {
 					}
 				}
 				LOGGER.info("[SMOKETEST] umbra city: deck in {} of 95 samples, buildings over 20 high in {}", deck, tall);
+				// The Ring: out along a bridge, onto its promenade, the shield wall beyond.
+				double spoke = Math.toRadians(185);
+				int bridge = 0;
+				for (int r = 700; r < 915; r += 15) {
+					var p = at.offset((int) Math.round(Math.cos(spoke) * r), 0, (int) Math.round(Math.sin(spoke) * r));
+					level.getChunk(p);
+					bridge += level.getBlockState(p).isAir() ? 0 : 1;
+				}
+				double ra = Math.toRadians(120);
+				var walk = at.offset((int) Math.round(Math.cos(ra) * 930), 0, (int) Math.round(Math.sin(ra) * 930));
+				var wall = at.offset((int) Math.round(Math.cos(ra) * 981), 20, (int) Math.round(Math.sin(ra) * 981));
+				level.getChunk(walk);
+				level.getChunk(wall);
+				boolean promenade = !level.getBlockState(walk).isAir() && level.getBlockState(walk.above(2)).isAir();
+				boolean shield = !level.getBlockState(wall).isAir();
+				LOGGER.info("[SMOKETEST] umbra ring: bridge {} of 15, promenade {}, shield wall {}", bridge, promenade,
+						shield);
+				if (bridge < 14 || !promenade || !shield) {
+					LOGGER.error("[SMOKETEST-FAIL] the Umbra ring: bridge {} / 15, promenade {}, wall {}", bridge,
+							promenade, shield);
+				}
 				if (deck < 85 || tall < 5) {
 					LOGGER.error("[SMOKETEST-FAIL] the Umbra city is thin: deck {} / 95, tall {}", deck, tall);
 				}
