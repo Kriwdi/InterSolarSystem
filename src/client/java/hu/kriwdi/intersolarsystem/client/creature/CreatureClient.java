@@ -32,5 +32,13 @@ public final class CreatureClient {
 		EntityRendererRegistry.register(Creatures.ACID_GLOB, ThrownItemRenderer::new);
 		ModelLayerRegistry.registerModelLayer(CreatureRenderers.VAEL, CreatureRenderers::vaelLayer);
 		EntityRendererRegistry.register(Creatures.VAEL, CreatureRenderers.VaelRenderer::new);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.CHOIR, ChoirModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.BURROWER, BurrowerModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.EEL, EelModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.GLIDER, GliderModel::createBodyLayer);
+		EntityRendererRegistry.register(Creatures.DEEP_CHOIR, CreatureRenderers.Choir::new);
+		EntityRendererRegistry.register(Creatures.BURROWER, CreatureRenderers.BurrowerRenderer::new);
+		EntityRendererRegistry.register(Creatures.BRINE_EEL, CreatureRenderers.Eel::new);
+		EntityRendererRegistry.register(Creatures.CAVE_GLIDER, CreatureRenderers.Glider::new);
 	}
 }

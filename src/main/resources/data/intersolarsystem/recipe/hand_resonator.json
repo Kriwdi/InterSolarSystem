@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "intersolarsystem:singing_crystal_shard",
+    "I": "intersolarsystem:titanium_ingot",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "  S",
+    " I ",
+    "L  "
+  ],
+  "result": {
+    "id": "intersolarsystem:hand_resonator",
+    "count": 1
+  }
+}

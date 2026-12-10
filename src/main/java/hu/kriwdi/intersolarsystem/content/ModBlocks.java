@@ -318,6 +318,14 @@ public final class ModBlocks {
 	public static final Block ARCADE_CABINET = register("arcade_cabinet",
 			p -> new ShipFacingBlock(p, new double[] {2, 0, 1, 14, 16, 15}),
 			BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 7));
+	/** Keeps the giants off a base or a landed ship (creature.SonicDeterrentBlock); scale plating from the Choir. */
+	public static final Block SONIC_DETERRENT = register("sonic_deterrent",
+			hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock::new,
+			BlockBehaviour.Properties.of().strength(4.0F, 10.0F).sound(SoundType.METAL).noOcclusion()
+					.lightLevel(s -> s.getValue(hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock.CHARGE) > 0
+							? 9 : 0));
+	public static final Block SCALE_PLATING = register("scale_plating", Block::new,
+			BlockBehaviour.Properties.of().strength(6.0F, 30.0F).sound(SoundType.NETHERITE_BLOCK));
 	public static final Block POWER_PANEL = register("power_panel", PowerPanelBlock::new,
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.METAL).noOcclusion().noLootTable()
 					.lightLevel(s -> 4));

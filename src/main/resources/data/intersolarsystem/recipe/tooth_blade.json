@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "intersolarsystem:burrower_tooth",
+    "I": "intersolarsystem:titanium_ingot",
+    "L": "intersolarsystem:worm_hide"
+  },
+  "pattern": [
+    " T",
+    " T",
+    "LI"
+  ],
+  "result": {
+    "id": "intersolarsystem:tooth_blade",
+    "count": 1
+  }
+}

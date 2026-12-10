@@ -1257,6 +1257,29 @@ public class SceneScreenshots implements FabricClientGameTest {
 
 	/** Helios, Rime and Hollow: their sites from outside, and Hollow's caverns. */
 	private static void stars(ClientGameTestContext context, TestSingleplayerContext game) {
+		// Alpha Centauri's creatures on a platform in the sky: the Deep Choir, the Burrower, an eel, a glider and a
+		// charged sonic deterrent; in profile, then three-quarters with the Burrower rearing up.
+		game.getServer().runCommand("gamemode spectator @a");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 113 234.5 -19 facing 113 232.5 0");
+		context.waitTicks(60);
+		game.getServer().runCommand("fill 90 229 -14 136 229 10 minecraft:polished_deepslate");
+		game.getServer().runCommand("setblock 113 230 -6 intersolarsystem:sonic_deterrent[charge=6,facing=north]");
+		String frozen = "NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b";
+		game.getServer().runCommand("summon intersolarsystem:deep_choir 104 231 2 {" + frozen + ",Rotation:[90f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:burrower 122 231.5 2 {" + frozen + ",Rotation:[90f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:brine_eel 112 231 -6 {" + frozen + ",Rotation:[60f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:cave_glider 116 233 -7 {" + frozen + ",Rotation:[200f,0f]}");
+		context.waitTicks(40);
+		context.takeScreenshot("57_alien_creatures");
+		game.getServer().runCommand("execute as @e[type=intersolarsystem:deep_choir] run data merge entity @s"
+				+ " {Rotation:[150f,-8f]}");
+		game.getServer().runCommand("execute as @e[type=intersolarsystem:burrower] run data merge entity @s"
+				+ " {Rotation:[200f,-70f]}");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 104 234 -13 facing 112 232 0");
+		context.waitTicks(20);
+		context.takeScreenshot("58_alien_creatures_close");
+		game.getServer().runCommand("kill @e[type=!player,x=85,y=225,z=-20,dx=60,dy=20,dz=40]");
+		game.getServer().runCommand("gamemode creative @a");
 		String[][] views = {{"sun", "sun/helios_observatory", "45_helios", "-40 6 30", "0 0 0"},
 				{"rime", "rime/ice_well", "46_rime_ice_well", "20 14 30", "-12 0 0"},
 				{"hollow", "hollow/worm_watch", "47_hollow_worm_watch", "-10 12 26", "12 0 -10"}};

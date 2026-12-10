@@ -29,6 +29,35 @@ public final class CreatureItems {
 	/** What a toad spits (only the projectile carries it; it has no recipe). */
 	public static final Item ACID_GLOB = register("acid_glob", Item::new, new Item.Properties());
 
+	// ---- Round Alpha Centauri.
+	/** The Deep Choir's armour: plating that sheds a pick (scale_plating) and a diver's breathing mask. */
+	public static final Item LEVIATHAN_SCALE = register("leviathan_scale", Item::new,
+			new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	/** The pearl in the Deep Choir's throat: it still hums; twelve steps of charge in a sonic deterrent. */
+	public static final Item CHOIR_PEARL = register("choir_pearl", Item::new,
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE));
+	/** A tooth of the Burrower's ring: the tooth blade is made from it. */
+	public static final Item BURROWER_TOOTH = register("burrower_tooth", Item::new,
+			new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	/** The Burrower's hide: tanned, three leathers. */
+	public static final Item WORM_HIDE = register("worm_hide", Item::new, new Item.Properties());
+	/** A cave glider's wing: works like a phantom's membrane. */
+	public static final Item GLIDER_MEMBRANE = register("glider_membrane", Item::new, new Item.Properties());
+	public static final Item RAW_BRINE_EEL = register("raw_brine_eel", Item::new, new Item.Properties()
+			.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+	public static final Item COOKED_BRINE_EEL = register("cooked_brine_eel", Item::new, new Item.Properties()
+			.food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build()));
+	/** Giants keep off it for fifteen seconds (creature.HandResonator). */
+	public static final Item HAND_RESONATOR = register("hand_resonator", HandResonator::new,
+			new Item.Properties().durability(24).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	public static final net.minecraft.tags.TagKey<Item> TOOTH_REPAIR = net.minecraft.tags.TagKey.create(
+			net.minecraft.core.registries.Registries.ITEM, ModIds.id("tooth_blade_repair"));
+	public static final net.minecraft.world.item.ToolMaterial TOOTH = new net.minecraft.world.item.ToolMaterial(
+			net.minecraft.tags.BlockTags.INCORRECT_FOR_IRON_TOOL, 1200, 7.0F, 3.0F, 14, TOOTH_REPAIR);
+	/** The tooth blade: a Burrower's tooth on a titanium haft, harder hitting than titanium. */
+	public static final Item TOOTH_BLADE = register("tooth_blade", Item::new,
+			new Item.Properties().sword(TOOTH, 3.5F, -2.5F).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+
 	public static final Item RUSTBACK_BOAR_SPAWN_EGG = egg("rustback_boar_spawn_egg", Creatures.RUSTBACK_BOAR);
 	public static final Item ASH_RAM_SPAWN_EGG = egg("ash_ram_spawn_egg", Creatures.ASH_RAM);
 	public static final Item ACID_TOAD_SPAWN_EGG = egg("acid_toad_spawn_egg", Creatures.ACID_TOAD);
@@ -37,6 +66,10 @@ public final class CreatureItems {
 	public static final Item ROT_HOUND_SPAWN_EGG = egg("rot_hound_spawn_egg", Creatures.ROT_HOUND);
 	public static final Item SCRAP_CRAWLER_SPAWN_EGG = egg("scrap_crawler_spawn_egg", Creatures.SCRAP_CRAWLER);
 	public static final Item DUST_MOTH_SPAWN_EGG = egg("dust_moth_spawn_egg", Creatures.DUST_MOTH);
+	public static final Item DEEP_CHOIR_SPAWN_EGG = egg("deep_choir_spawn_egg", Creatures.DEEP_CHOIR);
+	public static final Item BURROWER_SPAWN_EGG = egg("burrower_spawn_egg", Creatures.BURROWER);
+	public static final Item BRINE_EEL_SPAWN_EGG = egg("brine_eel_spawn_egg", Creatures.BRINE_EEL);
+	public static final Item CAVE_GLIDER_SPAWN_EGG = egg("cave_glider_spawn_egg", Creatures.CAVE_GLIDER);
 
 	private CreatureItems() {
 	}

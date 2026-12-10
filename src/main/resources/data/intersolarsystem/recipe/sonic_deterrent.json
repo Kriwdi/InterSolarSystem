@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "intersolarsystem:resonator_crystal",
+    "P": "intersolarsystem:titanium_plate",
+    "W": "intersolarsystem:salvaged_wiring",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "PCP",
+    "IWI",
+    "PPP"
+  ],
+  "result": {
+    "id": "intersolarsystem:sonic_deterrent",
+    "count": 1
+  }
+}

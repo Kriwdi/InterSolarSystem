@@ -22,6 +22,57 @@ public final class VoyageChecks {
 		checkEvents(server, log);
 		checkRest(server, log);
 		checkArcade(server, log);
+		checkGiants(server, log);
+	}
+
+	/**
+	 * Alpha Centauri's giants: a pulse turns both of them, the Burrower cannot be hurt inside the rock, and a charged
+	 * deterrent keeps creatures from being born near it (and not far away).
+	 */
+	private static void checkGiants(MinecraftServer server, Logger log) {
+		ServerLevel level = server.overworld();
+		var choir = hu.kriwdi.intersolarsystem.creature.Creatures.DEEP_CHOIR.create(level,
+				net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		var worm = hu.kriwdi.intersolarsystem.creature.Creatures.BURROWER.create(level,
+				net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		if (choir == null || worm == null) {
+			log.error("[SMOKETEST-FAIL] giants: could not create them");
+			return;
+		}
+		choir.snapTo(4, 200, 4, 0, 0);
+		worm.snapTo(-6, 200, 2, 0, 0);
+		var far = hu.kriwdi.intersolarsystem.creature.Creatures.BURROWER.create(level,
+				net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		if (far != null) {
+			far.snapTo(60, 200, 0, 0, 0);
+		}
+		int heard = hu.kriwdi.intersolarsystem.creature.Giant.scare(far == null ? java.util.List.of(choir, worm) : java.util.List.of(choir, worm, far),
+				new net.minecraft.world.phys.Vec3(0, 200, 0), 30, 100);
+		boolean added = far != null && !far.isDeterred();
+		boolean turned = choir.isDeterred() && worm.isDeterred();
+		float before = worm.getHealth();
+		boolean hit = worm.hurtServer(level, level.damageSources().generic(), 10.0F);
+		boolean armoured = !hit && worm.getHealth() == before;
+		BlockPos at = new BlockPos(0, -58, 40);
+		var block = hu.kriwdi.intersolarsystem.content.ModBlocks.SONIC_DETERRENT;
+		var silent = level.getBlockState(at);
+		level.setBlock(at, block.defaultBlockState()
+				.setValue(hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock.CHARGE, 6), 3);
+		level.getBlockState(at).tick(level, at, level.getRandom());
+		boolean near = hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock.near(level, at.offset(40, 0, 0));
+		boolean farAway = hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock.near(level, at.offset(90, 0, 0));
+		level.setBlock(at, silent, 3);
+		int crystal = hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock.fuel(
+				new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.content.ModItems.RESONATOR_CRYSTAL));
+		int pearl = hu.kriwdi.intersolarsystem.creature.SonicDeterrentBlock.fuel(
+				new net.minecraft.world.item.ItemStack(hu.kriwdi.intersolarsystem.creature.CreatureItems.CHOIR_PEARL));
+		if (heard != 2 || !turned || !armoured || !near || farAway || !added || crystal != 6 || pearl != 12) {
+			log.error("[SMOKETEST-FAIL] giants: out of range {}, heard {}, turned {}, armoured {}, deterrent near {} far {},"
+					+ " fuel {}/{}", added, heard, turned, armoured, near, farAway, crystal, pearl);
+		} else {
+			log.info("[SMOKETEST] giants OK: a pulse turns the Deep Choir and the Burrower, the Burrower is untouchable"
+					+ " in the rock, a deterrent quiets 64 blocks (crystal {}, pearl {} steps)", crystal, pearl);
+		}
 	}
 
 	/** A cabinet holds each cartridge once and gives them back; the table keeps the best eight, best first. */

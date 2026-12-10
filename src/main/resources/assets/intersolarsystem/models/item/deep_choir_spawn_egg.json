@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "intersolarsystem:item/deep_choir_spawn_egg"
+  }
+}

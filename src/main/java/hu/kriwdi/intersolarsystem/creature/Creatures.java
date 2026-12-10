@@ -58,6 +58,20 @@ public final class Creatures {
 			EntityType.Builder.of(DustMoth::new, MobCategory.AMBIENT).sized(0.5F, 0.4F).eyeHeight(0.2F)
 					.clientTrackingRange(5));
 
+	// ---- Round Alpha Centauri (creature.AlienSpawns): under Rime's ice and in Hollow's caverns.
+	public static final EntityType<DeepChoir> DEEP_CHOIR = register("deep_choir",
+			EntityType.Builder.of(DeepChoir::new, MobCategory.MONSTER).sized(4.0F, 3.0F).eyeHeight(1.6F)
+					.clientTrackingRange(16).updateInterval(2));
+	public static final EntityType<Burrower> BURROWER = register("burrower",
+			EntityType.Builder.of(Burrower::new, MobCategory.MONSTER).sized(2.6F, 4.5F).eyeHeight(3.8F)
+					.fireImmune().clientTrackingRange(16).updateInterval(2));
+	public static final EntityType<BrineEel> BRINE_EEL = register("brine_eel",
+			EntityType.Builder.of(BrineEel::new, MobCategory.WATER_CREATURE).sized(0.6F, 0.45F).eyeHeight(0.25F)
+					.clientTrackingRange(8));
+	public static final EntityType<CaveGlider> CAVE_GLIDER = register("cave_glider",
+			EntityType.Builder.of(CaveGlider::new, MobCategory.MONSTER).sized(1.4F, 0.5F).eyeHeight(0.3F)
+					.clientTrackingRange(10));
+
 	/** The Vael of Umbra's station (tall: the renderer draws them a fifth taller than a player). */
 	public static final EntityType<Vael> VAEL = register("vael",
 			EntityType.Builder.of(Vael::new, MobCategory.MISC).sized(0.6F, 2.3F).eyeHeight(2.05F)
@@ -83,6 +97,11 @@ public final class Creatures {
 		FabricDefaultAttributeRegistry.register(ROT_HOUND, RotHound.createAttributes());
 		FabricDefaultAttributeRegistry.register(SCRAP_CRAWLER, ScrapCrawler.createAttributes());
 		FabricDefaultAttributeRegistry.register(DUST_MOTH, DustMoth.createAttributes());
+		FabricDefaultAttributeRegistry.register(DEEP_CHOIR, DeepChoir.createAttributes());
+		FabricDefaultAttributeRegistry.register(BURROWER, Burrower.createAttributes());
+		FabricDefaultAttributeRegistry.register(BRINE_EEL, BrineEel.createAttributes());
+		FabricDefaultAttributeRegistry.register(CAVE_GLIDER, CaveGlider.createAttributes());
+		AlienSpawns.register();
 
 		Heightmap.Types ground = Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
 		SpawnPlacements.register(RUSTBACK_BOAR, SpawnPlacementTypes.ON_GROUND, ground, Creatures::daylightGround);

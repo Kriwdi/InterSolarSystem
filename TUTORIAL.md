@@ -1297,6 +1297,210 @@ A vaelek nem bíznak meg egy idegenben. Amit adnak, amit mondanak, és amit egy�
 - `/iss comms`: honnan adsz, mennyi a késés az egyes társakig, és néhány fő világig (érzett és valódi fényidő).
 - Csak a sima chat késik, a `/msg` és a parancsok nem.
 
+## 13t. A hajó mint élőhely: levegő, víz, energia
+
+A hosszú utakon a hajó (és az anyahajó) saját háztartást visz. A HUD-on két új sor látszik: **CO₂** és **víz**.
+- **Szén-dioxid.** Minden ember másodpercenként kb. 12 ppm-et termel. Az **életfenntartó egység** szűri, a légszűrő patronjai a szintjét adják.
+  - A hidropónikus tálcákon nevelt növények is elnyelnek valamennyit, és közben nőnek.
+  - Leszálláskor a hajó kiszellőzik.
+  - Hatások: 5000 ppm fölött lassúság, 10 000 fölött gyengeség és hányinger, 20 000 fölött vakság és sebzés.
+- **Víz.** A 120 literes tartályból fejenként másodpercenként 8 cl fogy, víz-újrahasznosító nélkül ez egyedül kb. 25 perc.
+  - A **víz-újrahasznosító** a membránnal 85%-ot nyer vissza. A membrán 8 szintes, receptje PSP/SCS/PSP, és két darabot ad.
+  - Tölteni kannával, vödörrel vagy jéggel lehet. Szennyezett víz csak a membránon át mehet be.
+  - Üres tartálynál előbb kimerülés jön, aztán gyengeség.
+- **Energiaelosztó pult** (a hídon). A keret 4 + 6 × az üzemanyag-%. Négy fogyasztó között osztod el:
+  - **hajtómű:** az utazás tempója 0,8 + 0,1 × a részesedés, de 2 fölött kopik a reaktor;
+  - **pajzs:** a beérkező sebzés 1,25 − 0,25 × a részesedés;
+  - **életfenntartás;**
+  - **labor.**
+
+## 13u. Hintamanőver és a csillagok
+
+**Gravitációs hintamanőver.** Az anyahajó egyes szakaszain hintamanőver-ablak nyílik:
+- a Jupiter pályáját keresztezve a Jupiternél;
+- a Szaturnusznál;
+- a Merkúr felé a Vénusznál;
+- csillagközi úton a Napnál.
+
+Az ablak a szakasz 20–70%-a között van nyitva, és a kormánypulton gombbal indul. A minijátékban így irányítasz:
+- fel/le célzol (Shifttel finoman);
+- Enterrel indulsz;
+- a Szóközt nyomva tartva gyújtasz.
+
+Minél pontosabb a cél, mélyebb az áthaladás és jobb a gyújtás, annál többet nyersz: legfeljebb a hátralévő út kb. 40%-át. A veszélyek:
+- **hő:** hűtőhibát okoz;
+- **gyűrű:** levegőhibát okoz;
+- **sugárzás:** a dózis a pajzsmodullal 0,4×;
+- **becsapódás:** energiahibát és 150 mSv-et okoz.
+
+**Napmintavevő.** Receptje RGR/TCT/ T. A Napnál 2,2 napsugáron belüli áthaladással **napplazma-kristályt** gyűjt, ami egyszerre feltölti a reaktort.
+
+**A csillagok.**
+- **A Nap.** A Héliosz obszervatórium súlytalan állomás:
+  - megperzselt napvédő pajzs, koronográf-távcső, labor és heliosztát-tükrök;
+  - kint erős hő és sugárzás vár;
+  - az 51-es napló felfedi Rime-ot és Hollow-t.
+- **Rime** (a Toliman jégholdja):
+  - a felszínt zúzmarajég kéreg és sóeres hasadékok borítják;
+  - alatta sötét tenger van, mélytengeri iszappal és világító zátonnyal;
+  - a vaelek Jégkútja egy akna a tengerig, a hallgatózó haranggal.
+- **Hollow** (az Alfa Centauri B körül):
+  - üregbazalt és háromdimenziós barlangrendszer, három mélységben féregjáratokkal;
+  - víznyelők, barlangi moha, fénykalap, éneklő kristály;
+  - a vaelek Féregőrsége.
+
+Mindkettő rejtett, és két módon nyílik meg: a Héliosz naplójából, vagy az anyahajó Proximához/Umbrához érkezésekor.
+
+## 13v. Labor és távcső
+
+**Spektrumillesztés.** A laborpadon nem elemzett mintából (14 féle van) színképet készítesz. 12 elem valódi színképvonalai közül kell kiválasztanod, melyek vannak benne (H, He, Na, Fe, Ca, Mg, O, N, C, Si, Ti és a vael Ψ).
+- Irányítás:
+  - az 1–0, -, = gombok kapcsolják az elemeket;
+  - a ←/→ a vöröseltolódást állítja (Shifttel finoman);
+  - az Enter beküldi az eredményt.
+- A képen zaj és álvonalak vannak. Jobb laborban (a hajón) kevesebb a zaj.
+- Telitalálatért kutatás, 30 XP és naplóbejegyzés jár. Részleges találatért 12 XP.
+
+**Kristálynövesztés.** 3 kutatott éneklő kristályszilánkból:
+- 30 másodpercig a ↑/↓ gombokkal tartod a hőt egy szűkülő sávban;
+- 70% fölött **rezonátorkristály** lesz belőle (ez a hangriasztó szíve, lásd [13z2](#13z2-alfa-centauri-lényei-és-a-hajóvédelem));
+- 40–69% között egy szilánkot visszakapsz;
+- ez alatt a minta elveszik.
+
+**Távcső** (a daru-modulon, vagy bárhol a hajón kívül). A menet: célzás, fókusz, expozíció, végül villogó összehasonlítás (két felvétel között keresed, mi mozdult). Módok:
+- égbolt-felmérés: katalógusjelet ad, helyenként naponta egyszer;
+- napfolt-koronográf a Napnál;
+- a Neptunusznál egy névtelen hold felfedezése;
+- a Proximánál az Alfa Centauri bolygóinak (Rime, Hollow) felfedezése, 60 XP-ért.
+
+## 13w. Események útközben
+
+Az útközbeni események gyakorisága helyfüggő. Percenként ennyi az esély:
+
+| Régió | Esély |
+|---|---|
+| Belső Naprendszer | 8% |
+| Kisbolygóöv | 30% |
+| Óriások | 12% |
+| Kuiper-öv | 25% |
+| Csillagközi tér | 28% |
+
+Régiónként más-más események a gyakoriak.
+- **Napvihar.** 60 mp figyelmeztetés után 30 mp-ig 20 mSv/s sugárzás ér mindenkit, aki nem a hangár melletti árnyékolt magban van. Pajzsmodullal ez ×0,4.
+- **Segélyhívó kabin.**
+  - A hídról át lehet szállni hozzá.
+  - Az utas mindig halott, de ott a naplója (öt féle történet), és egy csomag.
+  - A visszatérő gallérral jössz vissza.
+  - A kabin podjai szinte tönkrementek.
+- **Szellőzőfertőzés.** Ilyenkor a mászók a csatornákban fészkelnek. A hídról **szellőző-drónt** küldhetsz be (recept: szenzor, vezeték, áramkör, akku, titán). Ez egy első személyű járatjáték:
+  - W/S/A/D a mozgás, Szóköz a kábítólövés;
+  - a drón akkuval megy, és 3 páncélja van;
+  - minden mászót le kell szedni, aztán vissza kell érni a zöld panelhez;
+  - kudarcnál a drón sérül, 3 elvesztett menet után tönkremegy.
+
+## 13x. Hibernáció, edzés, rádió
+
+**Krio-pod.** Recept: titán, üveg, áramkör, akku, légszűrő. A kis hajóban vagy az anyahajón jobb klikkel nyílik a panelje:
+- állapot (%);
+- alvás;
+- ébresztés (ha valaki benne van);
+- javítás javítókészlettel.
+
+**Alvás.**
+- Kell hozzá legalább 6 étel.
+- Alvás közben sötét van, és egy helyben maradsz. A levegőből a tizedét, az ételből 4 percenként 1 pontot használsz. A súlytalanság közben is hat.
+- Ha **mindenki alszik**, az út **háromszor gyorsabb**.
+- Ébredés: lopakodással, sérüléskor, érkezéskor, vagy ha valaki felébreszt a podnál.
+- A pod percenként 1%-ot kopik. 25% alatt meghibásodhat: ilyenkor betegen ébredsz (hányinger, gyengeség, lassúság, sebzés, éhség).
+- Áramhibánál minden pod kidobja az alvókat.
+
+**Edzőgépek.** Hevederes futópad és ellenállásos edzőgép, ritmusjátékkal:
+- 28 ütem, gyorsuló tempóval;
+- a futópadon A/D a lépés, a gépen Szóköz a húzás;
+- legyengült testnél szűkebb az időablak.
+
+Egy jó edzés akár 30 percig véd a súlytalanság ellen, és a már összeszedett leépülés egy részét is ledolgozza. Éhséget fogyaszt, utána 2 perc pihenő kell.
+
+**Rádióforgalom.** Hosszú utakon régiónként öt üzenet jön, valódi fényidővel jelölve („3 órája küldték”):
+- irányítás;
+- táborok;
+- övbányászok;
+- régi szondák;
+- otthoni üzenetek évekkel korábbról;
+- a vaelek jele.
+
+A **hajónapló** (a kódex 4. lapja) mindet megőrzi, az alvók lemaradnak róluk. Ugyanide kerülnek a többi bejegyzések is: indulás, érkezés, hintamanőver, napvihar, vészjelzés, csatornatisztítás, alvás és ébredés, pod-hiba, rekordok.
+
+## 13y. Árkád
+
+**Az árkádgép** alkatrészei:
+- műanyag;
+- CRT-képernyő (lootból, vagy barkácsolva üveglapból, áramkörből és vezetékből);
+- joystick;
+- áramkör.
+
+**Kazetták.** Kazettával a kezedben a gépre kattintva teszed be. A panelen indítható és kivehető. Ha lebontod a gépet, a kazetták kiesnek. A három kazetta lootból jön (állomások, roncsok, táborok, Umbra):
+- **Pályafutár:** valódi gravitációs pályán szállítasz csomagokat különböző magasságokba, fogyó üzemanyaggal.
+- **Roncsfutó:** mentőszánnal haladsz egy forgó roncsban, réses válaszfalak, pörgő gerendák és roncsdarabok között.
+- **Burokfoltozó:** mikrometeorit-lyukakat foltozol, mielőtt kitágulnak és elfogy a nyomás. Széles szakadáshoz két folt kell.
+
+**Rekordtábla.** Világonként, játékonként 8 hely. Az új rekordot mindenki látja, és bekerül a hajónaplóba.
+
+## 13z. Umbra: a Gyűrű
+
+A vael város körül, 920–984 blokk sugárban, körbejárható **Dyson-gyűrű** fut.
+
+A gyűrű sávjai belülről kifelé:
+1. üvegkorlát, kilátással a városra és a fekete lyukra;
+2. 17 blokkos promenád: világító középvonal, ültetők izzó fákkal, lámpák;
+3. arkológia-sáv: 40 blokkonként épülettömbök 16–44 blokk magasan, homlokzattal, emeletekkel, létraaknával, köztük plazák;
+4. 40 blokk magas sugárvédő külső fal, fénysávokkal.
+
+48 blokkonként átívelő bordák kötik össze a sávokat.
+
+A város pereméről **négy híd** visz ki a gyűrűre (57°, 185°, 245°, 300°), korláttal és lámpákkal. Az égen három ferde, kivilágított gyűrű kering a fekete lyuk körül, a hátsó felük az árnyék mögé bukik.
+
+## 13z2. Alfa Centauri lényei és a hajóvédelem
+
+Rime tengerében és Hollow barlangjaiban élet van, és ennek egy része nagyon nagy.
+
+**Mély Kórus** (Rime, a jég alatti tenger):
+- Kb. 13 blokk hosszú, páncélos leviatán, oldalán világító lámpasorral. 320 életerő, 14 páncél, egy ütése 15.
+- A saját tengerszakaszát rója köröskörül, és **minden vízben úszót** levadász 40 blokkon belül. Nekiront, aztán hosszú ívben fordul a következő rohamra.
+- 25–55 másodpercenként **énekel**. Ilyenkor 36 blokkon belül mindenki, aki vízben van, sötétséget és hányingert kap, a torka és a lámpái pedig lüktetnek.
+- A vízből nem jön ki, és a jégen állókat nem érzékeli.
+- Zsákmány: 4–7 leviatánpikkely és 1 **kórusgyöngy**.
+
+**Mélyfúró** (Hollow):
+- Óriásféreg, ami vízként úszik a kőzetben, mindig a játékos alatt.
+- Előbb **remeg a föld**: por és morajlás, ami egyre hangosabb, 16 blokkon belül figyelmeztető üzenettel. Ilyenkor **mozogj**.
+- Aztán kitör alólad: a négy rágója szétnyílik, egy harapása 16, és feldob. Utána visszamerül.
+- A kőzetben **sebezhetetlen**. Csak kitörés és visszamerülés közben lehet megütni. 260 életerő.
+- Zsákmány: 2–4 Mélyfúró-fog és 3–5 féregbőr.
+
+**Kisebb lények:**
+- **Sósangolna** (Rime-tenger): 2–3-asával jön. Harap, elúszik, visszajön. A szárazon elpusztul. Sütve jó étel.
+- **Barlangi vitorlázó** (Hollow sötét barlangjai): a fényt gyűlöli. Arra csap le, aki lámpát vagy fáklyát visz a barlangjába, a sötétben hagyja az embert.
+
+Óriás csak akkor jön, ha nincs a közelben másik. Rime-ben csak úszó játékoshoz jön. Átlagosan 4–5 percenként jelenik meg egy, békés módban soha.
+
+**Védekezés.** Mindkét óriás elviselhetetlennek érzi a rezonátorkristály hangját.
+- **Hangriasztó** (blokk). Recept: titánlemez, rezonátorkristály, vas, vezeték.
+  - Bázis vagy leszállt hajó mellé tedd.
+  - Tölteni rezonátorkristállyal (6 fok) vagy kórusgyönggyel (12 fok) lehet. Egy fok kb. 5 perc, a maximum 12 fok.
+  - Töltve 2 másodpercenként impulzust ad: **48 blokkon belül az óriások elfordulnak**, **64 blokkon belül egyetlen lény sem születik**.
+  - Jobb klikkel megmutatja a töltöttségét.
+- **Kézi rezonátor**. Recept: éneklő kristályszilánk, titánrúd, bőr.
+  - Egy impulzus 15 másodpercre elfordít minden óriást 20 blokkon belül, és 8 blokkon belül visszalöki és megsebzi az angolnákat és a vitorlázókat.
+  - 30 mp pihenő kell utána, és 24 impulzust bír.
+
+**Feldolgozás:**
+- **Pikkelyburkolat:** 4 pikkelyből 4 blokk, nagyon robbanásálló.
+- **Fogpenge:** fog, féregbőr és titán, erősebb a titánkardnál, foggal javítható.
+- **Féregbőr:** 3 bőrt ad.
+- **Vitorlázó-hártya:** fantomhártya lesz belőle.
+- **Sósangolna:** sütve étel.
+
 ## 13h. Űrruha-modulok
 
 Egy ruha, amit a világok egyre keményebb körülményeihez szerelsz fel. A modult **felvett űrruhában jobb klikkel** szereled be; végleg a ruhán marad (a ruha adataiban), és a visor a nyomásjelző alatt listázza.

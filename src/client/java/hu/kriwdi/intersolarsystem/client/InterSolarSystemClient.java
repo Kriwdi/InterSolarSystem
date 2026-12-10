@@ -29,7 +29,8 @@ import hu.kriwdi.intersolarsystem.ship.RepairBoardPayloads;
 public class InterSolarSystemClient implements ClientModInitializer {
 	/** Items of the long-voyage content with a tooltip under {@code tooltip.intersolarsystem.<id>}. */
 	public static final java.util.Set<String> TOOLTIPS = new java.util.HashSet<>(java.util.List.of(
-			"recycler_membrane", "water_recycler", "power_panel", "corona_sampler", "solar_plasma_crystal", "resonator_crystal", "vent_drone"));
+			"recycler_membrane", "water_recycler", "power_panel", "corona_sampler", "solar_plasma_crystal", "resonator_crystal", "vent_drone",
+			"sonic_deterrent", "hand_resonator", "choir_pearl", "leviathan_scale", "burrower_tooth", "tooth_blade", "scale_plating"));
 
 	@Override
 	public void onInitializeClient() {

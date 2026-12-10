@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "intersolarsystem:raw_brine_eel",
+  "result": {
+    "id": "intersolarsystem:cooked_brine_eel"
+  }
+}

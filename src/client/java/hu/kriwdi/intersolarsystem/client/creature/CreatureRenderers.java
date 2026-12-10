@@ -46,6 +46,10 @@ public final class CreatureRenderers {
 	public static final ModelLayerLocation CRAWLER = layer("scrap_crawler");
 	public static final ModelLayerLocation MOTH = layer("dust_moth");
 	public static final ModelLayerLocation VAEL = layer("vael");
+	public static final ModelLayerLocation CHOIR = layer("deep_choir");
+	public static final ModelLayerLocation BURROWER = layer("burrower");
+	public static final ModelLayerLocation EEL = layer("brine_eel");
+	public static final ModelLayerLocation GLIDER = layer("cave_glider");
 
 	private CreatureRenderers() {
 	}
@@ -342,6 +346,113 @@ public final class CreatureRenderers {
 		@Override
 		public Identifier getTextureLocation(CreatureStates.Moth state) {
 			return texture("dust_moth");
+		}
+	}
+
+	/** The Deep Choir, two and a half times its model; the flank lights pulse brighter while it sings. */
+	public static class Choir extends MobRenderer<hu.kriwdi.intersolarsystem.creature.DeepChoir, CreatureStates.Choir,
+			ChoirModel> {
+		public Choir(EntityRendererProvider.Context context) {
+			super(context, new ChoirModel(context.bakeLayer(CHOIR)), 3.0F);
+			addLayer(new GlowLayer<>(this, "deep_choir_glow", s -> true));
+			addLayer(new GlowLayer<>(this, "deep_choir_song", s -> s.singing && (s.ageInTicks % 20) < 12));
+		}
+
+		@Override
+		public CreatureStates.Choir createRenderState() {
+			return new CreatureStates.Choir();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.DeepChoir entity, CreatureStates.Choir state,
+				float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.singing = entity.isSinging();
+		}
+
+		@Override
+		protected void scale(CreatureStates.Choir state, PoseStack poseStack) {
+			poseStack.scale(2.5F, 2.5F, 2.5F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Choir state) {
+			return texture("deep_choir");
+		}
+	}
+
+	/** The Burrower: drawn at 2.5 times, its throat glowing. */
+	public static class BurrowerRenderer extends MobRenderer<hu.kriwdi.intersolarsystem.creature.Burrower,
+			CreatureStates.Burrower, BurrowerModel> {
+		public BurrowerRenderer(EntityRendererProvider.Context context) {
+			super(context, new BurrowerModel(context.bakeLayer(BURROWER)), 0.0F);
+			addLayer(new GlowLayer<>(this, "burrower_glow", s -> true));
+		}
+
+		@Override
+		public CreatureStates.Burrower createRenderState() {
+			return new CreatureStates.Burrower();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.Burrower entity,
+				CreatureStates.Burrower state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.phase = entity.phase();
+			state.phaseTime = entity.phaseTicks() + partialTicks;
+		}
+
+		@Override
+		protected void scale(CreatureStates.Burrower state, PoseStack poseStack) {
+			poseStack.scale(2.5F, 2.5F, 2.5F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Burrower state) {
+			return texture("burrower");
+		}
+	}
+
+	public static class Eel extends MobRenderer<hu.kriwdi.intersolarsystem.creature.BrineEel, CreatureStates.Small,
+			EelModel> {
+		public Eel(EntityRendererProvider.Context context) {
+			super(context, new EelModel(context.bakeLayer(EEL)), 0.2F);
+			addLayer(new GlowLayer<>(this, "brine_eel_glow", s -> true));
+		}
+
+		@Override
+		public CreatureStates.Small createRenderState() {
+			return new CreatureStates.Small();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.BrineEel entity, CreatureStates.Small state,
+				float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.inWater = entity.isInWater();
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Small state) {
+			return texture("brine_eel");
+		}
+	}
+
+	public static class Glider extends MobRenderer<hu.kriwdi.intersolarsystem.creature.CaveGlider, CreatureStates.Small,
+			GliderModel> {
+		public Glider(EntityRendererProvider.Context context) {
+			super(context, new GliderModel(context.bakeLayer(GLIDER)), 0.4F);
+			addLayer(new GlowLayer<>(this, "cave_glider_glow", s -> true));
+		}
+
+		@Override
+		public CreatureStates.Small createRenderState() {
+			return new CreatureStates.Small();
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Small state) {
+			return texture("cave_glider");
 		}
 	}
 }

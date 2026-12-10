@@ -228,6 +228,27 @@ Eight creatures of the mod's own, each with its own model, animation, sounds and
 
 Biome spawn lists: `tools/creatures/make_creature_data.py` (also writes loot tables, recipes, item models); textures: `tools/art/make_creature_textures.py`; sounds: `tools/audio/make_creature_sounds.py`.
 
+## The long voyage: ship habitat, flybys, events, rest, arcade
+
+- **Habitat** (`ship/ShipLife.java`): CO₂ from every person aboard, scrubbed by the life support unit (its air filter cartridge is its level) and by plants on hydroponic trays; a 120 L water tank drawn on by the crew and refilled through the water recycler's membrane; the power panel on the bridge splits a fuel-sized budget between engine pace, shield, life support and lab. HUD rows for CO₂ and water.
+- **Gravity assists** (`client/game/FlybyScreen.java`, server resimulation): Jupiter, Saturn, Venus or the Sun on the mothership's legs, worth up to about 40% of the rest of the leg; the corona sampler brings back solar plasma crystals from a close Sun pass.
+- **Stars**: the Sun (the weightless Helios observatory), Rime (Toliman's ice moon with a subsurface sea) and Hollow (the cave world of Alpha Centauri B); `worldgen/SubsurfaceOceanFeature`, `worldgen/HollowCavernsFeature`, `tools/worldgen/make_alpha.py`.
+- **Lab and telescope** (`science/`): spectrum matching against twelve elements' real lines, crystal growing (resonator crystal), blink comparison at the telescope (sky survey, coronagraph, discoveries).
+- **Voyage events** (`spaceport/VoyageEvents.java`): region-weighted rates, solar storms, derelict distress cabins with logs, vent infestations cleared with the vent drone (`client/game/VentDroneScreen.java`, a raycaster).
+- **Rest** (`ship/Hibernation.java`, `ship/Exercise.java`): cryo pods with wear and faults (the whole crew asleep speeds travel ×3), treadmill and exercise rig rhythm games against deconditioning, radio traffic with light-time stamps (`spaceport/RadioTraffic.java`), the ship log in the codex.
+- **Arcade** (`arcade/Arcade.java`): a cabinet built from parts, three cartridges (Orbit Courier, Wreck Runner, Hull Patcher; `client/game/*Screen.java`) and a per-world high-score table.
+- **Umbra's Ring** (`worldgen/UmbraCityFeature.java`): a walkable Dyson ring round the city at r 920-984 (promenade, arcology band, shield wall, ribs), four bridges, three lit rings in the sky.
+- Smoke test: `ship/VoyageChecks.java`.
+
+## Creatures of Alpha Centauri and the sonic deterrent
+
+`creature/AlienSpawns.java` brings them near players (none on peaceful, none near a singing deterrent):
+- **Deep Choir** (`creature/DeepChoir.java`, Rime's sea): a ~13-block armoured leviathan (320 hp) that circles its home, rams swimmers and sings (darkness and nausea within 36 blocks of the water).
+- **Burrower** (`creature/Burrower.java`, Hollow): swims through rock under its prey with tremors, erupts mouth first (16 damage, thrown up) and dives back; only hurt while out of the rock.
+- **Brine eel** and **cave glider**: small hunters of swimmers and of light-carriers.
+- **Defence**: the **sonic deterrent** block (`creature/SonicDeterrentBlock.java`), charged with a resonator crystal (6 steps) or a choir pearl (12), pulses every 2 s: giants within 48 blocks turn away, nothing spawns within 64. The **hand resonator** turns giants within 20 blocks for 15 s. Drops make scale plating, the tooth blade, leather and phantom membrane.
+- Models: `client/creature/ChoirModel`, `BurrowerModel`, `EelModel`, `GliderModel` (segmented, drawn at 2.5× for the giants); textures: `tools/art/make_alien_creatures.py`.
+
 ## Body, Earth weather and infection
 
 `body/`: a per-player `BodyState` attachment (dose in mSv, core temperature, weightlessness, broken leg, infection with germ and course), stepped once a second by `Body`, drawn by the client `BodyHudElement`.

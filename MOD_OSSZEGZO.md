@@ -6,20 +6,20 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 
 | | |
 |---|---|
-| Itemek és blokk-itemek | ~444 |
-| Blokkok | ~312 |
-| Dimenziók (világok) | 32: 24 bejárható égitest, plusz pálya, hajóbelső, anyahajó és társai |
+| Itemek és blokk-itemek | ~504 |
+| Blokkok | ~345 |
+| Dimenziók (világok) | 35: 27 bejárható égitest (köztük a Nap, Rime és Hollow), plusz pálya, hajóbelső, anyahajó és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
 | Generált struktúrák a Földön | 31 fajta (136 építmény-darab), köztük lakott túlélőtáborok |
 | Fix helyszínek a bolygókon | ISS, holdbázis, Mars-helyszínek, Umbra-állomás és -város, Redwell falu stb. |
-| Receptek | ~147 |
-| Loot táblák | ~210 |
+| Receptek | ~185 |
+| Loot táblák | ~390 |
 | Advancementek | 75 |
 | Célok (objectives) | 55 (4 sávban: fő, anyahajó, felszerelés, Vael) |
-| Saját élőlények | 10 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael…) |
+| Saját élőlények | 14 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael, és az Alfa Centauri körül: Mély Kórus, Mélyfúró, sósangolna, barlangi vitorlázó) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~2350 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
-| Kód | ~47 000 sor Java |
+| Nyelvek | angol, német, magyar (~2700 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
+| Kód | ~73 000 sor Java |
 
 ## Tartalom röviden
 
@@ -149,6 +149,26 @@ A romok anyaga kopott és változatos: mállott, csíkos és foltos beton, máll
 - 13 saját, generált zeneszám világonként: a halott Föld, a pálya, a Hold, a Mars, a belső bolygók, a kisbolygóöv, az óriások, a jeges holdak, a Naprendszer pereme, Redwell, a Proxima c–d, és a vaelek tiszta hangolású zenéje az Umbrán.
 - A más világon lévő társakhoz a chat a valódi fénytávolsággal késik, a bolygók aktuális helyzete szerint, tömörítve: a Hold 1,3 mp, a Mars kb. egy perc, a Proxima 3,5 perc. Az `/iss comms` megmutatja.
 
+**A hosszú út: élet a hajón.**
+- **Élőhely:** CO₂ (szűrő, légszűrő patron, hidropónia), 120 literes víztartály víz-újrahasznosítóval és membránnal, energiaelosztó pult a hídon (hajtómű, pajzs, életfenntartás, labor).
+- **Gravitációs hintamanőver** a Jupiternél, a Szaturnusznál, a Vénusznál és a Napnál: célzás és gyújtás, a hátralévő út akár 40%-a megspórolható. A **napmintavevő** egy közeli Nap-áthaladásból napplazma-kristályt hoz, ami teljesen feltölti a reaktort.
+- **Csillagok:** a Nap (Héliosz obszervatórium), **Rime** (jéghold felszín alatti tengerrel), **Hollow** (barlangvilág).
+- **Labor és távcső:** spektrumillesztés 12 elem valódi színképvonalaival, kristálynövesztés (rezonátorkristály), villogó összehasonlítás a távcsővel (felfedezések).
+- **Események útközben**, régiónként más gyakorisággal:
+  - napvihar;
+  - halott segélyhívó kabinok naplóval;
+  - szellőzőfertőzés, amit egy háromdimenziós drón-minijátékkal tisztítasz ki.
+- **Hibernáció:** krio-pod kopással és hibával; ha mindenki alszik, háromszor gyorsabb az út. **Edzőgépek** ritmusjátékkal a súlytalanság ellen. **Rádióforgalom** fényidővel. **Hajónapló** a kódexben.
+- **Árkád:** gép alkatrészekből, 3 kazetta (Pályafutár, Roncsfutó, Burokfoltozó), világonkénti rekordtábla.
+- **Umbra Gyűrűje:** körbejárható Dyson-gyűrű a város körül, promenáddal, arkológiákkal, sugárvédő fallal és négy híddal.
+
+**Alfa Centauri lényei és a hajóvédelem.**
+- **Mély Kórus:** 13 blokkos leviatán Rime jég alatti tengerében. Az úszókat támadja, és az éneke elvakít.
+- **Mélyfúró:** óriásféreg Hollow kőzetében. Remegés jelzi, aztán kitör a játékos alól. Csak a kőzeten kívül sebezhető.
+- **Kisebb lények:** sósangolnák és a fényt gyűlölő barlangi vitorlázók.
+- **Hangriasztó blokk** (rezonátorkristállyal vagy kórusgyönggyel töltve): 48 blokkon belül elűzi az óriásokat, 64 blokkon belül semmi nem születik. **Kézi rezonátor** szükség esetére.
+- **Zsákmányból készül:** pikkelyburkolat, fogpenge, bőr, fantomhártya, étel.
+
 **Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover, rádió.
 
 ## Várható játékidő
@@ -164,8 +184,8 @@ A becslés átlagos tempót feltételez, túlélő módban, normál nehézségen
 | A Naprendszer pereme (Plútó, Oort, turbóhajtás) | 4–6 ó | 3–4 ó | 2–3 ó |
 | Proxima és Umbra (Vael-szál a Vendég szintig) | 6–9 ó | 4–6 ó | 3–5 ó |
 | **Fő szál összesen** | **≈ 42–57 ó** | **≈ 27–39 ó** | **≈ 20–30 ó** |
-| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), öt eltűnt expedíció, 75 advancement | +44–66 ó | +27–41 ó | +19–29 ó |
-| **Teljes kijátszás (100%)** | **≈ 86–123 ó** | **≈ 54–80 ó** | **≈ 39–59 ó** |
+| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), öt eltűnt expedíció, a Nap, Rime és Hollow az óriásokkal, labor és távcső, árkád, Umbra Gyűrűje, 75 advancement | +52–78 ó | +32–48 ó | +23–35 ó |
+| **Teljes kijátszás (100%)** | **≈ 94–135 ó** | **≈ 59–87 ó** | **≈ 43–65 ó** |
 
 Miért nem osztódik egyenesen a létszámmal:
 - A hajó és az anyahajó állapota a szerveren közös.
@@ -183,4 +203,6 @@ Miért nem osztódik egyenesen a létszámmal:
 - A **túlélőtábor** jó első cél: víz, gyógyszer és csere. A hirdetőtábla feladataiból gyorsan lesz hírneved, és a **kézi rádió** (Megbízható szinten cserébe, vagy receptből) a 96.8-on megmutatja a közeli táborokat.
 - A **Holdon** egy lakómodul a legjobb bázis: két RTG az áramportra, egy kanna víz a generátorba, és bent levehető a sisak. A generátor panelje (jobb klikk) megmutatja a nyomást, a vizet, az áramot és a szivárgást.
 - A **holotérkép** az első napoktól hasznos: titánlemezből, üvegből, áramkörből és akkucellából készül, és az M gombbal nyílik. A **nyersanyag-szkennerrel** ne pulzálj barlangban éjjel: amit felébreszt, odajön.
+- Rime tengerében és Hollow barlangjaiban **legyen nálad kézi rezonátor**, a bázis vagy a leszállt hajó mellett pedig egy feltöltött **hangriasztó**. Ha remeg a föld Hollow-ban, mozdulj el.
+- A hosszú utakon figyeld a CO₂-t és a vizet. Edzz a súlytalanság ellen, és ha mindenki alszik a podban, az út háromszor gyorsabb.
 - Az **Umbrán** jobb klikkel beszélj a vaelekkel. Az első napokban vigyél nekik ajándékot (a mesternek lángszilánkot, az archivistának könyvet), és teljesítsd a napi kéréseket. Az archivista leckéje és a vael szótár gyorsítja a nyelvet. Soha ne törj fel ládát, ha vael van a közelben.

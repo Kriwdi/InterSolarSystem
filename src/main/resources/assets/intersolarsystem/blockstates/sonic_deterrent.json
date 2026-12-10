@@ -1,0 +1,199 @@
+{
+  "variants": {
+    "charge=0,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent"
+    },
+    "charge=0,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent",
+      "y": 90
+    },
+    "charge=0,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent",
+      "y": 180
+    },
+    "charge=0,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent",
+      "y": 270
+    },
+    "charge=1,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=1,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=1,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=1,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=2,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=2,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=2,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=2,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=3,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=3,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=3,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=3,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=4,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=4,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=4,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=4,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=5,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=5,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=5,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=5,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=6,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=6,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=6,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=6,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=7,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=7,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=7,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=7,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=8,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=8,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=8,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=8,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=9,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=9,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=9,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=9,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=10,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=10,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=10,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=10,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=11,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=11,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=11,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=11,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    },
+    "charge=12,facing=north": {
+      "model": "intersolarsystem:block/sonic_deterrent_on"
+    },
+    "charge=12,facing=east": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 90
+    },
+    "charge=12,facing=south": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 180
+    },
+    "charge=12,facing=west": {
+      "model": "intersolarsystem:block/sonic_deterrent_on",
+      "y": 270
+    }
+  }
+}

@@ -10830,6 +10830,134 @@ public final class ModLangTable {
 				"Section lost: %s points. Enter to close.",
 				"Sektion verloren: %s Punkte. Enter zum Schließen.",
 				"Elveszett a szekció: %s pont. Enter a bezáráshoz.");
+		add(rows, "entity.intersolarsystem.deep_choir",
+				"Deep Choir",
+				"Tiefenchor",
+				"Mély Kórus");
+		add(rows, "entity.intersolarsystem.burrower",
+				"Burrower",
+				"Bohrwurm",
+				"Mélyfúró");
+		add(rows, "entity.intersolarsystem.brine_eel",
+				"Brine Eel",
+				"Soleaal",
+				"Sósangolna");
+		add(rows, "entity.intersolarsystem.cave_glider",
+				"Cave Glider",
+				"Höhlensegler",
+				"Barlangi vitorlázó");
+		add(rows, "item.intersolarsystem.deep_choir_spawn_egg",
+				"Deep Choir Spawn Egg",
+				"Tiefenchor-Spawn-Ei",
+				"Mély Kórus idézőtojás");
+		add(rows, "item.intersolarsystem.burrower_spawn_egg",
+				"Burrower Spawn Egg",
+				"Bohrwurm-Spawn-Ei",
+				"Mélyfúró idézőtojás");
+		add(rows, "item.intersolarsystem.brine_eel_spawn_egg",
+				"Brine Eel Spawn Egg",
+				"Soleaal-Spawn-Ei",
+				"Sósangolna idézőtojás");
+		add(rows, "item.intersolarsystem.cave_glider_spawn_egg",
+				"Cave Glider Spawn Egg",
+				"Höhlensegler-Spawn-Ei",
+				"Barlangi vitorlázó idézőtojás");
+		add(rows, "item.intersolarsystem.leviathan_scale",
+				"Leviathan Scale",
+				"Leviathanschuppe",
+				"Leviatánpikkely");
+		add(rows, "tooltip.intersolarsystem.leviathan_scale",
+				"From the Deep Choir. Four make four blocks of scale plating.",
+				"Vom Tiefenchor. Vier ergeben vier Schuppenpanzerblöcke.",
+				"A Mély Kórusból. Négyből négy pikkelyburkolat-blokk lesz.");
+		add(rows, "item.intersolarsystem.choir_pearl",
+				"Choir Pearl",
+				"Chorperle",
+				"Kórusgyöngy");
+		add(rows, "tooltip.intersolarsystem.choir_pearl",
+				"From the Deep Choir's throat; it still hums. 12 steps of charge in a sonic deterrent (an hour).",
+				"Aus der Kehle des Tiefenchors; sie summt noch. 12 Ladestufen im Schallabwehrgerät (eine Stunde).",
+				"A Mély Kórus torkából; még most is zümmög. 12 töltésfok a hangriasztóban (egy óra).");
+		add(rows, "item.intersolarsystem.burrower_tooth",
+				"Burrower Tooth",
+				"Bohrwurmzahn",
+				"Mélyfúró-fog");
+		add(rows, "tooltip.intersolarsystem.burrower_tooth",
+				"From the Burrower's ring of teeth. The tooth blade is made from it.",
+				"Aus dem Zahnkranz des Bohrwurms. Daraus wird die Zahnklinge.",
+				"A Mélyfúró fogkoszorújából. Ebből készül a fogpenge.");
+		add(rows, "item.intersolarsystem.worm_hide",
+				"Worm Hide",
+				"Wurmhaut",
+				"Féregbőr");
+		add(rows, "item.intersolarsystem.glider_membrane",
+				"Glider Membrane",
+				"Seglerhaut",
+				"Vitorlázó-hártya");
+		add(rows, "item.intersolarsystem.raw_brine_eel",
+				"Raw Brine Eel",
+				"Roher Soleaal",
+				"Nyers sósangolna");
+		add(rows, "item.intersolarsystem.cooked_brine_eel",
+				"Cooked Brine Eel",
+				"Gebratener Soleaal",
+				"Sült sósangolna");
+		add(rows, "item.intersolarsystem.hand_resonator",
+				"Hand Resonator",
+				"Handresonator",
+				"Kézi rezonátor");
+		add(rows, "tooltip.intersolarsystem.hand_resonator",
+				"One pulse turns every giant within 20 blocks away for 15 s and throws back eels and gliders. 30 s to recover, 24 pulses.",
+				"Ein Impuls vertreibt jeden Riesen im Umkreis von 20 Blöcken für 15 s und stößt Aale und Segler zurück. 30 s Erholung, 24 Impulse.",
+				"Egy impulzus 15 mp-re elfordít minden óriást 20 blokkon belül, és visszalöki az angolnákat, vitorlázókat. 30 mp pihenő, 24 impulzus.");
+		add(rows, "item.intersolarsystem.hand_resonator.pulse",
+				"The pulse rolls out. Nothing big heard it.",
+				"Der Impuls rollt hinaus. Nichts Großes hat ihn gehört.",
+				"Az impulzus kigördül. Semmi nagy nem hallotta.");
+		add(rows, "item.intersolarsystem.hand_resonator.heard",
+				"The pulse rolls out: %s giant(s) turn away.",
+				"Der Impuls rollt hinaus: %s Riese(n) drehen ab.",
+				"Az impulzus kigördül: %s óriás elfordul.");
+		add(rows, "item.intersolarsystem.tooth_blade",
+				"Tooth Blade",
+				"Zahnklinge",
+				"Fogpenge");
+		add(rows, "tooltip.intersolarsystem.tooth_blade",
+				"A Burrower's tooth on a titanium haft: hits harder than titanium. Repaired with teeth.",
+				"Ein Bohrwurmzahn auf Titanschaft: trifft härter als Titan. Mit Zähnen repariert.",
+				"Mélyfúró-fog titán nyélen: nagyobbat üt a titánnál. Foggal javítható.");
+		add(rows, "block.intersolarsystem.sonic_deterrent",
+				"Sonic Deterrent",
+				"Schallabwehrgerät",
+				"Hangriasztó");
+		add(rows, "tooltip.intersolarsystem.sonic_deterrent",
+				"Set by a base or a landed ship. Charged with a resonator crystal (6 steps) or a choir pearl (12); a step lasts about 5 min. Giants within 48 blocks turn away, and no creature is born within 64.",
+				"Neben Basis oder gelandetem Schiff aufstellen. Mit Resonatorkristall (6 Stufen) oder Chorperle (12) laden; eine Stufe hält etwa 5 Min. Riesen im Umkreis von 48 Blöcken drehen ab, im Umkreis von 64 entsteht kein Wesen.",
+				"Bázis vagy leszállt hajó mellé. Rezonátorkristállyal (6 fok) vagy kóruszgyönggyel (12) tölthető; egy fok kb. 5 perc. 48 blokkon belül az óriások elfordulnak, 64-en belül nem születik lény.");
+		add(rows, "block.intersolarsystem.sonic_deterrent.charge",
+				"Sonic deterrent: %s steps of charge (about %s min).",
+				"Schallabwehrgerät: %s Ladestufen (etwa %s Min.).",
+				"Hangriasztó: %s töltésfok (kb. %s perc).");
+		add(rows, "block.intersolarsystem.sonic_deterrent.empty",
+				"Sonic deterrent: silent. Charge it with a resonator crystal or a choir pearl.",
+				"Schallabwehrgerät: stumm. Mit Resonatorkristall oder Chorperle laden.",
+				"Hangriasztó: néma. Tölts bele rezonátorkristályt vagy kórusgyöngyöt.");
+		add(rows, "block.intersolarsystem.sonic_deterrent.full",
+				"It cannot take that much more charge.",
+				"So viel Ladung passt nicht mehr hinein.",
+				"Ennyi töltés már nem fér bele.");
+		add(rows, "block.intersolarsystem.scale_plating",
+				"Scale Plating",
+				"Schuppenpanzer",
+				"Pikkelyburkolat");
+		add(rows, "tooltip.intersolarsystem.scale_plating",
+				"Overlapping leviathan scales: very blast resistant.",
+				"Überlappende Leviathanschuppen: sehr explosionsfest.",
+				"Egymásra fedő leviatánpikkelyek: nagyon robbanásálló.");
+		add(rows, "creature.intersolarsystem.burrower.tremor",
+				"The ground trembles under you... something is coming up.",
+				"Der Boden bebt unter dir... etwas kommt herauf.",
+				"Remeg alattad a föld... valami jön felfelé.");
 		check(rows);
 		return List.copyOf(rows);
 	}

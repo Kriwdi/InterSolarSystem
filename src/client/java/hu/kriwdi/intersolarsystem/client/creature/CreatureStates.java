@@ -41,4 +41,19 @@ public final class CreatureStates {
 	public static class Moth extends LivingEntityRenderState {
 		public boolean resting;
 	}
+
+	/** The Deep Choir: whether it sings (its lights pulse and its throat opens). */
+	public static class Choir extends LivingEntityRenderState {
+		public boolean singing;
+	}
+
+	/** The Burrower: roaming in the rock, erupting or diving, and for how long. */
+	public static class Burrower extends LivingEntityRenderState {
+		public int phase;
+		public float phaseTime;
+	}
+
+	public static class Small extends LivingEntityRenderState {
+		public boolean inWater = true;
+	}
 }
