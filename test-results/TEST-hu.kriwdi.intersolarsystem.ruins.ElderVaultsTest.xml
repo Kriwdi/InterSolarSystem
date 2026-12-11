@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.ruins.ElderVaultsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-11T15:46:59.594Z" hostname="ip-10-0-138-108" time="0.228">
+  <properties/>
+  <testcase name="everyBalanceCanBeLevelled()" classname="hu.kriwdi.intersolarsystem.ruins.ElderVaultsTest" time="0.225"/>
+  <testcase name="centrePressFlipsTheCross()" classname="hu.kriwdi.intersolarsystem.ruins.ElderVaultsTest" time="0.0"/>
+  <testcase name="pressIsItsOwnInverse()" classname="hu.kriwdi.intersolarsystem.ruins.ElderVaultsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

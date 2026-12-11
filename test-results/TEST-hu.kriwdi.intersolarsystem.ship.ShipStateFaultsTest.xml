@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-11T15:46:59.945Z" hostname="ip-10-0-138-108" time="0.02">
+  <properties/>
+  <testcase name="testHopIsShorterAndWearsLess()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.001"/>
+  <testcase name="faultsFlightKindAndScansSurviveSaving()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.012"/>
+  <testcase name="abortedTakeoffIsLandedWithoutDestination()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.0"/>
+  <testcase name="revealAllReturnsOnlyNewOnes()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.001"/>
+  <testcase name="version4SaveLoadsWithNoFaults()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.001"/>
+  <testcase name="knownFaultComesBeforeWearAtTheStation()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.0"/>
+  <testcase name="fixingAnIncidentAlsoFixesTheFaultBehindIt()" classname="hu.kriwdi.intersolarsystem.ship.ShipStateFaultsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

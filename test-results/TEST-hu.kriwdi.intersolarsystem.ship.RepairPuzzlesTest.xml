@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-11T15:46:59.875Z" hostname="ip-10-0-138-108" time="0.01">
+  <properties/>
+  <testcase name="pressureRejectsIllegalOrTooManyMoves()" classname="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" time="0.003"/>
+  <testcase name="sameSeedSameBoards()" classname="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" time="0.0"/>
+  <testcase name="valveTimedClicksSolveAndBadOnesFail()" classname="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" time="0.001"/>
+  <testcase name="valveMissIsRejected()" classname="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" time="0.0"/>
+  <testcase name="pressureBoardsAreSolvableWithinTheLimit()" classname="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" time="0.003"/>
+  <testcase name="valveNeedleStaysOnTheScale()" classname="hu.kriwdi.intersolarsystem.ship.RepairPuzzlesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

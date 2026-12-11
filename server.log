@@ -1,0 +1,410 @@
+Calculating task graph as no cached configuration is available for tasks: runServer
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processResources UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :runServer
+[15:47:02] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[15:47:02] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[15:47:02] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-advancement-api-v1 1.0.1+38c7a2d55d
+	- fabric-api 0.165.0+26.3
+	- fabric-api-base 2.0.6+fcdff87f5d
+	- fabric-api-lookup-api-v1 2.0.24+3434d6d95d
+	- fabric-biome-api-v1 20.1.1+85210bca5d
+	- fabric-block-api-v1 3.1.0+0ae6f9115d
+	- fabric-block-getter-api-v2 2.0.9+3434d6d95d
+	- fabric-command-api-v2 3.1.2+fcdff87f5d
+	- fabric-content-registries-v0 15.0.6+74ed1ea55d
+	- fabric-convention-tags-v2 4.10.5+187b64905d
+	- fabric-crash-report-info-v1 1.0.7+fcdff87f5d
+	- fabric-creative-tab-api-v1 5.0.22+fcdff87f5d
+	- fabric-data-attachment-api-v1 2.2.33+b9b88df45d
+	- fabric-data-generation-api-v1 27.4.2+187b64905d
+	- fabric-debug-api-v1 1.0.5+5af7744b5d
+	- fabric-dimensions-v1 5.1.20+5af7744b5d
+	- fabric-entity-events-v1 6.0.4+3434d6d95d
+	- fabric-events-interaction-v0 5.3.9+b9b88df45d
+	- fabric-game-rule-api-v1 4.0.10+3434d6d95d
+	- fabric-gametest-api-v1 4.0.35+3434d6d95d
+	- fabric-item-api-v1 14.8.0+d1c0d72b5d
+	- fabric-lifecycle-events-v1 4.1.9+ffef5f675d
+	- fabric-loot-api-v3 4.0.9+4068fd645d
+	- fabric-menu-api-v1 2.0.30+ed66f0a35d
+	- fabric-message-api-v1 7.0.10+3434d6d95d
+	- fabric-networking-api-v1 6.4.0+a21c9eb65d
+	- fabric-object-builder-api-v1 24.1.12+e2f63d3e5d
+	- fabric-particles-v1 5.0.27+3434d6d95d
+	- fabric-permission-api-v1 1.0.8+fcdff87f5d
+	- fabric-recipe-api-v1 10.0.11+b9b88df45d
+	- fabric-registry-sync-v0 8.0.4+1ca9f6365d
+	- fabric-rendering-fluids-v1 6.0.6+3434d6d95d
+	- fabric-resource-conditions-api-v1 6.2.0+0d124ae85d
+	- fabric-resource-loader-v0 3.3.27+4fc5413f5d
+	- fabric-resource-loader-v1 3.1.0+5af7744b5d
+	- fabric-serialization-api-v1 2.0.7+74ed1ea55d
+	- fabric-tag-api-v1 2.1.11+fcdff87f5d
+	- fabric-transfer-api-v1 8.0.25+fcdff87f5d
+	- fabric-transitive-access-wideners-v1 8.1.17+e2f63d3e5d
+	- fabricloader 0.20.1
+	- intersolarsystem 1.0.0+build.274
+	- java 25
+	- minecraft 26.3
+	- mixinextras 0.5.5
+[15:47:02] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[15:47:03] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[15:47:08] [main/INFO] (intersolarsystem) InterSolarSystem initialized
+[15:47:08] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[15:47:09] [Worker-Main-3/INFO] (Minecraft) No existing world data, creating new world
+[15:47:10] [Worker-Main-3/INFO] (Minecraft) Loaded 1984 advancements
+[15:47:10] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 117 new biomes in 1.044 ms
+[15:47:10] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.3
+[15:47:10] [Server thread/INFO] (Minecraft) Loading properties
+[15:47:10] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[15:47:10] [Server thread/INFO] (Minecraft) Generating keypair
+[15:47:10] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25565
+[15:47:10] [Server thread/INFO] (Minecraft) Preparing level "world"
+[15:47:10] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[15:47:12] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[15:47:12] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[15:47:12] [Server thread/INFO] (Minecraft) Time elapsed: 1977 ms
+[15:47:12] [Server thread/INFO] (Minecraft) Done (2.157s)! For help, type "help"
+[15:47:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:sun
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:proxima_c
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:mars
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:outpost
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:kuiper_belt
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:orbit
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:nameless
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:uranus
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:charon
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:miranda
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:proxima_b
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:ganymede
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:mercury
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:io
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_3
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:venus
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_2
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:callisto
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:hollow
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:ceres
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:enceladus
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:rime
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:umbra
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:titan
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:mothership
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:neptune
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:saturn_rings
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:titania
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:horizon
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:asteroid_belt
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_1
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:ship_interior
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:triton
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:moon
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:saturn
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:europa
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:jupiter
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:proxima_d
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:oort_cloud
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_4
+[15:47:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:pluto
+[15:47:13] [Server thread/INFO] (intersolarsystem) Proxima b: landing on open ground at -1728 2880 (25/25)
+[15:47:14] [Server thread/INFO] (intersolarsystem) [SMOKETEST] salvage pool in 11 chest loot tables
+[15:47:14] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ISS built, docking port and 10 supply containers ready
+[15:47:17] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Moon heightmaps at the base: motion_blocking=0 world_surface=73 scanned=73
+[15:47:21] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Moon surface heights 65..76, top blocks {intersolarsystem:fresh_regolith=36, intersolarsystem:helium3_regolith=1, intersolarsystem:lunar_regolith=250, intersolarsystem:mare_regolith=2}
+[15:47:21] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Moon border 5500.0
+[15:47:23] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Mars surface heights 85..94, top blocks {intersolarsystem:mars_dust=210, intersolarsystem:mars_regolith=64, intersolarsystem:mars_rock=9, intersolarsystem:station_glass=1, intersolarsystem:station_hull=2, intersolarsystem:worn_gray_concrete=1, minecraft:dirt=1, minecraft:gray_concrete=1}, border 10600.0
+[15:47:24] [Server thread/INFO] (intersolarsystem) [SMOKETEST] venus: landing at BlockPos{x=1200, y=201, z=-400} on minecraft:yellow_concrete, border 19200.0
+[15:47:25] [Server thread/INFO] (intersolarsystem) [SMOKETEST] mercury: landing at BlockPos{x=-600, y=81, z=900} on minecraft:yellow_concrete, border 7720.0
+[15:47:25] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ceres: landing at BlockPos{x=300, y=79, z=200} on minecraft:yellow_concrete, border 2000.0
+[15:47:26] [Server thread/INFO] (intersolarsystem) [SMOKETEST] asteroid_belt: landing at BlockPos{x=0, y=122, z=0} on intersolarsystem:truss, border 6000.0
+[15:47:26] [Server thread/INFO] (intersolarsystem) [SMOKETEST] jupiter: landing at BlockPos{x=0, y=231, z=0} on minecraft:yellow_concrete, border 20000.0
+[15:47:27] [Server thread/INFO] (intersolarsystem) [SMOKETEST] io: landing at BlockPos{x=400, y=83, z=-300} on minecraft:yellow_concrete, border 5770.0
+[15:47:27] [Server thread/INFO] (intersolarsystem) [SMOKETEST] europa: landing at BlockPos{x=-200, y=81, z=500} on minecraft:yellow_concrete, border 4940.0
+[15:47:28] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ganymede: landing at BlockPos{x=300, y=82, z=-200} on minecraft:yellow_concrete, border 8340.0
+[15:47:28] [Server thread/INFO] (intersolarsystem) [SMOKETEST] callisto: landing at BlockPos{x=-400, y=77, z=300} on minecraft:yellow_concrete, border 7630.0
+[15:47:29] [Server thread/INFO] (intersolarsystem) [SMOKETEST] saturn: landing at BlockPos{x=0, y=231, z=0} on minecraft:yellow_concrete, border 20000.0
+[15:47:29] [Server thread/INFO] (intersolarsystem) [SMOKETEST] saturn_rings: landing at BlockPos{x=0, y=121, z=0} on minecraft:yellow_concrete, border 6000.0
+[15:47:30] [Server thread/INFO] (intersolarsystem) [SMOKETEST] titan: landing at BlockPos{x=500, y=91, z=400} on minecraft:yellow_concrete, border 8150.0
+[15:47:30] [Server thread/INFO] (intersolarsystem) [SMOKETEST] enceladus: landing at BlockPos{x=0, y=85, z=-300} on minecraft:yellow_concrete, border 2000.0
+[15:47:31] [Server thread/INFO] (intersolarsystem) [SMOKETEST] uranus: landing at BlockPos{x=0, y=231, z=0} on minecraft:yellow_concrete, border 20000.0
+[15:47:31] [Server thread/INFO] (intersolarsystem) [SMOKETEST] miranda: landing at BlockPos{x=160, y=220, z=0} on minecraft:yellow_concrete, border 2000.0
+[15:47:31] [Server thread/INFO] (intersolarsystem) [SMOKETEST] titania: landing at BlockPos{x=200, y=79, z=-120} on minecraft:yellow_concrete, border 2500.0
+[15:47:32] [Server thread/INFO] (intersolarsystem) [SMOKETEST] neptune: landing at BlockPos{x=0, y=231, z=0} on minecraft:yellow_concrete, border 20000.0
+[15:47:32] [Server thread/INFO] (intersolarsystem) [SMOKETEST] triton: landing at BlockPos{x=-250, y=85, z=350} on minecraft:yellow_concrete, border 4290.0
+[15:47:32] [Server thread/INFO] (intersolarsystem) [SMOKETEST] nameless: landing at BlockPos{x=0, y=73, z=0} on minecraft:yellow_concrete, border 2000.0
+[15:47:33] [Server thread/INFO] (intersolarsystem) [SMOKETEST] pluto: landing at BlockPos{x=0, y=71, z=200} on minecraft:yellow_concrete, border 3760.0
+[15:47:33] [Server thread/INFO] (intersolarsystem) [SMOKETEST] charon: landing at BlockPos{x=200, y=83, z=300} on minecraft:yellow_concrete, border 2000.0
+[15:47:33] [Server thread/INFO] (intersolarsystem) [SMOKETEST] kuiper_belt: landing at BlockPos{x=0, y=121, z=0} on minecraft:yellow_concrete, border 6000.0
+[15:47:34] [Server thread/INFO] (intersolarsystem) [SMOKETEST] oort_cloud: landing at BlockPos{x=0, y=121, z=0} on minecraft:yellow_concrete, border 6000.0
+[15:47:49] [Server thread/INFO] (intersolarsystem) [SMOKETEST] proxima_b: landing at BlockPos{x=-1728, y=70, z=2880} on minecraft:cobblestone, border 16000.0
+[15:47:49] [Server thread/INFO] (intersolarsystem) [SMOKETEST] proxima_c: landing at BlockPos{x=0, y=77, z=0} on minecraft:yellow_concrete, border 9000.0
+[15:47:50] [Server thread/INFO] (intersolarsystem) [SMOKETEST] proxima_d: landing at BlockPos{x=0, y=74, z=0} on minecraft:yellow_concrete, border 4000.0
+[15:47:53] [Server thread/INFO] (intersolarsystem) [SMOKETEST] umbra: landing at BlockPos{x=0, y=101, z=0} on minecraft:yellow_concrete, border 2000.0
+[15:47:53] [Server thread/INFO] (intersolarsystem) [SMOKETEST] sun: landing at BlockPos{x=0, y=121, z=0} on minecraft:yellow_concrete, border 2000.0
+[15:47:53] [Server thread/INFO] (intersolarsystem) [SMOKETEST] rime: landing at BlockPos{x=0, y=79, z=0} on minecraft:yellow_concrete, border 6000.0
+[15:47:54] [Server thread/INFO] (intersolarsystem) [SMOKETEST] hollow: landing at BlockPos{x=0, y=99, z=0} on minecraft:yellow_concrete, border 8000.0
+[15:47:54] [Server thread/INFO] (intersolarsystem) [SMOKETEST] deep_1: landing at BlockPos{x=0, y=77, z=0} on minecraft:yellow_concrete, border 10000.0
+[15:47:54] [Server thread/INFO] (intersolarsystem) [SMOKETEST] deep_2: landing at BlockPos{x=0, y=63, z=0} on minecraft:yellow_concrete, border 10000.0
+[15:47:54] [Server thread/INFO] (intersolarsystem) [SMOKETEST] deep_3: landing at BlockPos{x=0, y=86, z=0} on minecraft:yellow_concrete, border 8000.0
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] deep_4: landing at BlockPos{x=0, y=60, z=0} on minecraft:yellow_concrete, border 10000.0
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Proxima b: landing at -1728 2880, city at BlockPos{x=-1728, y=69, z=2880}
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Redwell: 120 villagers, 10 golems
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Redwell edge step 1 at r 137 angle 0: 69 -> 68
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Redwell edge step 3 at r 144 angle 4: 67 -> 70
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Redwell on the surface: 0 of 797 columns with hill over the cut, 0 hollow below, steepest edge step 3
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Redwell biome minecraft:plains
+[15:47:55] [Server thread/INFO] (intersolarsystem) [SMOKETEST] proxima_d/vael_harvester at BlockPos{x=0, y=73, z=0}: 1 vael, 0 habitat consoles, terminal true
+[15:47:56] [Server thread/INFO] (intersolarsystem) [SMOKETEST] proxima_c/vael_array at BlockPos{x=0, y=76, z=0}: 1 vael, 0 habitat consoles, terminal true
+[15:47:56] [Server thread/INFO] (intersolarsystem) [SMOKETEST] umbra/halo_station at BlockPos{x=0, y=100, z=0}: 41 vael, 17 habitat consoles, terminal true
+[15:47:56] [Server thread/INFO] (intersolarsystem) [SMOKETEST] umbra city: deck in 95 of 95 samples, buildings over 20 high in 18
+[15:47:56] [Server thread/INFO] (intersolarsystem) [SMOKETEST] umbra ring: bridge 15 of 15, promenade true, shield wall true
+[15:47:57] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Rime: open sea under the Ice Well in 10 of 10 tries (e.g. BlockPos{x=21, y=26, z=-7})
+[15:47:57] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Rime resident Choir after 5 s: alive true, in water true, at BlockPos{x=38, y=26, z=-1}
+[15:47:57] [Server thread/INFO] (intersolarsystem) [SMOKETEST] sky whale after 5 s: alive true, y 232.0 (from 232)
+[15:47:57] [Server thread/INFO] (intersolarsystem) [SMOKETEST] sulphur colossus after 5 s: alive true, at BlockPos{x=440, y=84, z=-260}
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ice medusa after 5 s: alive true, in water true
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] dune trap at BlockPos{x=560, y=86, z=400}: pit took 94 blocks, 0 not given back
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] acid swarm after 5 s: alive true, y 215.10981718858807, motes 160
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] station at Mars: 7071 of 7245 blocks right, powered true, hold 320 items, fuel 18 days, most worn 19%, failed []
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] stations OK: one without power stands idle
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] horizon OK: 3 decks with a helm (HorizonExpedition)
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] kuiper vault OK: all three locks solvable, the core opens
+[15:47:58] [Server thread/INFO] (intersolarsystem) [SMOKETEST] oort vault OK: all three locks solvable, the core opens
+[15:47:58] [Server thread/INFO] (Minecraft) System chat: Mars is warmer now: the nights are no longer lethal in hours.
+[15:47:58] [Server thread/INFO] (Minecraft) System chat: Mars has an atmosphere: thin, but it holds off much of the radiation.
+[15:47:58] [Server thread/INFO] (Minecraft) System chat: Water stands in the Martian basins; the soil darkens and softens.
+[15:47:58] [Server thread/INFO] (Minecraft) System chat: Mars is green and its air can be breathed. A second Earth.
+[15:47:59] [Server thread/INFO] (intersolarsystem) [SMOKETEST] terraforming OK: stage 4, nights -80.0 -> -8.0 C, 380 soil blocks greened (Terraforming)
+[15:47:59] [Server thread/INFO] (intersolarsystem) [SMOKETEST] assistant drone OK: hovers, battery 100
+[15:47:59] [Server thread/INFO] (intersolarsystem) [SMOKETEST] advancements OK: 118
+[15:47:59] [Server thread/INFO] (intersolarsystem) [SMOKETEST] objectives OK: 81
+[15:47:59] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Earth biomes nearest to spawn 0, 76, 0: {abandoned_farmland=128, 76, -96, acid_swamp=-512, 76, 1824, ash_desert=-1024, 76, -192, deep_canyons=96, 76, -96, dried_seabed=160, 76, -128, frozen_megalopolis=416, 76, 320, irradiated_crater=-992, 76, 1056, junk_mountains=-608, 76, 608, oasis=-1024, 76, 480, oil_field=-1632, 76, 2144, petrified_forest=0, 76, 0, salt_flats=-1824, 76, 1888}
+[15:48:01] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Earth around spawn: biomes {intersolarsystem:abandoned_farmland=3, intersolarsystem:petrified_forest=22}, top blocks {intersolarsystem:ash=5, intersolarsystem:rubble=1, minecraft:coarse_dirt=14, minecraft:grass_block=2, minecraft:gravel=3}
+[15:48:01] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ores in the 3x3 chunks at spawn: {intersolarsystem:bauxite_ore=237, intersolarsystem:deepslate_bauxite_ore=37, intersolarsystem:deepslate_monazite_ore=78, intersolarsystem:deepslate_spodumene_ore=25, intersolarsystem:deepslate_titanium_ore=71, intersolarsystem:deepslate_uraninite_ore=45, intersolarsystem:monazite_ore=16, intersolarsystem:spodumene_ore=124, intersolarsystem:titanium_ore=72, intersolarsystem:uraninite_ore=4}
+[15:48:01] [Server thread/INFO] (intersolarsystem) [SMOKETEST] start site: ship hatch at 3 83 0
+[15:48:03] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Earth structures nearest to spawn: {airport=2128, 0, -2896, barracks=-352, 0, -176, bunker_large=240, 0, 240, bunker_network=-288, 0, 1248, bunker_small=0, 0, 224, cargo_capsule=-96, 0, 32, colony_burnt=1136, 0, -1200, colony_frozen=1264, 0, 240, colony_overgrown=1424, 0, -112, crashed_satellite=192, 0, 48, dam=-2208, 0, 224, dead_city=-3232, 0, -112, drone_site=-1328, 0, 560, dry_shipwreck=80, 0, -176, farmhouse=-320, 0, -352, hospital=-96, 0, -2240, karman_spaceport=-4624, 0, 880, metro=-368, 0, -464, oasis_refuge=736, 0, 288, oil_pumpjack=3408, 0, 1248, radio_tower=80, 0, 64, research_lab=-288, 0, 368, research_station=16, 0, -880, rocket_stage=-176, 0, -144, seed_bank=464, 0, 2192, solar_farm=16, 0, -288, space_center=-2112, 0, -2960, survivor_camp=224, 0, 144, terraformer=-1200, 0, 1824, verdant_lab=-4640, 0, -2320, whale_skeleton=752, 0, -304}
+[15:48:03] [Server thread/INFO] (intersolarsystem) [SMOKETEST] Earth border 20000.0
+[15:48:03] [Server thread/INFO] (intersolarsystem) [SMOKETEST] mothership blueprints: keel=6115 hull=3547 engines=1347 reactor=3204 life_support=3556 hydroponics=3654 laboratory=3477 quarters=3601 hangar=3112 bridge=3539 
+[15:48:03] [Server thread/INFO] (intersolarsystem) [SMOKETEST] space site templates: orbit/debris_cloud_1 orbit/debris_cloud_2 orbit/debris_cloud_3 orbit/debris_cloud_4 orbit/debris_cloud_5 orbit/halcyon orbit/dead_satellite orbit/upper_stage orbit/space_telescope orbit/capsule_adrift moon/luna9 moon/surveyor3 moon/lunokhod1 moon/lunokhod2 moon/change3 moon/change4 moon/chandrayaan3 moon/slim moon/luna24 moon/ark1_colony mars/viking1 mars/viking2 mars/pathfinder mars/spirit mars/opportunity mars/curiosity mars/perseverance mars/zhurong mars/insight mars/ark2_colony 
+[15:48:05] [Server thread/INFO] (intersolarsystem) Rebuilt the mothership as the wheel (1 stacks kept)
+[15:48:05] [Server thread/INFO] (intersolarsystem) [SMOKETEST] mothership wheel: helm true, berth blocked 0, hatch 5, 95, 51
+[15:48:05] [Server thread/INFO] (intersolarsystem) [SMOKETEST] research ship: 415 parts, landed on the Moon at 366, 72, 30, helm true cargo true; from Jupiter orbit: io(2) europa(2) ganymede(3) callisto(3) 
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] spaceport guide: frame -4688, 56, 816 COUNTERCLOCKWISE_90, power_cabinet=true crane_cabinet=true control_cabinet=true fuel_cabinet=true fabrication_cabinet=true fabricator=true crane_console=true 
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] space crane modules (blocks/key blocks): shielding=3560/1352 tanks=4174/100 dome=3934/1 wing=4379/12 telescope true
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: S/2041 N 1 (no name) (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Proxima b (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Proxima d (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Proxima c (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Umbra (black hole) (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Rime (Toliman's moon) (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Hollow (Alpha Centauri B) (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Uncharted World I (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Uncharted World II (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Uncharted World III (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (Minecraft) System chat: New entry on the navigation console: Uncharted World IV (from Neptune's orbit)
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] test commands OK: mothership at saturn_orbit, tier 6, 4 modules, shuttle BUILDING
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] codex OK: 510 items, 38 worlds, 19 creatures; aluminium goes into 21 things; backpack keeps its contents
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] start kit: 32 items, spaceport map marks -4624.0,880.0; scrap sensor hears radio_tower@102
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] chest loot: 58 tables roll, 1213 stacks in 4 rolls each
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] block drops: silk touch and blast conditions read
+[15:48:07] [Server thread/INFO] (intersolarsystem) [SMOKETEST] body OK: medical recipes, dose sources and climates
+[15:48:08] [Server thread/INFO] (intersolarsystem) [SMOKETEST] rover gear OK: the hold keeps cargo and charge, charger in reach, 3x2 door is one, the drill cuts into the locker
+[15:48:08] [Server thread/INFO] (intersolarsystem) [SMOKETEST] weather OK: blizzard chill -19.2, acid rain spoils crops, soil and copper, infections grow, heal and clear
+[15:48:09] [Server thread/INFO] (intersolarsystem) [SMOKETEST] camps OK: 16 offers, tiers, board setup and save, scout trail, numbers cache, dial
+[15:48:09] [Server thread/INFO] (intersolarsystem) [SMOKETEST] habitats OK: 75 m³ pressurised to 100% on two RTGs (77 water used), RTG dose 0.50 mSv/s, breach found at 1802, 75, 1793
+[15:48:09] [Server thread/INFO] (intersolarsystem) [SMOKETEST] vael OK: 61 words, 37 phrases, tiers, hearing, lessons, prices, gifts, requests, wreck socket, reactor, penthouse lift, singularity cell, weave, save
+[15:48:10] [Server thread/INFO] (intersolarsystem) [SMOKETEST] survey OK: 9 chunks charted at spawn, scan 2 deposits (titanium 7), 5 expeditions planned, SELENE-4 built at 397,77,-399 297,69,-718 72,63,-846 and completed, Kraken gondola at y 83, 21 moon markers
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] comms and music OK: Moon 1.28 s, Mars 261..1259 light-s (felt now 70 s), Proxima 4.25 years (felt 212 s); 12 music events, 13 tracks
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] weathering OK: processor lists earth 1 / space 1, Ark colony hull 2935 plates, 12% scorched
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ship life OK: co2 8000 -> 7982 with a cartridge, 8006 without; budget 10 (lab took 5), tank +0 cL
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] flyby OK: assists by Jupiter, the Sun and Venus; an 80 degree pass at 3.94 radii saves 9%
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] voyage events OK: inner 0.08/min, belt 0.3/min, belt events [distress, drift, micrometeors, solar_storm, systems, vents], 140 crawlers over 20 ducts all reachable, distress cabin built
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] rest OK: pod wear kept per place and repaired, a 90% workout protects 27 min and works off 360 s, a 10% one nothing
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] arcade OK: cartridges in and out, the table keeps the best 8 (1000 on top)
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] giants OK: a pulse turns the Deep Choir and the Burrower, the Burrower is untouchable in the rock, a deterrent quiets 64 blocks (crystal 6, pearl 12 steps)
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] mining drone OK: dug the iron ore into the chest, charge 3 -> 2
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] ship wing OK: lab module built a research vessel, doorway kept after a repair
+[15:48:11] [Server thread/INFO] (intersolarsystem) [SMOKETEST] refinery OK: 20 bitumen gave 10 fuel and 9 plastic
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SMOKETEST] grow lights OK: wheat stays in the dark aboard the mothership
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SMOKETEST] blockstates OK: 1839 states have a model
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SMOKETEST] graffiti OK: the picture stays on the wall and goes with it
+[15:48:12] [Server thread/INFO] (intersolarsystem) [seat] [Minecraft] sits down at 62, 95, -29: false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [nav] [Minecraft] used the navigation console in intersolarsystem:mothership
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SMOKETEST] mothership OK: 33 kinds of fittings all answer (astronaut_seat,control_cabinet,coolant_tank,crane_hook,cryo_pod,data_terminal,departure_board,diagnostic_console,filing_cabinet,flight_panel,fume_hood,hangar_lift,iv_stand,lab_bench,life_support_unit,locker,medical_cabinet,mothership_helm,navigation_console,observatory_telescope,office_chair,office_desk,park_bench,radio_set,reactor,recycler,refinery_module,repair_station,rtg,server_rack,specimen_tank,status_display,vending_machine), helm faces in, 19 two-block beds, arcade with 3 cartridges, shuttle door clear
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] belt/mining_outpost 0 120 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] belt/ore_hauler_wreck 60 140 40
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] callisto/fuel_depot -460 77 340
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] callisto/hope_base -400 76 300
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] ceres/ahuna_cone 390 73 140
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] ceres/occator_station 300 78 200
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] charon/relay_station 200 82 300
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] deep/deep_1_probe 0 76 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] deep/deep_2_probe 0 62 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] deep/deep_3_probe 0 85 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] deep/deep_4_probe 0 59 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] enceladus/baghdad_lab 0 84 -300
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] enceladus/ocean_borehole 50 84 -210
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] europa/drill_station -200 80 500
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] ganymede/juice_crash 470 80 -90
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] ganymede/uruk_camp 300 81 -200
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] hollow/worm_watch 0 98 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] io/volcano_observatory 400 82 -300
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] jupiter/aerostat 0 230 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] jupiter/galileo_probe 220 146 140
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] kuiper/arrokoth_watch 0 120 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] kuiper/elder_vault 180 110 -140
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/ark2_colony 2284 86 -541
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/curiosity 4047 91 135
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/insight 3993 85 -132
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/opportunity -163 91 57
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/pathfinder -978 98 -563
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/perseverance 2350 90 -503
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/spirit 5167 13 429
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/viking1 -1412 97 -656
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/viking2 -3954 79 -1403
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mars/zhurong 3237 89 -738
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mercury/messenger_impact -420 79 780
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] mercury/sunshade_base -600 80 900
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] miranda/fallen_lander 10 77 30
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] miranda/rupes_camp 160 219 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/ark1_colony 0 69 1363
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/chandrayaan3 494 71 1060
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/change3 -298 70 -674
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/change4 2713 67 694
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/luna24 950 67 -194
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/luna9 -983 71 -108
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/lunokhod1 -535 66 -585
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/lunokhod2 465 68 -395
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/slim 386 75 204
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] moon/surveyor3 -344 73 40
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] nameless/survey_rig 0 72 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] neptune/le_verrier_aerostat 0 230 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] oort/elder_vault -200 110 160
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] oort/seedship_beacon 0 120 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] pluto/scout_wreck 900 82 -850
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] pluto/tombaugh_depot 0 70 200
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] proxima_b/first_pod -1528 65 2950
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] proxima_b/redwell -1728 69 2880
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] proxima_b/sower_hull -2058 99 3020
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] proxima_c/vael_array 0 76 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] proxima_d/vael_harvester 0 73 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] rime/ice_well 0 78 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] rings/daphnis_depot 0 120 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] rings/ice_hauler_wreck -70 128 50
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] saturn/kronos_aerostat 0 230 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] saturn/storm_buoy 0 190 -1900
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] sun/helios_observatory 30 120 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] titan/dragonfly 390 84 340
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] titan/huygens 650 85 310
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] titan/kraken_harbour 500 80 660
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] titan/selk_habitat 500 90 400
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] titan/sotra_vent 200 89 580
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] titania/messina_station 200 78 -120
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] triton/geyser_field_camp -130 81 270
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] triton/hili_outpost -250 84 350
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] umbra/halo_station 0 100 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] uranus/meridian_aerostat 0 230 0
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] venus/cloud_city 1200 200 -400
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] venus/descent_capsule 1260 83 -570
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] venus/lift_foot 1214 86 -400
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] venus/venera13 1360 77 -310
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP] venus/venera9 1060 81 -340
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] venus 19200 -0.1 1200 -400 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] mercury 7720 -0.62 -600 900 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] ceres 2000 -0.97 300 200 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] asteroid_belt 6000 -1.0 0 0 true
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] jupiter 20000 1.5 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] io 5770 -0.82 400 -300 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] europa 4940 -0.87 -200 500 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] ganymede 8340 -0.85 300 -200 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] callisto 7630 -0.87 -400 300 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] saturn 20000 0.07 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] saturn_rings 6000 -1.0 0 0 true
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] titan 8150 -0.86 500 400 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] enceladus 2000 -0.99 0 -300 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] uranus 20000 -0.11 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] miranda 2000 -0.99 160 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] titania 2500 -0.96 200 -120 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] neptune 20000 0.14 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] triton 4290 -0.92 -250 350 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] nameless 2000 -0.99 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] pluto 3760 -0.94 0 200 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] charon 2000 -0.97 200 300 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] kuiper_belt 6000 -1.0 0 0 true
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] oort_cloud 6000 -1.0 0 0 true
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] proxima_b 16000 0.0 -1728 2880 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] proxima_c 9000 0.6 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] proxima_d 4000 -0.6 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] umbra 2000 0.0 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] sun 2000 -1.0 0 0 true
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] rime 6000 -0.86 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] hollow 8000 0.15 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] deep_1 10000 0.25 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] deep_2 10000 0.1 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] deep_3 8000 -0.45 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SITEMAP-WORLD] deep_4 10000 0.05 0 0 false
+[15:48:12] [Server thread/INFO] (intersolarsystem) [SMOKETEST] server started, stopping
+[15:48:12] [Server thread/INFO] (Minecraft) Stopping server
+[15:48:12] [Server thread/INFO] (Minecraft) Saving players
+[15:48:12] [Server thread/INFO] (Minecraft) Saving worlds
+[15:48:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:sun
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:proxima_c
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:mars
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:outpost
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:kuiper_belt
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:orbit
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:nameless
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:uranus
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:charon
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:miranda
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:proxima_b
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:ganymede
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:mercury
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:io
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_3
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:venus
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_2
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:callisto
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:hollow
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:ceres
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:enceladus
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:rime
+[15:48:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:umbra
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:titan
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:mothership
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:neptune
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:saturn_rings
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:titania
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:horizon
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:asteroid_belt
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_1
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:ship_interior
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:triton
+[15:48:27] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:moon
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:saturn
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:europa
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:jupiter
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:proxima_d
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:oort_cloud
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:deep_4
+[15:48:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/intersolarsystem:pluto
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797004021291.json
+
+BUILD SUCCESSFUL in 1m 28s
+7 actionable tasks: 4 executed, 3 up-to-date
+Configuration cache entry stored.
