@@ -47,6 +47,15 @@ public class SceneScreenshots implements FabricClientGameTest {
 				if (only.contains("sky")) {
 					skyViewer(context);
 				}
+				if (only.contains("station")) {
+					stations(context, game);
+				}
+				if (only.contains("horizon")) {
+					horizon(context, game);
+				}
+				if (only.contains("elder")) {
+					elders(context, game);
+				}
 				return;
 			}
 			// The played screens (Minigames) and the worlds round the stars; ISS_QUICK=1 stops after them.
@@ -1383,6 +1392,91 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("execute in intersolarsystem:" + d[0] + " run tp @a 300 40 300 facing 380 40 380");
 			context.waitTicks(100);
 			context.takeScreenshot(d[1] + "b_" + d[0] + "_deep");
+		}
+		game.getServer().runCommand("gamemode creative @a");
+	}
+
+	/** A deep-space station with every module (from the hub, from outside) and the four deep-field worlds' probes. */
+	private static void stations(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.spaceport.Stations.testBuild(server,
+				"earth_orbit", java.util.EnumSet.allOf(hu.kriwdi.intersolarsystem.spaceport.Stations.Module.class)));
+		game.getServer().runCommand("gamemode spectator @a");
+		game.getServer().runCommand("execute in intersolarsystem:outpost run tp @a 0 92 3 facing 0 92 -3");
+		context.waitTicks(100);
+		context.takeScreenshot("68_station_hub");
+		game.getServer().runCommand("execute in intersolarsystem:outpost run tp @a 0 150 70 facing 0 90 0");
+		context.waitTicks(60);
+		context.takeScreenshot("68b_station_outside");
+		game.getServer().runCommand("execute in intersolarsystem:outpost run tp @a 0 110 0 facing 30 90 0");
+		context.waitTicks(30);
+		context.takeScreenshot("68c_station_spoke");
+		String[] modules = {"24 92 18 facing 24 91 22", "-9 92 28 facing -9 91 33", "-24 92 -18 facing -28 91 -21",
+				"9 92 -28 facing 9 91 -33"};
+		for (int i = 0; i < modules.length; i++) {
+			game.getServer().runCommand("execute in intersolarsystem:outpost run tp @a " + modules[i]);
+			context.waitTicks(30);
+			context.takeScreenshot("68d_station_module_" + i);
+		}
+		for (int i = 1; i <= 4; i++) {
+			String body = "deep_" + i;
+			game.getServer().runOnServer(server -> hu.kriwdi.intersolarsystem.space.Worlds.byBody(body).ifPresent(w ->
+					hu.kriwdi.intersolarsystem.space.Worlds.ensureSites(server.getLevel(w.dimension()), w)));
+			game.getServer().runCommand("execute in intersolarsystem:deep_" + i + " run tp @a 34 105 34 facing 0 60 -8");
+			context.waitTicks(160);
+			context.takeScreenshot("69_deep_" + i);
+		}
+		game.getServer().runCommand("gamemode creative @a");
+	}
+
+	/** The Kuiper vault of the Elders (from the gate, the light wall, the sound wall) and the assistant drone. */
+	private static void elders(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> {
+			var v = hu.kriwdi.intersolarsystem.ruins.ElderVaults.KUIPER;
+			hu.kriwdi.intersolarsystem.space.Worlds.ensureSites(server.getLevel(v.world().dimension()), v.world());
+		});
+		game.getServer().runCommand("gamemode spectator @a");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 180.5 113 -122 facing 180.5 112 -150");
+		context.waitTicks(100);
+		context.takeScreenshot("71_elder_hall");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 170.5 113 -140 facing 164 113 -140");
+		context.waitTicks(30);
+		context.takeScreenshot("71b_elder_light");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 190.5 113 -140 facing 196 112 -140");
+		context.waitTicks(30);
+		context.takeScreenshot("71c_elder_sound");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 180.5 118 -110 facing 180.5 100 -140");
+		context.waitTicks(30);
+		context.takeScreenshot("71d_elder_outside");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run summon intersolarsystem:assistant_drone 182 112 -134");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 182.5 112.5 -131 facing 182 112 -134");
+		context.waitTicks(30);
+		context.takeScreenshot("72_assistant_drone");
+		game.getServer().runCommand("gamemode creative @a");
+	}
+
+	/** The horizon ship's three decks down Umbra's well, each with its own sky. */
+	private static void horizon(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runOnServer(server -> {
+			var deep = server.getLevel(hu.kriwdi.intersolarsystem.vael.HorizonExpedition.HORIZON);
+			for (var zone : hu.kriwdi.intersolarsystem.vael.HorizonExpedition.Zone.values()) {
+				hu.kriwdi.intersolarsystem.vael.HorizonExpedition.ensureDeck(deep, zone);
+			}
+		});
+		game.getServer().runCommand("gamemode spectator @a");
+		for (var zone : hu.kriwdi.intersolarsystem.vael.HorizonExpedition.Zone.values()) {
+			int x = zone.x;
+			game.getServer().runCommand("execute in intersolarsystem:horizon run tp @a " + x + " 102 6 facing " + x
+					+ " 102 -5");
+			context.waitTicks(80);
+			context.takeScreenshot("70_horizon_" + zone.id);
+			game.getServer().runCommand("execute in intersolarsystem:horizon run tp @a " + x + " 104 0 facing " + x
+					+ " 100 -40");
+			context.waitTicks(30);
+			context.takeScreenshot("70b_horizon_" + zone.id + "_north");
+			game.getServer().runCommand("execute in intersolarsystem:horizon run tp @a " + (x + 30) + " 104 0 facing "
+					+ x + " 104 0");
+			context.waitTicks(30);
+			context.takeScreenshot("70c_horizon_" + zone.id + "_outside");
 		}
 		game.getServer().runCommand("gamemode creative @a");
 	}

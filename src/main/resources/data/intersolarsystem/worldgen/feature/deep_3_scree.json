@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "dunes",
+  "primary": "minecraft:tuff",
+  "secondary": "minecraft:gravel",
+  "accent": "minecraft:raw_iron_block",
+  "height": 88
+}

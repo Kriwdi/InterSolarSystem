@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:survey/elder_found",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:crying_obsidian"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.elder_vault"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.elder_vault.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

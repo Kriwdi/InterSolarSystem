@@ -76,6 +76,11 @@ public final class PlanetHazards {
 		return scheduled(time, 0L);
 	}
 
+	/** A deep world's flares (a young star's: each world on its own schedule). */
+	public static int deepFlare(long time, long salt) {
+		return scheduled(time, salt * 0x2545F4914F6CDD1DL);
+	}
+
 	/** Saturn's ring storms: 0 quiet, 1 warning, 2 storm. */
 	public static int ringStorm(long time) {
 		return scheduled(time, RING_SALT);
@@ -127,6 +132,7 @@ public final class PlanetHazards {
 			// Helios: outside the sunshield's shadow the glare cooks a suit without a thermal module.
 			case "sun" -> open ? Zone.SUN_HEAT : Zone.NONE;
 			case "rime" -> open ? Zone.EXTREME_COLD : Zone.NONE;
+			case "deep_1", "deep_2", "deep_3", "deep_4" -> DeepSystems.zone(body, open, sunlit, time);
 			case "hollow" -> open ? Zone.CRYO_COLD : Zone.NONE;
 			case "saturn_rings" -> {
 				int s = ringStorm(time);

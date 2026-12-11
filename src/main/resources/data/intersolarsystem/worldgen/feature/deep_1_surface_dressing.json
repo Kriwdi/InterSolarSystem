@@ -1,0 +1,14 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "minecraft:red_sandstone",
+  "top": "minecraft:red_sand",
+  "alt": "minecraft:magma_block",
+  "alt_chance": 0.015,
+  "under": "minecraft:red_sandstone",
+  "depth": 3,
+  "patch": "minecraft:orange_terracotta",
+  "patch_scale": 60,
+  "patch_cut": 0.62,
+  "ore": "minecraft:gold_ore",
+  "ore_chance": 60
+}

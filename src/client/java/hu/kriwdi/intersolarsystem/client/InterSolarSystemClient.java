@@ -76,6 +76,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.core.ConsolePanel.Show.TYPE,
 				(payload, context) -> context.client().execute(() -> context.client().setScreenAndShow(
 						new hu.kriwdi.intersolarsystem.client.ui.ConsolePanelScreen(payload))));
+		DeepNames.register();
 		ClientPlayNetworking.registerGlobalReceiver(NavigationPayloads.Open.TYPE, (payload, context) -> {
 			Minecraft minecraft = context.client();
 			hu.kriwdi.intersolarsystem.travel.SolarSystem.setDiscovered(payload.discovered());

@@ -98,9 +98,12 @@ public final class Worlds {
 	public static final World CHARON = new World("charon", dim("charon"), 2_000, -0.97, false, 200, 300, 0, List.of(
 			new Site("charon/relay_station", 0, 0, -1)));
 	public static final World KUIPER = new World("kuiper_belt", dim("kuiper_belt"), 6_000, -1.0, true, 0, 0, 120, List.of(
-			new Site("kuiper/arrokoth_watch", 0, 0, 120)));
+			new Site("kuiper/arrokoth_watch", 0, 0, 120),
+			// The Elders' vault (ruins/ElderVaults.java: keep the offsets in step).
+			new Site("kuiper/elder_vault", 180, -140, 110)));
 	public static final World OORT = new World("oort_cloud", dim("oort_cloud"), 6_000, -1.0, true, 0, 0, 120, List.of(
-			new Site("oort/seedship_beacon", 0, 0, 120)));
+			new Site("oort/seedship_beacon", 0, 0, 120),
+			new Site("oort/elder_vault", -200, 160, 110)));
 	// ---- The Proxima Centauri system (tools/worldgen/make_proxima.py, proxima_sites.py). No one ever stood on c or d.
 	public static final World PROXIMA_B = new World("proxima_b", dim("proxima_b"), 16_000, 0.0, false, 0, 0, 0, List.of(
 			new Site("proxima_b/redwell", 0, 0, -1), new Site("proxima_b/sower_hull", -330, 140, -1),
@@ -120,6 +123,16 @@ public final class Worlds {
 			new Site("rime/ice_well", 0, 0, -1)));
 	public static final World HOLLOW = new World("hollow", dim("hollow"), 8_000, 0.15, false, 0, 0, 0, List.of(
 			new Site("hollow/worm_watch", 0, 0, -1)));
+	// ---- The deep field (tools/worldgen/make_deep.py, deep_sites.py): four uncharted worlds past Alpha Centauri, their
+	// names, stars and hazards drawn from the seed (DeepSystems). A Seed Sower survey probe waits on each.
+	public static final World DEEP_1 = new World("deep_1", dim("deep_1"), 10_000, 0.25, false, 0, 0, 0, List.of(
+			new Site("deep/deep_1_probe", 0, 0, -1)));
+	public static final World DEEP_2 = new World("deep_2", dim("deep_2"), 10_000, 0.1, false, 0, 0, 0, List.of(
+			new Site("deep/deep_2_probe", 0, 0, -1)));
+	public static final World DEEP_3 = new World("deep_3", dim("deep_3"), 8_000, -0.45, false, 0, 0, 0, List.of(
+			new Site("deep/deep_3_probe", 0, 0, -1)));
+	public static final World DEEP_4 = new World("deep_4", dim("deep_4"), 10_000, 0.05, false, 0, 0, 0, List.of(
+			new Site("deep/deep_4_probe", 0, 0, -1)));
 	/** Gas giants: decks at the same heights as Jupiter's ({@link CloudDeckFeature}). */
 	public static final List<World> GAS_GIANTS = List.of(JUPITER, SATURN, URANUS, NEPTUNE);
 
@@ -129,7 +142,8 @@ public final class Worlds {
 
 	public static final List<World> ALL = List.of(VENUS, MERCURY, CERES, BELT, JUPITER, IO, EUROPA, GANYMEDE, CALLISTO,
 			SATURN, RINGS, TITAN, ENCELADUS, URANUS, MIRANDA, TITANIA, NEPTUNE, TRITON, NAMELESS,
-			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D, UMBRA, SUN, RIME, HOLLOW);
+			PLUTO, CHARON, KUIPER, OORT, PROXIMA_B, PROXIMA_C, PROXIMA_D, UMBRA, SUN, RIME, HOLLOW,
+			DEEP_1, DEEP_2, DEEP_3, DEEP_4);
 	private static final Map<String, World> BY_BODY = ALL.stream()
 			.collect(java.util.stream.Collectors.toUnmodifiableMap(World::body, w -> w));
 

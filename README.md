@@ -249,6 +249,47 @@ Biome spawn lists: `tools/creatures/make_creature_data.py` (also writes loot tab
 - **Defence**: the **sonic deterrent** block (`creature/SonicDeterrentBlock.java`), charged with a resonator crystal (6 steps) or a choir pearl (12), pulses every 2 s: giants within 48 blocks turn away, nothing spawns within 64. The **hand resonator** turns giants within 20 blocks for 15 s. Drops make scale plating, the tooth blade, leather and phantom membrane.
 - Models: `client/creature/ChoirModel`, `BurrowerModel`, `EelModel`, `GliderModel` (segmented, drawn at 2.5× for the giants); textures: `tools/art/make_alien_creatures.py`.
 
+## Solar giants and the telescope sky viewer
+
+- **Giants** (`creature/AlienSpawns.java`): the sky whale (Jupiter's decks), sulfur colossus (Io), ice medusa swarms (Europa's sea), dune trap (Titan's sand), acid swarm (Venus' clouds); the Deep Choir reworked.
+- **Gas giants**: twelve new cloud blocks, six-belt weather with volume and deep haze on Saturn, Uranus and Neptune; Saturn looms overhead from the rings.
+- **Sky viewer** (`science/SkyCatalog.java`, `science/SkyView.java`, `client/game/SkyViewerScreen.java`): stars, galaxies (Andromeda and neighbours), nebulae, planets with phases; photos into an album; catalogue advancements.
+- **Helios approach** (`space/StarWell.java`): the Sun grows as 1/distance, pulls by the inverse square, heat and radiation rise, and there is a point of no return.
+
+## The deep field: seeded star systems
+
+- `space/DeepSystems.java`: four systems generated from the world seed (names, class, 5-13 light-years, a hazard: heat, flares, radiation or killing cold), synced to clients (`client/DeepNames.java` overlays their names).
+- `tools/worldgen/make_deep.py` (dimensions, noise, biomes), `tools/worldgen/deep_sites.py` (a Sower probe on each: fallen, drowned, on a crater rim, overgrown).
+- Discovered with the telescope from another star; reached only by the mothership at tier 7. The navigation list shows only visited, reachable or discovered destinations.
+
+## Deep-space stations
+
+- `spaceport/Stations.java` (SavedData, the `outpost` dimension), blueprints from `tools/worldgen/station_modules.py`.
+- Seven sites (Earth, Mars, Jupiter and Saturn orbit; Proxima b, c, d). Founded from the mothership's crane panel; ten modules (living, factory, storage, greenhouse, solar, reactor, lab, dock, defence, medbay).
+- Power by distance from the Sun plus reactor rods; daily production, wear, faults, meteor hits; service (repair board, overhaul, refuel, rest); a shuttle between stations for refined fuel; catch-up of up to 30 days.
+
+## The Elders' vaults
+
+- `ruins/ElderVaults.java`, `tools/worldgen/elder_vaults.py`: two halls older than the Vael, in the Kuiper belt and the Oort cloud.
+- Three locks round a sealed core: lights-out lamps (diagonals too in the Oort vault), a bell tune played back on four chimes (5 / 7 notes, wrong notes shriek), and a torque balance (mass x arm, 5 / 7 masses; always solvable).
+- Earth gravity inside the hall, unbreakable stone, a rich cache, Vael standing and the lore that points to the horizon expedition.
+
+## Terraforming Mars
+
+- `spaceport/Terraforming.java`: four stages (warming, atmosphere, water, life) run from the mothership in Mars orbit; partial deliveries, then 8-20 days of the outside clock to take hold.
+- Mars' temperature (`body/Climate.java`), radiation (`body/Exposure.java`) and air (`space/SpaceEnvironment.java`) follow the level; from the water stage the soil darkens and greens round players; at the end the air is breathable.
+
+## Assistant drone
+
+- `creature/AssistantDrone.java`: crafted, bound to its owner; follows, follows across dimensions, night vision in the dark, warnings for radiation, heat, cold, air, wounds and dose; collect mode fetches items; battery charged with battery cells; packs away with its charge.
+
+## The final expedition: the horizon ship
+
+- `vael/HorizonExpedition.java`, the `horizon` dimension, deck blueprint `station_horizon_deck`.
+- Lent by the Vael Council at Kin (one singularity cell). Three zones down Umbra's well (photon ring x6, lensed deep x60, horizon's edge x600 time dilation) with their own skies (`client/mixin/SkyRendererMixin.java`).
+- The outside clock runs on: the overworld clock advances, the stations and terraforming count by it (`HorizonExpedition.offset`). An overlay shows both clocks; the return reports the time gone by.
+- Two endings at the edge (cross over / turn back with the Elders' message): lore terminals `horizon_cross`, `horizon_return`, advancements, ship log.
+
 ## Body, Earth weather and infection
 
 `body/`: a per-player `BodyState` attachment (dose in mSv, core temperature, weightlessness, broken leg, infection with germ and course), stepped once a second by `Body`, drawn by the client `BodyHudElement`.

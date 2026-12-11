@@ -259,6 +259,38 @@ public final class CreatureRenderers {
 		}
 	}
 
+	/** The assistant drone: the sentry's frame, half the size, painted white and blue, with a friendly green lens. */
+	public static class Assistant extends MobRenderer<hu.kriwdi.intersolarsystem.creature.AssistantDrone, CreatureStates.Drone,
+			DroneModel> {
+		public Assistant(EntityRendererProvider.Context context) {
+			super(context, new DroneModel(context.bakeLayer(DRONE)), 0.25F);
+			addLayer(new GlowLayer<>(this, "assistant_drone_glow", s -> s.health > 0.0F));
+		}
+
+		@Override
+		public CreatureStates.Drone createRenderState() {
+			return new CreatureStates.Drone();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.AssistantDrone entity,
+				CreatureStates.Drone state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.mode = SentryDrone.PATROL;
+			state.health = entity.battery() > 0 ? 1.0F : 0.0F;
+		}
+
+		@Override
+		protected void scale(CreatureStates.Drone state, com.mojang.blaze3d.vertex.PoseStack pose) {
+			pose.scale(0.55F, 0.55F, 0.55F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Drone state) {
+			return texture("assistant_drone");
+		}
+	}
+
 	public static class SurvivorRenderer
 			extends HumanoidMobRenderer<Survivor, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
 		public SurvivorRenderer(EntityRendererProvider.Context context) {

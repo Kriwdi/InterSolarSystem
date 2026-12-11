@@ -838,6 +838,44 @@
     "> log\nI have copied every letter into the cabin's memory, with the addresses. Some of those people may still be out there. Some letters are just to the future, to whoever.",
     "> log\nThe last one is mine, to you: thank you for stopping. Nobody stops for a beacon unless they still believe in something. Carry the letters on. Courier's oath."
    ]
+  },
+  "horizon_return": {
+   "title": "THE MESSAGE BROUGHT HOME",
+   "subtitle": "horizon ship / log, last entry",
+   "pages": [
+    "> helm\nAT THE EDGE ..... 600:1\nHELD ........... 41 SECONDS\nTURNED ......... YES\n\nThe dome sang when we turned. The Vael say it does that for everyone who chooses the way back.",
+    "In the keel there was a capsule older than the Halo. The Elders sent it down the well when their star was still young, so it would fall slowly while they lived and died outside.\n\nIt is addressed to whoever comes after. It is addressed to us.",
+    "> decode\nWe could not stay. We left seeds on every world that would take them. Grow. Do not wait for us at the bottom of the dark; we are not there. We are in what you build.\n\n> end of message",
+    "When the lift opened at the Halo, the Council stood in the hall. Some of the faces were new. The ones we knew had grey in their crests.\n\nOut here, the world went on. It always does. Now it has what was waiting at the bottom."
+   ]
+  },
+  "horizon_cross": {
+   "title": "BEYOND THE HORIZON",
+   "subtitle": "horizon ship / automatic return",
+   "pages": [
+    "> helm\nAT THE EDGE ..... 600:1\nCREW ABOARD ..... 0\nSUIT BEACON ..... RED-SHIFTING\nRETURN .......... AUTOMATIC\n\nThe ship came back up the well on its own, as the Council built it to.",
+    "The last frame from the suit camera shows the sky folded into one bright ring, and inside it, the whole history of the outside, played very fast.\n\nThen the frames stop arriving. They will keep arriving forever, slower and redder, and never the last one.",
+    "The Vael light a lamp on the Halo for each one who crosses. There are eleven lamps. Now there are twelve.\n\nYou wake on the Halo. Some say the voyager never left the ship; some say every crossing leaves a copy at the rim. The Council does not say.",
+    "> note, in the Council's hand\nWhat crosses does not come back. What it learned does not come back either.\nBut it was there. That is the whole of what we know, and it is enough."
+   ]
+  },
+  "elder_kuiper": {
+   "title": "THE KUIPER VAULT",
+   "subtitle": "Elder glyphs / read by the suit's translator",
+   "pages": [
+    "> translate --best-guess\nWE PASSED THIS SUN WHEN IT WAS YOUNG.\nITS WORLDS WERE STILL HOT. NONE WOULD HOLD US.\nWE LEFT THIS HALL FOR WHOEVER GREW HERE.",
+    "> translate --best-guess\nLIGHT, SOUND, WEIGHT: THE THREE THINGS EVERY MIND THAT LOOKS UP MUST LEARN.\nIF YOU OPENED THE LOCKS, YOU HAVE LEARNED THEM.",
+    "> translate --best-guess\nWE WENT ON TOWARD THE DARK STAR OF THE NEXT SUN. WE WILL SEND WORD DOWN ITS WELL, WHERE TIME IS SLOW AND A MESSAGE KEEPS.\n\nThe other half of the map lies in the Oort cloud."
+   ]
+  },
+  "elder_oort": {
+   "title": "THE OORT VAULT",
+   "subtitle": "Elder glyphs / read by the suit's translator",
+   "pages": [
+    "> translate --best-guess\nTHIS IS THE FAR HALF. THE NEAR HALF SHOWS YOU WHO WE WERE. THIS ONE SHOWS WHERE WE WENT.",
+    "> translate --best-guess\nA STAR WITH A DARK COMPANION, FOUR AND A HALF YEARS OF LIGHT AWAY. THOSE WHO LIVE THERE NOW WILL NOT REMEMBER US. THEY WILL KEEP OUR SHIP ALL THE SAME.",
+    "> translate --best-guess\nAT THE BOTTOM OF THE WELL, A CAPSULE. IT WILL FALL FOR AS LONG AS YOUR KIND TAKES TO COME. DO NOT CROSS FOR US. READ IT AND GO HOME.\n\nThe Vael's horizon ship: the Council lends it only to Kin."
+   ]
   }
  },
  "manuals": {

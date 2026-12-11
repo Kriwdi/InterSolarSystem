@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/terraform_begun",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:magma_block"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_warming"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_warming.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:crater",
+  "min_radius": 3,
+  "max_radius": 9,
+  "floor": "minecraft:coarse_dirt",
+  "fresh": "minecraft:raw_iron_block",
+  "rim": "minecraft:tuff"
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:sky/deep_field",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:observatory_telescope"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.sky.deep_landfall"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.sky.deep_landfall.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

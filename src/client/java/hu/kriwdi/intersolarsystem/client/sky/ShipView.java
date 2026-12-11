@@ -132,6 +132,10 @@ public final class ShipView {
 			case "sun" -> new Scene(-1, -1, 0.0F, 1.0F, 0.0F, null, null, 0.0F);
 			case "rime" -> new Scene(-1, 0xC8DCE6, LANDED_DEPTH, 1.0F, 0.0F, null, null, 0.0F);
 			case "hollow" -> new Scene(0x2A1C26, 0x4A3E40, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F);
+			case "deep_1" -> new Scene(0xC8683A, 0xA0502C, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F);
+			case "deep_2" -> new Scene(0x5AB8D0, 0xD8C890, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F);
+			case "deep_3" -> new Scene(0x2A1C1C, 0x4A3A30, LANDED_DEPTH, 0.3F, 0.0F, null, null, 0.0F);
+			case "deep_4" -> new Scene(0x8A6AD0, 0x4A7A3A, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F);
 			case "kuiper_belt", "oort_cloud" -> new Scene(-1, -1, 0.0F, 1.0F, 0.0F, null, null, 0.0F);
 			case "earth_orbit" -> new Scene(-1, -1, 0.0F, 1.0F, 0.0F, EARTH_BELOW, null, 0.0F);
 			case "earth" -> new Scene(EARTH_SKY, EARTH_GROUND, LANDED_DEPTH, 0.0F, 0.0F, null, null, 0.0F,

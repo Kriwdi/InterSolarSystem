@@ -336,6 +336,18 @@ def shiplife():
          "Természettudós",
          "Fill the bestiary entry of every creature", "Fülle den Bestiariumseintrag jedes Wesens",
          "Töltsd ki minden lény bestiárium-bejegyzését"),
+        ("shiplife/station_aboard", "shiplife/root", "space_crane_console", "task", "Outpost", "Außenposten",
+         "Előőrs", "Step aboard a deep-space station of your own",
+         "Betritt eine eigene Tiefraumstation", "Lépj a fedélzetére egy saját mélyűri állomásnak"),
+        ("shiplife/station_repair", "shiplife/station_aboard", "repair_kit", "task", "Station Keeping",
+         "Stationswartung", "Állomásfenntartás", "Repair a failed module of a station",
+         "Repariere ein ausgefallenes Modul einer Station", "Javíts meg egy állomás meghibásodott modulját"),
+        ("shiplife/station_shuttle", "shiplife/station_aboard", "refined_fuel", "task", "Commuter",
+         "Pendler", "Ingázó", "Take the shuttle from one station to another",
+         "Nimm die Fähre von einer Station zur anderen", "Utazz komppal egyik állomásról a másikra"),
+        ("shiplife/station_complete", "shiplife/station_aboard", "solar_panel", "challenge", "Ten Spokes",
+         "Zehn Speichen", "Tíz küllő", "Complete a station with all ten modules",
+         "Vervollständige eine Station mit allen zehn Modulen", "Építs fel egy állomást mind a tíz modullal"),
     ]
     for path, parent, icon, frame, en, de, hu, den, dde, dhu in rows:
         write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, xp=50 if frame == "challenge" else 0)
@@ -486,9 +498,113 @@ def sky():
         ("sky/catalogue", "sky/first_photo", "observatory_telescope", "goal", "Star Catalogue", "Sternkatalog",
          "Csillagkatalógus", "Have thirty different targets in the sky album",
          "Habe dreißig verschiedene Ziele im Himmelsalbum", "Legyen harminc különböző célpont az égbolt-albumban"),
+        ("sky/deep_field", "sky/dark_lens", "navigation_console", "challenge", "Past the Last Light",
+         "Hinter dem letzten Licht", "Az utolsó fényen túl",
+         "From another star, photograph one of the faint stars of the deep field",
+         "Fotografiere von einem anderen Stern aus einen der schwachen Sterne des tiefen Feldes",
+         "Egy másik csillagtól fotózd le a mélymező egyik halvány csillagát"),
+        ("sky/deep_landfall", "sky/deep_field", "observatory_telescope", "challenge", "Seed Ground", "Saatgrund",
+         "Vetőföld", "Stand on a world of the deep field, by a Sower probe",
+         "Stehe auf einer Welt des tiefen Feldes, bei einer Sämann-Sonde",
+         "Állj a mélymező egyik világán, egy Vető-szonda mellett"),
     ]
     for path, parent, icon, frame, en, de, hu, den, dde, dhu in rows:
         write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, xp=60 if frame == "challenge" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
+def horizon():
+    rows = [
+        ("vael/horizon_ring", "vael/kin", "singularity_cell", "goal", False, "Where Light Orbits",
+         "Wo das Licht kreist", "Ahol a fény kering",
+         "Take the Council's horizon ship down to the photon ring",
+         "Fliege mit dem Horizontschiff des Rates zum Photonenring",
+         "Vidd le a Tanács horizonthajóját a fotongyűrűig"),
+        ("vael/horizon_lens", "vael/horizon_ring", "singularity_lens", "challenge", False, "The Sky Folded Over",
+         "Der umgeschlagene Himmel", "Az átfordult ég",
+         "Go deeper, to where the whole sky wraps round the dark",
+         "Fliege tiefer, dorthin, wo sich der ganze Himmel um das Dunkel legt",
+         "Menj mélyebbre, oda, ahol az egész ég a sötétség köré tekeredik"),
+        ("vael/horizon_edge", "vael/horizon_lens", "navigation_console", "challenge", False, "The Last Step",
+         "Der letzte Schritt", "Az utolsó lépés",
+         "Reach the edge of the horizon", "Erreiche den Rand des Horizonts", "Érd el az eseményhorizont szélét"),
+        ("vael/horizon_years", "vael/horizon_ring", "minecraft:clock", "challenge", True, "Rip Van Voyager",
+         "Rip van Reisender", "Csipkerózsika-utazó",
+         "Come back up the well to find a year gone by outside",
+         "Kehre aus dem Schacht zurück und finde draußen ein Jahr vergangen",
+         "Térj vissza a kútból, és tudd meg, hogy odakint egy év telt el"),
+        ("vael/ending_return", "vael/horizon_edge", "data_core", "challenge", True, "The Message Brought Home",
+         "Die heimgebrachte Botschaft", "A hazahozott üzenet",
+         "Turn back at the edge and bring the Vael's old message home",
+         "Kehre am Rand um und bringe die alte Botschaft der Vael heim",
+         "Fordulj vissza a szélen, és hozd haza a vaelek régi üzenetét"),
+        ("vael/ending_cross", "vael/horizon_edge", "minecraft:ender_eye", "challenge", True, "Beyond the Horizon",
+         "Jenseits des Horizonts", "A horizonton túl",
+         "Cross over", "Überschreite ihn", "Lépj át"),
+    ]
+    for path, parent, icon, frame, hidden, en, de, hu, den, dde, dhu in rows:
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, hidden=hidden, xp=100 if frame == "challenge" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
+def elders():
+    rows = [
+        ("survey/elder_found", "survey/root", "minecraft:chiseled_tuff", "task", False, "Older Than the Vael",
+         "Älter als die Vael", "Régebbi a vaeleknél",
+         "Touch a lock in one of the Elders' vaults at the Sun's edge",
+         "Berühre ein Schloss in einem der Gewölbe der Alten am Rand der Sonne",
+         "Érints meg egy zárat az Ősök egyik boltozatában, a Nap peremén"),
+        ("survey/elder_light", "survey/elder_found", "minecraft:waxed_copper_bulb", "goal", False, "All Lamps Lit",
+         "Alle Lampen an", "Minden lámpa ég",
+         "Open the light lock of an Elder vault", "Öffne das Lichtschloss eines Gewölbes der Alten",
+         "Nyisd ki egy ősi boltozat fényzárát"),
+        ("survey/elder_sound", "survey/elder_found", "minecraft:amethyst_block", "goal", False, "Play It Back",
+         "Nachgespielt", "Visszajátszva",
+         "Open the sound lock of an Elder vault", "Öffne das Klangschloss eines Gewölbes der Alten",
+         "Nyisd ki egy ősi boltozat hangzárát"),
+        ("survey/elder_weight", "survey/elder_found", "minecraft:heavy_core", "goal", False, "Level Beam",
+         "Waagerechter Balken", "Vízszintes mérleg",
+         "Open the weight lock of an Elder vault", "Öffne das Gewichtsschloss eines Gewölbes der Alten",
+         "Nyisd ki egy ősi boltozat súlyzárát"),
+        ("survey/elder_vault", "survey/elder_found", "minecraft:crying_obsidian", "challenge", False, "The Core",
+         "Der Kern", "A mag",
+         "Open the core of an Elder vault", "Öffne den Kern eines Gewölbes der Alten", "Nyisd ki egy ősi boltozat magját"),
+        ("survey/elder_both", "survey/elder_vault", "minecraft:echo_shard", "challenge", False, "Both Halves",
+         "Beide Hälften", "Mindkét fél",
+         "Open both Elder vaults, in the Kuiper belt and in the Oort cloud",
+         "Öffne beide Gewölbe der Alten, im Kuipergürtel und in der Oortschen Wolke",
+         "Nyisd ki mindkét ősi boltozatot, a Kuiper-övben és az Oort-felhőben"),
+    ]
+    for path, parent, icon, frame, hidden, en, de, hu, den, dde, dhu in rows:
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, hidden=hidden, xp=100 if frame == "challenge" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
+def terraform():
+    rows = [
+        ("shiplife/assistant", "shiplife/root", "assistant_drone", "task", "A Little Help", "Ein bisschen Hilfe",
+         "Egy kis segítség", "Build an assistant drone and switch it on",
+         "Baue eine Assistenzdrohne und schalte sie ein", "Építs egy asszisztens drónt, és kapcsold be"),
+        ("shiplife/terraform_begun", "shiplife/root", "thermal_module", "goal", "First Spadework", "Erster Spatenstich",
+         "Első kapavágás", "Start terraforming Mars from the mothership in Mars orbit",
+         "Beginne vom Mutterschiff im Marsorbit aus, den Mars zu terraformen",
+         "Kezdd el a Mars terraformálását az anyahajóról, Mars-pályáról"),
+        ("shiplife/terraform_warming", "shiplife/terraform_begun", "minecraft:magma_block", "task", "A Warmer Red",
+         "Ein wärmeres Rot", "Melegebb vörös", "Let the warming take hold on Mars",
+         "Lass die Erwärmung auf dem Mars wirken", "Várd ki, hogy a melegítés hatni kezdjen a Marson"),
+        ("shiplife/terraform_atmosphere", "shiplife/terraform_warming", "oxygen_canister", "task", "Something to Breathe Into",
+         "Etwas zum Hineinatmen", "Valami, amibe lélegezni lehet", "Give Mars an atmosphere",
+         "Gib dem Mars eine Atmosphäre", "Adj légkört a Marsnak"),
+        ("shiplife/terraform_water", "shiplife/terraform_atmosphere", "clean_water_canister", "goal", "Rain on Mars",
+         "Regen auf dem Mars", "Eső a Marson", "Bring water back to Mars", "Bringe Wasser zurück auf den Mars",
+         "Hozz vissza vizet a Marsra"),
+        ("shiplife/terraform_life", "shiplife/terraform_water", "minecraft:grass_block", "challenge", "A Second Earth",
+         "Eine zweite Erde", "Második Föld", "Finish terraforming Mars: breathe its air without a helmet",
+         "Schließe das Terraforming des Mars ab: Atme seine Luft ohne Helm",
+         "Fejezd be a Mars terraformálását: lélegezd a levegőjét sisak nélkül"),
+    ]
+    for path, parent, icon, frame, en, de, hu, den, dde, dhu in rows:
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, xp=150 if frame == "challenge" else 0)
         lang(path, en, de, hu, den, dde, dhu)
 
 
@@ -500,6 +616,9 @@ if __name__ == "__main__":
     shiplife()
     giants()
     sky()
+    horizon()
+    elders()
+    terraform()
     n = hide_vanilla()
     (Path(__file__).parent / "rows.txt").write_text("\n".join(ROWS) + "\n", encoding="utf-8")
     print(f"advancements written; {n} vanilla hidden; {len(ROWS)} lang rows in rows.txt")

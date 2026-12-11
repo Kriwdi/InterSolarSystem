@@ -8,17 +8,17 @@ Minecraft 26.3 (Fabric) mod. Egy halott Földről indulsz, roncsokból rakod ös
 |---|---|
 | Itemek és blokk-itemek | ~504 |
 | Blokkok | ~345 |
-| Dimenziók (világok) | 35: 27 bejárható égitest (köztük a Nap, Rime és Hollow), plusz pálya, hajóbelső, anyahajó és társai |
+| Dimenziók (világok) | 41: 31 bejárható égitest (köztük a Nap, Rime, Hollow és a mélymező négy generált világa), plusz pálya, hajóbelső, anyahajó, mélyűri állomások, a horizonthajó fedélzetei és társai |
 | Biomok | 43 (ebből 12 a halott Földön) |
 | Generált struktúrák a Földön | 31 fajta (136 építmény-darab), köztük lakott túlélőtáborok |
 | Fix helyszínek a bolygókon | ISS, holdbázis, Mars-helyszínek, Umbra-állomás és -város, Redwell falu stb. |
 | Receptek | ~185 |
 | Loot táblák | ~390 |
-| Advancementek | 75 |
-| Célok (objectives) | 55 (4 sávban: fő, anyahajó, felszerelés, Vael) |
-| Saját élőlények | 14 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael, és az Alfa Centauri körül: Mély Kórus, Mélyfúró, sósangolna, barlangi vitorlázó) |
+| Advancementek | 118 |
+| Célok (objectives) | 81 (4 sávban: fő, anyahajó, felszerelés, Vael) |
+| Saját élőlények | 20 (vaddisznó, kos, savas varangy, drón, túlélő, rothadt kutya, roncsmászó, porlepke, Vael; a Naprendszer óriásai: égi bálna, kénkolosszus, jégmedúza, dűnecsapda, savraj; az Alfa Centauri körül: Mély Kórus, Mélyfúró, sósangolna, barlangi vitorlázó; és a segítő asszisztens drón) |
 | Járművek | 2 rover (2 és 4 személyes: akku, fényszóró, raktér, fúró és csörlő csatolmány), töltőállomás, garázskapu, saját hajó, anyahajó, kutatóhajó |
-| Nyelvek | angol, német, magyar (~2700 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
+| Nyelvek | angol, német, magyar (~3400 szöveg), plusz a Vael nyelv: 61 szó, 37 mondat, saját írás |
 | Kód | ~73 000 sor Java |
 
 ## Tartalom röviden
@@ -169,6 +169,46 @@ A romok anyaga kopott és változatos: mállott, csíkos és foltos beton, máll
 - **Hangriasztó blokk** (rezonátorkristállyal vagy kórusgyönggyel töltve): 48 blokkon belül elűzi az óriásokat, 64 blokkon belül semmi nem születik. **Kézi rezonátor** szükség esetére.
 - **Zsákmányból készül:** pikkelyburkolat, fogpenge, bőr, fantomhártya, étel.
 
+**A Naprendszer óriásai és az ég.**
+- Öt új óriás: **égi bálna** a Jupiter felhői közt, **kénkolosszus** az Io-n, **jégmedúza**-rajok az Európa jég alatti tengerében, **dűnecsapda** a Titán homokjában, **savraj** a Vénusz felhőiben. A Mély Kórust is újraterveztük.
+- Szaturnusz, Uránusz és Neptunusz: 12 új felhőblokk, hatsávos időjárás, mély köd. A Szaturnusz gyűrűiből a bolygó betölti az eget.
+- **Távcső égbolt-néző:** csillagok, galaxisok (Androméda és szomszédai), ködök, fázisos bolygók. Fotózás, album, katalógus-advancementek.
+- **A Nap közelről:** a korongja a távolsággal nő, fordított négyzettel vonz, és van egy pont, ahonnan nincs visszaút.
+
+**A mélymező: négy generált csillagrendszer.**
+- A világ magjából generált név, csillagosztály, távolság (5–13 fényév) és veszély: hőség, napkitörések, sugárzás vagy halálos hideg.
+- Mindegyiken áll egy **Vető-szonda** (ledőlt, vízbe süllyedt, kráterperemen álló vagy benőtt), naplóval és ládával.
+- Csak az anyahajóval, 7-es hajtómű-szinttől érhetők el. A navigáció csak a felfedezett, meglátogatott vagy elérhető célokat mutatja; a mélymező csillagait a távcsővel kell felfedezni, egy másik csillagtól.
+
+**Moduláris mélyűri állomások.**
+- Hét helyszín: Föld-, Mars-, Jupiter- és Szaturnusz-pálya, és a Proxima b, c, d körül. Az anyahajóról alapítod, a daru építi fel.
+- Tíz modul: lakó, gyár, raktár, üvegház, napelem, reaktor, labor, dokk, védelem, gyengélkedő. Az áram a Naptól való távolságtól függ; a reaktorhoz fűtőrúd kell.
+- Az állomás magától dolgozik: élelmet, oxigént, anyagot, kutatási adatot, készletet és elsősegélyt termel. Közben kopik, meghibásodik, és meteor is eltalálhatja: javítani, felújítani, tankolni kell.
+- A dokkról **komp** visz a többi állomásra üzemanyagért; a lakómodulban újraéledési pont állítható, a gyengélkedő gyógyít.
+
+**Záró expedíció: a horizonthajó.**
+- Rokon szinten a Vael Tanács kölcsönadja a **horizonthajót** (egy szingularitáscellába kerül). Három mélység van Umbra kútjában: **fotongyűrű**, **lencsézett mélység** és a **horizont pereme**, mindegyik saját éggel.
+- **Idődilatáció:** a fedélzeten töltött másodpercekre kint 6, 60, majd 600 másodperc jut. Közben odakint megy tovább az idő: forog a Föld napja, dolgoznak az állomások, és halad a terraformálás. A képernyőn két óra mutatja a fedélzeti és a külső időt.
+- A kupolán kívül halálos a sugárzás, az elhajlott fény és az árapály.
+- **Két befejezés** a peremen: **átlépés** (a Halón lámpát gyújtanak érted) vagy **visszafordulás** az Ősök üzenetével. Mindkettőhöz lore és advancement tartozik.
+
+**Az Ősök boltozatai.**
+- Két ősi csarnok, a vaeleknél is régebbi: egy a **Kuiper-övben**, egy az **Oort-felhőben**. Mindegyikben három zár őrzi a lezárt magot:
+  - **fény:** 3×3 lámparács, minden érintés a szomszédokat is billenti;
+  - **hang:** a harang dallamát kell visszajátszani négy csengőn; a hamis hang sikolt és sebez;
+  - **súly:** gravitációs mérleg, a tömegeket a kar hosszával együtt kell kiegyensúlyozni.
+- Az Oort-boltozat nehezebb: átlós lámpák, hétlépéses dallam, hét tömeg. A csarnokban az Ősök padlója még vonz, a köve nem törhető.
+- A mag jutalma gazdag láda, Vael-hírnév és a lore, ami a horizont-expedícióhoz vezet.
+
+**A Mars terraformálása.**
+- Négy szakasz az anyahajóról, Mars-pályáról: **melegítés, légkör, víz, élet**. Mindegyik szakasznál hatalmas anyagigény van, részletekben is leadható, utána 8–20 napnak kell eltelnie a külső órán, mire a hatás beáll.
+- A Mars fokozatosan melegszik, és a sugárzás csökken. A víz szakasztól a talaj a játékosok körül sötétedik, majd kizöldül. A végén a levegő **sisak nélkül belélegezhető**.
+
+**Asszisztens drón (Pip).**
+- Roncsból épített kis segítő, ami a vállad mellett lebeg. Sötétben világít (éjjellátás), és figyelmeztet a sugárzásra, a túlhevülésre és a kihűlésre, a fogyó levegőre és a súlyos sérülésre.
+- Gyűjtő módban 8 blokkról behozza a tárgyakat. Világváltáskor veled jön.
+- Akkuval megy (akkucellával tölthető). Ha lemerül, leszáll a földre. Ha megsemmisül, elveszett.
+
 **Egyéb.** Kódex könyv, táska, graffiti rajzpanellel, szerkeszthető HUD, célpanel, rover, rádió.
 
 ## Várható játékidő
@@ -183,9 +223,10 @@ A becslés átlagos tempót feltételez, túlélő módban, normál nehézségen
 | Óriásbolygók (Jupiter, Szaturnusz, jégóriások, 2 hajtómű) | 8–12 ó | 5–8 ó | 4–6 ó |
 | A Naprendszer pereme (Plútó, Oort, turbóhajtás) | 4–6 ó | 3–4 ó | 2–3 ó |
 | Proxima és Umbra (Vael-szál a Vendég szintig) | 6–9 ó | 4–6 ó | 3–5 ó |
-| **Fő szál összesen** | **≈ 42–57 ó** | **≈ 27–39 ó** | **≈ 20–30 ó** |
-| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), öt eltűnt expedíció, a Nap, Rime és Hollow az óriásokkal, labor és távcső, árkád, Umbra Gyűrűje, 75 advancement | +52–78 ó | +32–48 ó | +23–35 ó |
-| **Teljes kijátszás (100%)** | **≈ 94–135 ó** | **≈ 59–87 ó** | **≈ 43–65 ó** |
+| Záró expedíció (Rokon szint, horizonthajó, két befejezés) | 2–4 ó | 2–3 ó | 1–2 ó |
+| **Fő szál összesen** | **≈ 44–61 ó** | **≈ 29–42 ó** | **≈ 21–32 ó** |
+| Mellékszálak: kutatóhajó, anyahajó-modulok, felszerelés, minden bolygó, táborok és rejtekhelyek, Vael-rokonság (roncsok, kollektor, Tessaral, nyelv), öt eltűnt expedíció, a Nap, Rime és Hollow az óriásokkal, labor és távcső, árkád, Umbra Gyűrűje, a Naprendszer óriásai, égbolt-album, mélymező, mélyűri állomások, Ősök boltozatai, Mars-terraformálás, 118 advancement | +75–110 ó | +46–68 ó | +33–50 ó |
+| **Teljes kijátszás (100%)** | **≈ 119–171 ó** | **≈ 75–110 ó** | **≈ 54–82 ó** |
 
 Miért nem osztódik egyenesen a létszámmal:
 - A hajó és az anyahajó állapota a szerveren közös.
@@ -206,3 +247,6 @@ Miért nem osztódik egyenesen a létszámmal:
 - Rime tengerében és Hollow barlangjaiban **legyen nálad kézi rezonátor**, a bázis vagy a leszállt hajó mellett pedig egy feltöltött **hangriasztó**. Ha remeg a föld Hollow-ban, mozdulj el.
 - A hosszú utakon figyeld a CO₂-t és a vizet. Edzz a súlytalanság ellen, és ha mindenki alszik a podban, az út háromszor gyorsabb.
 - Az **Umbrán** jobb klikkel beszélj a vaelekkel. Az első napokban vigyél nekik ajándékot (a mesternek lángszilánkot, az archivistának könyvet), és teljesítsd a napi kéréseket. Az archivista leckéje és a vael szótár gyorsítja a nyelvet. Soha ne törj fel ládát, ha vael van a közelben.
+- Az **Ősök boltozatában** a lámparácsnál a sarkokkal kezdj; a harangot annyiszor kongathatod meg, ahányszor kell. A mérlegnél számold ki előre: tömeg × kar, a két oldal összege egyezzen.
+- A **horizonthajóval** csak akkor menj le, ha az állomásaid el vannak látva: a peremen töltött egy perc odakint tíz napba kerülhet.
+- Az **asszisztens drónt** érdemes korán megépíteni: a figyelmeztetései sok halált megelőznek.

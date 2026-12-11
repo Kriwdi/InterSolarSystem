@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:survey/elder_vault",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.elder_both"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.elder_both.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "minecraft:sandstone",
+  "top": "minecraft:sand",
+  "alt": "minecraft:sea_lantern",
+  "alt_chance": 0.004,
+  "under": "minecraft:sandstone",
+  "depth": 3,
+  "patch": "minecraft:dark_prismarine",
+  "patch_scale": 50,
+  "patch_cut": 0.66,
+  "ore": "minecraft:lapis_ore",
+  "ore_chance": 50
+}

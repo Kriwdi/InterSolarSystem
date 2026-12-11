@@ -149,7 +149,8 @@ public abstract class SkyRendererMixin {
 			return;
 		}
 		var world = hu.kriwdi.intersolarsystem.space.Worlds.byDimension(mc.level.dimension());
-		if (world.isPresent() && !java.util.Set.of("proxima_b", "venus", "titan").contains(world.get().body())) {
+		if ((world.isPresent() && !java.util.Set.of("proxima_b", "venus", "titan").contains(world.get().body()))
+				|| mc.level.dimension().equals(hu.kriwdi.intersolarsystem.vael.HorizonExpedition.HORIZON)) {
 			ci.cancel();
 		}
 	}
@@ -164,7 +165,7 @@ public abstract class SkyRendererMixin {
 		// Hollow, and Helios by the Sun itself (vanilla's square sun beside the real one made two suns).
 		String path = mc.level.dimension().identifier().getPath();
 		return path.startsWith("proxima_") || path.equals("umbra") || path.equals("sun") || path.equals("rime")
-				|| path.equals("hollow");
+				|| path.equals("hollow") || path.startsWith("deep_") || path.equals("horizon");
 	}
 
 	@Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)
@@ -173,6 +174,7 @@ public abstract class SkyRendererMixin {
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
 		// Earth's Moon belongs only to Earth's sky (and orbit): not to Mars, the far worlds or Proxima.
 		if (EarthInSky.current() == EarthInSky.View.FROM_MOON || ShipView.active() || intersolarsystem$onMars()
+				|| intersolarsystem$atProxima()
 				|| (mc.level != null && hu.kriwdi.intersolarsystem.space.Worlds.byDimension(mc.level.dimension()).isPresent())) {
 			ci.cancel();
 		}
@@ -194,8 +196,13 @@ public abstract class SkyRendererMixin {
 		if (mc.level != null && (mc.level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.ORBIT)
 				|| mc.level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOON)
 				|| mc.level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP)
+				|| mc.level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.OUTPOST)
 				|| hu.kriwdi.intersolarsystem.space.Worlds.starry(mc.level.dimension()))) {
 			intersolarsystem$drawSpace(renderPass, poseStack, 1.0F, (float) Math.toDegrees(starAngle));
+		}
+		if (mc.level != null && mc.level.dimension().equals(hu.kriwdi.intersolarsystem.vael.HorizonExpedition.HORIZON)) {
+			intersolarsystem$drawHorizon(renderPass, poseStack, mc);
+			return;
 		}
 		if (mc.level != null) {
 			var far = hu.kriwdi.intersolarsystem.space.Worlds.byDimension(mc.level.dimension());
@@ -417,6 +424,32 @@ public abstract class SkyRendererMixin {
 				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_a", 6.0F, 52.0F, -28.0F, 1.0F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/red_dwarf_far", 2.5F, -58.0F, 36.0F, 0.8F);
 			}
+			// The deep field: each world's own star by its class (drawn from the seed); Umbra's lens a far smudge.
+			case "deep_1", "deep_2", "deep_3", "deep_4" -> {
+				var sys = hu.kriwdi.intersolarsystem.space.DeepSystems.of(body);
+				String sprite = switch (sys.cls()) {
+					case 'F', 'G' -> "far/alpha_a";
+					case 'K' -> "far/alpha_b";
+					case 'M' -> "far/red_dwarf";
+					default -> "far/red_dwarf_far";
+				};
+				float size = switch (sys.cls()) {
+					case 'F' -> 30.0F;
+					case 'G' -> 26.0F;
+					case 'K' -> 34.0F;
+					case 'M' -> 48.0F;
+					default -> 3.0F;
+				};
+				poseStack.pushPose();
+				poseStack.rotateDegrees(Axis.XP, sunDegrees);
+				intersolarsystem$sprite(renderPass, poseStack, sprite, 100.0F, size,
+						"deep_2".equals(body) || "deep_4".equals(body) ? 0.6F : 1.0F);
+				poseStack.popPose();
+				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 2.0F, 40.0F + sys.moons() * 7, 30.0F, 0.7F);
+				if (sys.moons() > 0) {
+					intersolarsystem$fixed(renderPass, poseStack, "far/charon", 3.0F + sys.moons(), -30.0F, -20.0F, 0.8F);
+				}
+			}
 			case "kuiper_belt" -> intersolarsystem$fixed(renderPass, poseStack, "far/pluto", 1.5F, -60.0F, 30.0F, 0.6F);
 			default -> {
 			}
@@ -425,6 +458,54 @@ public abstract class SkyRendererMixin {
 	}
 
 	/** A sprite fixed in the sky: {@code tilt} from overhead towards the south, {@code roll} sideways. */
+	/**
+	 * Down Umbra's well (the horizon ship's decks): the hole beneath and ahead, wider at every depth. At the photon
+	 * ring a band of light circles the whole sky; in the lensed deep the starfield shows again and again in rings
+	 * round the dark, with ghost images of the hole itself; at the edge the dark fills nearly everything and the
+	 * whole outside universe is squeezed into one bright ring overhead.
+	 */
+	@Unique
+	private void intersolarsystem$drawHorizon(final RenderPass renderPass, final PoseStack poseStack,
+			final net.minecraft.client.Minecraft mc) {
+		var zone = hu.kriwdi.intersolarsystem.vael.HorizonExpedition.Zone.at(mc.player == null ? 0 : mc.player.getX());
+		float t = mc.level == null ? 0.0F : (mc.level.getGameTime() % 24000L + intersolarsystem$partialTicks) / 24000.0F;
+		switch (zone) {
+			case RING -> {
+				intersolarsystem$drawSpace(renderPass, poseStack, 1.0F, t * 360.0F * 6.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 240.0F, -100.0F, 0.0F, 1.0F);
+				for (int i = 0; i < 6; i++) {
+					// The photon ring seen edge-on: light circling, all the way round the sky.
+					intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_0", 260.0F, -90.0F + i * 2.0F,
+							i * 60.0F + t * 360.0F * 40.0F, 0.6F);
+				}
+			}
+			case LENS -> {
+				for (int i = 0; i < 4; i++) {
+					// The sky bent round the dark: the same stars, again and again, ever thinner.
+					poseStack.pushPose();
+					poseStack.rotateDegrees(Axis.XP, i * 22.0F);
+					intersolarsystem$drawSpace(renderPass, poseStack, 1.0F - i * 0.2F, t * 360.0F * 60.0F + i * 45.0F);
+					poseStack.popPose();
+				}
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 420.0F, -96.0F, 0.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 90.0F, 70.0F, 180.0F, 0.6F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 40.0F, 20.0F, 120.0F, 0.4F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_1", 380.0F, -96.0F, t * 360.0F * 120.0F, 0.8F);
+			}
+			case EDGE -> {
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 900.0F, -90.0F, 0.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 900.0F, 90.0F, 0.0F, 1.0F);
+				poseStack.pushPose();
+				poseStack.rotateDegrees(Axis.XP, 90.0F);
+				poseStack.scale(1.0F, 0.25F, 1.0F);
+				// What is left of the outside: squeezed into a band that runs through ages in seconds.
+				intersolarsystem$drawSpace(renderPass, poseStack, 1.0F, t * 360.0F * 600.0F);
+				poseStack.popPose();
+				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_2", 520.0F, -90.0F, t * 360.0F * 300.0F, 1.0F);
+			}
+		}
+	}
+
 	@Unique
 	private void intersolarsystem$fixed(final RenderPass renderPass, final PoseStack poseStack, final String name,
 			final float scale, final float tilt, final float roll, final float brightness) {

@@ -1,0 +1,11 @@
+{
+  "type": "intersolarsystem:deep_3",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "intersolarsystem:deep_3_surface"
+    },
+    "settings": "intersolarsystem:deep_3"
+  }
+}

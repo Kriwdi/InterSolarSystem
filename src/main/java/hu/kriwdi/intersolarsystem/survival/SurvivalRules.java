@@ -53,7 +53,7 @@ public final class SurvivalRules {
 				return InteractionResult.PASS;
 			}
 			ItemStack stack = player.getItemInHand(hand);
-			if (level.dimension().equals(ShipDimensions.INTERIOR) || level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
+			if (ShipDimensions.pressurized(level.dimension())) {
 				return shipFarm(player, level, stack, hit);
 			}
 			if (canGrowHere(level)) {
@@ -140,7 +140,7 @@ public final class SurvivalRules {
 
 	/** Plants grow aboard a ship and on the living worlds (Proxima b, the Halo's garden); nowhere else. */
 	public static boolean canGrowHere(Level level) {
-		if (level.dimension().equals(ShipDimensions.INTERIOR) || level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
+		if (ShipDimensions.pressurized(level.dimension())) {
 			return true;
 		}
 		return hu.kriwdi.intersolarsystem.space.Worlds.ALL.stream()

@@ -45,6 +45,11 @@ public final class Creatures {
 	public static final EntityType<SentryDrone> SENTRY_DRONE = register("sentry_drone",
 			EntityType.Builder.of(SentryDrone::new, MobCategory.MONSTER).sized(0.8F, 0.6F).eyeHeight(0.3F)
 					.fireImmune().clientTrackingRange(10));
+	public static final EntityType<AssistantDrone> ASSISTANT_DRONE = register("assistant_drone",
+			EntityType.Builder.of(AssistantDrone::new, MobCategory.MISC).sized(0.5F, 0.4F).eyeHeight(0.2F)
+					.fireImmune().clientTrackingRange(10).noLootTable());
+	public static final net.minecraft.world.item.Item ASSISTANT_DRONE_ITEM = registerItem("assistant_drone",
+			AssistantDrone.DroneItem::new, new net.minecraft.world.item.Item.Properties().stacksTo(1));
 	public static final EntityType<Survivor> SURVIVOR = register("survivor",
 			EntityType.Builder.of(Survivor::new, MobCategory.CREATURE).sized(0.6F, 1.95F).eyeHeight(1.62F)
 					.clientTrackingRange(10));
@@ -102,6 +107,14 @@ public final class Creatures {
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
 	}
 
+	private static net.minecraft.world.item.Item registerItem(String name,
+			java.util.function.Function<net.minecraft.world.item.Item.Properties, net.minecraft.world.item.Item> factory,
+			net.minecraft.world.item.Item.Properties properties) {
+		ResourceKey<net.minecraft.world.item.Item> key = ResourceKey.create(Registries.ITEM,
+				hu.kriwdi.intersolarsystem.core.ModIds.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
+	}
+
 	public static void initialize() {
 		CreatureItems.initialize();
 		hu.kriwdi.intersolarsystem.vael.VaelItems.initialize();
@@ -110,6 +123,7 @@ public final class Creatures {
 		FabricDefaultAttributeRegistry.register(ASH_RAM, AshRam.createAttributes());
 		FabricDefaultAttributeRegistry.register(ACID_TOAD, AcidToad.createAttributes());
 		FabricDefaultAttributeRegistry.register(SENTRY_DRONE, SentryDrone.createAttributes());
+		FabricDefaultAttributeRegistry.register(ASSISTANT_DRONE, AssistantDrone.createAttributes());
 		FabricDefaultAttributeRegistry.register(SURVIVOR, Survivor.createAttributes());
 		FabricDefaultAttributeRegistry.register(ROT_HOUND, RotHound.createAttributes());
 		FabricDefaultAttributeRegistry.register(SCRAP_CRAWLER, ScrapCrawler.createAttributes());

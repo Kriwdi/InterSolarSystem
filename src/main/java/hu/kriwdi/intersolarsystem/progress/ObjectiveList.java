@@ -148,6 +148,17 @@ public final class ObjectiveList {
 					c -> ResearchShip.get(c.server()).phase() == ResearchShip.Phase.NONE ? 0 : 1),
 			new Objective("modules", Track.SHIP, "ship", SpaceCrane.Module.values().length,
 					c -> SpaceCrane.get(c.server()).built().size()),
+			new Objective("station", Track.SHIP, "ship", 1,
+					c -> hu.kriwdi.intersolarsystem.spaceport.Stations.get(c.server()).all().isEmpty() ? 0 : 1),
+			new Objective("terraform", Track.SHIP, "ship", 4,
+					c -> hu.kriwdi.intersolarsystem.spaceport.Terraforming.stage(c.server())),
+			new Objective("elder_vaults", Track.SHIP, "ship", 2, c -> {
+				int n = 0;
+				for (var v : hu.kriwdi.intersolarsystem.ruins.ElderVaults.ALL) {
+					n += hu.kriwdi.intersolarsystem.ruins.ElderVaults.open(c.server(), v) ? 1 : 0;
+				}
+				return n;
+			}),
 			// Survival gear (open once aboard): better tools, the suit's modules, field repairs.
 			gear("scrap_sensor", 1, held("scrap_sensor")),
 			gear("titanium_tools", 1, held("titanium_pickaxe")),
@@ -201,7 +212,9 @@ public final class ObjectiveList {
 			new Objective("vael_tasks", Track.VAEL, "vael", 3,
 					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> Math.min(3, e.stage() / 2))),
 			new Objective("vael_kin", Track.VAEL, "vael", 1,
-					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> e.kin() ? 1 : 0)));
+					c -> hu.kriwdi.intersolarsystem.vael.VaelStanding.best(c.server(), e -> e.kin() ? 1 : 0)),
+			new Objective("horizon", Track.VAEL, "vael", 1,
+					c -> hu.kriwdi.intersolarsystem.vael.HorizonExpedition.anyEnding(c.server()) ? 1 : 0));
 
 	/** Whether a side track has opened (the main track is always open). */
 	static boolean open(Track track, java.util.Set<String> done) {

@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:vael/horizon_ring",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.horizon_years"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.horizon_years.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

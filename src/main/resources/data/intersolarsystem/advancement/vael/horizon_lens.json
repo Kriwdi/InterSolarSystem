@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:vael/horizon_ring",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:singularity_lens"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.vael.horizon_lens"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.vael.horizon_lens.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

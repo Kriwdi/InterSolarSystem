@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:space_crane_console"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.station_aboard"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.station_aboard.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

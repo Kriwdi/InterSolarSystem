@@ -1,0 +1,7 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "pinnacles",
+  "primary": "minecraft:red_terracotta",
+  "secondary": "minecraft:obsidian",
+  "accent": "minecraft:crying_obsidian"
+}

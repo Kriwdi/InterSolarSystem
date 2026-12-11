@@ -52,7 +52,9 @@ public class NavigationScreen extends Screen {
 			Map.entry("pluto", 0xFFE0C9A6), Map.entry("charon", 0xFF9A928A), Map.entry("kuiper_belt", 0xFFA0624A),
 			Map.entry("oort_cloud", 0xFF8EA6C8), Map.entry("proxima_b", 0xFF6FCF8A), Map.entry("proxima_c", 0xFFB07A52),
 			Map.entry("proxima_d", 0xFF8A3A22), Map.entry("umbra", 0xFF6A4CC8),
-			Map.entry("sun", 0xFFFFC040), Map.entry("rime", 0xFFB8D8E8), Map.entry("hollow", 0xFF7A5A8A));
+			Map.entry("sun", 0xFFFFC040), Map.entry("rime", 0xFFB8D8E8), Map.entry("hollow", 0xFF7A5A8A),
+			Map.entry("deep_1", 0xFFC8683A), Map.entry("deep_2", 0xFF5AB8D0), Map.entry("deep_3", 0xFF6A4A3A),
+			Map.entry("deep_4", 0xFF7AC86A));
 	/** Rough orbit radii in AU, only for placing the bodies on the map strip (log scale). */
 	private static final Map<String, Double> ORBIT_AU = Map.ofEntries(
 			Map.entry("mercury", 0.39), Map.entry("venus", 0.72), Map.entry("earth", 1.0), Map.entry("earth_orbit", 1.0),
@@ -62,7 +64,8 @@ public class NavigationScreen extends Screen {
 			Map.entry("asteroid_belt", 2.6), Map.entry("pluto", 39.5), Map.entry("kuiper_belt", 44.0),
 			Map.entry("oort_cloud", 120.0), Map.entry("proxima_b", 260.0), Map.entry("proxima_c", 300.0),
 			Map.entry("proxima_d", 230.0), Map.entry("umbra", 420.0),
-			Map.entry("sun", 0.12), Map.entry("rime", 270.0), Map.entry("hollow", 280.0));
+			Map.entry("sun", 0.12), Map.entry("rime", 270.0), Map.entry("hollow", 280.0),
+			Map.entry("deep_1", 520.0), Map.entry("deep_2", 600.0), Map.entry("deep_3", 680.0), Map.entry("deep_4", 760.0));
 
 	private final int engineTier;
 	private final long serverTimeAtOpen;
@@ -514,6 +517,13 @@ public class NavigationScreen extends Screen {
 			if (!isHere && penalty > 2) {
 				g.text(font, Component.translatable("screen.intersolarsystem.nav.window_next", penalty,
 						TravelMath.formatDuration(TravelMath.ticksToNextWindow(b, now()))), x, y + 12, ShipPanel.WARN);
+			}
+			if (hu.kriwdi.intersolarsystem.space.DeepSystems.is(b.id())) {
+				// The deep field: what the telescope's spectrum told (the seed's star, its distance, the danger).
+				var sys = hu.kriwdi.intersolarsystem.space.DeepSystems.of(b.id());
+				g.text(font, Component.translatable("deep.intersolarsystem.nav_note", sys.star(),
+						String.valueOf(sys.cls()), String.format(java.util.Locale.ROOT, "%.1f", sys.lightYears()),
+						Component.translatable(sys.hazard().key())), x, y + 24, ShipPanel.WARN);
 			}
 			return;
 		}

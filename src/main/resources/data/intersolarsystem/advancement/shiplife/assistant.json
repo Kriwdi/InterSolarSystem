@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:assistant_drone"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.assistant"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.assistant.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

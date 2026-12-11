@@ -37,7 +37,7 @@ WORLDS = {
                    surface=dict(base="minecraft:tuff", top="minecraft:coarse_dirt", alt="minecraft:raw_iron_block",
                                 alt_chance=0.01, under="minecraft:tuff", depth=2, patch="minecraft:brown_terracotta",
                                 patch_scale=45, patch_cut=0.64, ore="minecraft:deepslate_iron_ore", ore_chance=30),
-                   craters=[("deep_3_crater", 4, 12, 6)]),
+                   craters=[("deep_3_crater", 3, 9, 5)]),
     "deep_4": dict(sky="#8a6ad0", fog="#a88ad8", light="#140c20", ambient=0.12, timelines="#intersolarsystem:on_mars",
                    terrain=hills(78, 0.5, 0.7), block="minecraft:stone",
                    surface=dict(base="minecraft:dirt", top="minecraft:moss_block", alt="minecraft:warped_nylium",

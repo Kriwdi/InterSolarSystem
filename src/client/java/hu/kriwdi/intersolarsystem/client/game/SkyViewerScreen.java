@@ -421,7 +421,8 @@ public class SkyViewerScreen extends GameScreen {
 		if (!inField(p, Math.max(30, r * 2.6))) {
 			return;
 		}
-		int colour = t.colour();
+		int colour = hu.kriwdi.intersolarsystem.space.DeepSystems.is(t.id())
+				? hu.kriwdi.intersolarsystem.space.DeepSystems.of(t.id()).colour() : t.colour();
 		switch (t.kind()) {
 			case STAR -> {
 				if (r > 1.5) {

@@ -118,7 +118,7 @@ public final class AlienSpawns {
 				BlockPos at = new BlockPos(col.getX(), y, col.getZ());
 				if (level.getFluidState(at).is(FluidTags.WATER) && level.getFluidState(at.above()).is(FluidTags.WATER)
 						&& level.getFluidState(at.above(2)).is(FluidTags.WATER)
-						&& level.getFluidState(at.below()).is(FluidTags.WATER)) {
+						&& level.getFluidState(at.below()).is(FluidTags.WATER) && open(level, at) && open(level, at.above())) {
 					found.add(at);
 				}
 			}
@@ -127,6 +127,16 @@ public final class AlienSpawns {
 			}
 		}
 		return null;
+	}
+
+	/** Water all round a block (a swimmer this size is not wedged against the ice). */
+	private static boolean open(ServerLevel level, BlockPos at) {
+		for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+			if (!level.getFluidState(at.relative(d)).is(FluidTags.WATER)) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static void hollow(ServerLevel level, ServerPlayer p) {

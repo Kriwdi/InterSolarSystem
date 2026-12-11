@@ -76,7 +76,9 @@ public final class Exposure {
 			return day ? new Reading(0.4F * wind, Source.SOLAR_WIND) : new Reading(0.12F, Source.COSMIC);
 		}
 		if (dim.equals(ShipDimensions.MARS)) {
-			return day ? new Reading(0.22F * wind, Source.SOLAR_WIND) : new Reading(0.08F, Source.COSMIC);
+			// A thicker atmosphere (Terraforming) stops more of it.
+			float thin = hu.kriwdi.intersolarsystem.spaceport.Terraforming.shielding(level.getServer());
+			return day ? new Reading(0.22F * wind * thin, Source.SOLAR_WIND) : new Reading(0.08F * thin, Source.COSMIC);
 		}
 		if (dim.equals(Level.OVERWORLD)) {
 			float ground = level.getBiome(pos).is(DeadEarth.IRRADIATED_CRATER) ? open ? 4.0F : 2.0F : 0.0F;
@@ -109,6 +111,10 @@ public final class Exposure {
 			case "sun" -> new Reading(18.0F * wind * hu.kriwdi.intersolarsystem.space.StarWell.intensity(
 					hu.kriwdi.intersolarsystem.space.StarWell.distance(pos.getX(), pos.getZ())), Source.SOLAR_WIND);
 			// Rime orbits inside Toliman's magnetosphere; under the ice the sea shields everything.
+			case "deep_1", "deep_2", "deep_3", "deep_4" -> {
+				float dose = hu.kriwdi.intersolarsystem.space.DeepSystems.radiation(body, open, day);
+				yield dose > 0 ? new Reading(dose, Source.COSMIC) : Reading.NONE;
+			}
 			case "rime" -> pos.getY() < 70 ? Reading.NONE : new Reading(1.2F, Source.BELTS);
 			// Hollow: a thin air and a strong field; the caverns are safe.
 			case "hollow" -> open ? new Reading(0.08F, Source.COSMIC) : Reading.NONE;
@@ -123,7 +129,7 @@ public final class Exposure {
 	static Reading at(ServerPlayer player, BodyState state, long now) {
 		ServerLevel level = (ServerLevel) player.level();
 		ResourceKey<Level> dim = level.dimension();
-		if (dim.equals(ShipDimensions.INTERIOR) || dim.equals(ShipDimensions.MOTHERSHIP)) {
+		if (ShipDimensions.pressurized(dim)) {
 			// The hull is shielded (the water tanks sit around the crew quarters).
 			return Reading.NONE;
 		}

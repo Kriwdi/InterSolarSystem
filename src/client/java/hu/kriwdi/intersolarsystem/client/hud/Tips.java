@@ -30,6 +30,7 @@ public final class Tips {
 		COUNT.put("gas", 4);
 		COUNT.put("ice", 4);
 		COUNT.put("proxima", 5);
+		COUNT.put("deep", 4);
 	}
 
 	private static final Map<String, Integer> NEXT = new HashMap<>();
@@ -81,6 +82,7 @@ public final class Tips {
 			case "jupiter", "saturn", "uranus", "neptune" -> "gas";
 			case "europa", "enceladus", "rime" -> "ice";
 			case "proxima_b", "proxima_c", "proxima_d", "umbra", "hollow", "nameless" -> "proxima";
+			case "deep_1", "deep_2", "deep_3", "deep_4" -> "deep";
 			default -> "rocky";
 		};
 	}

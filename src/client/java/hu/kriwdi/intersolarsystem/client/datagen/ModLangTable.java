@@ -12555,6 +12555,1110 @@ public final class ModLangTable {
 				"+%s more beyond your reach",
 				"+%s weitere außer Reichweite",
 				"+%s további elérhetetlen cél");
+		add(rows, "body.intersolarsystem.deep_1",
+				"Uncharted World I",
+				"Unkartierte Welt I",
+				"Feltérképezetlen világ I");
+		add(rows, "body.intersolarsystem.deep_2",
+				"Uncharted World II",
+				"Unkartierte Welt II",
+				"Feltérképezetlen világ II");
+		add(rows, "body.intersolarsystem.deep_3",
+				"Uncharted World III",
+				"Unkartierte Welt III",
+				"Feltérképezetlen világ III");
+		add(rows, "body.intersolarsystem.deep_4",
+				"Uncharted World IV",
+				"Unkartierte Welt IV",
+				"Feltérképezetlen világ IV");
+		add(rows, "sky.intersolarsystem.target.deep_1",
+				"Deep star I",
+				"Tiefer Stern I",
+				"Mély csillag I");
+		add(rows, "sky.intersolarsystem.target.deep_2",
+				"Deep star II",
+				"Tiefer Stern II",
+				"Mély csillag II");
+		add(rows, "sky.intersolarsystem.target.deep_3",
+				"Deep star III",
+				"Tiefer Stern III",
+				"Mély csillag III");
+		add(rows, "sky.intersolarsystem.target.deep_4",
+				"Deep star IV",
+				"Tiefer Stern IV",
+				"Mély csillag IV");
+		add(rows, "deep.intersolarsystem.hazard.heat",
+				"Scorching days",
+				"Glühende Tage",
+				"Perzselő nappalok");
+		add(rows, "deep.intersolarsystem.hazard.flares",
+				"Flare star",
+				"Flackernder Stern",
+				"Fáklyázó csillag");
+		add(rows, "deep.intersolarsystem.hazard.radiation",
+				"Radiation belts",
+				"Strahlungsgürtel",
+				"Sugárzási övek");
+		add(rows, "deep.intersolarsystem.hazard.cold",
+				"Deep cold",
+				"Tiefe Kälte",
+				"Mélyhideg");
+		add(rows, "tip.intersolarsystem.deep.1",
+				"The deep field's names and dangers are different in every world: read the navigation console's note before you land.",
+				"Namen und Gefahren des tiefen Feldes sind in jeder Welt anders: lies vor der Landung die Notiz der Navigationskonsole.",
+				"A mélymező nevei és veszélyei minden világban mások: landolás előtt olvasd el a navigációs konzol megjegyzését.");
+		add(rows, "tip.intersolarsystem.deep.2",
+				"A Seed Sower probe stands by every landing site: its pod holds a cache, a bunk and a radio.",
+				"Bei jedem Landeplatz steht eine Sonde des Sämanns: in ihrer Kapsel liegen Vorräte, eine Koje und ein Funkgerät.",
+				"Minden leszállóhelynél áll egy Vető-szonda: a kapszulájában készlet, priccs és rádió van.");
+		add(rows, "tip.intersolarsystem.deep.3",
+				"A flare star warns before it burns: when the warning shows, get under a roof and stay there.",
+				"Ein flackernder Stern warnt, bevor er brennt: bei der Warnung unter ein Dach und dort bleiben.",
+				"A fáklyázó csillag figyelmeztet, mielőtt éget: ha megjelenik a jelzés, menj fedél alá és maradj ott.");
+		add(rows, "tip.intersolarsystem.deep.4",
+				"Light from home takes years to come here: messages to the other worlds arrive long after you send them.",
+				"Licht von zu Hause braucht Jahre bis hierher: Nachrichten an die anderen Welten kommen spät an.",
+				"Az otthoni fény évekig tart idáig: az üzeneteid jóval később érnek a többi világra.");
+		add(rows, "deep.intersolarsystem.nav_note",
+				"%s · class %s star · %s ly · %s",
+				"%s · Stern der Klasse %s · %s Lj · %s",
+				"%s · %s osztályú csillag · %s fényév · %s");
+		add(rows, "advancement.intersolarsystem.sky.deep_field",
+				"Past the Last Light",
+				"Hinter dem letzten Licht",
+				"Az utolsó fényen túl");
+		add(rows, "advancement.intersolarsystem.sky.deep_field.desc",
+				"From another star, photograph one of the faint stars of the deep field",
+				"Fotografiere von einem anderen Stern aus einen der schwachen Sterne des tiefen Feldes",
+				"Egy másik csillagtól fotózd le a mélymező egyik halvány csillagát");
+		add(rows, "advancement.intersolarsystem.sky.deep_landfall",
+				"Seed Ground",
+				"Saatgrund",
+				"Vetőföld");
+		add(rows, "advancement.intersolarsystem.sky.deep_landfall.desc",
+				"Stand on a world of the deep field, by a Sower probe",
+				"Stehe auf einer Welt des tiefen Feldes, bei einer Sämann-Sonde",
+				"Állj a mélymező egyik világán, egy Vető-szonda mellett");
+		add(rows, "panel.intersolarsystem.back",
+				"Back",
+				"Zurück",
+				"Vissza");
+		add(rows, "station.intersolarsystem.title",
+				"Station · %s",
+				"Station · %s",
+				"Állomás · %s");
+		add(rows, "station.intersolarsystem.summary",
+				"%s of %s modules built",
+				"%s von %s Modulen gebaut",
+				"%s / %s modul kész");
+		add(rows, "station.intersolarsystem.aboard_hint",
+				"The station is ready. Its console is in the hub, by the arrival pad.",
+				"Die Station ist bereit. Ihre Konsole steht in der Nabe, beim Ankunftsfeld.",
+				"Az állomás kész. A konzolja az agyban áll, az érkezőplatform mellett.");
+		add(rows, "station.intersolarsystem.go_aboard",
+				"Go aboard",
+				"An Bord gehen",
+				"Átszállás");
+		add(rows, "station.intersolarsystem.hub_building",
+				"The crane is laying the hub: %s%%",
+				"Der Kran legt die Nabe: %s%%",
+				"A daru építi az agyat: %s%%");
+		add(rows, "station.intersolarsystem.found_sub",
+				"No station here yet",
+				"Hier gibt es noch keine Station",
+				"Itt még nincs állomás");
+		add(rows, "station.intersolarsystem.found_info",
+				"Found a deep-space station in this orbit: the crane lays the hub, then you add modules from its console.",
+				"Gründe eine Tiefraumstation in diesem Orbit: der Kran legt die Nabe, dann fügst du an ihrer Konsole Module hinzu.",
+				"Alapíts mélyűri állomást ezen a pályán: a daru lerakja az agyat, utána a konzolján bővítheted modulokkal.");
+		add(rows, "station.intersolarsystem.from_inventory",
+				"The materials are taken from your inventory.",
+				"Das Material wird aus deinem Inventar genommen.",
+				"Az anyagokat a leltáradból veszi el.");
+		add(rows, "station.intersolarsystem.found",
+				"Found the station",
+				"Station gründen",
+				"Állomás alapítása");
+		add(rows, "station.intersolarsystem.founded",
+				"The crane starts laying a station's hub at %s.",
+				"Der Kran beginnt, die Nabe einer Station bei %s zu legen.",
+				"A daru megkezdi egy állomás agyának építését itt: %s.");
+		add(rows, "station.intersolarsystem.hub_done",
+				"The station at %s stands: board it from the mothership's crane console.",
+				"Die Station bei %s steht: betritt sie über die Kran-Konsole des Mutterschiffs.",
+				"Áll az állomás itt: %s. Az anyahajó darukonzoljáról szállhatsz át.");
+		add(rows, "station.intersolarsystem.module_done",
+				"%s finished at the station at %s.",
+				"%s an der Station bei %s fertig.",
+				"Elkészült: %s (állomás: %s).");
+		add(rows, "station.intersolarsystem.no_station",
+				"No station answers this console.",
+				"Keine Station antwortet dieser Konsole.",
+				"Ennek a konzolnak nem felel állomás.");
+		add(rows, "station.intersolarsystem.status",
+				"Modules %s/10 · power %s/%s · hold %s/%s",
+				"Module %s/10 · Energie %s/%s · Lager %s/%s",
+				"Modulok %s/10 · energia %s/%s · raktér %s/%s");
+		add(rows, "station.intersolarsystem.crane_building",
+				"The crane is building: %s",
+				"Der Kran baut: %s",
+				"A daru épít: %s");
+		add(rows, "station.intersolarsystem.power_short",
+				"Not enough power: nothing works. Build the solar wing or the reactor, or fuel it.",
+				"Zu wenig Energie: nichts arbeitet. Baue den Solarflügel oder den Reaktor, oder tanke ihn.",
+				"Nincs elég energia: semmi sem működik. Építs napelemszárnyat vagy reaktort, vagy töltsd fel.");
+		add(rows, "station.intersolarsystem.fuel",
+				"Reactor fuel: %s days",
+				"Reaktorbrennstoff: %s Tage",
+				"Reaktorüzemanyag: %s nap");
+		add(rows, "station.intersolarsystem.faulty",
+				"%s: FAILED",
+				"%s: AUSGEFALLEN",
+				"%s: MEGHIBÁSODOTT");
+		add(rows, "station.intersolarsystem.empty_hint",
+				"Only the hub so far. Build modules: start with the solar wing for power.",
+				"Bisher nur die Nabe. Baue Module: zuerst den Solarflügel für Energie.",
+				"Egyelőre csak az agy áll. Építs modulokat: kezdd a napelemszárnnyal az energiáért.");
+		add(rows, "station.intersolarsystem.button.build",
+				"Build",
+				"Bauen",
+				"Építés");
+		add(rows, "station.intersolarsystem.button.service",
+				"Service",
+				"Wartung",
+				"Karbantartás");
+		add(rows, "station.intersolarsystem.button.collect",
+				"Collect",
+				"Abholen",
+				"Begyűjtés");
+		add(rows, "station.intersolarsystem.button.travel",
+				"Shuttle",
+				"Fähre",
+				"Komp");
+		add(rows, "station.intersolarsystem.button.station",
+				"Station",
+				"Station",
+				"Állomás");
+		add(rows, "station.intersolarsystem.build_title",
+				"Station crane",
+				"Stationskran",
+				"Állomásdaru");
+		add(rows, "station.intersolarsystem.all_built",
+				"All ten modules are built.",
+				"Alle zehn Module sind gebaut.",
+				"Mind a tíz modul elkészült.");
+		add(rows, "station.intersolarsystem.crane_busy",
+				"The crane is busy with another module.",
+				"Der Kran baut gerade ein anderes Modul.",
+				"A daru egy másik modult épít.");
+		add(rows, "station.intersolarsystem.build",
+				"Build (take materials)",
+				"Bauen (Material nehmen)",
+				"Építés (anyagok elvétele)");
+		add(rows, "station.intersolarsystem.next_module",
+				"Next module",
+				"Nächstes Modul",
+				"Következő modul");
+		add(rows, "station.intersolarsystem.started",
+				"The station crane starts on the %s.",
+				"Der Stationskran beginnt mit: %s.",
+				"Az állomásdaru nekilát: %s.");
+		add(rows, "station.intersolarsystem.service_title",
+				"Station service",
+				"Stationswartung",
+				"Állomás-karbantartás");
+		add(rows, "station.intersolarsystem.service_sub",
+				"Repair kits: %s · fuel rods: %s",
+				"Reparatursets: %s · Brennstäbe: %s",
+				"Javítókészlet: %s · fűtőelem: %s");
+		add(rows, "station.intersolarsystem.repair",
+				"Repair the %s",
+				"%s reparieren",
+				"Javítás: %s");
+		add(rows, "station.intersolarsystem.repaired",
+				"The %s works again.",
+				"%s arbeitet wieder.",
+				"Újra működik: %s.");
+		add(rows, "station.intersolarsystem.need_kit",
+				"A repair takes a repair kit.",
+				"Eine Reparatur braucht ein Reparaturset.",
+				"A javításhoz javítókészlet kell.");
+		add(rows, "station.intersolarsystem.no_faults",
+				"No failures. Worn modules fail sooner: an overhaul takes 40%% wear off every module.",
+				"Keine Ausfälle. Abgenutzte Module fallen eher aus: eine Überholung nimmt jedem Modul 40%% Verschleiß.",
+				"Nincs hiba. A kopott modulok hamarabb elromlanak: egy nagyjavítás minden modul kopásából 40%%-ot levesz.");
+		add(rows, "station.intersolarsystem.overhaul",
+				"Overhaul (1 kit)",
+				"Überholung (1 Set)",
+				"Nagyjavítás (1 készlet)");
+		add(rows, "station.intersolarsystem.refuel",
+				"Load fuel rods",
+				"Brennstäbe laden",
+				"Fűtőelemek betöltése");
+		add(rows, "station.intersolarsystem.rest",
+				"Rest",
+				"Ausruhen",
+				"Pihenés");
+		add(rows, "station.intersolarsystem.rested",
+				"You rest in a bunk: you will wake here if you die.",
+				"Du ruhst in einer Koje: hier wachst du auf, wenn du stirbst.",
+				"Kipihened magad egy priccsen: ha meghalsz, itt ébredsz.");
+		add(rows, "station.intersolarsystem.rested_med",
+				"The medbay patches you up; you will wake here if you die.",
+				"Die Krankenstation flickt dich zusammen; hier wachst du auf, wenn du stirbst.",
+				"A gyengélkedő rendbe hoz; ha meghalsz, itt ébredsz.");
+		add(rows, "station.intersolarsystem.travel_title",
+				"Shuttle",
+				"Fähre",
+				"Komp");
+		add(rows, "station.intersolarsystem.travel_sub",
+				"Refined fuel carried: %s",
+				"Raffinierter Treibstoff dabei: %s",
+				"Nálad lévő finomított üzemanyag: %s");
+		add(rows, "station.intersolarsystem.to_mothership_free",
+				"To the mothership (lift)",
+				"Zum Mutterschiff (Lift)",
+				"Az anyahajóra (lift)");
+		add(rows, "station.intersolarsystem.to_mothership",
+				"Mothership",
+				"Mutterschiff",
+				"Anyahajó");
+		add(rows, "station.intersolarsystem.no_dock",
+				"The shuttle needs the trade dock module.",
+				"Die Fähre braucht das Handelsdock.",
+				"A komphoz kereskedelmi dokk modul kell.");
+		add(rows, "station.intersolarsystem.shuttle_line",
+				"%s at %s: %s fuel",
+				"%s bei %s: %s Treibstoff",
+				"%s – %s: %s üzemanyag");
+		add(rows, "station.intersolarsystem.mothership",
+				"Mothership",
+				"Mutterschiff",
+				"Anyahajó");
+		add(rows, "station.intersolarsystem.station",
+				"Station",
+				"Station",
+				"Állomás");
+		add(rows, "station.intersolarsystem.collected",
+				"%s items from the hold are in your inventory.",
+				"%s Gegenstände aus dem Lager sind in deinem Inventar.",
+				"%s tárgy került a raktérből a leltáradba.");
+		add(rows, "station.intersolarsystem.hold_empty",
+				"The hold is empty.",
+				"Das Lager ist leer.",
+				"A raktér üres.");
+		add(rows, "station.intersolarsystem.alert.power",
+				"Station at %s: power is short, the modules have stopped.",
+				"Station bei %s: Energie knapp, die Module stehen still.",
+				"Állomás (%s): kevés az energia, a modulok leálltak.");
+		add(rows, "station.intersolarsystem.alert.fault",
+				"Station at %s: %s",
+				"Station bei %s: %s",
+				"Állomás (%s): %s");
+		add(rows, "station.intersolarsystem.alert.meteor",
+				"Station at %s: a micrometeoroid hit the %s! A defence mast would have stopped it.",
+				"Station bei %s: ein Mikrometeorit traf %s! Ein Abwehrmast hätte ihn aufgehalten.",
+				"Állomás (%s): mikrometeorit találta el: %s! Egy védelmi árboc megállította volna.");
+		add(rows, "station.intersolarsystem.module.living",
+				"Living quarters",
+				"Wohnquartier",
+				"Lakómodul");
+		add(rows, "station.intersolarsystem.module.factory",
+				"Factory",
+				"Fabrik",
+				"Gyártómodul");
+		add(rows, "station.intersolarsystem.module.storage",
+				"Storage",
+				"Lager",
+				"Raktármodul");
+		add(rows, "station.intersolarsystem.module.greenhouse",
+				"Greenhouse",
+				"Gewächshaus",
+				"Üvegház");
+		add(rows, "station.intersolarsystem.module.solar",
+				"Solar wing",
+				"Solarflügel",
+				"Napelemszárny");
+		add(rows, "station.intersolarsystem.module.reactor",
+				"Reactor",
+				"Reaktor",
+				"Reaktor");
+		add(rows, "station.intersolarsystem.module.lab",
+				"Laboratory",
+				"Labor",
+				"Labor");
+		add(rows, "station.intersolarsystem.module.dock",
+				"Trade dock",
+				"Handelsdock",
+				"Kereskedelmi dokk");
+		add(rows, "station.intersolarsystem.module.defence",
+				"Defence mast",
+				"Abwehrmast",
+				"Védelmi árboc");
+		add(rows, "station.intersolarsystem.module.medbay",
+				"Medbay",
+				"Krankenstation",
+				"Gyengélkedő");
+		add(rows, "station.intersolarsystem.effect.living",
+				"Bunks: rest here and wake here after death. Draws 1 power.",
+				"Kojen: hier ausruhen und nach dem Tod aufwachen. Braucht 1 Energie.",
+				"Priccsek: itt pihenhetsz és halál után itt ébredsz. 1 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.effect.factory",
+				"Makes plates, trusses, pipes and cables every day. Draws 2 power.",
+				"Fertigt täglich Platten, Träger, Rohre und Kabel. Braucht 2 Energie.",
+				"Naponta lemezt, rácsot, csövet és kábelt gyárt. 2 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.effect.storage",
+				"Racks and chests; the hold keeps 4096 items instead of 384.",
+				"Regale und Truhen; das Lager fasst 4096 statt 384 Gegenstände.",
+				"Polcok és ládák; a raktér 384 helyett 4096 tárgyat tart.");
+		add(rows, "station.intersolarsystem.effect.greenhouse",
+				"Grows bread, potatoes and carrots, and fills oxygen canisters. Draws 1 power.",
+				"Baut Brot, Kartoffeln und Karotten an und füllt Sauerstoffkanister. Braucht 1 Energie.",
+				"Kenyeret, krumplit, répát termel és oxigénpalackot tölt. 1 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.effect.solar",
+				"Makes power: 6 at Earth, 4 at Mars, 2 at Jupiter, 1 at Saturn, 3 at Proxima.",
+				"Erzeugt Energie: 6 bei der Erde, 4 beim Mars, 2 bei Jupiter, 1 bei Saturn, 3 bei Proxima.",
+				"Energiát termel: Földnél 6, Marsnál 4, Jupiternél 2, Szaturnusznál 1, Proximánál 3.");
+		add(rows, "station.intersolarsystem.effect.reactor",
+				"Makes 8 power while fuelled: a fuel rod lasts 6 days.",
+				"Erzeugt 8 Energie, solange Brennstoff da ist: ein Stab hält 6 Tage.",
+				"8 energiát termel, amíg van üzemanyaga: egy fűtőelem 6 napig tart.");
+		add(rows, "station.intersolarsystem.effect.lab",
+				"Gathers research data every day (more at Proxima): collect it as lab experience. Draws 1 power.",
+				"Sammelt täglich Forschungsdaten (bei Proxima mehr): als Laborerfahrung abholen. Braucht 1 Energie.",
+				"Naponta kutatási adatot gyűjt (Proximánál többet): labortapasztalatként gyűjtheted be. 1 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.effect.dock",
+				"Supply ships call: oxygen, water, fuel, sometimes kits. Runs the shuttle. Draws 1 power.",
+				"Versorgungsschiffe legen an: Sauerstoff, Wasser, Treibstoff, manchmal Sets. Betreibt die Fähre. Braucht 1 Energie.",
+				"Ellátóhajók érkeznek: oxigén, víz, üzemanyag, néha készletek. Ez működteti a kompot. 1 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.effect.defence",
+				"Point defence: halves the wear and the failures, stops micrometeoroids. Draws 1 power.",
+				"Nahbereichsabwehr: halbiert Verschleiß und Ausfälle, stoppt Mikrometeoriten. Braucht 1 Energie.",
+				"Közelvédelem: felezi a kopást és a hibákat, megállítja a mikrometeoritokat. 1 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.effect.medbay",
+				"Treats fractures, fever and radiation sickness when you rest; makes medkits. Draws 1 power.",
+				"Behandelt beim Ausruhen Brüche, Fieber und Strahlenkrankheit; fertigt Medkits. Braucht 1 Energie.",
+				"Pihenéskor ellátja a töréseket, lázat és sugárbetegséget; elsősegélycsomagot készít. 1 energiát fogyaszt.");
+		add(rows, "station.intersolarsystem.fault.living",
+				"the life support in the living quarters has failed",
+				"die Lebenserhaltung im Wohnquartier ist ausgefallen",
+				"kiesett a lakómodul életfenntartója");
+		add(rows, "station.intersolarsystem.fault.factory",
+				"a press in the factory jammed and burnt out",
+				"eine Presse in der Fabrik hat sich verklemmt und ist durchgebrannt",
+				"beragadt és leégett egy prés a gyártómodulban");
+		add(rows, "station.intersolarsystem.fault.storage",
+				"the storage module lost pressure through a seal",
+				"das Lager hat durch eine Dichtung Druck verloren",
+				"a raktármodul egy tömítésen át elvesztette a nyomását");
+		add(rows, "station.intersolarsystem.fault.greenhouse",
+				"the greenhouse's water pump failed",
+				"die Wasserpumpe des Gewächshauses ist ausgefallen",
+				"leállt az üvegház vízszivattyúja");
+		add(rows, "station.intersolarsystem.fault.solar",
+				"the solar wing's tracking drive seized",
+				"der Nachführantrieb des Solarflügels ist festgefressen",
+				"beragadt a napelemszárny forgatómotorja");
+		add(rows, "station.intersolarsystem.fault.reactor",
+				"the reactor scrammed: a coolant pump failed",
+				"der Reaktor hat abgeschaltet: eine Kühlmittelpumpe fiel aus",
+				"a reaktor vészleállt: meghibásodott egy hűtőszivattyú");
+		add(rows, "station.intersolarsystem.fault.lab",
+				"the lab's instruments shorted out",
+				"die Instrumente im Labor haben einen Kurzschluss",
+				"zárlatos lett a labor műszerezettsége");
+		add(rows, "station.intersolarsystem.fault.dock",
+				"the dock's docking collar will not seal",
+				"der Andockring des Docks dichtet nicht mehr",
+				"a dokk dokkológyűrűje nem zár");
+		add(rows, "station.intersolarsystem.fault.defence",
+				"the defence mast's tracking radar is down",
+				"das Zielradar des Abwehrmasts ist ausgefallen",
+				"kiesett a védelmi árboc követőradarja");
+		add(rows, "station.intersolarsystem.fault.medbay",
+				"the medbay's oxygen plant failed",
+				"die Sauerstoffanlage der Krankenstation ist ausgefallen",
+				"leállt a gyengélkedő oxigénüzeme");
+		add(rows, "advancement.intersolarsystem.shiplife.station_aboard",
+				"Outpost",
+				"Außenposten",
+				"Előőrs");
+		add(rows, "advancement.intersolarsystem.shiplife.station_aboard.desc",
+				"Step aboard a deep-space station of your own",
+				"Betritt eine eigene Tiefraumstation",
+				"Lépj a fedélzetére egy saját mélyűri állomásnak");
+		add(rows, "advancement.intersolarsystem.shiplife.station_repair",
+				"Station Keeping",
+				"Stationswartung",
+				"Állomásfenntartás");
+		add(rows, "advancement.intersolarsystem.shiplife.station_repair.desc",
+				"Repair a failed module of a station",
+				"Repariere ein ausgefallenes Modul einer Station",
+				"Javíts meg egy állomás meghibásodott modulját");
+		add(rows, "advancement.intersolarsystem.shiplife.station_shuttle",
+				"Commuter",
+				"Pendler",
+				"Ingázó");
+		add(rows, "advancement.intersolarsystem.shiplife.station_shuttle.desc",
+				"Take the shuttle from one station to another",
+				"Nimm die Fähre von einer Station zur anderen",
+				"Utazz komppal egyik állomásról a másikra");
+		add(rows, "advancement.intersolarsystem.shiplife.station_complete",
+				"Ten Spokes",
+				"Zehn Speichen",
+				"Tíz küllő");
+		add(rows, "advancement.intersolarsystem.shiplife.station_complete.desc",
+				"Complete a station with all ten modules",
+				"Vervollständige eine Station mit allen zehn Modulen",
+				"Építs fel egy állomást mind a tíz modullal");
+		add(rows, "horizon.intersolarsystem.button",
+				"Horizon ship",
+				"Horizontschiff",
+				"Horizonthajó");
+		add(rows, "horizon.intersolarsystem.title",
+				"The Council's Horizon Ship",
+				"Das Horizontschiff des Rates",
+				"A Tanács horizonthajója");
+		add(rows, "horizon.intersolarsystem.offer_sub",
+				"Down Umbra's well, for Kin only",
+				"Hinab in Umbras Schacht, nur für Verwandte",
+				"Le Umbra kútjába, csak rokonoknak");
+		add(rows, "horizon.intersolarsystem.offer_1",
+				"The ship falls to three depths: the photon ring, the lensed deep and the horizon's edge. Each deck is sheltered by a dome; beyond it the light, the tides and the radiation are lethal.",
+				"Das Schiff sinkt auf drei Tiefen: den Photonenring, die gebeugte Tiefe und den Rand des Horizonts. Jedes Deck schützt eine Kuppel; dahinter sind Licht, Gezeiten und Strahlung tödlich.",
+				"A hajó három mélységig ereszkedik: a fotongyűrűig, a lencsézett mélységig és a horizont pereméig. Minden fedélzetet kupola véd; azon túl a fény, az árapály és a sugárzás halálos.");
+		add(rows, "horizon.intersolarsystem.offer_2",
+				"Time runs slow down there: 6, 60, then 600 seconds outside for each second aboard. The world will not wait for you.",
+				"Dort unten läuft die Zeit langsam: 6, 60, dann 600 Sekunden draußen für jede Sekunde an Bord. Die Welt wartet nicht auf dich.",
+				"Odalent lassan telik az idő: minden fedélzeti másodpercre kint 6, 60, majd 600 másodperc jut. A világ nem vár rád.");
+		add(rows, "horizon.intersolarsystem.offer_3",
+				"The descent burns one singularity cell.",
+				"Der Abstieg verbrennt eine Singularitätszelle.",
+				"Az ereszkedés egy szingularitáscellát éget el.");
+		add(rows, "horizon.intersolarsystem.done_cross",
+				"A lamp burns on the Halo for you. You crossed.",
+				"Auf dem Halo brennt eine Lampe für dich. Du bist hinübergegangen.",
+				"Lámpa ég érted a Halón. Átléptél.");
+		add(rows, "horizon.intersolarsystem.done_return",
+				"You brought the Elders' message home.",
+				"Du hast die Botschaft der Alten heimgebracht.",
+				"Hazahoztad az Ősök üzenetét.");
+		add(rows, "horizon.intersolarsystem.cells",
+				"Singularity cells: %s",
+				"Singularitätszellen: %s",
+				"Szingularitáscellák: %s");
+		add(rows, "horizon.intersolarsystem.descend",
+				"Descend",
+				"Absteigen",
+				"Ereszkedés");
+		add(rows, "horizon.intersolarsystem.zone.ring",
+				"Photon Ring",
+				"Photonenring",
+				"Fotongyűrű");
+		add(rows, "horizon.intersolarsystem.zone.lens",
+				"Lensed Deep",
+				"Gebeugte Tiefe",
+				"Lencsézett mélység");
+		add(rows, "horizon.intersolarsystem.zone.edge",
+				"Horizon's Edge",
+				"Rand des Horizonts",
+				"A horizont pereme");
+		add(rows, "horizon.intersolarsystem.arrive.ring",
+				"The photon ring: light circles the dark here, and the sky glows all round. Every second aboard is six outside.",
+				"Der Photonenring: Hier kreist das Licht um das Dunkel, und der Himmel glüht ringsum. Jede Sekunde an Bord sind sechs draußen.",
+				"A fotongyűrű: itt a fény a sötétség körül kering, és az ég körben izzik. Minden fedélzeti másodperc hat odakint.");
+		add(rows, "horizon.intersolarsystem.arrive.lens",
+				"The lensed deep: the whole sky is folded round the dark, the same stars again and again. A minute outside for each second.",
+				"Die gebeugte Tiefe: Der ganze Himmel ist um das Dunkel gefaltet, dieselben Sterne immer wieder. Eine Minute draußen pro Sekunde.",
+				"A lencsézett mélység: az egész ég a sötétség köré hajlik, ugyanazok a csillagok újra meg újra. Másodpercenként egy perc odakint.");
+		add(rows, "horizon.intersolarsystem.arrive.edge",
+				"The horizon's edge. Outside, ten minutes pass for every second. Do not leave the deck.",
+				"Der Rand des Horizonts. Draußen vergehen zehn Minuten pro Sekunde. Verlasse das Deck nicht.",
+				"A horizont pereme. Odakint minden másodpercre tíz perc jut. Ne hagyd el a fedélzetet.");
+		add(rows, "horizon.intersolarsystem.helm",
+				"Helm: %s",
+				"Steuer: %s",
+				"Kormány: %s");
+		add(rows, "horizon.intersolarsystem.clock",
+				"Aboard %s · outside %s",
+				"An Bord %s · draußen %s",
+				"Fedélzeten %s · odakint %s");
+		add(rows, "horizon.intersolarsystem.zone_info.ring",
+				"Outside the dome the ring's light carries a deadly dose. Instruments read the deck steady.",
+				"Außerhalb der Kuppel trägt das Licht des Rings eine tödliche Dosis. Die Instrumente melden das Deck stabil.",
+				"A kupolán kívül a gyűrű fénye halálos dózist hordoz. A műszerek szerint a fedélzet stabil.");
+		add(rows, "horizon.intersolarsystem.zone_info.lens",
+				"Beyond the dome the bent light turns the stomach and still burns. Something in the keel answers the helm's ping.",
+				"Jenseits der Kuppel dreht das gebeugte Licht den Magen um und brennt noch immer. Etwas im Kiel antwortet auf das Signal des Steuers.",
+				"A kupolán túl az elhajlott fény felkavarja a gyomrot, és még mindig éget. Valami a gerincben válaszol a kormány jelére.");
+		add(rows, "horizon.intersolarsystem.zone_info.edge",
+				"The tides pull feet harder than heads a step beyond the deck. In the keel lies a capsule the Sowers sent down long ago. The choice is yours.",
+				"Einen Schritt jenseits des Decks ziehen die Gezeiten an den Füßen stärker als am Kopf. Im Kiel liegt eine Kapsel, die die Alten vor langer Zeit herabschickten. Die Wahl liegt bei dir.",
+				"Egy lépéssel a fedélzeten túl az árapály erősebben húzza a lábat, mint a fejet. A gerincben egy kapszula fekszik, amelyet az Ősök régen küldtek le. A döntés a tiéd.");
+		add(rows, "horizon.intersolarsystem.deeper_warn",
+				"Deeper: %s seconds outside for each second aboard.",
+				"Tiefer: %s Sekunden draußen für jede Sekunde an Bord.",
+				"Mélyebben: minden fedélzeti másodpercre %s másodperc odakint.");
+		add(rows, "horizon.intersolarsystem.deeper",
+				"Down to the %s",
+				"Hinab zum %s",
+				"Le: %s");
+		add(rows, "horizon.intersolarsystem.choice",
+				"Cross the horizon, or turn back with the capsule.",
+				"Überschreite den Horizont oder kehre mit der Kapsel um.",
+				"Lépj át a horizonton, vagy fordulj vissza a kapszulával.");
+		add(rows, "horizon.intersolarsystem.cross",
+				"Cross over",
+				"Hinübergehen",
+				"Átlépés");
+		add(rows, "horizon.intersolarsystem.return",
+				"Turn back",
+				"Umkehren",
+				"Visszafordulás");
+		add(rows, "horizon.intersolarsystem.ascend",
+				"Back up the well",
+				"Zurück aus dem Schacht",
+				"Vissza a kútból");
+		add(rows, "horizon.intersolarsystem.back",
+				"Back at the Halo. You were aboard %s; outside, %s went by.",
+				"Zurück auf dem Halo. Du warst %s an Bord; draußen vergingen %s.",
+				"Vissza a Halón. %s voltál a fedélzeten; odakint %s telt el.");
+		add(rows, "horizon.intersolarsystem.aftermath.hours",
+				"The Halo's lamps have barely moved.",
+				"Die Lampen des Halo haben sich kaum bewegt.",
+				"A Halo lámpái alig mozdultak.");
+		add(rows, "horizon.intersolarsystem.aftermath.days",
+				"Days went by. The stations ran on without you, and so did the weather at home.",
+				"Tage vergingen. Die Stationen liefen ohne dich weiter, ebenso das Wetter zu Hause.",
+				"Napok teltek el. Az állomások nélküled is működtek, és otthon is ment tovább az időjárás.");
+		add(rows, "horizon.intersolarsystem.aftermath.months",
+				"Months went by. The crops have turned over, and the stations' holds are full or broken.",
+				"Monate vergingen. Die Ernten haben gewechselt, und die Laderäume der Stationen sind voll oder kaputt.",
+				"Hónapok teltek el. A termés megfordult, az állomások raktere megtelt vagy tönkrement.");
+		add(rows, "horizon.intersolarsystem.aftermath.years",
+				"Years went by. Faces at the Halo are new; the ones you knew have grey in their crests.",
+				"Jahre vergingen. Auf dem Halo gibt es neue Gesichter; die du kanntest, haben graue Kämme.",
+				"Évek teltek el. A Halón új arcok vannak; akiket ismertél, azoknak megőszült a taréjuk.");
+		add(rows, "horizon.intersolarsystem.aftermath.decades",
+				"Decades went by. They kept your suite. Nobody alive remembers why.",
+				"Jahrzehnte vergingen. Man hat deine Suite behalten. Niemand Lebendes weiß mehr, warum.",
+				"Évtizedek teltek el. Megtartották a lakosztályodat. Senki élő nem emlékszik, miért.");
+		add(rows, "horizon.intersolarsystem.hud",
+				"%s · aboard %s · outside %s",
+				"%s · an Bord %s · draußen %s",
+				"%s · fedélzeten %s · odakint %s");
+		add(rows, "horizon.intersolarsystem.years",
+				"%s years",
+				"%s Jahre",
+				"%s év");
+		add(rows, "horizon.intersolarsystem.days",
+				"%s days",
+				"%s Tage",
+				"%s nap");
+		add(rows, "horizon.intersolarsystem.hours",
+				"%s hours",
+				"%s Stunden",
+				"%s óra");
+		add(rows, "horizon.intersolarsystem.broadcast.return",
+				"%s came back up Umbra's well with a message from the Sowers.",
+				"%s ist mit einer Botschaft der Alten aus Umbras Schacht zurückgekehrt.",
+				"%s visszatért Umbra kútjából az Ősök üzenetével.");
+		add(rows, "horizon.intersolarsystem.broadcast.cross",
+				"%s crossed Umbra's horizon. The Vael light a lamp.",
+				"%s hat Umbras Horizont überschritten. Die Vael entzünden eine Lampe.",
+				"%s átlépte Umbra horizontját. A vaelek lámpát gyújtanak.");
+		add(rows, "horizon.intersolarsystem.log.return",
+				"brought the Elders' message home",
+				"brachte die Botschaft der Alten heim",
+				"hazahozta az Ősök üzenetét");
+		add(rows, "horizon.intersolarsystem.log.cross",
+				"crossed the horizon",
+				"überschritt den Horizont",
+				"átlépte a horizontot");
+		add(rows, "log.intersolarsystem.horizon",
+				"Horizon expedition: %s.",
+				"Horizontexpedition: %s.",
+				"Horizont-expedíció: %s.");
+		add(rows, "advancement.intersolarsystem.vael.horizon_ring",
+				"Where Light Orbits",
+				"Wo das Licht kreist",
+				"Ahol a fény kering");
+		add(rows, "advancement.intersolarsystem.vael.horizon_ring.desc",
+				"Take the Council's horizon ship down to the photon ring",
+				"Fliege mit dem Horizontschiff des Rates zum Photonenring",
+				"Vidd le a Tanács horizonthajóját a fotongyűrűig");
+		add(rows, "advancement.intersolarsystem.vael.horizon_lens",
+				"The Sky Folded Over",
+				"Der umgeschlagene Himmel",
+				"Az átfordult ég");
+		add(rows, "advancement.intersolarsystem.vael.horizon_lens.desc",
+				"Go deeper, to where the whole sky wraps round the dark",
+				"Fliege tiefer, dorthin, wo sich der ganze Himmel um das Dunkel legt",
+				"Menj mélyebbre, oda, ahol az egész ég a sötétség köré tekeredik");
+		add(rows, "advancement.intersolarsystem.vael.horizon_edge",
+				"The Last Step",
+				"Der letzte Schritt",
+				"Az utolsó lépés");
+		add(rows, "advancement.intersolarsystem.vael.horizon_edge.desc",
+				"Reach the edge of the horizon",
+				"Erreiche den Rand des Horizonts",
+				"Érd el az eseményhorizont szélét");
+		add(rows, "advancement.intersolarsystem.vael.horizon_years",
+				"Rip Van Voyager",
+				"Rip van Reisender",
+				"Csipkerózsika-utazó");
+		add(rows, "advancement.intersolarsystem.vael.horizon_years.desc",
+				"Come back up the well to find a year gone by outside",
+				"Kehre aus dem Schacht zurück und finde draußen ein Jahr vergangen",
+				"Térj vissza a kútból, és tudd meg, hogy odakint egy év telt el");
+		add(rows, "advancement.intersolarsystem.vael.ending_return",
+				"The Message Brought Home",
+				"Die heimgebrachte Botschaft",
+				"A hazahozott üzenet");
+		add(rows, "advancement.intersolarsystem.vael.ending_return.desc",
+				"Turn back at the edge and bring the Vael's old message home",
+				"Kehre am Rand um und bringe die alte Botschaft der Vael heim",
+				"Fordulj vissza a szélen, és hozd haza a vaelek régi üzenetét");
+		add(rows, "advancement.intersolarsystem.vael.ending_cross",
+				"Beyond the Horizon",
+				"Jenseits des Horizonts",
+				"A horizonton túl");
+		add(rows, "advancement.intersolarsystem.vael.ending_cross.desc",
+				"Cross over",
+				"Überschreite ihn",
+				"Lépj át");
+		add(rows, "elder.intersolarsystem.found.kuiper",
+				"An Elder vault: older than the Vael, older than the comets' crust over it. Three locks: light, sound, weight.",
+				"Ein Gewölbe der Alten: älter als die Vael, älter als die Kometenkruste darüber. Drei Schlösser: Licht, Klang, Gewicht.",
+				"Az Ősök boltozata: régebbi a vaeleknél, régebbi a fölötte lévő üstököskéregnél. Három zár: fény, hang, súly.");
+		add(rows, "elder.intersolarsystem.found.oort",
+				"The second Elder vault, out in the Oort cloud. Its locks are harder: the lamps flip their corners too, the tune is longer, the balance heavier.",
+				"Das zweite Gewölbe der Alten, draußen in der Oortschen Wolke. Seine Schlösser sind härter: Die Lampen schalten auch die Ecken, die Melodie ist länger, die Waage schwerer.",
+				"A második ősi boltozat, kint az Oort-felhőben. A zárai nehezebbek: a lámpák az átlókat is billentik, a dallam hosszabb, a mérleg nehezebb.");
+		add(rows, "elder.intersolarsystem.name.kuiper",
+				"the Kuiper vault",
+				"das Kuiper-Gewölbe",
+				"a Kuiper-boltozat");
+		add(rows, "elder.intersolarsystem.name.oort",
+				"the Oort vault",
+				"das Oort-Gewölbe",
+				"az Oort-boltozat");
+		add(rows, "log.intersolarsystem.elder_vault",
+				"Opened %s of the Elders.",
+				"Geöffnet: %s der Alten.",
+				"Kinyitva az Ősök hagyatéka: %s.");
+		add(rows, "elder.intersolarsystem.sound.wrong",
+				"A wrong note: the hall shrieks back. Ring the bell to hear the tune again.",
+				"Ein falscher Ton: Die Halle kreischt zurück. Läute die Glocke, um die Melodie erneut zu hören.",
+				"Hamis hang: a csarnok visszasikolt. Kongasd meg a harangot, hogy újra halld a dallamot.");
+		add(rows, "elder.intersolarsystem.solved.light",
+				"The lamps hold their light: the light lock is open.",
+				"Die Lampen halten ihr Licht: Das Lichtschloss ist offen.",
+				"A lámpák megtartják a fényüket: a fényzár nyitva.");
+		add(rows, "elder.intersolarsystem.solved.sound",
+				"The chimes answer in chorus: the sound lock is open.",
+				"Die Glockenspiele antworten im Chor: Das Klangschloss ist offen.",
+				"A csengők kórusban felelnek: a hangzár nyitva.");
+		add(rows, "elder.intersolarsystem.solved.weight",
+				"The beam hangs level: the weight lock is open.",
+				"Der Balken hängt waagerecht: Das Gewichtsschloss ist offen.",
+				"A mérleg vízszintben áll: a súlyzár nyitva.");
+		add(rows, "elder.intersolarsystem.weight.title",
+				"The Elders' Balance",
+				"Die Waage der Alten",
+				"Az Ősök mérlege");
+		add(rows, "elder.intersolarsystem.weight.sub",
+				"Weight lock",
+				"Gewichtsschloss",
+				"Súlyzár");
+		add(rows, "elder.intersolarsystem.weight.level",
+				"The beam hangs level. This lock is open.",
+				"Der Balken hängt waagerecht. Dieses Schloss ist offen.",
+				"A mérleg vízszintes. Ez a zár nyitva.");
+		add(rows, "elder.intersolarsystem.weight.rule",
+				"Every mass hangs at its own distance from the pivot: mass × arm pulls its side down. Put each on the left or the right so that both sides pull the same.",
+				"Jede Masse hängt in ihrem eigenen Abstand vom Drehpunkt: Masse × Arm zieht ihre Seite nach unten. Lege jede links oder rechts ab, sodass beide Seiten gleich ziehen.",
+				"Minden tömeg a saját távolságán lóg a forgásponttól: tömeg × kar húzza le az oldalát. Tedd mindet balra vagy jobbra úgy, hogy a két oldal egyformán húzzon.");
+		add(rows, "elder.intersolarsystem.weight.mass",
+				"%s. %s t at arm %s: %s",
+				"%s. %s t am Arm %s: %s",
+				"%s. %s t, %s. karon: %s");
+		add(rows, "elder.intersolarsystem.weight.left",
+				"left",
+				"links",
+				"bal");
+		add(rows, "elder.intersolarsystem.weight.right",
+				"right",
+				"rechts",
+				"jobb");
+		add(rows, "elder.intersolarsystem.weight.next",
+				"next",
+				"als Nächstes",
+				"következik");
+		add(rows, "elder.intersolarsystem.weight.waiting",
+				"waiting",
+				"wartet",
+				"vár");
+		add(rows, "elder.intersolarsystem.weight.beam",
+				"Left %s · right %s",
+				"Links %s · rechts %s",
+				"Bal %s · jobb %s");
+		add(rows, "elder.intersolarsystem.weight.put_left",
+				"Left",
+				"Links",
+				"Balra");
+		add(rows, "elder.intersolarsystem.weight.put_right",
+				"Right",
+				"Rechts",
+				"Jobbra");
+		add(rows, "elder.intersolarsystem.weight.reset",
+				"Start over",
+				"Neu beginnen",
+				"Újrakezdés");
+		add(rows, "elder.intersolarsystem.weight.tipped",
+				"The beam tips by %s and the hall's pull swings with it.",
+				"Der Balken kippt um %s, und der Sog der Halle schwingt mit.",
+				"A mérleg %s-nyit billen, és a csarnok vonzása vele leng.");
+		add(rows, "advancement.intersolarsystem.survey.elder_found",
+				"Older Than the Vael",
+				"Älter als die Vael",
+				"Régebbi a vaeleknél");
+		add(rows, "advancement.intersolarsystem.survey.elder_found.desc",
+				"Touch a lock in one of the Elders' vaults at the Sun's edge",
+				"Berühre ein Schloss in einem der Gewölbe der Alten am Rand der Sonne",
+				"Érints meg egy zárat az Ősök egyik boltozatában, a Nap peremén");
+		add(rows, "advancement.intersolarsystem.survey.elder_light",
+				"All Lamps Lit",
+				"Alle Lampen an",
+				"Minden lámpa ég");
+		add(rows, "advancement.intersolarsystem.survey.elder_light.desc",
+				"Open the light lock of an Elder vault",
+				"Öffne das Lichtschloss eines Gewölbes der Alten",
+				"Nyisd ki egy ősi boltozat fényzárát");
+		add(rows, "advancement.intersolarsystem.survey.elder_sound",
+				"Play It Back",
+				"Nachgespielt",
+				"Visszajátszva");
+		add(rows, "advancement.intersolarsystem.survey.elder_sound.desc",
+				"Open the sound lock of an Elder vault",
+				"Öffne das Klangschloss eines Gewölbes der Alten",
+				"Nyisd ki egy ősi boltozat hangzárát");
+		add(rows, "advancement.intersolarsystem.survey.elder_weight",
+				"Level Beam",
+				"Waagerechter Balken",
+				"Vízszintes mérleg");
+		add(rows, "advancement.intersolarsystem.survey.elder_weight.desc",
+				"Open the weight lock of an Elder vault",
+				"Öffne das Gewichtsschloss eines Gewölbes der Alten",
+				"Nyisd ki egy ősi boltozat súlyzárát");
+		add(rows, "advancement.intersolarsystem.survey.elder_vault",
+				"The Core",
+				"Der Kern",
+				"A mag");
+		add(rows, "advancement.intersolarsystem.survey.elder_vault.desc",
+				"Open the core of an Elder vault",
+				"Öffne den Kern eines Gewölbes der Alten",
+				"Nyisd ki egy ősi boltozat magját");
+		add(rows, "advancement.intersolarsystem.survey.elder_both",
+				"Both Halves",
+				"Beide Hälften",
+				"Mindkét fél");
+		add(rows, "advancement.intersolarsystem.survey.elder_both.desc",
+				"Open both Elder vaults, in the Kuiper belt and in the Oort cloud",
+				"Öffne beide Gewölbe der Alten, im Kuipergürtel und in der Oortschen Wolke",
+				"Nyisd ki mindkét ősi boltozatot, a Kuiper-övben és az Oort-felhőben");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_begun",
+				"First Spadework",
+				"Erster Spatenstich",
+				"Első kapavágás");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_begun.desc",
+				"Start terraforming Mars from the mothership in Mars orbit",
+				"Beginne vom Mutterschiff im Marsorbit aus, den Mars zu terraformen",
+				"Kezdd el a Mars terraformálását az anyahajóról, Mars-pályáról");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_warming",
+				"A Warmer Red",
+				"Ein wärmeres Rot",
+				"Melegebb vörös");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_warming.desc",
+				"Let the warming take hold on Mars",
+				"Lass die Erwärmung auf dem Mars wirken",
+				"Várd ki, hogy a melegítés hatni kezdjen a Marson");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_atmosphere",
+				"Something to Breathe Into",
+				"Etwas zum Hineinatmen",
+				"Valami, amibe lélegezni lehet");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_atmosphere.desc",
+				"Give Mars an atmosphere",
+				"Gib dem Mars eine Atmosphäre",
+				"Adj légkört a Marsnak");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_water",
+				"Rain on Mars",
+				"Regen auf dem Mars",
+				"Eső a Marson");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_water.desc",
+				"Bring water back to Mars",
+				"Bringe Wasser zurück auf den Mars",
+				"Hozz vissza vizet a Marsra");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_life",
+				"A Second Earth",
+				"Eine zweite Erde",
+				"Második Föld");
+		add(rows, "advancement.intersolarsystem.shiplife.terraform_life.desc",
+				"Finish terraforming Mars: breathe its air without a helmet",
+				"Schließe das Terraforming des Mars ab: Atme seine Luft ohne Helm",
+				"Fejezd be a Mars terraformálását: lélegezd a levegőjét sisak nélkül");
+		add(rows, "terraform.intersolarsystem.button",
+				"Terraform Mars",
+				"Mars terraformen",
+				"Mars terraformálása");
+		add(rows, "terraform.intersolarsystem.title",
+				"Terraforming Mars",
+				"Terraforming des Mars",
+				"A Mars terraformálása");
+		add(rows, "terraform.intersolarsystem.sub",
+				"Mars is %s%% of the way to a second Earth",
+				"Der Mars ist zu %s%% eine zweite Erde",
+				"A Mars %s%%-ban második Föld");
+		add(rows, "terraform.intersolarsystem.progress",
+				"Overall progress",
+				"Gesamtfortschritt",
+				"Teljes haladás");
+		add(rows, "terraform.intersolarsystem.stage.warming",
+				"Warming",
+				"Erwärmung",
+				"Melegítés");
+		add(rows, "terraform.intersolarsystem.stage.atmosphere",
+				"Atmosphere",
+				"Atmosphäre",
+				"Légkör");
+		add(rows, "terraform.intersolarsystem.stage.water",
+				"Water",
+				"Wasser",
+				"Víz");
+		add(rows, "terraform.intersolarsystem.stage.life",
+				"Life",
+				"Leben",
+				"Élet");
+		add(rows, "terraform.intersolarsystem.now",
+				"Now: nights %s °C, days %s °C · radiation %s%% · air: %s",
+				"Jetzt: Nächte %s °C, Tage %s °C · Strahlung %s%% · Luft: %s",
+				"Most: éjjel %s °C, nappal %s °C · sugárzás %s%% · levegő: %s");
+		add(rows, "terraform.intersolarsystem.air_yes",
+				"breathable",
+				"atembar",
+				"belélegezhető");
+		add(rows, "terraform.intersolarsystem.air_no",
+				"not breathable",
+				"nicht atembar",
+				"nem belélegezhető");
+		add(rows, "terraform.intersolarsystem.done",
+				"Mars is alive. Its air can be breathed, its soil grows grass.",
+				"Der Mars lebt. Seine Luft ist atembar, sein Boden trägt Gras.",
+				"A Mars él. A levegője belélegezhető, a talaján fű nő.");
+		add(rows, "terraform.intersolarsystem.about.warming",
+				"Greenhouse factories on the poles and mirrors in orbit: the frozen carbon dioxide boils off and holds the heat.",
+				"Treibhausfabriken an den Polen und Spiegel im Orbit: Das gefrorene Kohlendioxid verdampft und hält die Wärme.",
+				"Üvegházgáz-gyárak a sarkokon és tükrök a pályán: a fagyott szén-dioxid elpárolog, és megtartja a hőt.");
+		add(rows, "terraform.intersolarsystem.about.atmosphere",
+				"Oxygen cracked out of the regolith by the ton, pumped into the thickening air.",
+				"Sauerstoff, tonnenweise aus dem Regolith gespalten, in die dichter werdende Luft gepumpt.",
+				"Oxigén, tonnaszám kivonva a regolitból, a sűrűsödő levegőbe pumpálva.");
+		add(rows, "terraform.intersolarsystem.about.water",
+				"Ice from the comets dropped on the old basins: the first lakes in three billion years.",
+				"Eis von den Kometen auf die alten Becken geworfen: die ersten Seen seit drei Milliarden Jahren.",
+				"Üstökösjég ledobva a régi medencékre: az első tavak hárommilliárd év óta.");
+		add(rows, "terraform.intersolarsystem.about.life",
+				"Moss, grass and the seed bank, spread from the air: the soil is ready for them now.",
+				"Moos, Gras und die Samenbank, aus der Luft verteilt: Der Boden ist jetzt bereit für sie.",
+				"Moha, fű és a magbank, a levegőből szétszórva: a talaj most már készen áll rájuk.");
+		add(rows, "terraform.intersolarsystem.settling",
+				"Taking hold: about %s days of the outside clock left.",
+				"Wirkt ein: noch etwa %s Tage der Außenuhr.",
+				"Hatni kezd: még körülbelül %s nap a külső órán.");
+		add(rows, "terraform.intersolarsystem.deliver_hint",
+				"Deliveries may come in parts. Once all is in, the stage takes %s days to take hold.",
+				"Lieferungen dürfen in Teilen kommen. Wenn alles da ist, braucht die Stufe %s Tage, um zu wirken.",
+				"A szállítás jöhet részletekben. Ha minden megvan, a szakasznak %s nap kell, hogy hatni kezdjen.");
+		add(rows, "terraform.intersolarsystem.deliver",
+				"Deliver what I carry",
+				"Liefern, was ich trage",
+				"Leadom, amit hozok");
+		add(rows, "terraform.intersolarsystem.begun.warming",
+				"The mirrors unfold over Mars: the warming has begun.",
+				"Die Spiegel entfalten sich über dem Mars: Die Erwärmung hat begonnen.",
+				"A tükrök kinyílnak a Mars fölött: megkezdődött a melegítés.");
+		add(rows, "terraform.intersolarsystem.begun.atmosphere",
+				"The oxygen crackers start up across Mars.",
+				"Die Sauerstoffspalter laufen überall auf dem Mars an.",
+				"Beindulnak az oxigénbontók a Mars-szerte.");
+		add(rows, "terraform.intersolarsystem.begun.water",
+				"The first comet ice falls on Hellas Basin.",
+				"Das erste Kometeneis fällt auf das Hellas-Becken.",
+				"Az első üstökösjég lehull a Hellas-medencére.");
+		add(rows, "terraform.intersolarsystem.begun.life",
+				"The seed drones spread out over the wet ground.",
+				"Die Saatdrohnen schwärmen über den nassen Boden aus.",
+				"A vetődrónok szétrajzanak a nedves talaj fölött.");
+		add(rows, "terraform.intersolarsystem.took_hold.warming",
+				"Mars is warmer now: the nights are no longer lethal in hours.",
+				"Der Mars ist jetzt wärmer: Die Nächte töten nicht mehr in Stunden.",
+				"A Mars most melegebb: az éjszakák már nem ölnek meg órák alatt.");
+		add(rows, "terraform.intersolarsystem.took_hold.atmosphere",
+				"Mars has an atmosphere: thin, but it holds off much of the radiation.",
+				"Der Mars hat eine Atmosphäre: dünn, aber sie hält viel Strahlung ab.",
+				"A Marsnak légköre van: ritka, de a sugárzás nagy részét felfogja.");
+		add(rows, "terraform.intersolarsystem.took_hold.water",
+				"Water stands in the Martian basins; the soil darkens and softens.",
+				"Wasser steht in den Marsbecken; der Boden wird dunkel und weich.",
+				"Víz áll a marsi medencékben; a talaj sötétebb és puhább lesz.");
+		add(rows, "terraform.intersolarsystem.took_hold.life",
+				"Mars is green and its air can be breathed. A second Earth.",
+				"Der Mars ist grün, und seine Luft ist atembar. Eine zweite Erde.",
+				"A Mars zöld, a levegője belélegezhető. Második Föld.");
+		add(rows, "log.intersolarsystem.terraform",
+				"Terraforming Mars: stage done (%s).",
+				"Terraforming des Mars: Stufe fertig (%s).",
+				"Mars-terraformálás: kész szakasz (%s).");
+		add(rows, "advancement.intersolarsystem.shiplife.assistant",
+				"A Little Help",
+				"Ein bisschen Hilfe",
+				"Egy kis segítség");
+		add(rows, "advancement.intersolarsystem.shiplife.assistant.desc",
+				"Build an assistant drone and switch it on",
+				"Baue eine Assistenzdrohne und schalte sie ein",
+				"Építs egy asszisztens drónt, és kapcsold be");
+		add(rows, "item.intersolarsystem.assistant_drone",
+				"Assistant Drone",
+				"Assistenzdrohne",
+				"Asszisztens drón");
+		add(rows, "entity.intersolarsystem.assistant_drone",
+				"Assistant Drone",
+				"Assistenzdrohne",
+				"Asszisztens drón");
+		add(rows, "assistant.intersolarsystem.pip",
+				"Pip",
+				"Pip",
+				"Pip");
+		add(rows, "assistant.intersolarsystem.sub",
+				"Assistant drone",
+				"Assistenzdrohne",
+				"Asszisztens drón");
+		add(rows, "assistant.intersolarsystem.battery",
+				"Battery",
+				"Akku",
+				"Akkumulátor");
+		add(rows, "assistant.intersolarsystem.hull",
+				"Hull",
+				"Hülle",
+				"Burkolat");
+		add(rows, "assistant.intersolarsystem.mode.0",
+				"Following you, watching your body.",
+				"Folgt dir und behält deinen Körper im Blick.",
+				"Követ, és figyeli a testedet.");
+		add(rows, "assistant.intersolarsystem.mode.1",
+				"Waiting here.",
+				"Wartet hier.",
+				"Itt vár.");
+		add(rows, "assistant.intersolarsystem.mode.2",
+				"Following you and fetching loose items within eight blocks.",
+				"Folgt dir und holt lose Gegenstände im Umkreis von acht Blöcken.",
+				"Követ, és behozza a nyolc blokkon belül heverő tárgyakat.");
+		add(rows, "assistant.intersolarsystem.report",
+				"Radiation %s mSv/h · dose %s mSv · body %s °C · outside %s °C",
+				"Strahlung %s mSv/h · Dosis %s mSv · Körper %s °C · draußen %s °C",
+				"Sugárzás %s mSv/h · dózis %s mSv · test %s °C · kint %s °C");
+		add(rows, "assistant.intersolarsystem.hint",
+				"A battery cell in hand charges it. Sneak and right-click to pack it away.",
+				"Eine Akkuzelle in der Hand lädt sie. Schleichen und Rechtsklick packt sie ein.",
+				"Kézben tartott akkucellával feltöltöd. Lopakodva jobb klikk: elteszed.");
+		add(rows, "assistant.intersolarsystem.button.follow",
+				"Follow",
+				"Folgen",
+				"Kövess");
+		add(rows, "assistant.intersolarsystem.button.stay",
+				"Stay",
+				"Bleiben",
+				"Maradj");
+		add(rows, "assistant.intersolarsystem.button.collect",
+				"Collect",
+				"Sammeln",
+				"Gyűjts");
+		add(rows, "assistant.intersolarsystem.hello",
+				"%s: Hello! Systems green. I will keep an eye on you.",
+				"%s: Hallo! Systeme grün. Ich behalte dich im Auge.",
+				"%s: Szia! Minden rendszer zöld. Rajtad tartom a szemem.");
+		add(rows, "assistant.intersolarsystem.charged",
+				"%s: Battery at %s%%. Thank you!",
+				"%s: Akku bei %s%%. Danke!",
+				"%s: Akku %s%%-on. Köszönöm!");
+		add(rows, "assistant.intersolarsystem.battery_low",
+				"%s: Battery at %s%%. I will need a cell soon.",
+				"%s: Akku bei %s%%. Ich brauche bald eine Zelle.",
+				"%s: Akku %s%%-on. Hamarosan kell egy cella.");
+		add(rows, "assistant.intersolarsystem.not_yours",
+				"This drone answers to someone else.",
+				"Diese Drohne gehorcht jemand anderem.",
+				"Ez a drón valaki másnak engedelmeskedik.");
+		add(rows, "assistant.intersolarsystem.lost",
+				"%s went dark. Its salvage is all that is left.",
+				"%s ist erloschen. Nur sein Schrott bleibt.",
+				"%s elsötétült. Csak a roncsa maradt.");
+		add(rows, "assistant.intersolarsystem.warn.radiation",
+				"%s: Radiation %s mSv/h here! Find shelter.",
+				"%s: Strahlung %s mSv/h hier! Such Schutz.",
+				"%s: Itt %s mSv/h a sugárzás! Keress menedéket.");
+		add(rows, "assistant.intersolarsystem.warn.hot",
+				"%s: Your body is at %s °C: you are overheating!",
+				"%s: Dein Körper hat %s °C: Du überhitzt!",
+				"%s: A tested %s °C: túlmelegszel!");
+		add(rows, "assistant.intersolarsystem.warn.cold",
+				"%s: Your body is at %s °C: you are freezing!",
+				"%s: Dein Körper hat %s °C: Du erfrierst!",
+				"%s: A tested %s °C: kihűlsz!");
+		add(rows, "assistant.intersolarsystem.warn.air",
+				"%s: Your air is running out!%s",
+				"%s: Deine Luft geht aus!%s",
+				"%s: Fogy a levegőd!%s");
+		add(rows, "assistant.intersolarsystem.warn.wounded",
+				"%s: You are badly hurt. Treat it now!%s",
+				"%s: Du bist schwer verletzt. Versorge das jetzt!%s",
+				"%s: Súlyosan megsérültél. Lásd el most!%s");
+		add(rows, "assistant.intersolarsystem.warn.dose",
+				"%s: Your total dose is %s mSv. Half of a lethal one.",
+				"%s: Deine Gesamtdosis beträgt %s mSv. Die Hälfte einer tödlichen.",
+				"%s: Az összdózisod %s mSv. Ez a halálos fele.");
+		add(rows, "objective.intersolarsystem.station",
+				"Found a deep-space station",
+				"Gründe eine Raumstation",
+				"Alapíts mélyűri állomást");
+		add(rows, "objective.intersolarsystem.station.desc",
+				"Park the mothership at a station site (Earth, Mars, Jupiter or Saturn orbit, or round Proxima's worlds) and found one from the crane's panel.",
+				"Parke das Mutterschiff an einem Stationsplatz (Erd-, Mars-, Jupiter- oder Saturnorbit oder bei Proximas Welten) und gründe eine über das Kranpanel.",
+				"Parkold le az anyahajót egy állomáshelyen (Föld-, Mars-, Jupiter- vagy Szaturnusz-pálya, vagy a Proxima bolygói körül), és alapíts egyet a daru paneljéről.");
+		add(rows, "objective.intersolarsystem.terraform",
+				"Terraform Mars",
+				"Terraformiere den Mars",
+				"Terraformáld a Marsot");
+		add(rows, "objective.intersolarsystem.terraform.desc",
+				"From the mothership in Mars orbit: warming, atmosphere, water and life, each with its deliveries and its days.",
+				"Vom Mutterschiff im Marsorbit aus: Erwärmung, Atmosphäre, Wasser und Leben, jede Stufe mit ihren Lieferungen und Tagen.",
+				"Az anyahajóról, Mars-pályáról: melegítés, légkör, víz és élet, mindegyik a maga szállítmányával és napjaival.");
+		add(rows, "objective.intersolarsystem.elder_vaults",
+				"Open the Elders' vaults",
+				"Öffne die Gewölbe der Alten",
+				"Nyisd ki az Ősök boltozatait");
+		add(rows, "objective.intersolarsystem.elder_vaults.desc",
+				"Two halls older than the Vael, in the Kuiper belt and the Oort cloud: solve the light, sound and weight locks of each.",
+				"Zwei Hallen, älter als die Vael, im Kuipergürtel und in der Oortschen Wolke: Löse in jeder die Licht-, Klang- und Gewichtsschlösser.",
+				"Két csarnok, régebbi a vaeleknél, a Kuiper-övben és az Oort-felhőben: oldd meg mindkettőben a fény-, hang- és súlyzárat.");
+		add(rows, "objective.intersolarsystem.horizon",
+				"Down the well",
+				"Den Schacht hinab",
+				"Le a kútba");
+		add(rows, "objective.intersolarsystem.horizon.desc",
+				"As Kin, take the Council's horizon ship down to the edge of Umbra's horizon, and choose: cross, or come home.",
+				"Nimm als Verwandter das Horizontschiff des Rates hinab bis zum Rand von Umbras Horizont und wähle: hinüber oder heim.",
+				"Rokonként vidd le a Tanács horizonthajóját Umbra horizontjának pereméig, és dönts: átlépsz, vagy hazajössz.");
 		check(rows);
 		return List.copyOf(rows);
 	}

@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:shiplife/station_aboard",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:solar_panel"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.station_complete"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.station_complete.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

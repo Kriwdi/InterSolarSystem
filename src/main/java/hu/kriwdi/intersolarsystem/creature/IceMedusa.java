@@ -84,6 +84,17 @@ public class IceMedusa extends Monster {
 		return p.hasEffect(MobEffects.GLOWING);
 	}
 
+	/** A bell of jelly squeezes through cracks in the ice: it is not crushed against it, nor does it drown. */
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+		if (source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
+				|| source.is(net.minecraft.world.damagesource.DamageTypes.DROWN)
+				|| source.is(net.minecraft.tags.DamageTypeTags.IS_FREEZING)) {
+			return false;
+		}
+		return super.hurtServer(level, source, amount);
+	}
+
 	@Override
 	public boolean canBreatheUnderwater() {
 		return true;

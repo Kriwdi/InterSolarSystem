@@ -20,7 +20,7 @@ Ez az útmutató végigvezet a mod jelenlegi tartalmán: hogyan indulj, mit csin
 10. [Navigáció és utazás](#10-navigáció-és-utazás)
 11. [Űrruha és oxigén](#11-űrruha-és-oxigén)
 12. [Föld körüli pálya és az ISS](#12-föld-körüli-pálya-és-az-iss) · [Lakómodulok és áramhálózat](#12b-lakómodulok-és-áramhálózat)
-13. [A Hold](#13-a-hold) · [A Mars](#13b-a-mars) · [A Vénusz](#13c-a-vénusz) · [A Merkúr](#13d-a-merkúr) · [Kisbolygóöv és Ceres](#13e-a-kisbolygóöv-és-a-ceres) · [A Jupiter](#13f-a-jupiter) · [Io és Európa](#13g-az-io-és-az-európa) · [Űrruha-modulok](#13h-űrruha-modulok) · [Umbra és a vaelek](#13p-mellékküldetés-umbra-a-fekete-lyuk-és-a-vaelek) · [Vael hírnév és nyelv](#13q-a-vaelek-hírnév-és-nyelv)
+13. [A Hold](#13-a-hold) · [A Mars](#13b-a-mars) · [A Vénusz](#13c-a-vénusz) · [A Merkúr](#13d-a-merkúr) · [Kisbolygóöv és Ceres](#13e-a-kisbolygóöv-és-a-ceres) · [A Jupiter](#13f-a-jupiter) · [Io és Európa](#13g-az-io-és-az-európa) · [Űrruha-modulok](#13h-űrruha-modulok) · [Umbra és a vaelek](#13p-mellékküldetés-umbra-a-fekete-lyuk-és-a-vaelek) · [Vael hírnév és nyelv](#13q-a-vaelek-hírnév-és-nyelv) · [Óriások és égbolt-néző](#13z3-a-naprendszer-óriásai-és-az-égbolt-néző) · [Mélymező](#13z4-a-mélymező-generált-csillagrendszerek) · [Mélyűri állomások](#13z5-mélyűri-állomások) · [Az Ősök boltozatai](#13z6-az-ősök-boltozatai) · [Mars terraformálása](#13z7-a-mars-terraformálása) · [Asszisztens drón](#13z8-az-asszisztens-drón) · [Záró expedíció](#13z9-záró-expedíció-a-horizonthajó)
 14. [Hajtómű-fejlesztés](#14-hajtómű-fejlesztés)
 15. [Parancsok](#15-parancsok)
 16. [Tippek és gyakori kérdések](#16-tippek-és-gyakori-kérdések)
@@ -1500,6 +1500,134 @@ Rime tengerében és Hollow barlangjaiban élet van, és ennek egy része nagyon
 - **Féregbőr:** 3 bőrt ad.
 - **Vitorlázó-hártya:** fantomhártya lesz belőle.
 - **Sósangolna:** sütve étel.
+
+## 13z3. A Naprendszer óriásai és az égbolt-néző
+
+**Óriások a Naprendszerben.** Mindegyik a saját világában él, és ritkán jön:
+- **Égi bálna** (Jupiter): a felhőfedélzetek között úszik. Nem támad, de ha megsebzed, a farkával lesöpör a fedélzetről.
+- **Kénkolosszus** (Io): lávából emelkedik ki, kénes köpettel és földrengető dobbantással támad. Hűtött páncél nélkül ne menj közel.
+- **Jégmedúza** (Európa): rajban él a jég alatti tengerben. A fényt követi: lámpával a kezedben odajönnek, a csípésük bénít.
+- **Dűnecsapda** (Titán): a homok alatt les. Ha a homok gyűrűzni kezd a lábad alatt, ugorj el.
+- **Savraj** (Vénusz): savcseppek felhője a felhőrétegben. Marja a ruhát.
+- A **Mély Kórus** (Rime) is új formát kapott.
+
+**A gázóriások.** A Szaturnusz, az Uránusz és a Neptunusz felhőfedélzetei hatsávos időjárást és mély ködöt kaptak. A Szaturnusz gyűrűiből a bolygó betölti az égbolt felét.
+
+**Égbolt-néző (a távcső).** A megfigyelőtávcső jobb klikkre égbolt-nézőt nyit:
+- csillagok, galaxisok (Androméda és szomszédai), ködök és bolygók fázissal;
+- **fotózás:** egy célt elég sokáig tarts a kereszt közepén, és a fotó az albumba kerül;
+- a katalógus és a ritka célok advancementet adnak;
+- a mélymező halvány csillagait csak **egy másik csillagtól** nézve lehet felfedezni.
+
+**A Nap közelről (Héliosz).** Ahogy közeledsz, a korong nő, a vonzás a távolság négyzetével erősödik, és nő a hő és a sugárzás is. Van egy pont, ahonnan **nincs visszaút**.
+
+## 13z4. A mélymező: generált csillagrendszerek
+
+Négy csillagrendszer, amit a világ magja generál: a csillag neve, osztálya és a távolsága (5–13 fényév) minden világban más.
+- **Felfedezés:** a távcsővel, a Proxima-rendszerből vagy az Alfa Centauri mellől nézve. Amíg nem fedezted fel, a navigáció nem mutatja.
+- **Út:** csak anyahajóval, 7-es hajtóműszinttől. Hónapokig tart.
+- **Veszélyek** világonként: perzselő hőség, napkitörések, erős sugárzás vagy halálos hideg éjszaka.
+- Mindegyiken áll egy **Vető-szonda**: a hajó, amely a Proximához vitte a legénységet, évtizedekkel korábban ezeket a szondákat dobta le. Van köztük felborult, vízbe süllyedt, kráterperemen álló és benőtt is. A raktérben láda és napló van.
+
+## 13z5. Mélyűri állomások
+
+Állomást az anyahajóról lehet alapítani, ha **állomáshelyen parkol**: Föld-, Mars-, Jupiter- és Szaturnusz-pálya, illetve a Proxima b, c és d körül. A daru panelján megjelenik az **Állomás** gomb.
+
+**Alapítás.** A mag: 24 titánlemez, 32 rácselem, 16 állomásüveg, 8 áramkör, 16 alumíniumrúd. A daru felépíti, a lift felvisz.
+
+**Modulok** (a fő konzolról, mindegyik saját anyagigénnyel):
+
+| Modul | Mit ad |
+|---|---|
+| Lakó | ágyak, újraéledési pont |
+| Gyár | anyagot termel |
+| Raktár | a raktér 384-ről 4096 tárgyra nő |
+| Üvegház | élelem és oxigén |
+| Napelem | áram (a Naptól távolodva egyre kevesebb: Föld 6, Mars 4, Jupiter 2, Szaturnusz 1, Proxima 3) |
+| Reaktor | 8 áram, amíg van fűtőrúd (egy rúd 6 nap) |
+| Labor | kutatási adat |
+| Dokk | komp a többi állomásra, készlet |
+| Védelem | lassabb kopás, kevesebb hiba, nincs meteortalálat |
+| Gyengélkedő | teljes gyógyítás, elsősegély-csomagok |
+
+- **Áram nélkül** az állomás áll.
+- **Kopás:** naponta 2–5% (védelemmel 1–2%). 45% fölött jönnek a hibák, és védelem nélkül meteor is eltalálhatja.
+- **Szerviz:**
+  - javítás javítótáblával és javítókészlettel;
+  - felújítás (−40% kopás);
+  - tankolás;
+  - pihenés.
+- **Komp** (a dokkról): a Naprendszeren belül a távolság szerint fizetsz finomított üzemanyagot, a Proxima bolygói között 2-t, a két csillag között 24-et. Ha az anyahajó ott parkol, a lift ingyen visz.
+- Az állomás akkor is dolgozik, amikor nem vagy ott (egyszerre legfeljebb 30 napot pótol be).
+
+## 13z6. Az Ősök boltozatai
+
+A vaeleknél is régebbi nép két csarnokot hagyott a Naprendszer peremén: egyet a **Kuiper-övben**, egyet az **Oort-felhőben**, a leszállóhelytől pár száz blokkra, egy-egy üstökösön.
+- A csarnokban **van gravitáció**, a köve nem bontható.
+- A magot kriptonsötét obszidiánajtó zárja. Fölötte három lámpa: zárnként egy.
+
+**Fényzár** (nyugati fal): 3×3 lámpa. Egy érintés a lámpát és a szomszédait is átbillenti, az Oort-boltozatban az átlósakat is. Ha mind ég, nyitva.
+**Hangzár** (keleti fal): kongasd meg a harangot, és figyeld a dallamot a négy csengőn. Aztán játszd vissza. Hamis hangra a csarnok visszasikolt (sebez és elsötétít), és elölről kell kezdeni. A dallam a Kuiperben 5, az Oortban 7 hang.
+**Súlyzár** (középen, a mágneskő): a tömegeket egyenként a bal vagy a jobb karra teszed. Minden tömeg a saját karhosszán lóg: **tömeg × kar** húzza le az oldalát. Ha a végén nem vízszintes a mérleg, átbillen, és a csarnok vonzása meglódít mindenkit.
+
+Ha mindhárom nyitva, leomlik az ajtó. Bent van az Ősök ládája, egy üzenet (ami a horizont-expedícióhoz vezet), és vael-hírnév is jár érte.
+
+## 13z7. A Mars terraformálása
+
+Ha az anyahajó **Mars-pályán** parkol, a daru panelján megjelenik a **Mars terraformálása** gomb.
+
+| Szakasz | Anyag | Beálláshoz | Hatás |
+|---|---|---|---|
+| Melegítés | 8 hőmodul, 96 finomított üzemanyag, 24 titánlemez | 8 nap | melegebb éjszakák |
+| Légkör | 64 oxigénpalack, 24 akkucella, 32 áramkör | 12 nap | a sugárzás jó része elnyelődik |
+| Víz | 64 tiszta víz kanna, 128 tömörjég, 32 rácselem | 16 nap | a talaj sötétedik, nedves lesz |
+| Élet | 24 biominta, 64 moha, 64 búzamag, 64 csontliszt | 20 nap | fű, moha, **belélegezhető levegő** |
+
+- Leadni részletekben is lehet: a panel mutatja, mi van már meg.
+- Ha minden megvan, a hatás a **külső órán** napról napra erősödik. A horizont-expedíció ideje is beleszámít.
+- A végén a Marson nappal kb. 23 °C, éjjel −8 °C van, a sugárzás az eredeti 20%-a, és sisak nélkül is lehet lélegezni.
+
+## 13z8. Az asszisztens drón
+
+Recept: 2 áramkör, villámhárító, 2 titánlemez, adatmag, 2 akkucella és izzókőpor. Egy blokkra kattintva bekapcsol, és **hozzád kötődik**.
+- **Követ** a vállad mellett. Ha 32 blokknál messzebb maradna, utánad ugrik, és világot vált veled.
+- Sötétben a lámpája **éjjellátást** ad.
+- **Figyelmeztet** (fajtánként legfeljebb percenként):
+  - erős sugárzás;
+  - túlhevülés vagy kihűlés;
+  - fogyó levegő;
+  - súlyos sérülés;
+  - a halálos dózis fele.
+- **Jobb klikkre** panelt nyit:
+  - akku és burkolat;
+  - mód: követ, vár vagy gyűjt;
+  - jelentés a testedről (dózisteljesítmény, összdózis, testhő, külső hőmérséklet).
+- **Gyűjtő módban** 8 blokkon belül behozza a heverő tárgyakat.
+- **Akku:** félpercenként 1%. Egy akkucella a kezedben 50%-ot tölt. Lemerülve leszáll és vár.
+- **Elrakás:** guggolva jobb klikk. Az akku és a sérülés megmarad.
+- Ha szétlövik, elveszett.
+
+## 13z9. Záró expedíció: a horizonthajó
+
+**Rokon** szinten a vaelek paneljén megjelenik a **Horizonthajó** gomb. A Tanács kölcsönadja a hajót; az ereszkedés **egy szingularitáscellába** kerül.
+
+| Mélység | Idő odakint fedélzeti másodpercenként | Veszély a kupolán kívül |
+|---|---|---|
+| Fotongyűrű | 6 másodperc | halálos sugárzás |
+| Lencsézett mélység | 1 perc | hányinger és sugárzás |
+| A horizont pereme | 10 perc | árapály: széttép |
+
+- A fedélzet közepén a **kormánykonzol** visz lejjebb vagy vissza. A képernyő alján két óra fut: a fedélzeti idő és a kinti.
+- **Odakint megy tovább az idő:**
+  - a Földön forog a nap;
+  - az állomások termelnek és kopnak;
+  - a terraformálás halad.
+- Hazatérve a hajó megmondja, mennyi idő telt el.
+- A **peremen** két választás van:
+  - **Átlépés:** az utazóért lámpát gyújtanak a Halón.
+  - **Visszafordulás** az Ősök kapszulájával, a hazahozott üzenettel. Ez +40 vael-hírnévvel is jár.
+  - Mindkettő után a Halón ébredsz, és a lore elmondja a többit.
+- Ha lent meghalsz, otthon ébredsz, és megtudod, mennyi idő telt el.
 
 ## 13h. Űrruha-modulok
 

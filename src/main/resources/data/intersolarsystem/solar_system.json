@@ -333,6 +333,46 @@
       "min_tier": 7,
       "via_mothership": true,
       "hidden": true
+    },
+    {
+      "id": "deep_1",
+      "kind": "planet",
+      "transfer_days": 52000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
+    },
+    {
+      "id": "deep_2",
+      "kind": "planet",
+      "transfer_days": 56000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
+    },
+    {
+      "id": "deep_3",
+      "kind": "planet",
+      "transfer_days": 60000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
+    },
+    {
+      "id": "deep_4",
+      "kind": "planet",
+      "transfer_days": 64000,
+      "synodic_days": 365,
+      "status": "landing",
+      "min_tier": 7,
+      "via_mothership": true,
+      "hidden": true
     }
   ]
 }

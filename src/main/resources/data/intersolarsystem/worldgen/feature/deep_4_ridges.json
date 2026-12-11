@@ -1,0 +1,8 @@
+{
+  "type": "intersolarsystem:moon_terrain",
+  "style": "canyons",
+  "primary": "minecraft:stone",
+  "secondary": "minecraft:moss_block",
+  "accent": "minecraft:glow_lichen",
+  "height": 24
+}

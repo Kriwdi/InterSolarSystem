@@ -79,7 +79,7 @@ public final class Spaceports {
 		return BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
 	}
 
-	private static Component name(String id) {
+	static Component name(String id) {
 		return item(id).getDefaultInstance().getHoverName();
 	}
 

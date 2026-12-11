@@ -115,6 +115,9 @@ public final class VaelPanels {
 		p.button(Component.translatable("vael.intersolarsystem.button.talk"), () -> talk(vael, player));
 		p.button(Component.translatable("vael.intersolarsystem.button.gift"), () -> gift(vael, player));
 		p.button(Component.translatable("vael.intersolarsystem.button.tasks"), () -> tasks(vael, player, null));
+		if (tier == Tier.KIN) {
+			p.button(Component.translatable("horizon.intersolarsystem.button"), () -> HorizonExpedition.offer(player));
+		}
 		p.open(player);
 	}
 

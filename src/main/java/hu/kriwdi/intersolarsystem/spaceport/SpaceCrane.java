@@ -161,6 +161,11 @@ public final class SpaceCrane extends SavedData {
 
 	// ---------------------------------------------------------------- the console
 	public void console(ServerLevel level, BlockPos pos, ServerPlayer player, ItemStack held) {
+		if (level.dimension().equals(ShipDimensions.OUTPOST)) {
+			// A deep-space station's own crane, in its hub.
+			Stations.console(level, pos, player);
+			return;
+		}
 		if (!level.dimension().equals(ShipDimensions.MOTHERSHIP) || !Mothership.get(level.getServer()).built()) {
 			player.sendOverlayMessage(Component.translatable("space_crane.intersolarsystem.not_aboard"));
 			return;
@@ -178,6 +183,13 @@ public final class SpaceCrane extends SavedData {
 			for (Module m : Module.values()) {
 				panel.check(true, m.title()).line(ConsolePanel.Tone.HINT,
 						Component.translatable("space_crane.intersolarsystem.effect." + m.id()));
+			}
+			if (Stations.siteHere(level.getServer())) {
+				panel.button(Component.translatable("station.intersolarsystem.button.station"),
+						() -> Stations.mothershipPanel(level, pos, player));
+			}
+			if (Terraforming.here(level.getServer())) {
+				panel.button(Component.translatable("terraform.intersolarsystem.button"), () -> Terraforming.panel(player));
 			}
 			panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
@@ -248,6 +260,13 @@ public final class SpaceCrane extends SavedData {
 					panel(level, pos, player);
 				}
 			});
+		}
+		if (Stations.siteHere(level.getServer())) {
+			panel.button(Component.translatable("station.intersolarsystem.button.station"),
+					() -> Stations.mothershipPanel(level, pos, player));
+		}
+		if (Terraforming.here(level.getServer())) {
+			panel.button(Component.translatable("terraform.intersolarsystem.button"), () -> Terraforming.panel(player));
 		}
 		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}

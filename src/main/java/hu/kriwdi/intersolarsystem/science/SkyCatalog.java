@@ -127,6 +127,10 @@ public final class SkyCatalog {
 		for (MoonOrbit m : MOONS) {
 			all.add(new Target(m.id(), Kind.MOON, 0, 0, 0, 0, m.colour(), m.planet(), m.radiusKm(), 1.0));
 		}
+		// The deep field's stars: where they stand comes from the seed (DeepSystems), so only the slot is fixed here.
+		for (String id : hu.kriwdi.intersolarsystem.space.DeepSystems.IDS) {
+			all.add(new Target(id, Kind.STAR, 0, 0, 0.0, 4.0, 0xFFFFE0C0, "", 0, 1.0));
+		}
 		TARGETS = List.copyOf(all);
 	}
 
@@ -233,6 +237,14 @@ public final class SkyCatalog {
 	 * from there (the Sun's planets from another star, the planet the observer is at).
 	 */
 	public static double[] seen(Target t, Observer o, double day) {
+		if (hu.kriwdi.intersolarsystem.space.DeepSystems.is(t.id())) {
+			// Faint stars lost in the glare of nearer ones from home; round another star, a telescope picks them out.
+			if (!o.interstellar()) {
+				return null;
+			}
+			var s = hu.kriwdi.intersolarsystem.space.DeepSystems.of(t.id());
+			return new double[] {s.ra(), s.dec(), 0.0, 1, 0, 0.3};
+		}
 		if (t.kind() != Kind.PLANET && t.kind() != Kind.MOON && !t.id().equals("sun")) {
 			if (t.id().equals("umbra") && o.interstellar()) {
 				// From Proxima the black hole is near: a dark disc ringed by bent light, far off Alpha Centauri.

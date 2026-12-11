@@ -110,13 +110,17 @@ public final class SpaceEnvironment {
 					: mars ? MARS_GRAVITY_FACTOR
 					: interior && ship.condition(ShipSubsystem.STABILIZER) < STABILISER_FAILURE
 							? FAILED_STABILISER_GRAVITY_FACTOR : 0.0;
+			if (far.isPresent() && far.get().zeroG() && hu.kriwdi.intersolarsystem.ruins.ElderVaults.inside(player)) {
+				gravity = 0.0;
+			}
 			setModifier(player, Attributes.GRAVITY, GRAVITY_ID, gravity, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 			setModifier(player, Attributes.SAFE_FALL_DISTANCE, FALL_ID, gravity != 0.0 ? 256.0 : 0.0,
 					AttributeModifier.Operation.ADD_VALUE);
 			if (player.isCreative() || player.isSpectator()) {
 				continue;
 			}
-			if (far.isPresent() && Worlds.breathable(far.get())) {
+			if ((far.isPresent() && Worlds.breathable(far.get()))
+					|| (mars && hu.kriwdi.intersolarsystem.spaceport.Terraforming.breathable(server))) {
 				VacuumBreathing.breatheAir(player, now);
 			} else if ((orbit || moon || mars || far.isPresent())
 					&& hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(player.level(), player.blockPosition())) {

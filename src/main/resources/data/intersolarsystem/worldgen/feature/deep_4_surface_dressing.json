@@ -1,0 +1,14 @@
+{
+  "type": "intersolarsystem:planet_surface",
+  "base": "minecraft:dirt",
+  "top": "minecraft:moss_block",
+  "alt": "minecraft:warped_nylium",
+  "alt_chance": 0.08,
+  "under": "minecraft:dirt",
+  "depth": 3,
+  "patch": "minecraft:crimson_nylium",
+  "patch_scale": 70,
+  "patch_cut": 0.7,
+  "ore": "minecraft:emerald_ore",
+  "ore_chance": 80
+}

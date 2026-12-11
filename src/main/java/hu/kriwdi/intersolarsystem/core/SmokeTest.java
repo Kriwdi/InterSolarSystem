@@ -773,8 +773,8 @@ public final class SmokeTest {
 				vanillaShown++;
 			}
 		}
-		if (modAdvancements != 94 || vanillaShown != 0) {
-			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 94), {} vanilla still shown", modAdvancements,
+		if (modAdvancements != 118 || vanillaShown != 0) {
+			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 118), {} vanilla still shown", modAdvancements,
 					vanillaShown);
 		} else {
 			LOGGER.info("[SMOKETEST] advancements OK: {}", modAdvancements);
@@ -840,9 +840,198 @@ public final class SmokeTest {
 			}
 		}
 		checkSolarGiants(server);
+		checkStations(server);
+		checkHorizon(server);
+		checkElders(server);
+		checkTerraforming(server);
+		checkAssistant(server);
 	}
 
 	/** Each of the Solar System's giants, placed where it lives, survives five seconds of its own AI there. */
+	/**
+	 * Deep-space stations: a station at Mars with every module stands block for block, runs its days on power
+	 * (producing into the hold, wearing, failing), and one without power makes nothing.
+	 */
+	private static void checkAssistant(MinecraftServer server) {
+		ServerLevel level = server.overworld();
+		var drone = hu.kriwdi.intersolarsystem.creature.Creatures.ASSISTANT_DRONE.create(level,
+				net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		if (drone == null) {
+			LOGGER.error("[SMOKETEST-FAIL] the assistant drone could not be created");
+			return;
+		}
+		drone.snapTo(0.5, 200, 0.5, 0, 0);
+		level.addFreshEntity(drone);
+		double y0 = drone.getY();
+		for (int t = 0; t < 100; t++) {
+			drone.tick();
+		}
+		boolean ok = drone.isAlive() && drone.battery() == hu.kriwdi.intersolarsystem.creature.AssistantDrone.MAX_BATTERY
+				&& Math.abs(drone.getY() - y0) < 3.0
+				&& net.minecraft.core.registries.BuiltInRegistries.RECIPE_SERIALIZER != null
+				&& server.getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(
+						net.minecraft.core.registries.Registries.RECIPE, hu.kriwdi.intersolarsystem.core.ModIds.id(
+								"assistant_drone"))).isPresent();
+		if (!ok) {
+			LOGGER.error("[SMOKETEST-FAIL] assistant drone: alive {}, battery {}, drifted {} blocks, or no recipe",
+					drone.isAlive(), drone.battery(), drone.getY() - y0);
+		} else {
+			LOGGER.info("[SMOKETEST] assistant drone OK: hovers, battery {}", drone.battery());
+		}
+		drone.discard();
+	}
+
+	private static void checkTerraforming(MinecraftServer server) {
+		var T = hu.kriwdi.intersolarsystem.spaceport.Terraforming.class;
+		float cold = hu.kriwdi.intersolarsystem.spaceport.Terraforming.temperature(server, true, 0.0F);
+		for (int i = 0; i < 4; i++) {
+			hu.kriwdi.intersolarsystem.spaceport.Terraforming.testAdvance(server);
+		}
+		float level = hu.kriwdi.intersolarsystem.spaceport.Terraforming.level(server);
+		float warm = hu.kriwdi.intersolarsystem.spaceport.Terraforming.temperature(server, true, 0.0F);
+		boolean air = hu.kriwdi.intersolarsystem.spaceport.Terraforming.breathable(server);
+		ServerLevel mars = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MARS);
+		int green = 0;
+		if (mars != null) {
+			BlockPos at = new BlockPos(300, 0, 300);
+			for (int cx = -3; cx <= 3; cx++) {
+				for (int cz = -3; cz <= 3; cz++) {
+					mars.getChunk((at.getX() >> 4) + cx, (at.getZ() >> 4) + cz);
+				}
+			}
+			green = hu.kriwdi.intersolarsystem.spaceport.Terraforming.testGreen(mars, at);
+		}
+		if (level < 4.0F || !air || warm <= cold + 50.0F || green == 0) {
+			LOGGER.error("[SMOKETEST-FAIL] terraforming: level {}, breathable {}, night {} -> {}, {} soil blocks changed",
+					level, air, cold, warm, green);
+		} else {
+			LOGGER.info("[SMOKETEST] terraforming OK: stage {}, nights {} -> {} C, {} soil blocks greened ({})",
+					hu.kriwdi.intersolarsystem.spaceport.Terraforming.stage(server), cold, warm, green, T.getSimpleName());
+		}
+	}
+
+	private static void checkElders(MinecraftServer server) {
+		for (var v : hu.kriwdi.intersolarsystem.ruins.ElderVaults.ALL) {
+			ServerLevel level = server.getLevel(v.world().dimension());
+			if (level == null) {
+				LOGGER.error("[SMOKETEST-FAIL] no level for the {} vault", v.id());
+				continue;
+			}
+			hu.kriwdi.intersolarsystem.space.Worlds.ensureSites(level, v.world());
+			BlockPos o = v.origin();
+			if (!level.getBlockState(o.offset(0, 1, -8)).is(net.minecraft.world.level.block.Blocks.CRYING_OBSIDIAN)
+					|| !level.getBlockState(o.offset(0, 2, 3)).is(net.minecraft.world.level.block.Blocks.LODESTONE)
+					|| !level.getBlockState(o.offset(16, 2, -3)).is(net.minecraft.world.level.block.Blocks.AMETHYST_BLOCK)) {
+				LOGGER.error("[SMOKETEST-FAIL] the {} vault is not where ElderVaults expects it ({}: {}, {}, {})", v.id(), o,
+						level.getBlockState(o.offset(0, 1, -8)), level.getBlockState(o.offset(0, 2, 3)),
+						level.getBlockState(o.offset(16, 2, -3)));
+				continue;
+			}
+			boolean light = hu.kriwdi.intersolarsystem.ruins.ElderVaults.testSolve(level, v,
+					hu.kriwdi.intersolarsystem.ruins.ElderVaults.LIGHT);
+			boolean weight = hu.kriwdi.intersolarsystem.ruins.ElderVaults.testSolve(level, v,
+					hu.kriwdi.intersolarsystem.ruins.ElderVaults.WEIGHT);
+			boolean sound = hu.kriwdi.intersolarsystem.ruins.ElderVaults.testSolve(level, v,
+					hu.kriwdi.intersolarsystem.ruins.ElderVaults.SOUND);
+			boolean open = hu.kriwdi.intersolarsystem.ruins.ElderVaults.open(server, v)
+					&& level.getBlockState(o.offset(0, 2, -8)).isAir();
+			if (!light || !weight || !sound || !open) {
+				LOGGER.error("[SMOKETEST-FAIL] the {} vault: light {}, weight {}, sound {}, door open {}", v.id(), light,
+						weight, sound, open);
+			} else {
+				LOGGER.info("[SMOKETEST] {} vault OK: all three locks solvable, the core opens", v.id());
+			}
+		}
+	}
+
+	private static void checkHorizon(MinecraftServer server) {
+		var H = hu.kriwdi.intersolarsystem.vael.HorizonExpedition.class;
+		ServerLevel deep = server.getLevel(hu.kriwdi.intersolarsystem.vael.HorizonExpedition.HORIZON);
+		if (deep == null) {
+			LOGGER.error("[SMOKETEST-FAIL] the horizon dimension is missing");
+			return;
+		}
+		if (hu.kriwdi.intersolarsystem.spaceport.Blueprint.of("station_horizon_deck").isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] the horizon deck blueprint is empty");
+			return;
+		}
+		int consoles = 0;
+		for (var zone : hu.kriwdi.intersolarsystem.vael.HorizonExpedition.Zone.values()) {
+			hu.kriwdi.intersolarsystem.vael.HorizonExpedition.ensureDeck(deep, zone);
+			BlockPos helm = zone.deck().offset(0, 1, -5);
+			if (deep.getBlockState(helm).is(hu.kriwdi.intersolarsystem.content.ModBlocks.NAVIGATION_CONSOLE)) {
+				consoles++;
+			} else {
+				LOGGER.error("[SMOKETEST-FAIL] no helm on the {} deck at {} ({})", zone.id, helm, deep.getBlockState(helm));
+			}
+			if (deep.getBlockState(zone.deck()).isAir() || deep.getBlockState(zone.deck().offset(0, 1, 3)).isSolid()) {
+				LOGGER.error("[SMOKETEST-FAIL] the {} deck has no floor or its arrival spot is blocked", zone.id);
+			}
+			if (hu.kriwdi.intersolarsystem.vael.HorizonExpedition.Zone.at(zone.x + 7) != zone) {
+				LOGGER.error("[SMOKETEST-FAIL] horizon zone lookup is wrong for {}", zone.id);
+			}
+		}
+		if (!hu.kriwdi.intersolarsystem.ship.ShipDimensions.pressurized(hu.kriwdi.intersolarsystem.vael.HorizonExpedition.HORIZON)) {
+			LOGGER.error("[SMOKETEST-FAIL] the horizon decks are not pressurized");
+		}
+		LOGGER.info("[SMOKETEST] horizon OK: {} decks with a helm ({})", consoles, H.getSimpleName());
+	}
+
+	private static void checkStations(MinecraftServer server) {
+		ServerLevel outpost = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.OUTPOST);
+		if (outpost == null) {
+			LOGGER.error("[SMOKETEST-FAIL] the outpost dimension is missing");
+			return;
+		}
+		var all = java.util.EnumSet.allOf(hu.kriwdi.intersolarsystem.spaceport.Stations.Module.class);
+		var st = hu.kriwdi.intersolarsystem.spaceport.Stations.testBuild(server, "mars_orbit", all);
+		BlockPos hub = hu.kriwdi.intersolarsystem.spaceport.Stations.hub("mars_orbit");
+		int wrong = 0;
+		int total = 0;
+		for (String part : java.util.List.of("station_core", "station_reactor", "station_solar", "station_dock")) {
+			var blocks = hu.kriwdi.intersolarsystem.spaceport.Blueprint.of(part);
+			if (blocks.isEmpty()) {
+				LOGGER.error("[SMOKETEST-FAIL] station blueprint {} is empty", part);
+			}
+			java.util.Map<BlockPos, net.minecraft.world.level.block.state.BlockState> last = new java.util.HashMap<>();
+			for (var e : blocks) {
+				last.put(hu.kriwdi.intersolarsystem.spaceport.Blueprint.place(hub, net.minecraft.world.level.block.Rotation.NONE, e), e.state());
+			}
+			for (var e : last.entrySet()) {
+				total++;
+				if (!outpost.getBlockState(e.getKey()).getBlock().equals(e.getValue().getBlock())) {
+					wrong++;
+				}
+			}
+		}
+		if (!outpost.getBlockState(hu.kriwdi.intersolarsystem.spaceport.Stations.console("mars_orbit"))
+				.is(hu.kriwdi.intersolarsystem.content.UrbanBlocks.SPACE_CRANE_CONSOLE)) {
+			LOGGER.error("[SMOKETEST-FAIL] the station's console is not in its hub");
+		}
+		hu.kriwdi.intersolarsystem.spaceport.Stations.testService(server, "mars_orbit", 30);
+		hu.kriwdi.intersolarsystem.spaceport.Stations.testDays(server, "mars_orbit", 12, 7L);
+		int held = st.hold().values().stream().mapToInt(Integer::intValue).sum();
+		int worn = all.stream().mapToInt(st::wear).max().orElse(0);
+		LOGGER.info("[SMOKETEST] station at Mars: {} of {} blocks right, powered {}, hold {} items, fuel {} days, "
+				+ "most worn {}%, failed {}", total - wrong, total, st.powered(), held, st.fuelDays(), worn, st.faulty());
+		if (wrong > total / 20 || !st.powered() || held < 50 || st.fuelDays() != 18 || worn <= 0) {
+			LOGGER.error("[SMOKETEST-FAIL] the station does not run");
+		}
+		var bare = hu.kriwdi.intersolarsystem.spaceport.Stations.testBuild(server, "jupiter_orbit",
+				java.util.EnumSet.of(hu.kriwdi.intersolarsystem.spaceport.Stations.Module.GREENHOUSE,
+						hu.kriwdi.intersolarsystem.spaceport.Stations.Module.FACTORY));
+		hu.kriwdi.intersolarsystem.spaceport.Stations.testDays(server, "jupiter_orbit", 3, 3L);
+		if (bare.powered() || !bare.hold().isEmpty()) {
+			LOGGER.error("[SMOKETEST-FAIL] a station without power still works");
+		} else {
+			LOGGER.info("[SMOKETEST] stations OK: one without power stands idle");
+		}
+		if (hu.kriwdi.intersolarsystem.spaceport.Stations.shuttleCost("earth_orbit", "proxima_b_orbit") <= 10
+				|| hu.kriwdi.intersolarsystem.spaceport.Stations.shuttleCost("earth_orbit", "mars_orbit") > 3) {
+			LOGGER.error("[SMOKETEST-FAIL] shuttle fares are off");
+		}
+	}
+
 	private static void checkSolarGiants(MinecraftServer server) {
 		// The sky whale over Jupiter's ammonia deck: still aloft after five seconds.
 		ServerLevel jupiter = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.JUPITER.dimension());
@@ -893,7 +1082,8 @@ public final class SmokeTest {
 					LOGGER.info("[SMOKETEST] ice medusa after 5 s: alive {}, in water {}", medusa.isAlive(),
 							medusa.isInWater());
 					if (!medusa.isAlive() || !medusa.isInWater()) {
-						LOGGER.error("[SMOKETEST-FAIL] the ice medusa does not live in Europa's sea");
+						LOGGER.error("[SMOKETEST-FAIL] the ice medusa does not live in Europa's sea (last hurt by {})",
+								medusa.getLastDamageSource() == null ? "nothing" : medusa.getLastDamageSource().getMsgId());
 					}
 					medusa.discard();
 				}

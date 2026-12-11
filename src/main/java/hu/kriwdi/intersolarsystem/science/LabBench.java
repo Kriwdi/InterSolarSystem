@@ -47,7 +47,7 @@ public final class LabBench {
 	/** 0..3: the lab's power aboard a ship; a station's bench on a planet runs at 1. */
 	static int labShare(ServerPlayer player) {
 		var dim = player.level().dimension();
-		if (dim.equals(ShipDimensions.INTERIOR) || dim.equals(ShipDimensions.MOTHERSHIP)) {
+		if (ShipDimensions.pressurized(dim)) {
 			return (int) Math.round(ShipLife.labFactor(player.level().getServer()) * 3);
 		}
 		return 1;
@@ -182,7 +182,7 @@ public final class LabBench {
 		}
 	}
 
-	static void xp(ServerPlayer player, int amount) {
+	public static void xp(ServerPlayer player, int amount) {
 		ExperienceOrb.award((net.minecraft.server.level.ServerLevel) player.level(), player.position(), amount);
 	}
 }

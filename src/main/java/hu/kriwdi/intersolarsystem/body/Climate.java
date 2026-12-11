@@ -68,7 +68,7 @@ public final class Climate {
 	static float surroundings(ServerLevel level, BlockPos pos, boolean open, long now) {
 		ResourceKey<Level> dim = level.dimension();
 		float light = daylight(level);
-		if (dim.equals(ShipDimensions.INTERIOR) || dim.equals(ShipDimensions.MOTHERSHIP)) {
+		if (ShipDimensions.pressurized(dim)) {
 			return 21.0F;
 		}
 		if (hu.kriwdi.intersolarsystem.habitat.Habitats.pressurized(level, pos)) {
@@ -82,7 +82,7 @@ public final class Climate {
 			return open ? mix(-150.0F, 110.0F, light) : -20.0F;
 		}
 		if (dim.equals(ShipDimensions.MARS)) {
-			return open ? mix(-80.0F, -5.0F, light) : -30.0F;
+			return hu.kriwdi.intersolarsystem.spaceport.Terraforming.temperature(level.getServer(), open, light);
 		}
 		if (dim.equals(ShipDimensions.ORBIT)) {
 			return open ? mix(-120.0F, 100.0F, light) : 0.0F;
@@ -103,6 +103,7 @@ public final class Climate {
 						hu.kriwdi.intersolarsystem.space.StarWell.distance(pos.getX(), pos.getZ()));
 				yield open ? Math.min(6000.0F, 900.0F * k) : 18.0F + Math.max(0.0F, k - 1.0F) * 30.0F;
 			}
+			case "deep_1", "deep_2", "deep_3", "deep_4" -> hu.kriwdi.intersolarsystem.space.DeepSystems.temperature(body, open, light, y);
 			case "rime" -> y < 70 ? 2.0F : open ? -210.0F : -50.0F;
 			// Hollow: a thin cold air above, warm and damp in the caverns (the burrowers' heat).
 			case "hollow" -> open ? mix(-40.0F, 5.0F, light) : 14.0F;
@@ -207,8 +208,7 @@ public final class Climate {
 			ambient += hu.kriwdi.intersolarsystem.weather.EarthWeather.chill(level, pos, open);
 			conductance *= hu.kriwdi.intersolarsystem.weather.EarthWeather.wind(level, pos, open);
 		}
-		boolean vacuum = !level.dimension().equals(Level.OVERWORLD) && !level.dimension().equals(ShipDimensions.INTERIOR)
-				&& !level.dimension().equals(ShipDimensions.MOTHERSHIP)
+		boolean vacuum = !level.dimension().equals(Level.OVERWORLD) && !ShipDimensions.pressurized(level.dimension())
 				&& Worlds.byDimension(level.dimension()).map(w -> !Worlds.breathable(w)).orElse(true);
 		if (nearHeat(level, pos)) {
 			// A fire's warmth; in a vacuum only radiant heat, and much less of it.

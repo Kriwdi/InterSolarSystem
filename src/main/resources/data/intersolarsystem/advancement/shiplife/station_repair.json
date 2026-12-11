@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/station_aboard",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:repair_kit"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.station_repair"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.station_repair.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

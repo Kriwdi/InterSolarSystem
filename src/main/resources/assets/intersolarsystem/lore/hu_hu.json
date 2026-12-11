@@ -838,6 +838,44 @@
     "> naplo\nMinden levelet bemásoltam a kabin memóriájába, a címekkel együtt. Lehet, hogy azok közül néhányan még élnek odakint. Néhány levél csak a jövőnek szól, bárkinek.",
     "> naplo\nAz utolsó az enyém, neked: köszönöm, hogy megálltál. Senki sem áll meg egy jeladóért, ha már semmiben sem hisz. Vidd tovább a leveleket. Futáreskü."
    ]
+  },
+  "horizon_return": {
+   "title": "A HAZAHOZOTT ÜZENET",
+   "subtitle": "horizonthajó / napló, utolsó bejegyzés",
+   "pages": [
+    "> kormány\nA SZÉLEN ........ 600:1\nKITARTVA ........ 41 MÁSODPERC\nFORDULÁS ........ IGEN\n\nA kupola énekelt, amikor fordultunk. A vaelek szerint ezt teszi mindenkinél, aki a visszautat választja.",
+    "A gerincben egy kapszula volt, régebbi a Halónál. Az Ősök akkor küldték le a kútba, amikor a csillaguk még fiatal volt, hogy lassan essen, amíg ők odakint élnek és meghalnak.\n\nAnnak szól, aki utánuk jön. Nekünk szól.",
+    "> dekódolás\nNem maradhattunk. Magot hagytunk minden világon, amely befogadta. Nőjetek. Ne várjatok ránk a sötét alján: nem vagyunk ott. Abban vagyunk, amit építetek.\n\n> üzenet vége",
+    "Amikor a lift kinyílt a Halón, a Tanács a csarnokban állt. Néhány arc új volt. Akiket ismertünk, azoknak megőszült a taréja.\n\nIdekint ment tovább a világ. Mindig megy. Most már az is az övé, ami a mélyben várt."
+   ]
+  },
+  "horizon_cross": {
+   "title": "A HORIZONTON TÚL",
+   "subtitle": "horizonthajó / automatikus visszatérés",
+   "pages": [
+    "> kormány\nA SZÉLEN ........ 600:1\nLEGÉNYSÉG ....... 0\nRUHAJELADÓ ...... VÖRÖSEDIK\nVISSZATÉRÉS ..... AUTOMATIKUS\n\nA hajó magától jött fel a kútból, ahogy a Tanács építette.",
+    "A ruhakamera utolsó képkockáján az ég egyetlen fényes gyűrűvé hajlik, és benne a kinti világ teljes története pereg, nagyon gyorsan.\n\nAztán nem jönnek több képkockák. Mindig jönni fognak, egyre lassabban és vörösebben, de az utolsó soha.",
+    "A vaelek lámpát gyújtanak a Halón mindenkinek, aki átlép. Tizenegy lámpa ég. Most tizenkettő.\n\nA Halón ébredsz. Van, aki szerint az utazó el sem hagyta a hajót; van, aki szerint minden átlépés másolatot hagy a peremen. A Tanács nem mondja meg.",
+    "> jegyzet, a Tanács kezével\nAmi átlép, nem jön vissza. Amit megtudott, az sem.\nDe ott volt. Ennyi mindaz, amit tudunk, és ez elég."
+   ]
+  },
+  "elder_kuiper": {
+   "title": "A KUIPER-BOLTOZAT",
+   "subtitle": "Ősi jelek / a ruha fordítója szerint",
+   "pages": [
+    "> fordítás --legjobb-tipp\nELHALADTUNK E NAP MELLETT, AMIKOR MÉG FIATAL VOLT.\nVILÁGAI MÉG FORRÓK VOLTAK. EGYIK SEM FOGADOTT BE.\nEZT A CSARNOKOT ANNAK HAGYTUK, AKI ITT FELNŐ.",
+    "> fordítás --legjobb-tipp\nFÉNY, HANG, SÚLY: A HÁROM DOLOG, AMIT MINDEN FELNÉZŐ ELMÉNEK MEG KELL TANULNIA.\nHA KINYITOTTAD A ZÁRAKAT, MEGTANULTAD ŐKET.",
+    "> fordítás --legjobb-tipp\nTOVÁBBMENTÜNK A KÖVETKEZŐ NAP SÖTÉT CSILLAGA FELÉ. ÜZENETET KÜLDÜNK LE A KÚTJÁBA, AHOL LASSÚ AZ IDŐ, ÉS AZ ÜZENET MEGMARAD.\n\nA térkép másik fele az Oort-felhőben van."
+   ]
+  },
+  "elder_oort": {
+   "title": "AZ OORT-BOLTOZAT",
+   "subtitle": "Ősi jelek / a ruha fordítója szerint",
+   "pages": [
+    "> fordítás --legjobb-tipp\nEZ A TÁVOLI FÉL. A KÖZELI MEGMUTATJA, KIK VOLTUNK. EZ AZT, HOVÁ MENTÜNK.",
+    "> fordítás --legjobb-tipp\nEGY CSILLAG SÖTÉT TÁRSSAL, NÉGY ÉS FÉL FÉNYÉVNYIRE. AKIK MOST OTT ÉLNEK, NEM FOGNAK RÁNK EMLÉKEZNI. A HAJÓNKAT MÉGIS MEGŐRZIK.",
+    "> fordítás --legjobb-tipp\nA KÚT ALJÁN EGY KAPSZULA. ADDIG ESIK, AMÍG A FAJTÁD IDEÉR. NE LÉPJ ÁT ÉRTÜNK. OLVASD EL, ÉS MENJ HAZA.\n\nA vaelek horizonthajója: a Tanács csak rokonnak adja kölcsön."
+   ]
   }
  },
  "manuals": {

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": "minecraft:lightning_rod",
+    "T": "intersolarsystem:titanium_plate",
+    "D": "intersolarsystem:data_core",
+    "B": "intersolarsystem:battery_cell",
+    "C": "intersolarsystem:salvaged_circuit",
+    "L": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "CRC",
+    "TDT",
+    "BLB"
+  ],
+  "result": {
+    "id": "intersolarsystem:assistant_drone",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:thermal_module"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_begun"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_begun.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

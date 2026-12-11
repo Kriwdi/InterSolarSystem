@@ -116,6 +116,11 @@ public final class SkyView extends SavedData {
 				ModAdvancements.award(player, "sky/dark_lens");
 				Discoveries.discover(server, "umbra");
 			}
+			if (hu.kriwdi.intersolarsystem.space.DeepSystems.is(t.id())) {
+				// A deep star photographed: its spectrum shows a world worth the trip; the console gets the course.
+				ModAdvancements.award(player, "sky/deep_field");
+				Discoveries.discover(server, t.id());
+			}
 			if (t.id().equals("andromeda")) {
 				ModAdvancements.award(player, "sky/andromeda");
 			}

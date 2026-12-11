@@ -72,6 +72,11 @@ public final class CommsDelay {
 			Map.entry("sun", new Orbit(0.12, 0.04, 2.0, false)),
 			// Alpha Centauri is 0.2 light years from Proxima: from Earth, about as far.
 			Map.entry("rime", new Orbit(1.3, 1.4, 0.8, true)),
+			// The deep field: two to three times as far as Proxima, each in its own direction.
+			Map.entry("deep_1", new Orbit(110_000, 1e6, 0.6, true)),
+			Map.entry("deep_2", new Orbit(190_000, 1e6, 2.1, true)),
+			Map.entry("deep_3", new Orbit(270_000, 1e6, 3.7, true)),
+			Map.entry("deep_4", new Orbit(350_000, 1e6, 5.0, true)),
 			Map.entry("hollow", new Orbit(0.9, 0.85, 3.1, true)));
 
 	/** Moons (and orbits, rings) from their planet, in light-seconds. */
@@ -107,6 +112,10 @@ public final class CommsDelay {
 			ShipState state = ShipStateAccess.get(server);
 			return ShipNavigation.placeOf(state.landingSite().map(ShipState.LandingSite::dimension)
 					.orElse(ShipTravel.OVERWORLD));
+		}
+		if (dim.equals(ShipDimensions.OUTPOST)) {
+			String site = hu.kriwdi.intersolarsystem.spaceport.Stations.siteAt(player.blockPosition());
+			return site.isEmpty() || site.equals("earth_orbit") ? "earth_orbit" : site.replace("_orbit", "");
 		}
 		if (dim.equals(ShipDimensions.MOTHERSHIP)) {
 			String station = hu.kriwdi.intersolarsystem.spaceport.Mothership.get(server).station();

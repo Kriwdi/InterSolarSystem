@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/terraform_warming",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:oxygen_canister"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_atmosphere"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_atmosphere.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

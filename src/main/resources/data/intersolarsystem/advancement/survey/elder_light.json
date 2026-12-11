@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:survey/elder_found",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:waxed_copper_bulb"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.survey.elder_light"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.survey.elder_light.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

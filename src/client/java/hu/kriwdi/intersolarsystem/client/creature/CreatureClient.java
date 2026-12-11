@@ -25,6 +25,7 @@ public final class CreatureClient {
 		EntityRendererRegistry.register(Creatures.ASH_RAM, CreatureRenderers.Ram::new);
 		EntityRendererRegistry.register(Creatures.ACID_TOAD, CreatureRenderers.Toad::new);
 		EntityRendererRegistry.register(Creatures.SENTRY_DRONE, CreatureRenderers.Drone::new);
+		EntityRendererRegistry.register(Creatures.ASSISTANT_DRONE, CreatureRenderers.Assistant::new);
 		EntityRendererRegistry.register(Creatures.SURVIVOR, CreatureRenderers.SurvivorRenderer::new);
 		EntityRendererRegistry.register(Creatures.ROT_HOUND, CreatureRenderers.Hound::new);
 		EntityRendererRegistry.register(Creatures.SCRAP_CRAWLER, CreatureRenderers.Crawler::new);

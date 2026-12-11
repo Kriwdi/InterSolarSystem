@@ -408,5 +408,35 @@
   -16,
   -14,
   -37
+ ],
+ "deep/deep_1_probe": [
+  -18,
+  -6,
+  -22
+ ],
+ "deep/deep_2_probe": [
+  -18,
+  -6,
+  -30
+ ],
+ "deep/deep_3_probe": [
+  -23,
+  -6,
+  -19
+ ],
+ "deep/deep_4_probe": [
+  -18,
+  -6,
+  -19
+ ],
+ "kuiper/elder_vault": [
+  -25,
+  -14,
+  -26
+ ],
+ "oort/elder_vault": [
+  -25,
+  -14,
+  -26
  ]
 }

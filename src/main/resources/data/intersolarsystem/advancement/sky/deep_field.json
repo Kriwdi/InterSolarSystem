@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:sky/dark_lens",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:navigation_console"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.sky.deep_field"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.sky.deep_field.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

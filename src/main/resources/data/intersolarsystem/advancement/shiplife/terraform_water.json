@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/terraform_atmosphere",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:clean_water_canister"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_water"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_water.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

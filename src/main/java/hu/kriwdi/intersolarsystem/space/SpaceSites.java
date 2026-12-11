@@ -140,7 +140,8 @@ public final class SpaceSites extends SavedData {
 	 * Sites rebuilt in worlds that already have them, once per revision: a site at a fixed height is placed again over
 	 * the old one (the Halo station grew to a disc 236 blocks across with towers and the collector).
 	 */
-	private static final java.util.Map<String, Integer> REVISIONS = java.util.Map.of("umbra/halo_station", 2);
+	private static final java.util.Map<String, Integer> REVISIONS = java.util.Map.of("umbra/halo_station", 2,
+			"kuiper/elder_vault", 1, "oort/elder_vault", 1);
 
 	public static void ensureWorld(ServerLevel level, Worlds.World w) {
 		SpaceSites state = get(level.getServer());

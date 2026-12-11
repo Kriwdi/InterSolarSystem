@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:shiplife/terraform_water",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_life"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.terraform_life.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}
