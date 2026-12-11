@@ -75,6 +75,8 @@ public class AssistantDrone extends PathfinderMob {
 	private float bob;
 	/** Ticks of work since the last charge was used (its own count: tickCount is the level's to advance). */
 	private int work;
+	/** Ticks collecting waits (the owner's pockets were full). */
+	private int resting;
 
 	public AssistantDrone(EntityType<? extends AssistantDrone> type, Level level) {
 		super(type, level);
@@ -141,20 +143,10 @@ public class AssistantDrone extends PathfinderMob {
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
 		ServerPlayer master = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
-		if (master != null && !master.level().dimension().equals(level.dimension()) && master.isAlive()) {
+		if (master != null && !master.level().dimension().equals(level.dimension()) && master.isAlive()
+				&& mode() != STAY && battery() > 0) {
 			// Owner gone to another world: follow (a fresh drone there, the same one in all but the id).
-			ServerLevel there = (ServerLevel) master.level();
-			AssistantDrone copy = Creatures.ASSISTANT_DRONE.create(there, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-			if (copy != null) {
-				copy.owner = owner;
-				copy.setMode(mode() == STAY ? FOLLOW : mode());
-				copy.setBattery(battery());
-				copy.setHealth(getHealth());
-				copy.setCustomName(getCustomName());
-				copy.snapTo(master.getX() + 1, master.getY() + 2, master.getZ(), 0, 0);
-				there.addFreshEntity(copy);
-			}
-			discard();
+			moveTo((ServerLevel) master.level(), master);
 			return;
 		}
 		if (battery() <= 0) {
@@ -183,7 +175,10 @@ public class AssistantDrone extends PathfinderMob {
 			getLookControl().setLookAt(master, 30.0F, 30.0F);
 		}
 		ItemEntity fetch = null;
-		if (master != null && mode() == COLLECT) {
+		if (resting > 0) {
+			resting--;
+		}
+		if (master != null && mode() == COLLECT && resting == 0) {
 			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, master.getBoundingBox().inflate(8.0))) {
 				if (!item.hasPickUpDelay() && item.isAlive()) {
 					fetch = item;
@@ -194,12 +189,20 @@ public class AssistantDrone extends PathfinderMob {
 				goal = fetch.position().add(0, 0.5, 0);
 				if (distanceToSqr(fetch) < 1.5) {
 					ItemStack stack = fetch.getItem().copy();
+					int before = stack.getCount();
 					if (master.getInventory().add(stack)) {
 						fetch.discard();
 					} else {
 						fetch.setItem(stack);
 					}
-					level.playSound(null, master.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.6F);
+					if (stack.isEmpty() || stack.getCount() < before) {
+						level.playSound(null, master.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.6F);
+					}
+					if (!stack.isEmpty()) {
+						// Pockets full: say so once, then rest ten seconds before trying again.
+						resting = 200;
+						say(master, "pockets_full");
+					}
 				}
 			}
 		}
@@ -337,6 +340,12 @@ public class AssistantDrone extends PathfinderMob {
 		if (source.getEntity() != null && source.getEntity().getUUID().equals(owner)) {
 			return false;
 		}
+		if (source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
+				|| source.is(net.minecraft.world.damagesource.DamageTypes.DROWN)
+				|| source.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)) {
+			// A sealed machine that slips through gaps: no lungs to drown, no ribs to crush.
+			return false;
+		}
 		boolean hurt = super.hurtServer(level, source, amount);
 		if (hurt && !isAlive() && owner != null) {
 			ServerPlayer master = level.getServer().getPlayerList().getPlayer(owner);
@@ -370,6 +379,35 @@ public class AssistantDrone extends PathfinderMob {
 		});
 		setMode(in.getIntOr("Mode", FOLLOW));
 		setBattery(in.getIntOr("Battery", MAX_BATTERY));
+	}
+
+	/**
+	 * Follows its owner through a world change at once: the drone's chunk may stop ticking the moment its owner leaves,
+	 * so it cannot be left to notice by itself.
+	 */
+	static void registerFollow() {
+		net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(
+				(player, origin, destination) -> {
+					for (AssistantDrone drone : origin.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(
+							AssistantDrone.class), d -> player.getUUID().equals(d.owner) && d.isAlive() && d.mode() != STAY && d.battery() > 0)) {
+						drone.moveTo(destination, player);
+					}
+				});
+	}
+
+	/** A fresh drone beside the owner in their new world (the same one in all but the id); this one goes. */
+	void moveTo(ServerLevel there, ServerPlayer master) {
+		AssistantDrone copy = Creatures.ASSISTANT_DRONE.create(there, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+		if (copy != null) {
+			copy.owner = owner;
+			copy.setMode(mode());
+			copy.setBattery(battery());
+			copy.setHealth(getHealth());
+			copy.setCustomName(getCustomName());
+			copy.snapTo(master.getX() + 1, master.getY() + 2, master.getZ(), 0, 0);
+			there.addFreshEntity(copy);
+		}
+		discard();
 	}
 
 	/** Switches a drone on from its item at a spot (the item's battery and hull come with it). */

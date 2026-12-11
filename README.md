@@ -281,7 +281,7 @@ Biome spawn lists: `tools/creatures/make_creature_data.py` (also writes loot tab
 
 ## Assistant drone
 
-- `creature/AssistantDrone.java`: crafted, bound to its owner; follows, follows across dimensions, night vision in the dark, warnings for radiation, heat, cold, air, wounds and dose; collect mode fetches items; battery charged with battery cells; packs away with its charge.
+- `creature/AssistantDrone.java`: crafted, bound to its owner; follows, follows across dimensions (on the level-change event; not in stay mode or flat), night vision in the dark, warnings for radiation, heat, cold, air, wounds and dose; collect mode fetches items (rests when the pockets are full); immune to suffocation and drowning; battery charged with battery cells; packs away with its charge.
 
 ## The final expedition: the horizon ship
 

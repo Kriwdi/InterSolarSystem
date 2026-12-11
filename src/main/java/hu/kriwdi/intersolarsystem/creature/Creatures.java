@@ -137,6 +137,7 @@ public final class Creatures {
 		FabricDefaultAttributeRegistry.register(ICE_MEDUSA, IceMedusa.createAttributes());
 		FabricDefaultAttributeRegistry.register(DUNE_TRAP, DuneTrap.createAttributes());
 		FabricDefaultAttributeRegistry.register(ACID_SWARM, AcidSwarm.createAttributes());
+		AssistantDrone.registerFollow();
 		AlienSpawns.register();
 		SolarGiants.register();
 		hu.kriwdi.intersolarsystem.space.StarWell.register();

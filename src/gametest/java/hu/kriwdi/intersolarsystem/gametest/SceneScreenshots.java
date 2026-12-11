@@ -1435,7 +1435,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 			hu.kriwdi.intersolarsystem.space.Worlds.ensureSites(server.getLevel(v.world().dimension()), v.world());
 		});
 		game.getServer().runCommand("gamemode spectator @a");
-		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 180.5 113 -122 facing 180.5 112 -150");
+		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 180.5 116 -126.5 facing 180.5 112 -148");
 		context.waitTicks(100);
 		context.takeScreenshot("71_elder_hall");
 		game.getServer().runCommand("execute in intersolarsystem:kuiper_belt run tp @a 170.5 113 -140 facing 164 113 -140");

@@ -13659,6 +13659,14 @@ public final class ModLangTable {
 				"As Kin, take the Council's horizon ship down to the edge of Umbra's horizon, and choose: cross, or come home.",
 				"Nimm als Verwandter das Horizontschiff des Rates hinab bis zum Rand von Umbras Horizont und wähle: hinüber oder heim.",
 				"Rokonként vidd le a Tanács horizonthajóját Umbra horizontjának pereméig, és dönts: átlépsz, vagy hazajössz.");
+		add(rows, "tag.item.intersolarsystem.tooth_blade_repair",
+				"Tooth Blade Repair Materials",
+				"Zahnklingen-Reparaturmaterial",
+				"Fogpenge-javító anyagok");
+		add(rows, "assistant.intersolarsystem.pockets_full",
+				"%s: Your pockets are full, I will leave the rest where it lies.",
+				"%s: Deine Taschen sind voll, den Rest lasse ich liegen.",
+				"%s: Tele a zsebed, a többit ott hagyom, ahol van.");
 		check(rows);
 		return List.copyOf(rows);
 	}

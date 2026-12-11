@@ -1590,7 +1590,7 @@ Ha az anyahajó **Mars-pályán** parkol, a daru panelján megjelenik a **Mars t
 ## 13z8. Az asszisztens drón
 
 Recept: 2 áramkör, villámhárító, 2 titánlemez, adatmag, 2 akkucella és izzókőpor. Egy blokkra kattintva bekapcsol, és **hozzád kötődik**.
-- **Követ** a vállad mellett. Ha 32 blokknál messzebb maradna, utánad ugrik, és világot vált veled.
+- **Követ** a vállad mellett. Ha 32 blokknál messzebb maradna, utánad ugrik, és világot vált veled (várakozó módban vagy lemerülve ott marad, ahol hagytad).
 - Sötétben a lámpája **éjjellátást** ad.
 - **Figyelmeztet** (fajtánként legfeljebb percenként):
   - erős sugárzás;
@@ -1602,10 +1602,10 @@ Recept: 2 áramkör, villámhárító, 2 titánlemez, adatmag, 2 akkucella és i
   - akku és burkolat;
   - mód: követ, vár vagy gyűjt;
   - jelentés a testedről (dózisteljesítmény, összdózis, testhő, külső hőmérséklet).
-- **Gyűjtő módban** 8 blokkon belül behozza a heverő tárgyakat.
+- **Gyűjtő módban** 8 blokkon belül behozza a heverő tárgyakat. Ha tele a zsebed, szól, és tíz másodpercig pihen.
 - **Akku:** félpercenként 1%. Egy akkucella a kezedben 50%-ot tölt. Lemerülve leszáll és vár.
 - **Elrakás:** guggolva jobb klikk. Az akku és a sérülés megmarad.
-- Ha szétlövik, elveszett.
+- Nem fullad meg, és nem szorul be a falba; de ha szétlövik, elveszett.
 
 ## 13z9. Záró expedíció: a horizonthajó
 
