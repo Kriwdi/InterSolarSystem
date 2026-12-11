@@ -35,6 +35,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 
 			// The played screens (Minigames) and the worlds round the stars; ISS_QUICK=1 stops after them.
 			minigames(context);
+			fresh(context, game);
 			stars(context, game);
 			if (System.getenv("ISS_QUICK") != null) {
 				return;
@@ -1256,6 +1257,25 @@ public class SceneScreenshots implements FabricClientGameTest {
 	}
 
 	/** Helios, Rime and Hollow: their sites from outside, and Hollow's caverns. */
+	/** This round's new screens: popups instead of chat lines, and the notification log. */
+	private static void fresh(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 0 120 0 facing 30 110 30");
+		context.waitTicks(20);
+		game.getServer().runCommand("tellraw @a {\"translate\":\"message.intersolarsystem.landed.europa\",\"with\":[\"412\",\"-88\"]}");
+		context.waitTicks(6);
+		game.getServer().runCommand("tellraw @a {\"translate\":\"message.intersolarsystem.hazard.radiation\",\"color\":\"gold\"}");
+		context.waitTicks(6);
+		game.getServer().runCommand("tellraw @a {\"translate\":\"message.intersolarsystem.engine.not_landed\",\"color\":\"red\"}");
+		game.getServer().runCommand("tellraw @a {\"translate\":\"message.intersolarsystem.engine.not_landed\",\"color\":\"red\"}");
+		context.waitTicks(10);
+		context.takeScreenshot("59_popups");
+		context.setScreen(hu.kriwdi.intersolarsystem.client.hud.NotificationLogScreen::new);
+		context.waitTicks(10);
+		context.takeScreenshot("59b_notification_log");
+		context.setScreen(() -> null);
+		context.waitTicks(5);
+	}
+
 	private static void stars(ClientGameTestContext context, TestSingleplayerContext game) {
 		// Alpha Centauri's creatures on a platform in the sky: the Deep Choir, the Burrower, an eel, a glider and a
 		// charged sonic deterrent; in profile, then three-quarters with the Burrower rearing up.

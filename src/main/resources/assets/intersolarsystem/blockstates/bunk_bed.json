@@ -1,17 +1,47 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,part=head,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_head"
+    },
+    "facing=north,part=foot,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_foot"
+    },
+    "facing=north,single=true": {
       "model": "intersolarsystem:block/bunk_bed"
     },
-    "facing=east": {
+    "facing=east,part=head,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_head",
+      "y": 90
+    },
+    "facing=east,part=foot,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_foot",
+      "y": 90
+    },
+    "facing=east,single=true": {
       "model": "intersolarsystem:block/bunk_bed",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,part=head,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_head",
+      "y": 180
+    },
+    "facing=south,part=foot,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_foot",
+      "y": 180
+    },
+    "facing=south,single=true": {
       "model": "intersolarsystem:block/bunk_bed",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,part=head,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_head",
+      "y": 270
+    },
+    "facing=west,part=foot,single=false": {
+      "model": "intersolarsystem:block/bunk_bed_foot",
+      "y": 270
+    },
+    "facing=west,single=true": {
       "model": "intersolarsystem:block/bunk_bed",
       "y": 270
     }

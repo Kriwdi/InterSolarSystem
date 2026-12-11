@@ -2,8 +2,8 @@
   "ambient_light": 0.05,
   "attributes": {
     "minecraft:gameplay/bed_rule": {
-      "can_set_spawn": "never",
-      "can_sleep": "never",
+      "can_sleep": "always",
+      "can_set_spawn": "always",
       "destroy_on_use": false
     },
     "minecraft:gameplay/respawn_anchor_works": false,

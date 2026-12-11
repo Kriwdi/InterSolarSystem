@@ -50,7 +50,7 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of().strength(4.0F, 8.0F).sound(SoundType.GLASS));
 
 	public static final Block STATION_LIGHT = register("station_light", Block::new,
-			BlockBehaviour.Properties.of().strength(2.0F, 4.0F).sound(SoundType.GLASS).lightLevel(state -> 13));
+			BlockBehaviour.Properties.of().strength(2.0F, 4.0F).sound(SoundType.GLASS).lightLevel(state -> 15));
 
 	public static final Block TRUSS = register("truss",
 			p -> new ShapedBlock(p, new double[] {0, 0, 0, 16, 2, 16}, new double[] {0, 14, 0, 16, 16, 16},

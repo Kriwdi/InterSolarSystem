@@ -70,6 +70,7 @@ public class InterSolarSystem implements ModInitializer {
 		hu.kriwdi.intersolarsystem.spaceport.Spaceports.register();
 		hu.kriwdi.intersolarsystem.spaceport.Mothership.register();
 		hu.kriwdi.intersolarsystem.spaceport.MothershipServices.register();
+		hu.kriwdi.intersolarsystem.content.ShipFurniture.register();
 		hu.kriwdi.intersolarsystem.content.Graffiti.register();
 		hu.kriwdi.intersolarsystem.spaceport.ResearchShip.register();
 		hu.kriwdi.intersolarsystem.spaceport.SpaceCrane.register();

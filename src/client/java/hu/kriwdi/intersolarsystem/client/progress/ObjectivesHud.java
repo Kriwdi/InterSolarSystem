@@ -75,17 +75,51 @@ public final class ObjectivesHud {
 			title = Component.translatable("objective.intersolarsystem.all_done").withStyle(ChatFormatting.BOLD);
 			desc = font.split(Component.translatable("objective.intersolarsystem.all_done.desc"), inner);
 		}
-		if (desc.size() > 4) {
-			desc = desc.subList(0, 4);
+		// A long description goes small (three quarters) rather than being cut: up to nine small lines.
+		boolean smallDesc = desc.size() > 5;
+		if (smallDesc) {
+			Component full = main != null ? Component.translatable(ClientObjectives.description(main))
+					: Component.translatable("objective.intersolarsystem.all_done.desc");
+			desc = font.split(full, Math.round(inner / 0.75F));
+			if (desc.size() > 9) {
+				desc = desc.subList(0, 9);
+			}
+		}
+		int descLine = smallDesc ? 7 : font.lineHeight + 1;
+		// The title wraps to two lines rather than running out of the card.
+		List<FormattedCharSequence> titleLines = font.split(title, inner);
+		if (titleLines.size() > 2) {
+			titleLines = titleLines.subList(0, 2);
 		}
 		boolean bar = main != null && main.goal() > 1;
 
-		Entry ship = ClientObjectives.current(ClientObjectives.SHIP);
-		Entry vael = ClientObjectives.current(ClientObjectives.VAEL);
-		int sideRows = (ship != null ? 1 : 0) + (vael != null ? 1 : 0);
+		// The side tracks running in parallel: up to four, each title wrapped to two small lines (never cut).
+		List<Entry> sides = new java.util.ArrayList<>();
+		for (int t : ClientObjectives.SIDE) {
+			Entry e = ClientObjectives.current(t);
+			if (e != null && sides.size() < 4) {
+				sides.add(e);
+			}
+		}
+		int sideW = Math.round((inner - 8) / 0.75F);
+		List<List<FormattedCharSequence>> sideLines = new java.util.ArrayList<>();
+		int sideH = 0;
+		for (Entry side : sides) {
+			Component label = Component.translatable(ClientObjectives.title(side));
+			if (side.goal() > 1) {
+				label = label.copy().append(Component.literal("  " + side.progress() + "/" + side.goal())
+						.withStyle(ChatFormatting.GRAY));
+			}
+			List<FormattedCharSequence> lines = font.split(label, sideW);
+			if (lines.size() > 2) {
+				lines = lines.subList(0, 2);
+			}
+			sideLines.add(lines);
+			sideH += lines.size() * 7 + 3;
+		}
 
-		int h = PAD + 7 + 2 + font.lineHeight + 2 + desc.size() * (font.lineHeight + 1) + (bar ? 8 : 0)
-				+ (sideRows > 0 ? 5 + sideRows * (font.lineHeight + 3) : 0) + PAD;
+		int h = PAD + 7 + 2 + titleLines.size() * (font.lineHeight + 1) + 1 + desc.size() * descLine + (bar ? 8 : 0)
+				+ (sides.isEmpty() ? 0 : 5 + sideH) + PAD;
 		lastHeight = h;
 		g.fill(x, y, x + WIDTH, y + h, BG);
 		g.outline(x, y, WIDTH, h, BG_EDGE);
@@ -98,32 +132,44 @@ public final class ObjectivesHud {
 		String count = ClientObjectives.done(ClientObjectives.MAIN) + "/" + ClientObjectives.count(ClientObjectives.MAIN);
 		small(g, font, Component.literal(count), x + WIDTH - PAD - Math.round(font.width(count) * 0.75F), ty, DIM);
 		ty += 9;
-		g.text(font, title, tx, ty, TEXT, true);
-		ty += font.lineHeight + 2;
-		for (FormattedCharSequence line : desc) {
-			g.text(font, line, tx, ty, DIM, false);
+		for (FormattedCharSequence line : titleLines) {
+			g.text(font, line, tx, ty, TEXT, true);
 			ty += font.lineHeight + 1;
+		}
+		ty += 1;
+		for (FormattedCharSequence line : desc) {
+			if (smallDesc) {
+				g.pose().pushMatrix();
+				g.pose().translate(tx, ty);
+				g.pose().scale(0.75F, 0.75F);
+				g.text(font, line, 0, 0, DIM, false);
+				g.pose().popMatrix();
+			} else {
+				g.text(font, line, tx, ty, DIM, false);
+			}
+			ty += descLine;
 		}
 		if (bar) {
 			ty += 2;
 			progress(g, font, tx, ty, inner, main.progress(), main.goal(), accent);
 			ty += 6;
 		}
-		if (sideRows > 0) {
+		if (!sides.isEmpty()) {
 			ty += 2;
 			g.fill(tx, ty, x + WIDTH - PAD, ty + 1, 0x30FFFFFF);
 			ty += 3;
-			for (Entry side : new Entry[] {ship, vael}) {
-				if (side == null) {
-					continue;
+			for (int i = 0; i < sides.size(); i++) {
+				int a = ClientObjectives.accent(sides.get(i).track());
+				g.fill(tx, ty + 1, tx + 4, ty + 5, a);
+				for (FormattedCharSequence line : sideLines.get(i)) {
+					g.pose().pushMatrix();
+					g.pose().translate(tx + 8, ty);
+					g.pose().scale(0.75F, 0.75F);
+					g.text(font, line, 0, 0, TEXT, false);
+					g.pose().popMatrix();
+					ty += 7;
 				}
-				int a = ClientObjectives.accent(side.track());
-				g.fill(tx, ty + 2, tx + 4, ty + 6, a);
-				Component label = Component.translatable(ClientObjectives.title(side));
-				String tail = side.goal() > 1 ? "  " + side.progress() + "/" + side.goal() : "";
-				String text = font.plainSubstrByWidth(label.getString() + tail, inner - 8);
-				g.text(font, Component.literal(text), tx + 8, ty, TEXT, false);
-				ty += font.lineHeight + 3;
+				ty += 3;
 			}
 		}
 		return h;

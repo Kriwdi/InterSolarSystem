@@ -20,6 +20,11 @@ public final class ClientObjectives {
 	public static final int SHIP = 1;
 	public static final int VAEL = 2;
 	public static final int GEAR = 3;
+	public static final int SURVIVAL = 4;
+	public static final int SCIENCE = 5;
+	public static final int VOYAGE = 6;
+	/** The side tracks in the order the card lists them. */
+	public static final int[] SIDE = {SURVIVAL, GEAR, SHIP, SCIENCE, VOYAGE, VAEL};
 	/** How long a completion banner stays, in milliseconds. */
 	public static final long BANNER_MS = 4_500L;
 
@@ -126,6 +131,9 @@ public final class ClientObjectives {
 			case SHIP -> 0xFFF2B233;
 			case VAEL -> 0xFFB388FF;
 			case GEAR -> 0xFF81C784;
+			case SURVIVAL -> 0xFFE57373;
+			case SCIENCE -> 0xFF4DD0E1;
+			case VOYAGE -> 0xFFFFD54F;
 			default -> 0xFF4FC3F7;
 		};
 	}

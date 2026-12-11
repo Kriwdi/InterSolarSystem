@@ -10958,6 +10958,574 @@ public final class ModLangTable {
 				"The ground trembles under you... something is coming up.",
 				"Der Boden bebt unter dir... etwas kommt herauf.",
 				"Remeg alattad a föld... valami jön felfelé.");
+		add(rows, "hud.intersolarsystem.slot.notifications",
+				"Notifications",
+				"Benachrichtigungen",
+				"Értesítések");
+		add(rows, "key.intersolarsystem.notifications",
+				"Notification log",
+				"Benachrichtigungsprotokoll",
+				"Értesítésnapló");
+		add(rows, "notification.intersolarsystem.log",
+				"Notification log",
+				"Benachrichtigungsprotokoll",
+				"Értesítésnapló");
+		add(rows, "notification.intersolarsystem.count",
+				"Last %s",
+				"Letzte %s",
+				"Utolsó %s");
+		add(rows, "notification.intersolarsystem.empty",
+				"Nothing yet. Ship messages will show up here.",
+				"Noch nichts. Schiffsmeldungen erscheinen hier.",
+				"Még semmi. A hajó üzenetei itt jelennek meg.");
+		add(rows, "notification.intersolarsystem.sound_on",
+				"Sound: on",
+				"Ton: an",
+				"Hang: be");
+		add(rows, "notification.intersolarsystem.sound_off",
+				"Sound: off",
+				"Ton: aus",
+				"Hang: ki");
+		add(rows, "notification.intersolarsystem.popups_on",
+				"Popups: on",
+				"Popups: an",
+				"Felugrók: be");
+		add(rows, "notification.intersolarsystem.popups_off",
+				"Popups: off (log only)",
+				"Popups: aus (nur Protokoll)",
+				"Felugrók: ki (csak napló)");
+		add(rows, "notification.intersolarsystem.ago_s",
+				"%ss ago",
+				"vor %ss",
+				"%s mp-e");
+		add(rows, "notification.intersolarsystem.ago_m",
+				"%s min ago",
+				"vor %s Min.",
+				"%s perce");
+		add(rows, "notification.intersolarsystem.ago_h",
+				"%s h ago",
+				"vor %s Std.",
+				"%s órája");
+		add(rows, "furniture.intersolarsystem.fume_hood",
+				"Fume hood: draws off the vapours of the lab's samples. Study items at the lab bench beside it.",
+				"Abzug: saugt die Dämpfe der Laborproben ab. Gegenstände untersuchst du an der Laborbank daneben.",
+				"Vegyifülke: elszívja a laborminták gőzeit. Tárgyakat a mellette álló laborpadnál vizsgálhatsz.");
+		add(rows, "furniture.intersolarsystem.specimen_tank",
+				"Specimen tank: something pale drifts in the preservative. Bring samples to the lab bench to learn what they are.",
+				"Probentank: etwas Blasses treibt in der Lösung. Bring Proben zur Laborbank, um zu erfahren, was sie sind.",
+				"Mintatartály: valami sápadt lebeg a tartósítóban. Mintákat a laborpadhoz vihetsz, ott kiderül, mik azok.");
+		add(rows, "furniture.intersolarsystem.rtg",
+				"Radioisotope generator: warm to the touch, a steady trickle of power for decades. No user parts inside.",
+				"Radioisotopengenerator: warm, liefert jahrzehntelang gleichmäßig Strom. Keine Teile zum Selbstwechseln.",
+				"Radioizotópos generátor: meleg, évtizedekig adja egyenletesen az áramot. Nincs benne javítható alkatrész.");
+		add(rows, "furniture.intersolarsystem.cryo_pod",
+				"Cold-storage pod for samples and medicine. To sleep through a voyage use a hibernation pod.",
+				"Kühlkapsel für Proben und Medizin. Um eine Reise zu verschlafen, nutze eine Hibernationskapsel.",
+				"Hűtőkapszula mintáknak és gyógyszernek. Egy út átalvásához hibernációs kapszula kell.");
+		add(rows, "furniture.intersolarsystem.iv_stand",
+				"Drip stand. The infirmary's beds and the medical cabinet do the healing.",
+				"Infusionsständer. Geheilt wird in den Betten der Krankenstation und am Medizinschrank.",
+				"Infúziós állvány. A gyógyítást a gyengélkedő ágyai és a gyógyszerszekrény végzik.");
+		add(rows, "furniture.intersolarsystem.office_desk",
+				"A desk: logbooks, coffee rings, a crew photo pinned under the lamp.",
+				"Ein Schreibtisch: Logbücher, Kaffeeringe, ein Crewfoto unter der Lampe.",
+				"Íróasztal: naplók, kávéfoltok, a lámpa alá tűzött legénységi fotó.");
+		add(rows, "furniture.intersolarsystem.lab_bench",
+				"Lab bench: hold an item from the mod to study it, or sneak with an empty hand to study everything you carry.",
+				"Laborbank: halte einen Gegenstand der Mod, um ihn zu untersuchen, oder schleiche mit leerer Hand, um alles Getragene zu untersuchen.",
+				"Laborpad: tarts a kezedben egy mod-tárgyat a vizsgálathoz, vagy guggolj üres kézzel, és mindent megvizsgál, ami nálad van.");
+		add(rows, "furniture.intersolarsystem.departure_board",
+				"A dead departure board: the last line still reads DELAYED.",
+				"Eine tote Abflugtafel: die letzte Zeile zeigt noch VERSPÄTET.",
+				"Kihunyt indulási tábla: az utolsó sorban még ott áll: KÉSIK.");
+		add(rows, "furniture.intersolarsystem.station_radiator",
+				"Radiator panel: carries the ship's waste heat out into space.",
+				"Kühlerplatte: führt die Abwärme des Schiffs ins All ab.",
+				"Hűtőpanel: kivezeti a hajó hulladékhőjét az űrbe.");
+		add(rows, "furniture.intersolarsystem.toxic_barrel",
+				"Hazardous waste. Better left sealed.",
+				"Sondermüll. Besser verschlossen lassen.",
+				"Veszélyes hulladék. Jobb, ha lezárva marad.");
+		add(rows, "furniture.intersolarsystem.lander_engine",
+				"Engine core: fed from the tank above it. The drive is upgraded at the helm with a drive kit.",
+				"Triebwerkskern: gespeist vom Tank darüber. Der Antrieb wird am Steuer mit einem Antriebssatz verbessert.",
+				"Hajtómű-mag: a fölötte lévő tartály táplálja. A hajtóművet a kormánynál fejlesztheted hajtómű-készlettel.");
+		add(rows, "furniture.intersolarsystem.crane_hook",
+				"Crane hook: the hangar's hoist, for lifting parts into place.",
+				"Kranhaken: der Hebezug des Hangars, um Teile einzusetzen.",
+				"Darukampó: a hangár emelője, ezzel emelik helyére az alkatrészeket.");
+		add(rows, "furniture.intersolarsystem.antenna_dish",
+				"Antenna dish: keeps the link home. Radios and the comms delay depend on it.",
+				"Antennenschüssel: hält die Verbindung nach Hause. Funk und Signallaufzeit hängen davon ab.",
+				"Antennatányér: ez tartja a kapcsolatot a Földdel. A rádió és a jelkésés ezen múlik.");
+		add(rows, "furniture.intersolarsystem.server_rack.offline",
+				"The rack is dark: no power, no data.",
+				"Das Rack ist dunkel: kein Strom, keine Daten.",
+				"Az állvány sötét: nincs áram, nincs adat.");
+		add(rows, "furniture.intersolarsystem.rest.again",
+				"You are rested. Again in %s s.",
+				"Du bist ausgeruht. Wieder in %s s.",
+				"Kipihented magad. Újra %s mp múlva.");
+		add(rows, "furniture.intersolarsystem.rest.bunk",
+				"You stretch out on the bunk for a while: your strength comes back.",
+				"Du streckst dich eine Weile auf der Koje aus: die Kraft kehrt zurück.",
+				"Kinyújtózol egy kicsit a priccsen: visszatér az erőd.");
+		add(rows, "furniture.intersolarsystem.rest.hospital",
+				"You lie down in the hospital bed: the monitors beep, you heal.",
+				"Du legst dich ins Krankenbett: die Monitore piepen, du heilst.",
+				"Lefekszel a kórházi ágyra: a monitorok csipognak, gyógyulsz.");
+		add(rows, "furniture.intersolarsystem.medical.empty",
+				"The cabinet is restocking. Again in about %s min.",
+				"Der Schrank wird aufgefüllt. Wieder in etwa %s Min.",
+				"A szekrény újratöltődik. Kb. %s perc múlva újra.");
+		add(rows, "furniture.intersolarsystem.medical.patched",
+				"Bandages, painkillers, a clean dressing: you feel better.",
+				"Verbände, Schmerzmittel, ein sauberer Wundverband: es geht dir besser.",
+				"Kötés, fájdalomcsillapító, tiszta seb: jobban vagy.");
+		add(rows, "furniture.intersolarsystem.medical.treated",
+				"The cabinet's kit treats you: wounds dressed, temperature and infection under control.",
+				"Die Ausrüstung behandelt dich: Wunden versorgt, Temperatur und Infektion im Griff.",
+				"A szekrény felszerelése ellát: sebek bekötve, testhő és fertőzés kordában.");
+		add(rows, "furniture.intersolarsystem.vending.empty",
+				"SOLD OUT. Restocking in about %s min.",
+				"AUSVERKAUFT. Nachschub in etwa %s Min.",
+				"ELFOGYOTT. Kb. %s perc múlva töltik fel.");
+		add(rows, "furniture.intersolarsystem.vending.out",
+				"Clunk: %s.",
+				"Klonk: %s.",
+				"Klonk: %s.");
+		add(rows, "mothership.intersolarsystem.diag.title",
+				"Mothership diagnostics",
+				"Mutterschiff-Diagnose",
+				"Anyahajó-diagnosztika");
+		add(rows, "mothership.intersolarsystem.diag.parked",
+				"Parked at %s",
+				"Geparkt bei %s",
+				"Parkolópályán: %s");
+		add(rows, "mothership.intersolarsystem.diag.underway",
+				"Under way to %s",
+				"Unterwegs nach %s",
+				"Úton ide: %s");
+		add(rows, "mothership.intersolarsystem.diag.leg",
+				"Leg: %s min left",
+				"Etappe: noch %s Min.",
+				"Szakasz: még %s perc");
+		add(rows, "mothership.intersolarsystem.diag.system",
+				"%s",
+				"%s",
+				"%s");
+		add(rows, "mothership.intersolarsystem.diag.nominal",
+				"All systems nominal.",
+				"Alle Systeme normal.",
+				"Minden rendszer rendben.");
+		add(rows, "mothership.intersolarsystem.diag.fix_kit",
+				"%s failed: bring a repair kit to the helm or a repair station.",
+				"%s ausgefallen: bring einen Reparatursatz zum Steuer oder zu einer Reparaturstation.",
+				"%s meghibásodott: vigyél javítókészletet a kormányhoz vagy egy javítóállomáshoz.");
+		add(rows, "mothership.intersolarsystem.diag.fix_vents",
+				"%s clogged: send the vent drone in from the helm or a repair station.",
+				"%s verstopft: schick die Lüftungsdrohne vom Steuer oder einer Reparaturstation los.",
+				"%s eltömődött: küldd be a szellőződrónt a kormánytól vagy egy javítóállomásról.");
+		add(rows, "objective.intersolarsystem.chapter.survival",
+				"Staying alive",
+				"Überleben",
+				"Életben maradni");
+		add(rows, "objective.intersolarsystem.chapter.science",
+				"Science",
+				"Wissenschaft",
+				"Tudomány");
+		add(rows, "objective.intersolarsystem.chapter.voyage",
+				"The long voyage",
+				"Die lange Reise",
+				"A hosszú út");
+		add(rows, "objective.intersolarsystem.survive_dosimeter",
+				"Carry a dosimeter",
+				"Trage ein Dosimeter",
+				"Legyen nálad doziméter");
+		add(rows, "objective.intersolarsystem.survive_dosimeter.desc",
+				"Radiation is invisible. A dosimeter shows your dose: craft one before the first long walk in the ash.",
+				"Strahlung sieht man nicht. Ein Dosimeter zeigt deine Dosis: bau eins vor dem ersten langen Marsch durch die Asche.",
+				"A sugárzás láthatatlan. A doziméter mutatja a dózisodat: készíts egyet az első hosszú hamus út előtt.");
+		add(rows, "objective.intersolarsystem.survive_medicine",
+				"Pack a medkit and a splint",
+				"Pack Medkit und Schiene ein",
+				"Legyen nálad elsősegély és sín");
+		add(rows, "objective.intersolarsystem.survive_medicine.desc",
+				"A fall breaks bones, wounds get infected. A medkit and a splint keep you going until the infirmary.",
+				"Ein Sturz bricht Knochen, Wunden entzünden sich. Medkit und Schiene halten dich bis zur Krankenstation.",
+				"Egy esés csontot tör, a seb elfertőződik. Az elsősegély és a sín kitart a gyengélkedőig.");
+		add(rows, "objective.intersolarsystem.survive_water",
+				"Fill a clean water canister",
+				"Fülle einen Kanister sauberes Wasser",
+				"Tölts meg egy tiszta vizes kannát");
+		add(rows, "objective.intersolarsystem.survive_water.desc",
+				"Earth's water is poisoned. Purify it in a water recycler or boil it: dirty water makes you sick.",
+				"Das Wasser der Erde ist vergiftet. Reinige es im Wasseraufbereiter oder koche es ab: schmutziges Wasser macht krank.",
+				"A Föld vize mérgezett. Tisztítsd víztisztítóban vagy forrald fel: a piszkos víz megbetegít.");
+		add(rows, "objective.intersolarsystem.survive_radio",
+				"Build a field radio",
+				"Baue ein Feldfunkgerät",
+				"Építs terepi rádiót");
+		add(rows, "objective.intersolarsystem.survive_radio.desc",
+				"Survivor camps still broadcast. A field radio picks them up: trades, warnings and coordinates.",
+				"Überlebenden-Lager senden noch. Ein Feldfunkgerät empfängt sie: Handel, Warnungen, Koordinaten.",
+				"A túlélőtáborok még adnak. A terepi rádió fogja őket: csere, figyelmeztetések, koordináták.");
+		add(rows, "objective.intersolarsystem.survive_weather",
+				"Set up a weather station",
+				"Stelle eine Wetterstation auf",
+				"Állíts fel időjárás-állomást");
+		add(rows, "objective.intersolarsystem.survive_weather.desc",
+				"Ash storms and acid rain come fast. A weather station warns you before they hit.",
+				"Aschestürme und saurer Regen kommen schnell. Eine Wetterstation warnt dich vorher.",
+				"A hamuviharok és a savas eső gyorsan jönnek. Az időjárás-állomás előre szól.");
+		add(rows, "objective.intersolarsystem.survive_habitat",
+				"Get a habitat kit",
+				"Besorge ein Habitat-Set",
+				"Szerezz lakómodul-készletet");
+		add(rows, "objective.intersolarsystem.survive_habitat.desc",
+				"A sealed habitat is a home on any world: air, power and a bed where nothing else grows.",
+				"Ein dichtes Habitat ist ein Zuhause auf jeder Welt: Luft, Strom und ein Bett, wo nichts wächst.",
+				"A zárt lakómodul otthon bármely világon: levegő, áram és ágy ott, ahol semmi sem nő.");
+		add(rows, "objective.intersolarsystem.survive_air",
+				"Make your own air and food",
+				"Erzeuge eigene Luft und Nahrung",
+				"Termelj saját levegőt és ételt");
+		add(rows, "objective.intersolarsystem.survive_air.desc",
+				"An oxygen generator and a hydroponic tray: with both, a habitat lives without supplies.",
+				"Ein Sauerstoffgenerator und ein Hydroponikbeet: mit beiden lebt ein Habitat ohne Nachschub.",
+				"Oxigéngenerátor és hidropónikus tálca: a kettővel a lakómodul utánpótlás nélkül is él.");
+		add(rows, "objective.intersolarsystem.science_codex",
+				"Research 10 codex entries",
+				"Erforsche 10 Kodex-Einträge",
+				"Kutass ki 10 kódexbejegyzést");
+		add(rows, "objective.intersolarsystem.science_codex.desc",
+				"Study what you find at a lab bench: every entry tells what a thing is made from and good for.",
+				"Untersuche Funde an einer Laborbank: jeder Eintrag sagt, woraus etwas ist und wozu es taugt.",
+				"Vizsgáld meg a leleteidet laborpadnál: minden bejegyzés elárulja, miből van és mire jó.");
+		add(rows, "objective.intersolarsystem.science_lab",
+				"Build a lab bench",
+				"Baue eine Laborbank",
+				"Építs laborpadot");
+		add(rows, "objective.intersolarsystem.science_lab.desc",
+				"Your own bench aboard: hold an item to study it, sneak with an empty hand to study everything you carry.",
+				"Eine eigene Bank an Bord: halte ein Ding zum Untersuchen, schleiche mit leerer Hand für alles Getragene.",
+				"Saját pad a fedélzeten: tarts a kezedben egy tárgyat, vagy guggolj üres kézzel, és mindent megvizsgál.");
+		add(rows, "objective.intersolarsystem.science_codex_more",
+				"Research 30 codex entries",
+				"Erforsche 30 Kodex-Einträge",
+				"Kutass ki 30 kódexbejegyzést");
+		add(rows, "objective.intersolarsystem.science_codex_more.desc",
+				"Every world adds new minerals, creatures and relics. Keep studying: recipes open up as you learn.",
+				"Jede Welt bringt neue Minerale, Wesen und Relikte. Forsche weiter: Rezepte öffnen sich mit dem Wissen.",
+				"Minden világ új ásványt, lényt és ereklyét ad. Kutass tovább: a tudással új receptek nyílnak.");
+		add(rows, "objective.intersolarsystem.science_telescope",
+				"Build an observatory telescope",
+				"Baue ein Observatoriumsteleskop",
+				"Építs csillagvizsgáló távcsövet");
+		add(rows, "objective.intersolarsystem.science_telescope.desc",
+				"Point it at the sky: comparing plates finds new worlds, and new worlds open new destinations.",
+				"Richte es auf den Himmel: Plattenvergleich findet neue Welten, und neue Welten neue Ziele.",
+				"Fordítsd az égre: a felvételek összevetése új világokat talál, azok új úti célokat nyitnak.");
+		add(rows, "objective.intersolarsystem.science_arcade",
+				"Build an arcade cabinet",
+				"Baue einen Spielautomaten",
+				"Építs árkádgépet");
+		add(rows, "objective.intersolarsystem.science_arcade.desc",
+				"A salvaged screen, a joystick and a board: the crew needs something for the long nights.",
+				"Ein geborgener Bildschirm, ein Joystick und eine Platine: die Crew braucht etwas für die langen Nächte.",
+				"Kimentett képernyő, joystick és áramkör: a legénységnek kell valami a hosszú éjszakákra.");
+		add(rows, "objective.intersolarsystem.science_cartridges",
+				"Find all three cartridges",
+				"Finde alle drei Kassetten",
+				"Találd meg mindhárom kazettát");
+		add(rows, "objective.intersolarsystem.science_cartridges.desc",
+				"Orbit Courier, Wreck Runner, Hull Patcher: they lie in old stores and wrecks across the system.",
+				"Orbitkurier, Wrackläufer, Hüllenflicker: sie liegen in alten Lagern und Wracks im ganzen System.",
+				"Pályafutár, Roncsfutó, Burokfoltozó: régi raktárakban és roncsokban lapulnak szerte a rendszerben.");
+		add(rows, "objective.intersolarsystem.science_codex_all",
+				"Research 60 codex entries",
+				"Erforsche 60 Kodex-Einträge",
+				"Kutass ki 60 kódexbejegyzést");
+		add(rows, "objective.intersolarsystem.science_codex_all.desc",
+				"A real expedition scientist. Bring samples home from every world you land on.",
+				"Ein echter Expeditionsforscher. Bring Proben von jeder Welt mit, auf der du landest.",
+				"Igazi expedíciós tudós vagy. Hozz mintát minden világról, ahol leszállsz.");
+		add(rows, "objective.intersolarsystem.voyage_fitness",
+				"Get an exercise band",
+				"Besorge ein Trainingsband",
+				"Szerezz edzőgumit");
+		add(rows, "objective.intersolarsystem.voyage_fitness.desc",
+				"Weightless months melt muscle and bone. Train aboard, or arrive too weak to walk.",
+				"Schwerelose Monate lassen Muskeln und Knochen schwinden. Trainiere an Bord, sonst kommst du zu schwach an.",
+				"A súlytalan hónapok leépítik az izmot és a csontot. Eddz a fedélzeten, különben gyengén érkezel.");
+		add(rows, "objective.intersolarsystem.voyage_log",
+				"Fill the ship's log",
+				"Fülle das Logbuch",
+				"Töltsd meg a hajónaplót");
+		add(rows, "objective.intersolarsystem.voyage_log.desc",
+				"Departures, arrivals, events: the log records them. Read it at a data terminal aboard.",
+				"Abflüge, Ankünfte, Ereignisse: das Logbuch hält sie fest. Lies es an einem Datenterminal.",
+				"Indulás, érkezés, események: a napló mindent rögzít. Olvasd egy adatterminálon.");
+		add(rows, "objective.intersolarsystem.voyage_deterrent",
+				"Build a sonic deterrent",
+				"Baue einen Schallabschrecker",
+				"Építs hangriasztót");
+		add(rows, "objective.intersolarsystem.voyage_deterrent.desc",
+				"Alpha Centauri's giants hate one note. Charge the deterrent with crystals and place it by your base or ship.",
+				"Die Riesen von Alpha Centauri hassen einen Ton. Lade den Abschrecker mit Kristallen und stell ihn an Basis oder Schiff.",
+				"Alfa Centauri óriásai gyűlölnek egy hangot. Töltsd kristállyal a riasztót, és tedd a bázis vagy a hajó mellé.");
+		add(rows, "objective.intersolarsystem.voyage_resonator",
+				"Carry a hand resonator",
+				"Trage einen Handresonator",
+				"Legyen nálad kézi rezonátor");
+		add(rows, "objective.intersolarsystem.voyage_resonator.desc",
+				"A pocket version of the deterrent: one pulse drives off a giant and scatters eels and gliders.",
+				"Der Abschrecker im Taschenformat: ein Puls vertreibt einen Riesen und verscheucht Aale und Gleiter.",
+				"A riasztó zsebváltozata: egy impulzus elkerget egy óriást, és szétszórja az angolnákat, siklókat.");
+		add(rows, "objective.intersolarsystem.voyage_rime",
+				"Land on Rime",
+				"Lande auf Rime",
+				"Szállj le a Rime-on");
+		add(rows, "objective.intersolarsystem.voyage_rime.desc",
+				"An ice world of Alpha Centauri A. Under the ice lies a sea, and something sings in it.",
+				"Eine Eiswelt bei Alpha Centauri A. Unter dem Eis liegt ein Meer, und darin singt etwas.",
+				"Jégvilág az Alfa Centauri A körül. A jég alatt tenger van, és valami énekel benne.");
+		add(rows, "objective.intersolarsystem.voyage_choir",
+				"Take a pearl from the Deep Choir",
+				"Nimm eine Perle vom Tiefen Chor",
+				"Szerezz gyöngyöt a Mély Kórustól");
+		add(rows, "objective.intersolarsystem.voyage_choir.desc",
+				"The great singer of Rime's sea. Dive by the Ice Well with a resonator and a lot of air.",
+				"Der große Sänger in Rimes Meer. Tauche beim Eisbrunnen mit Resonator und viel Luft.",
+				"A Rime tengerének nagy énekese. Merülj a Jégkútnál, rezonátorral és sok levegővel.");
+		add(rows, "objective.intersolarsystem.voyage_hollow",
+				"Land on Hollow",
+				"Lande auf Hollow",
+				"Szállj le a Hollow-n");
+		add(rows, "objective.intersolarsystem.voyage_hollow.desc",
+				"Alpha Centauri B's cavern world. The ground trembles: something big moves under it.",
+				"Die Höhlenwelt bei Alpha Centauri B. Der Boden bebt: darunter bewegt sich etwas Großes.",
+				"Az Alfa Centauri B barlangvilága. Remeg a föld: valami nagy mozog alatta.");
+		add(rows, "objective.intersolarsystem.voyage_burrower",
+				"Take a tooth from the Burrower",
+				"Nimm einen Zahn vom Wühler",
+				"Szerezz fogat a Mélyfúrótól");
+		add(rows, "objective.intersolarsystem.voyage_burrower.desc",
+				"It only rises to strike. Hit it while it is out of the ground, and step aside when it trembles.",
+				"Er taucht nur zum Angriff auf. Triff ihn, solange er draußen ist, und weich aus, wenn es bebt.",
+				"Csak támadni bukkan fel. Akkor üsd, amikor kint van, és lépj félre, ha remeg a talaj.");
+		add(rows, "notification.intersolarsystem.tips_on",
+				"Tips: on",
+				"Tipps: an",
+				"Tippek: be");
+		add(rows, "notification.intersolarsystem.tips_off",
+				"Tips: off",
+				"Tipps: aus",
+				"Tippek: ki");
+		add(rows, "tip.intersolarsystem.general.1",
+				"Missed a message? Press J: the notification log keeps the last 30.",
+				"Eine Meldung verpasst? J drücken: das Protokoll hält die letzten 30.",
+				"Lemaradtál egy üzenetről? Nyomd meg a J-t: a napló az utolsó 30-at őrzi.");
+		add(rows, "tip.intersolarsystem.general.2",
+				"O opens your objectives. Several tracks run side by side: survival, science, voyage and more.",
+				"O öffnet die Ziele. Mehrere Stränge laufen nebeneinander: Überleben, Forschung, Reise und mehr.",
+				"Az O a célokat nyitja. Több szál fut egyszerre: túlélés, tudomány, utazás és a többi.");
+		add(rows, "tip.intersolarsystem.general.3",
+				"H opens the HUD editor: drag any panel where you want it, or hide it.",
+				"H öffnet den HUD-Editor: jedes Feld dorthin ziehen, wo du es willst, oder ausblenden.",
+				"A H a HUD-szerkesztőt nyitja: bármelyik panelt áthúzhatod vagy elrejtheted.");
+		add(rows, "tip.intersolarsystem.general.4",
+				"A dosimeter shows your exact dose. Above 1 Sv radiation sickness sets in, above 6 Sv it kills.",
+				"Ein Dosimeter zeigt die genaue Dosis. Über 1 Sv kommt die Strahlenkrankheit, über 6 Sv ist sie tödlich.",
+				"A doziméter pontosan mutatja a dózist. 1 Sv felett sugárbetegség jön, 6 Sv felett halálos.");
+		add(rows, "tip.intersolarsystem.general.5",
+				"Below 30%% a suit springs leaks on its own. Mend it before a long walk.",
+				"Unter 30%% wird ein Anzug von selbst undicht. Vor langen Gängen flicken.",
+				"30%% alatt a szkafander magától kilyukad. Hosszú séta előtt javítsd meg.");
+		add(rows, "tip.intersolarsystem.general.6",
+				"Long stretches without gravity waste your muscles. A resistance band or the ship's trainers keep you fit.",
+				"Lange Zeit ohne Schwerkraft baut Muskeln ab. Ein Widerstandsband oder die Trainingsgeräte halten dich fit.",
+				"A hosszú súlytalanság leépíti az izmokat. Az erősítő gumiszalag vagy a hajó edzőgépei formában tartanak.");
+		add(rows, "tip.intersolarsystem.general.7",
+				"Fill the codex: every new creature, block and place you study counts towards the science track.",
+				"Füll den Kodex: jedes neue Wesen, jeder Block und Ort zählt für den Forschungsstrang.",
+				"Töltsd a kódexet: minden új lény, blokk és hely, amit megvizsgálsz, a tudományos szálba számít.");
+		add(rows, "tip.intersolarsystem.general.8",
+				"Tips can be switched off in the notification log (J).",
+				"Tipps lassen sich im Meldungsprotokoll (J) abschalten.",
+				"A tippeket az értesítésnaplóban (J) kapcsolhatod ki.");
+		add(rows, "tip.intersolarsystem.earth.1",
+				"Weather stations forecast the next front to the minute. The sky gives a sign a minute before it.",
+				"Wetterstationen sagen die nächste Front minutengenau voraus. Eine Minute vorher warnt der Himmel.",
+				"Az időjárás-állomás percre pontosan jelzi a következő frontot. Egy perccel előtte az ég is jelez.");
+		add(rows, "tip.intersolarsystem.earth.2",
+				"Acid rain eats armour, suits and skin, and kills crops. Get under a roof.",
+				"Saurer Regen frisst Rüstung, Anzug und Haut und vernichtet die Saat. Unter ein Dach!",
+				"A savas eső marja a páncélt, a szkafandert és a bőrt, és kiirtja a vetést. Menj tető alá.");
+		add(rows, "tip.intersolarsystem.earth.3",
+				"Ash storms carry spores. A breathing mask (on your head) or a closed suit keeps ash lung away.",
+				"Aschestürme tragen Sporen. Eine Atemmaske (auf dem Kopf) oder ein geschlossener Anzug hält die Aschelunge fern.",
+				"A hamuviharban spórák szállnak. A légzőmaszk (fejre) vagy a zárt szkafander megóv a hamutüdőtől.");
+		add(rows, "tip.intersolarsystem.earth.4",
+				"Scrap metal smelts into iron nuggets. Ruins, scrap heaps and rusty panels are full of it.",
+				"Schrott schmilzt zu Eisennuggets. Ruinen, Schrotthaufen und rostige Platten sind voll davon.",
+				"A fémhulladékból kemencében vasrög lesz. Romokban, kupacokban és rozsdás panelekben bőven van.");
+		add(rows, "tip.intersolarsystem.earth.5",
+				"Rotten dogs hunt in packs at night. A survivor camp's palisade is the safer place to be.",
+				"Verrottete Hunde jagen nachts im Rudel. Hinter dem Palisadenzaun eines Lagers ist es sicherer.",
+				"A rothadt kutyák éjjel falkában vadásznak. Egy túlélőtábor palánkja mögött biztonságosabb.");
+		add(rows, "tip.intersolarsystem.earth.6",
+				"A bite brings wound fever. Antibiotics or a hospital bed cure it; a full stomach helps fight it off.",
+				"Ein Biss bringt Wundfieber. Antibiotika oder ein Krankenbett heilen es; ein voller Magen hilft.",
+				"A harapás sebláz. Antibiotikum vagy kórházi ágy gyógyítja; a jóllakott test könnyebben legyőzi.");
+		add(rows, "tip.intersolarsystem.earth.7",
+				"The starting barrel holds a map to the Kármán spaceport: that is where the mothership is built.",
+				"Im Startfass liegt eine Karte zum Kármán-Raumhafen: dort wird das Mutterschiff gebaut.",
+				"A kezdőhordóban térkép van a Kármán-űrkikötőhöz: ott épül az anyahajó.");
+		add(rows, "tip.intersolarsystem.ship.1",
+				"Before a launch, run a diagnosis and a test flight: hidden faults can blow the ship apart on take-off.",
+				"Vor dem Start: Diagnose und Testflug. Versteckte Fehler können das Schiff beim Abheben zerreißen.",
+				"Indulás előtt diagnosztizálj és tesztrepülj: a rejtett hiba felszálláskor szétvetheti a hajót.");
+		add(rows, "tip.intersolarsystem.ship.2",
+				"Every person adds CO₂. Keep the life support's filter cartridges fresh, and grow plants in the hydroponic trays.",
+				"Jeder Mensch erzeugt CO₂. Halte die Filterpatronen frisch und zieh Pflanzen in der Hydroponik.",
+				"Minden ember CO₂-t termel. Tartsd frissen a légszűrő patronokat, és nevelj növényt a hidropónikus tálcákon.");
+		add(rows, "tip.intersolarsystem.ship.3",
+				"The water tank runs dry in about 25 minutes alone. A water recycler wins back 85%%.",
+				"Der Wassertank ist allein in etwa 25 Minuten leer. Ein Wasserrecycler gewinnt 85%% zurück.",
+				"A víztartály egyedül kb. 25 perc alatt kiürül. A víz-újrahasznosító 85%%-ot visszanyer.");
+		add(rows, "tip.intersolarsystem.ship.4",
+				"The power panel shares the reactor between drive, shield, life support and lab. A strong shield halves the damage.",
+				"Die Energietafel teilt den Reaktor auf Antrieb, Schild, Lebenserhaltung und Labor auf.",
+				"Az energiaelosztó pult osztja el a reaktort a hajtómű, a pajzs, az életfenntartás és a labor között.");
+		add(rows, "tip.intersolarsystem.ship.5",
+				"Sit in the seat for the view through the windows, and to keep your footing at launch.",
+				"Setz dich in den Sitz: für die Aussicht durch die Fenster und beim Start.",
+				"Ülj be az ülésbe: így látod az ablakon át a kilátást, és indításkor is ott a helyed.");
+		add(rows, "tip.intersolarsystem.ship.6",
+				"Hold a repair kit and click a damaged system: the repair board shows what to mend.",
+				"Mit einem Reparaturset auf ein beschädigtes System klicken: die Tafel zeigt, was zu flicken ist.",
+				"Javítókészlettel kattints a sérült rendszerre: a javítótábla megmutatja, mit kell megoldani.");
+		add(rows, "tip.intersolarsystem.mothership.1",
+				"The beds aboard are real beds: sleep in your cabin's bunk and it becomes your respawn point.",
+				"Die Betten an Bord sind echte Betten: schlaf in deiner Koje, dann wirst du dort wiederbelebt.",
+				"A fedélzeti ágyak valódi ágyak: aludj a kabinod priccsén, és ott éledsz újra.");
+		add(rows, "tip.intersolarsystem.mothership.2",
+				"Lockers, filing cabinets and crates aboard hold 27 slots each. Chairs and benches can be sat on.",
+				"Spinde, Aktenschränke und Kisten an Bord fassen je 27 Plätze. Stühle und Bänke kann man benutzen.",
+				"A fedélzeti szekrények, iratszekrények és ládák 27-27 helyesek. A székekre, padokra le lehet ülni.");
+		add(rows, "tip.intersolarsystem.mothership.3",
+				"A fault stops the mothership. Take a repair kit to the helm or a repair station; vents need the drone.",
+				"Ein Defekt hält das Mutterschiff an. Mit Reparaturset zum Steuer oder zur Reparaturstation; Schächte brauchen die Drohne.",
+				"Egy meghibásodás megállítja az anyahajót. Vidd a javítókészletet a kormányhoz vagy javítóállomáshoz; a szellőzőhöz drón kell.");
+		add(rows, "tip.intersolarsystem.mothership.4",
+				"The research shuttle lives in the hangar. It lands on moons too, right next to known sites.",
+				"Die Forschungsfähre wohnt im Hangar. Sie landet auch auf Monden, direkt bei bekannten Orten.",
+				"A kutatókomp a hangárban lakik. Holdakra is leszáll, közvetlenül ismert helyszínek mellé.");
+		add(rows, "tip.intersolarsystem.mothership.5",
+				"The diagnostic console on the bridge sums up the ship: power, air, coolant, vents, and how far the drive goes.",
+				"Die Diagnosekonsole auf der Brücke fasst das Schiff zusammen: Strom, Luft, Kühlung, Schächte, Antriebsreichweite.",
+				"A híd diagnosztikai konzolja összefoglalja a hajót: áram, levegő, hűtés, szellőzők és a hajtómű hatótávja.");
+		add(rows, "tip.intersolarsystem.mothership.6",
+				"The mess has an arcade with all three cartridges. High scores stay on the board.",
+				"In der Messe steht ein Arcade-Automat mit allen drei Kassetten. Rekorde bleiben auf der Tafel.",
+				"Az étkezőben árkádgép áll mindhárom kazettával. A rekordok a táblán maradnak.");
+		add(rows, "tip.intersolarsystem.space.1",
+				"Out here there is no air: all four suit pieces, and watch the oxygen. It refills aboard.",
+				"Hier draußen gibt es keine Luft: alle vier Anzugteile, und auf den Sauerstoff achten. An Bord füllt er sich auf.",
+				"Itt nincs levegő: mind a négy ruhadarab kell, és figyeld az oxigént. A hajóban töltődik.");
+		add(rows, "tip.intersolarsystem.space.2",
+				"A safety tether keeps you from drifting off on a spacewalk.",
+				"Eine Sicherheitsleine verhindert, dass du beim Weltraumspaziergang abtreibst.",
+				"A biztosítókötél megóv attól, hogy űrséta közben elsodródj.");
+		add(rows, "tip.intersolarsystem.space.3",
+				"Solar storms and cosmic rays add dose fast in open space. Shelter behind shielding.",
+				"Sonnenstürme und kosmische Strahlung erhöhen die Dosis schnell. Hinter Abschirmung Schutz suchen.",
+				"Napvihar és kozmikus sugárzás gyorsan növeli a dózist a nyílt térben. Bújj árnyékolás mögé.");
+		add(rows, "tip.intersolarsystem.space.4",
+				"Without gravity your muscles waste away. Train before you land on a heavy world.",
+				"Ohne Schwerkraft schwinden die Muskeln. Vor der Landung auf einer schweren Welt trainieren.",
+				"Súlytalanságban leépülnek az izmok. Eddz, mielőtt nehéz világra szállsz le.");
+		add(rows, "tip.intersolarsystem.space.5",
+				"Your hull and suit wear out up here too. Carry a repair kit on every outing.",
+				"Rumpf und Anzug nutzen sich auch hier ab. Nimm auf jeden Ausflug ein Reparaturset mit.",
+				"A hajótest és a ruha itt is kopik. Minden útra vigyél javítókészletet.");
+		add(rows, "tip.intersolarsystem.rocky.1",
+				"Thin or no air: keep the suit closed, and the oxygen gauge in sight.",
+				"Dünne oder keine Luft: Anzug geschlossen halten, die Sauerstoffanzeige im Blick.",
+				"Ritka vagy semmilyen légkör: zárva a ruha, szem előtt az oxigén.");
+		add(rows, "tip.intersolarsystem.rocky.2",
+				"Day and night swing the temperature hard here. The suit's heat shield and heat packs help.",
+				"Tag und Nacht lassen die Temperatur stark schwanken. Hitzeschild und Wärmepacks helfen.",
+				"Itt a nappal és az éjszaka nagyot változtat a hőmérsékleten. A ruha hőpajzsa és a melegítőtasak segít.");
+		add(rows, "tip.intersolarsystem.rocky.3",
+				"Known landing sites hold old probes and wrecks: the shuttle's survey scanner points the way.",
+				"Bekannte Landeplätze bergen alte Sonden und Wracks: der Scanner der Fähre zeigt den Weg.",
+				"Az ismert helyszíneken régi szondák és roncsok várnak: a komp felderítő szkennere mutatja az utat.");
+		add(rows, "tip.intersolarsystem.rocky.4",
+				"A big fall in low gravity is still a big fall. A broken leg needs a splint.",
+				"Ein tiefer Sturz bleibt auch bei wenig Schwerkraft ein tiefer Sturz. Ein Beinbruch braucht eine Schiene.",
+				"Kis gravitációban is fáj a nagy esés. Lábtöréshez sín kell.");
+		add(rows, "tip.intersolarsystem.rocky.5",
+				"Study the rocks: new minerals fill the codex and open new recipes.",
+				"Untersuche die Gesteine: neue Minerale füllen den Kodex und öffnen neue Rezepte.",
+				"Vizsgáld meg a kőzeteket: az új ásványok a kódexet töltik, és új recepteket nyitnak.");
+		add(rows, "tip.intersolarsystem.rocky.6",
+				"Lost? The hangar lift placed somewhere takes you back up to the mothership's hangar.",
+				"Verlaufen? Ein aufgestellter Hangarlift bringt dich zurück in den Hangar des Mutterschiffs.",
+				"Eltévedtél? Egy lerakott hangárlift visszavisz az anyahajó hangárjába.");
+		add(rows, "tip.intersolarsystem.gas.1",
+				"There is no ground below. Keep to the platforms, and never step off without a way back.",
+				"Unten ist kein Boden. Bleib auf den Plattformen und tritt nie ohne Rückweg ins Leere.",
+				"Alattad nincs talaj. Maradj a platformokon, és sose lépj le visszaút nélkül.");
+		add(rows, "tip.intersolarsystem.gas.2",
+				"Gas giants have their own weather: watch the sky for the next storm band.",
+				"Gasriesen haben ihr eigenes Wetter: achte am Himmel auf das nächste Sturmband.",
+				"A gázóriásoknak saját időjárásuk van: figyeld az égen a következő viharsávot.");
+		add(rows, "tip.intersolarsystem.gas.3",
+				"Jupiter's belts are fiercely radioactive. Keep an eye on the dose and leave in time.",
+				"Jupiters Gürtel strahlen stark. Behalte die Dosis im Blick und geh rechtzeitig.",
+				"A Jupiter övei erősen sugároznak. Figyeld a dózist, és időben indulj.");
+		add(rows, "tip.intersolarsystem.gas.4",
+				"The hangar lift is the way down here; the shuttle does not land on gas giants.",
+				"Der Hangarlift ist hier der Weg nach unten; die Fähre landet nicht auf Gasriesen.",
+				"Ide a hangárlift visz le; a komp gázóriásra nem száll le.");
+		add(rows, "tip.intersolarsystem.ice.1",
+				"Under the ice there is a sea, and something big lives in it. A sonic deterrent keeps the giants at bay.",
+				"Unter dem Eis liegt ein Meer, und darin lebt etwas Großes. Ein Schallabschrecker hält die Riesen fern.",
+				"A jég alatt tenger van, és valami nagy él benne. A hangriasztó távol tartja az óriásokat.");
+		add(rows, "tip.intersolarsystem.ice.2",
+				"Cold eats heat fast here. Heat packs and a full stomach buy you time.",
+				"Die Kälte frisst hier schnell Wärme. Wärmepacks und ein voller Magen verschaffen Zeit.",
+				"Itt gyorsan elszáll a testhő. A melegítőtasak és a teli gyomor időt nyer.");
+		add(rows, "tip.intersolarsystem.ice.3",
+				"Ice melts into water for the ship's tank: a good stock before a long leg.",
+				"Eis schmilzt zu Wasser für den Schiffstank: ein guter Vorrat vor einer langen Etappe.",
+				"A jég vízzé olvad a hajótartályba: jó tartalék egy hosszú út előtt.");
+		add(rows, "tip.intersolarsystem.ice.4",
+				"Plumes and cracks mark thin ice. Mind your step near them.",
+				"Fontänen und Risse zeigen dünnes Eis an. Pass dort auf.",
+				"A gejzírek és repedések vékony jeget jeleznek. Vigyázz a közelükben.");
+		add(rows, "tip.intersolarsystem.proxima.1",
+				"The Vael understand nothing at first. Trade, give gifts and fulfil requests: from rank 20 their words clear up.",
+				"Die Vael verstehen anfangs nichts. Handeln, schenken, Bitten erfüllen: ab Rang 20 werden die Worte klarer.",
+				"A vaelek eleinte semmit sem értenek. Kereskedj, ajándékozz, teljesítsd a kéréseket: 20-as szinttől tisztulnak a szavak.");
+		add(rows, "tip.intersolarsystem.proxima.2",
+				"Never strike, kill or steal on Umbra: an outcast is attacked by the guards.",
+				"Auf Umbra nie schlagen, töten oder stehlen: Ausgestoßene werden von den Wachen angegriffen.",
+				"Az Umbrán soha ne üss, ölj vagy lopj: a kitaszítottat megtámadják az őrök.");
+		add(rows, "tip.intersolarsystem.proxima.3",
+				"Proxima flares hard. Keep an eye on the dose on the day side.",
+				"Proxima flackert heftig. Auf der Tagseite die Dosis im Blick behalten.",
+				"A Proxima erősen fler. A nappali oldalon figyeld a dózist.");
+		add(rows, "tip.intersolarsystem.proxima.4",
+				"An outcast can make amends at any Vael's panel: 16 tokens, or 8 flame shards and 4 cryo pearls.",
+				"Ausgestoßene können an jeder Vael-Tafel sühnen: 16 Marken oder 8 Flammensplitter und 4 Kryoperlen.",
+				"Kitaszítottként bármely vael paneljén vezekelhetsz: 16 zseton, vagy 8 lángszilánk és 4 krioperla.");
+		add(rows, "tip.intersolarsystem.proxima.5",
+				"Stay near the Vael and you learn their tongue by ear; the archivist gives lessons.",
+				"Bleib in der Nähe der Vael, dann lernst du ihre Sprache nach Gehör; der Archivar gibt Unterricht.",
+				"A vaelek közelében hallásból is tanulod a nyelvüket; az archivista leckét ad.");
 		check(rows);
 		return List.copyOf(rows);
 	}

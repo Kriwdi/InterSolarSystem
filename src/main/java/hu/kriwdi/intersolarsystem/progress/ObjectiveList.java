@@ -21,7 +21,7 @@ import hu.kriwdi.intersolarsystem.spaceport.SpaceportState;
  * reads the world's own state, so it follows what the players did however they did it.
  */
 public final class ObjectiveList {
-	public enum Track { MAIN, SHIP, VAEL, GEAR }
+	public enum Track { MAIN, SHIP, VAEL, GEAR, SURVIVAL, SCIENCE, VOYAGE }
 
 	/** {@code progress} is clamped to {@code goal}; the objective is done when it reaches it. */
 	public record Objective(String id, Track track, String chapter, int goal, ToIntFunction<Objectives.Context> progress) {
@@ -71,6 +71,28 @@ public final class ObjectiveList {
 
 	private static ToIntFunction<Objectives.Context> driveTier(int tier) {
 		return c -> Mothership.get(c.server()).built() && Mothership.get(c.server()).driveTier() >= tier ? 1 : 0;
+	}
+
+	private static Objective survival(String id, int goal, ToIntFunction<Objectives.Context> p) {
+		return new Objective(id, Track.SURVIVAL, "survival", goal, p);
+	}
+
+	private static Objective science(String id, int goal, ToIntFunction<Objectives.Context> p) {
+		return new Objective(id, Track.SCIENCE, "science", goal, p);
+	}
+
+	private static Objective voyage(String id, int goal, ToIntFunction<Objectives.Context> p) {
+		return new Objective(id, Track.VOYAGE, "voyage", goal, p);
+	}
+
+	/** Codex entries researched, by the crew member who has the most (online). */
+	private static ToIntFunction<Objectives.Context> researched() {
+		return c -> c.server().getPlayerList().getPlayers().stream()
+				.mapToInt(p -> hu.kriwdi.intersolarsystem.gear.Codex.of(p).researched.size()).max().orElse(0);
+	}
+
+	private static ToIntFunction<Objectives.Context> logEntries() {
+		return c -> ShipLog.get(c.server()).entries().size();
 	}
 
 	private static ToIntFunction<Objectives.Context> found(String body) {
@@ -139,6 +161,32 @@ public final class ObjectiveList {
 			gear("scanner", 1, anyOf(heldAll("resource_scanner", "deep_scanner"))),
 			gear("expedition", hu.kriwdi.intersolarsystem.survey.Expeditions.SITES,
 					c -> hu.kriwdi.intersolarsystem.survey.Expeditions.bestSites(c.server())),
+			// Staying alive (open once aboard): radiation, wounds, water, news from the camps, weather, a home.
+			survival("survive_dosimeter", 1, held("dosimeter")),
+			survival("survive_medicine", 2, heldAll("medkit", "splint")),
+			survival("survive_water", 1, held("clean_water_canister")),
+			survival("survive_radio", 1, held("field_radio")),
+			survival("survive_weather", 1, held("weather_station")),
+			survival("survive_habitat", 1, held("habitat_kit")),
+			survival("survive_air", 2, heldAll("oxygen_generator", "hydroponic_tray")),
+			// Knowing things (open once in orbit): the codex, the lab, the sky, and something for the long nights.
+			science("science_codex", 10, researched()),
+			science("science_lab", 1, held("lab_bench")),
+			science("science_codex_more", 30, researched()),
+			science("science_telescope", 1, held("observatory_telescope")),
+			science("science_arcade", 1, held("arcade_cabinet")),
+			science("science_cartridges", 3, heldAll("cartridge_orbit_courier", "cartridge_wreck_runner",
+					"cartridge_hull_patcher")),
+			science("science_codex_all", 60, researched()),
+			// The long voyage (open once the mothership flies): fit, logged, armed against the giants of Alpha Centauri.
+			voyage("voyage_fitness", 1, held("exercise_band")),
+			voyage("voyage_log", 5, logEntries()),
+			voyage("voyage_deterrent", 1, held("sonic_deterrent")),
+			voyage("voyage_resonator", 1, held("hand_resonator")),
+			voyage("voyage_rime", 1, visit("rime")),
+			voyage("voyage_choir", 1, held("choir_pearl")),
+			voyage("voyage_hollow", 1, visit("hollow")),
+			voyage("voyage_burrower", 1, held("burrower_tooth")),
 			// The Vael (open once Proxima b is reached).
 			new Objective("umbra_found", Track.VAEL, "vael", 1, found("umbra")),
 			new Objective("umbra_visit", Track.VAEL, "vael", 1, visit("umbra")),
@@ -161,7 +209,9 @@ public final class ObjectiveList {
 			case MAIN -> true;
 			case SHIP -> done.contains("launch");
 			case VAEL -> done.contains("proxima_b") || done.contains("umbra_found");
-			case GEAR -> done.contains("board_ship");
+			case GEAR, SURVIVAL -> done.contains("board_ship");
+			case SCIENCE -> done.contains("orbit");
+			case VOYAGE -> done.contains("launch");
 		};
 	}
 }

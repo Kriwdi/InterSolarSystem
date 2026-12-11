@@ -138,12 +138,17 @@ def keel():
             for y in range(HUB_Y0, HUB_Y1 + 1):
                 if y in (HUB_Y0, HUB_Y1):
                     roof_glass = y == HUB_Y1 and d < HUB_R - 2 and (x - CX) % 4 and (z - CZ) % 4
-                    p.put(x, y, z, GLASS if roof_glass else HULL)
+                    lamp = (y == HUB_Y0 or not roof_glass) and (3.5 <= d < 4.5 or 8.5 <= d < 9.5) \
+                        and (x * 2 + z) % 3 == 0
+                    p.put(x, y, z, GLASS if roof_glass else LIGHT if lamp else HULL)
                 elif wall:
                     window = y in (38, 47, 56, 57) and (x + z) % 3
-                    p.put(x, y, z, WINDOW if window else st("ship_stripe") if y == 40 else HULL)
+                    # Wall lamps at shoulder height on every deck (the ceiling lights alone left the floors dark).
+                    lamp = y in (30, 41, 50, 59) and (x + z) % 3 == 1
+                    p.put(x, y, z, LIGHT if lamp else WINDOW if window else st("ship_stripe") if y == 40 else HULL)
                 elif y in HUB_FLOORS:
-                    p.put(x, y, z, GRATING if d < 2.5 else PLATING)
+                    lamp = (4.5 <= d < 5.5 or 9.5 <= d < 10.5) and (x * 2 + z) % 3 == 0
+                    p.put(x, y, z, GRATING if d < 2.5 else LIGHT if lamp else PLATING)
             # Ceiling lights on every deck.
             if not wall and (x - CX) % 4 == 2 and (z - CZ) % 4 == 2:
                 for y in (34, 43, 52):
@@ -273,9 +278,13 @@ class Sector(Piece):
                 neighbours[(x, z)] = other[0]
             elif not wall:
                 self.interior.add((x, z))
+            # Floor lamps along the corridor and in the middle of each room half, every third cell.
+            floor_lamp = ((52.5 <= r < 53.5) or (49.5 <= r < 50.5) or (56.5 <= r < 57.5)) and (x * 2 + z) % 3 == 0
             for y in range(FLOOR, ROOF + 1):
                 if y == FLOOR:
-                    self.put(x, y, z, PLATING)
+                    self.put(x, y, z, LIGHT if floor_lamp and not wall else PLATING)
+                elif y == UPPER and not self.double and floor_lamp and not wall:
+                    self.put(x, y, z, LIGHT)
                 elif y == ROOF:
                     stripe = 52.5 <= r < 53.5
                     self.put(x, y, z, st("ship_stripe") if stripe else HULL)
@@ -284,7 +293,9 @@ class Sector(Piece):
                     band = y in ((37, 38, 46, 47) if outer else (38, 47)) and (x + z) % 4
                     if self.double and outer and y in (41, 42, 43):
                         band = (x + z) % 4
-                    self.put(x, y, z, WINDOW if band else HULL)
+                    # Wall lamps at shoulder height on both decks (in the tall halls at two heights too).
+                    lamp = y in (40, 49) and (x + z) % 3 == 1
+                    self.put(x, y, z, LIGHT if lamp else WINDOW if band else HULL)
                 elif (x, z) in self.bulkhead:
                     self.put(x, y, z, PLATING)
                 elif y == UPPER and not self.double:
@@ -396,6 +407,21 @@ class Sector(Piece):
             return True
         return False
 
+    def bed(self, u, v, y, name, inward):
+        """A two-block bed: the head at (u, v) against the wall, the foot the next cell inward. The sectors sit at
+        30 degree steps, so the foot is taken one block along the (cardinal) facing, not from (u, v + inward)."""
+        step = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
+        inwards = self.face(0, inward)
+        dx, dz = step[inwards]
+        x, z = self.at(u, v)
+        if not (self.free(x, z) and self.free(x + dx, z + dz)):
+            return
+        if self.blocks.get((x + dx, y, z + dz), AIR) not in (AIR,) and "carpet" not in self.blocks[(x + dx, y, z + dz)]:
+            return
+        facing = self.face(0, -inward)
+        self.put(x, y, z, st(name, facing=facing, occupied="false", part="head", single="false"))
+        self.put(x + dx, y, z + dz, st(name, facing=facing, occupied="false", part="foot", single="false"))
+
     def rows(self, y, inner, outer, step=2, umax=11):
         """Calls inner(u) / outer(u) for spots along the inner (v 48) and outer (v 58) walls."""
         for u in range(-umax, umax + 1, step):
@@ -418,13 +444,14 @@ def bridge():
             x, z = s.at(u, v)
             if (x, z) in s.interior:
                 s.put(x, FLOOR, z, st("office_carpet"))
-    s.place(0, 57, y, st("mothership_helm", facing=s.face(0, 1)))
+    # A block's "facing" is its front (screen, keyboard): every console faces its seat, the seats face the consoles.
+    s.place(0, 57, y, st("mothership_helm", facing=s.face(0, -1)))
     s.place(0, 55, y, st("astronaut_seat", facing=s.face(0, 1)))
     for u in (-9, -7, -5, 5, 7, 9):
-        s.place(u, 58, y, st("navigation_console" if abs(u) == 7 else "flight_panel", facing=s.face(0, 1)))
+        s.place(u, 58, y, st("navigation_console" if abs(u) == 7 else "flight_panel", facing=s.face(0, -1)))
         s.place(u, 57, y, st("astronaut_seat", facing=s.face(0, 1)))
     for u in (-8, -4, 4, 8):
-        s.place(u, 48, y, st("diagnostic_console" if abs(u) == 4 else "radio_set", facing=s.face(0, -1)))
+        s.place(u, 48, y, st("diagnostic_console" if abs(u) == 4 else "radio_set", facing=s.face(0, 1)))
         s.place(u, 49, y, st("office_chair", facing=s.face(0, -1)))
     s.place(-6, 48, y, st("data_terminal", facing=s.face(0, 1), log=0))
     for (du, dv) in ((-1, 0), (0, 0), (-1, 1), (0, 1)):
@@ -435,7 +462,7 @@ def bridge():
     for u in range(-3, 4):
         s.place(u, 57, y, st("office_desk", facing=s.face(0, -1)))
         s.place(u, 56, y, st("office_chair", facing=s.face(0, 1)))
-    s.place(-9, 57, y, st("bunk_bed", facing=s.face(0, -1)))
+    s.bed(-9, 57, y, "bunk_bed", -1)
     s.place(-9, 49, y, st("locker", facing=s.face(0, 1)))
     s.place(9, 49, y, st("minecraft:bookshelf"))
     s.place(8, 49, y, st("minecraft:bookshelf"))
@@ -463,13 +490,13 @@ def quarters():
     y = deck_y(True)
     for u in range(-10, 11, 4):
         for (v0, f) in ((48, 1), (58, -1)):
-            s.place(u, v0, y, st("bunk_bed", facing=s.face(0, f)))
-            s.place(u + 1, v0, y, st("locker", facing=s.face(0, f)))
-            s.place(u + 2, v0, y, st("office_desk", facing=s.face(0, f)))
             for dv in range(0, 3):
                 for dy in range(0, 3):
                     s.place(u - 1, v0 + dv * f, y + dy, PLATING)
             s.place(u + 1, v0 + f, y, st("minecraft:" + ("blue" if u % 8 else "brown") + "_carpet"))
+            s.place(u + 1, v0, y, st("locker", facing=s.face(0, f)))
+            s.place(u + 2, v0, y, st("office_desk", facing=s.face(0, f)))
+            s.bed(u, v0, y, "bunk_bed", f)
     return s
 
 
@@ -495,7 +522,7 @@ def hull():
         s.place(u, 48, y, st("minecraft:potted_azalea_bush"))
     y = deck_y(True)
     for u in range(-10, 0, 3):
-        s.place(u, 58, y, st("hospital_bed", facing=s.face(0, -1)))
+        s.bed(u, 58, y, "hospital_bed", -1)
         s.place(u + 1, 58, y, st("iv_stand"))
     s.place(-10, 48, y, st("medical_cabinet", facing=s.face(0, 1)))
     s.place(-8, 48, y, st("cryo_pod", facing=s.face(0, 1)))
@@ -602,7 +629,15 @@ def hangar():
     s = Sector("hangar", 9)
     bx, by, bz = BERTH
     for x, z in s.interior:
-        s.put(x, FLOOR, z, GRATING)
+        # Grating over the deck, but the floor lamps stay outside the berth (the ship sits on the rest).
+        on_berth = bx - 3 <= x <= bx + 21 and bz - 5 <= z <= bz + 5
+        if s.get(x, FLOOR, z) != LIGHT or on_berth:
+            s.put(x, FLOOR, z, GRATING)
+    # Flood lamps round the berth, in the floor just outside its hazard frame.
+    for x in range(bx - 3, bx + 22, 3):
+        for z in (bz - 6, bz + 6):
+            if (x, z) in s.interior:
+                s.put(x, FLOOR, z, LIGHT)
     for x in range(bx - 3, bx + 22):
         for z in (bz - 5, bz + 5):
             if (x, z) in s.interior:
@@ -611,7 +646,7 @@ def hangar():
         for x in (bx - 3, bx + 21):
             if (x, z) in s.interior:
                 s.put(x, FLOOR, z, st("hazard_concrete"))
-    # Clamps either side of the hull (clear of its door at bx + 5 on the inner side), crane hooks under the roof.
+    # Clamps either side of the hull (clear of its door at bx + 11 on the inner side), crane hooks under the roof.
     for x in range(bx + 2, bx + 20, 5):
         for z in (bz - 4, bz + 4):
             s.put(x, by, z, st("minecraft:iron_block"))
@@ -763,7 +798,7 @@ def shielding():
     for u in range(-10, 11, 3):
         if abs(u) <= 1:
             continue
-        s.place(u, 58, y, st("bunk_bed", facing=s.face(0, -1)))
+        s.bed(u, 58, y, "bunk_bed", -1)
         s.place(u, 48, y, st("locker", facing=s.face(0, 1)))
     s.place(0, 58, y, st("medical_cabinet", facing=s.face(0, -1)))
     y = deck_y(True)

@@ -64,7 +64,7 @@ public final class UrbanBlocks {
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block HOSPITAL_BED = register("hospital_bed",
-			p -> new ShipFacingBlock(p, new double[] {1, 0, 0, 15, 11, 16}),
+			p -> new ShipBedBlock(p, new double[] {1, 0, 0, 15, 11, 16}, 11),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block IV_STAND = register("iv_stand",
@@ -262,7 +262,7 @@ public final class UrbanBlocks {
 			BlockBehaviour.Properties.of().strength(0.8F, 6.0F).sound(SoundType.GLASS).lightLevel(state -> 4).noOcclusion());
 
 	public static final Block BUNK_BED = register("bunk_bed",
-			p -> new ShipFacingBlock(p, new double[] {0, 0, 0, 16, 16, 16}),
+			p -> new ShipBedBlock(p, new double[] {0, 0, 0, 16, 16, 16}, 9),
 			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
 	public static final Block DIESEL_GENERATOR = register("diesel_generator",

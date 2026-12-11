@@ -70,6 +70,7 @@ public final class SmokeTest {
 			checkGrowLights(server);
 			checkBlockstates();
 			checkGraffiti(server);
+			hu.kriwdi.intersolarsystem.spaceport.MothershipChecks.check(server, LOGGER);
 			// Where everything ended up, for the TUTORIAL's map of the worlds (tools/docs/site_map.py).
 			for (var e : new java.util.TreeMap<>(hu.kriwdi.intersolarsystem.space.SpaceSites.PLACED_AT).entrySet()) {
 				LOGGER.info("[SITEMAP] {} {} {} {}", e.getKey(), e.getValue().getX(), e.getValue().getY(),

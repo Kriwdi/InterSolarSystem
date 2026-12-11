@@ -169,7 +169,7 @@ public final class ResearchShip extends SavedData {
 				parts.add(new Part(x, 0, z, stairs(in, true)));
 				parts.add(new Part(x, 4, z, stairs(in, false)));
 				for (int y = 1; y <= 3; y++) {
-					boolean door = side > 0 && x == 5 && y <= 2;
+					boolean door = side > 0 && x == DOOR_X && y <= 2;
 					if (door) {
 						continue;
 					}
@@ -236,6 +236,41 @@ public final class ResearchShip extends SavedData {
 		parts.add(new Part(14, 1, 1, facing(ModBlocks.ASTRONAUT_SEAT, Direction.EAST)));
 		parts.add(new Part(16, 1, 0, facing(UrbanBlocks.SHUTTLE_HELM, Direction.WEST)));
 		return List.copyOf(parts);
+	}
+
+	/**
+	 * The door's place along the hull: behind the starboard wing (x 2..10). It used to be at x 5, under the wing,
+	 * whose slab lifted a player a half block so the doorway's top caught their head: the shuttle could not be
+	 * entered.
+	 */
+	public static final int DOOR_X = 11;
+	private static final int OLD_DOOR_X = 5;
+
+	/** Ships built with the old door: the old doorway closed, the new one cut (wherever the ship stands). */
+	public static void fixDoor(MinecraftServer server) {
+		ResearchShip r = get(server);
+		if (r.phase != Phase.DOCKED && r.phase != Phase.LANDED) {
+			return;
+		}
+		ServerLevel level = levelOf(server, r.dimension);
+		if (level == null) {
+			return;
+		}
+		BlockPos a = r.anchor;
+		level.getChunk(a.getX() >> 4, a.getZ() >> 4);
+		level.getChunk((a.getX() + DOOR_X) >> 4, (a.getZ() + 3) >> 4);
+		BlockState plating = ModBlocks.SHIP_PLATING.defaultBlockState();
+		for (int y = 1; y <= 2; y++) {
+			BlockPos old = a.offset(OLD_DOOR_X, y, 3);
+			if (level.getBlockState(old).isAir()) {
+				level.setBlock(old, plating, Block.UPDATE_ALL);
+			}
+			BlockPos cut = a.offset(DOOR_X, y, 3);
+			BlockState there = level.getBlockState(cut);
+			if (there.is(ModBlocks.SHIP_PLATING) || there.is(ModBlocks.SHIP_PORTHOLE)) {
+				level.setBlock(cut, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+			}
+		}
 	}
 
 	/** The skids: under these, plating reaches down to the ground. */

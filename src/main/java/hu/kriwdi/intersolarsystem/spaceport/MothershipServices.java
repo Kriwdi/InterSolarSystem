@@ -53,10 +53,10 @@ public final class MothershipServices {
 			}
 			BlockPos pos = hit.getBlockPos();
 			Block block = level.getBlockState(pos).getBlock();
-			if (block == UrbanBlocks.BUNK_BED) {
-				bunk(sp, pos);
-			} else if (block == UrbanBlocks.HOSPITAL_BED) {
+			if (block == UrbanBlocks.HOSPITAL_BED) {
+				// Treated first, then the bed itself goes on: you lie down in it.
 				heal(server, sp, pos, true);
+				return InteractionResult.PASS;
 			} else if (block == UrbanBlocks.MEDICAL_CABINET) {
 				heal(server, sp, pos, false);
 			} else if (block == UrbanBlocks.VENDING_MACHINE) {

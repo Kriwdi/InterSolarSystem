@@ -93,7 +93,7 @@ public abstract class SkyRendererMixin {
 		intersolarsystem$partialTicks = partialTicks;
 	}
 
-	/** Around Proxima Centauri the red dwarf replaces the Sun ({@link #intersolarsystem$drawFarSky}). */
+	/** Where another star is drawn (Proxima, Alpha Centauri, the Sun up close) it replaces vanilla's sun ({@link #intersolarsystem$drawFarSky}). */
 	@Inject(method = "renderSun", at = @At("HEAD"), cancellable = true)
 	private void intersolarsystem$redDwarf(final RenderPass renderPass, final float rainBrightness,
 			final PoseStack poseStack, final CallbackInfo ci) {
@@ -157,8 +157,14 @@ public abstract class SkyRendererMixin {
 	@Unique
 	private static boolean intersolarsystem$atProxima() {
 		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-		return mc.level != null && (mc.level.dimension().identifier().getPath().startsWith("proxima_")
-				|| mc.level.dimension().identifier().getPath().equals("umbra"));
+		if (mc.level == null) {
+			return false;
+		}
+		// Every world whose own star is drawn by drawFarSky: Proxima's planets, Umbra, Alpha Centauri's Rime and
+		// Hollow, and Helios by the Sun itself (vanilla's square sun beside the real one made two suns).
+		String path = mc.level.dimension().identifier().getPath();
+		return path.startsWith("proxima_") || path.equals("umbra") || path.equals("sun") || path.equals("rime")
+				|| path.equals("hollow");
 	}
 
 	@Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)

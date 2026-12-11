@@ -51,7 +51,7 @@ public final class Mothership extends SavedData {
 	 * signposts, the workshop, the library, irrigated farms). A mothership launched in the old layout is rebuilt as
 	 * the wheel at the next start, and a wheel of layout 2 is refitted in place ({@link #migrate}).
 	 */
-	public static final int LAYOUT = 3;
+	public static final int LAYOUT = 4;
 	/** A template position (the frame of the blueprints, tools/worldgen/wheel_ship.py) in the mothership dimension. */
 	public static BlockPos template(int x, int y, int z) {
 		return ORIGIN.offset(x - 235, y - 1, z - 132);
@@ -109,7 +109,7 @@ public final class Mothership extends SavedData {
 		if (space == null) {
 			return;
 		}
-		if (m.layout == 2) {
+		if (m.layout >= 2) {
 			refit(server, space);
 			m.layout = LAYOUT;
 			m.setDirty();
@@ -204,6 +204,7 @@ public final class Mothership extends SavedData {
 			buildBlueprint(space, module.blueprint());
 		}
 		ResearchShip.ensureConsole(server);
+		ResearchShip.fixDoor(server);
 		SpaceCrane.ensureConsole(server);
 		var state = hu.kriwdi.intersolarsystem.ship.ShipStateAccess.get(server);
 		if (state.landingSite().map(site -> site.dimension().equals(ShipDimensions.MOTHERSHIP.identifier().toString()))
@@ -528,7 +529,25 @@ public final class Mothership extends SavedData {
 		m.target = "";
 		m.driveTier = Math.clamp(tier, 1, 7);
 		m.setDirty();
+		placeArcade(space);
 		return true;
+	}
+
+	/** Where a summoned mothership has its arcade: in the mess, by the vending machines, facing the tables. */
+	public static final BlockPos ARCADE = template(282, 36, 95);
+
+	/** Testing: the mess's arcade cabinet with all three cartridges in it. */
+	public static void placeArcade(ServerLevel space) {
+		space.getChunk(ARCADE.getX() >> 4, ARCADE.getZ() >> 4);
+		if (!space.getBlockState(ARCADE).is(hu.kriwdi.intersolarsystem.content.ModBlocks.ARCADE_CABINET)) {
+			space.setBlock(ARCADE, hu.kriwdi.intersolarsystem.content.ModBlocks.ARCADE_CABINET.defaultBlockState()
+					.setValue(hu.kriwdi.intersolarsystem.content.ShipFacingBlock.FACING, net.minecraft.core.Direction.WEST),
+					3);
+		}
+		var data = hu.kriwdi.intersolarsystem.arcade.Arcade.Data.get(space.getServer());
+		for (String game : hu.kriwdi.intersolarsystem.arcade.Arcade.GAMES) {
+			data.insert(space, ARCADE, game);
+		}
 	}
 
 	/** Testing: the drive tier, up or down. */
@@ -560,16 +579,27 @@ public final class Mothership extends SavedData {
 	// ---------------------------------------------------------------- helm
 	public void helm(ServerLevel level, BlockPos pos, ServerPlayer player) {
 		long now = level.getServer().overworld().getGameTime();
+		if (fixFault(level, pos, player)) {
+			return;
+		}
+		helmRest(level, pos, player, now);
+	}
+
+	/**
+	 * An open fault is dealt with here (the helm, a repair station, a navigation console all lead to it): the vents
+	 * send the drone in, the rest need a repair kit in hand and the repair board. False when nothing is broken.
+	 */
+	public boolean fixFault(ServerLevel level, BlockPos pos, ServerPlayer player) {
 		if (fault.equals("vents")) {
 			VentDrone.launch(level, player, this);
-			return;
+			return true;
 		}
 		if (!fault.isEmpty()) {
 			net.minecraft.world.item.ItemStack held = player.getMainHandItem();
 			if (!held.is(hu.kriwdi.intersolarsystem.content.ModItems.REPAIR_KIT)) {
-				player.sendOverlayMessage(Component.translatable("mothership.intersolarsystem.fault_need_kit",
+				player.sendSystemMessage(Component.translatable("mothership.intersolarsystem.fault_need_kit",
 						Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.RED));
-				return;
+				return true;
 			}
 			hu.kriwdi.intersolarsystem.ship.RepairMinigame board = switch (fault) {
 				case "coolant" -> hu.kriwdi.intersolarsystem.ship.RepairMinigame.VALVE;
@@ -586,8 +616,54 @@ public final class Mothership extends SavedData {
 					setDirty();
 				}
 			});
-			return;
+			return true;
 		}
+		return false;
+	}
+
+	/**
+	 * The diagnostic consoles aboard: every system's state, the open fault and how to clear it, the drive, where the
+	 * ship is or how far along its leg, the modules, and who is asleep.
+	 */
+	public void diagnose(ServerLevel level, ServerPlayer player) {
+		MinecraftServer server = level.getServer();
+		long now = server.overworld().getGameTime();
+		var panel = hu.kriwdi.intersolarsystem.core.ConsolePanel.of(
+				Component.translatable("mothership.intersolarsystem.diag.title"));
+		if (target.isEmpty()) {
+			panel.sub(Component.translatable("mothership.intersolarsystem.diag.parked",
+					Component.translatable("mothership.intersolarsystem.place." + location)));
+		} else {
+			double p = Math.max(0, progress(now));
+			panel.sub(Component.translatable("mothership.intersolarsystem.diag.underway",
+					Component.translatable("mothership.intersolarsystem.place." + target)));
+			panel.bar(Component.translatable("mothership.intersolarsystem.diag.leg", Math.max(0, (arrival - now) / 1200)),
+					(int) Math.round(p * 100), 100);
+		}
+		for (String system : FAULTS) {
+			boolean broken = fault.equals(system);
+			panel.check(!broken, Component.translatable("mothership.intersolarsystem.diag.system",
+					Component.translatable("mothership.intersolarsystem.fault." + system)));
+		}
+		boolean ventsBad = fault.equals("vents");
+		panel.check(!ventsBad, Component.translatable("mothership.intersolarsystem.diag.system",
+				Component.translatable("mothership.intersolarsystem.fault.vents")));
+		if (fault.isEmpty()) {
+			panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.GOOD,
+					Component.translatable("mothership.intersolarsystem.diag.nominal"));
+		} else {
+			panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.BAD,
+					Component.translatable(ventsBad ? "mothership.intersolarsystem.diag.fix_vents"
+							: "mothership.intersolarsystem.diag.fix_kit",
+							Component.translatable("mothership.intersolarsystem.fault." + fault)));
+		}
+		panel.bar(Component.translatable("spaceport.intersolarsystem.panel.drive", driveTier), driveTier, 7);
+		panel.bar(Component.translatable("spaceport.intersolarsystem.panel.modules"),
+				SpaceCrane.get(server).built().size(), SpaceCrane.Module.values().length);
+		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
+	}
+
+	private void helmRest(ServerLevel level, BlockPos pos, ServerPlayer player, long now) {
 		if (!target.isEmpty()) {
 			var panel = hu.kriwdi.intersolarsystem.core.ConsolePanel.of(
 					Component.translatable("mothership.intersolarsystem.helm.title"))

@@ -163,6 +163,8 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			hu.kriwdi.intersolarsystem.client.sky.ShipView.clear();
 			hu.kriwdi.intersolarsystem.client.sky.ClientManeuver.clear();
 			ClientObjectives.clear();
+			hu.kriwdi.intersolarsystem.client.hud.Notifications.clear();
+			hu.kriwdi.intersolarsystem.client.hud.Tips.reset();
 			// A tape still playing would go on over the title screen.
 			hu.kriwdi.intersolarsystem.client.lore.TapePlayer.stop();
 		});
@@ -187,6 +189,13 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::box,
 				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::live);
 		hu.kriwdi.intersolarsystem.client.survey.SurveyClient.hud();
+		HudLayout.add("notifications", ModIds.id("notifications"),
+				new hu.kriwdi.intersolarsystem.client.hud.Notifications.Popups(),
+				hu.kriwdi.intersolarsystem.client.hud.Notifications::box,
+				hu.kriwdi.intersolarsystem.client.hud.Notifications::live);
+		hu.kriwdi.intersolarsystem.client.hud.Notifications.register();
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK
+				.register(hu.kriwdi.intersolarsystem.client.hud.Tips::tick);
 		HudLayout.registerVanilla();
 		HudLayout.load();
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.progress.ObjectivesPayload.TYPE,
@@ -196,6 +205,8 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				InputConstants.KEY_O, category));
 		KeyMapping editor = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.hud_editor",
 				InputConstants.KEY_H, category));
+		KeyMapping notes = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.intersolarsystem.notifications",
+				InputConstants.KEY_J, category));
 		hu.kriwdi.intersolarsystem.client.gear.GearClient.initialize(category);
 		hu.kriwdi.intersolarsystem.client.vael.VaelClient.initialize();
 		hu.kriwdi.intersolarsystem.client.survey.SurveyClient.initialize(category);
@@ -205,6 +216,11 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			while (journal.consumeClick()) {
 				if (client.gui.screen() == null && client.player != null) {
 					client.setScreenAndShow(new ObjectivesScreen());
+				}
+			}
+			while (notes.consumeClick()) {
+				if (client.gui.screen() == null && client.player != null) {
+					client.setScreenAndShow(new hu.kriwdi.intersolarsystem.client.hud.NotificationLogScreen());
 				}
 			}
 			while (editor.consumeClick()) {

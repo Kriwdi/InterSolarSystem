@@ -43,6 +43,11 @@ public class RepairStationBlock extends ShipFacingBlock {
 			return stack.isEmpty() ? InteractionResult.TRY_WITH_EMPTY_HAND : InteractionResult.PASS;
 		}
 		if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+			// Aboard the mothership a broken system of the big ship comes first.
+			if (level.dimension().equals(ShipDimensions.MOTHERSHIP) && hu.kriwdi.intersolarsystem.spaceport.Mothership
+					.get(serverLevel.getServer()).fixFault(serverLevel, pos, serverPlayer)) {
+				return InteractionResult.SUCCESS_SERVER;
+			}
 			if (!isInsideShip(level)) {
 				ShipRepair.showOutsideShip(serverPlayer);
 				return InteractionResult.SUCCESS_SERVER;
@@ -60,6 +65,15 @@ public class RepairStationBlock extends ShipFacingBlock {
 			if (!isInsideShip(level)) {
 				ShipRepair.showOutsideShip(serverPlayer);
 				return InteractionResult.SUCCESS_SERVER;
+			}
+			if (level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
+				hu.kriwdi.intersolarsystem.spaceport.Mothership m = hu.kriwdi.intersolarsystem.spaceport.Mothership
+						.get(serverLevel.getServer());
+				if (!m.fault().isEmpty()) {
+					// The vents need no kit (the drone goes in); the others say a kit is needed.
+					m.fixFault(serverLevel, pos, serverPlayer);
+					return InteractionResult.SUCCESS_SERVER;
+				}
 			}
 			ShipRepair.showNeedsKit(serverLevel.getServer(), serverPlayer);
 			return InteractionResult.SUCCESS_SERVER;

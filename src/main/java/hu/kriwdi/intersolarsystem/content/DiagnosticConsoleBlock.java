@@ -27,7 +27,10 @@ public class DiagnosticConsoleBlock extends ShipFacingBlock {
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
 			BlockHitResult hit) {
 		if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-			if (!level.dimension().equals(ShipDimensions.INTERIOR)) {
+			if (level.dimension().equals(ShipDimensions.MOTHERSHIP)) {
+				// Aboard the mothership the consoles read the big ship's systems.
+				hu.kriwdi.intersolarsystem.spaceport.Mothership.get(serverLevel.getServer()).diagnose(serverLevel, serverPlayer);
+			} else if (!level.dimension().equals(ShipDimensions.INTERIOR)) {
 				ShipRepair.showOutsideShip(serverPlayer);
 			} else if (player.isShiftKeyDown()) {
 				ShipDiagnosticScan.requestTestHop(serverLevel.getServer(), serverPlayer);
