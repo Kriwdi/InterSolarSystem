@@ -71,6 +71,17 @@ public final class Objectives extends SavedData {
 		}
 	}
 
+	/** The bodies someone has set foot on (a world's id is its dimension's path; the overworld is Earth). */
+	public java.util.Set<String> visitedBodies() {
+		java.util.Set<String> out = new java.util.LinkedHashSet<>();
+		out.add("earth");
+		for (String dim : visited) {
+			String path = dim.substring(dim.indexOf(':') + 1);
+			out.add(path.equals("overworld") ? "earth" : path);
+		}
+		return out;
+	}
+
 	public static Objectives get(MinecraftServer server) {
 		return server.getDataStorage().computeIfAbsent(TYPE);
 	}

@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:observatory_telescope"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.sky.first_photo"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.sky.first_photo.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "intersolarsystem:block/station_glass"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

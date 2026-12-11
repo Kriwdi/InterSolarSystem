@@ -1,0 +1,44 @@
+{
+  "parent": "intersolarsystem:giants/root",
+  "criteria": {
+    "cold": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:sulfur_colossus"
+          }
+        },
+        "damage": {
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "minecraft:snowball"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.giants.cold_shoulder"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.giants.cold_shoulder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "cold"
+    ]
+  ]
+}

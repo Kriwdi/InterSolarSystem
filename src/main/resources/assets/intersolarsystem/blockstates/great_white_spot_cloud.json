@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "intersolarsystem:block/great_white_spot_cloud"
+      },
+      {
+        "model": "intersolarsystem:block/great_white_spot_cloud",
+        "y": 90
+      },
+      {
+        "model": "intersolarsystem:block/great_white_spot_cloud",
+        "y": 180
+      },
+      {
+        "model": "intersolarsystem:block/great_white_spot_cloud",
+        "y": 270
+      }
+    ]
+  }
+}

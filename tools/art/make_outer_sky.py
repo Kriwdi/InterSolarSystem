@@ -241,8 +241,56 @@ def aurora(n=96):
     save(img, "environment/celestial/far/aurora")
 
 
+def saturn_close(n=256):
+    """Saturn from inside its rings: no ring drawn on the globe (we sit in their plane), the planet rising half over
+    the horizon with the thin dark shadow of the rings across its face just above the equator, the hexagon at the pole,
+    and a soft terminator."""
+    rnd = random.Random(613)
+
+    def body(dx, dy):
+        lat = dy + 0.008 * math.sin(dx * 14) + 0.004 * math.sin(dx * 41)
+        c = hexc(SATURN_BANDS[0][1])
+        for (edge, col) in SATURN_BANDS:
+            if lat >= edge:
+                c = hexc(col)
+        # Fine banding inside each band, and festoons where bands meet.
+        c = shade(c, 1 + 0.05 * math.sin(lat * 60) + rnd.uniform(-0.02, 0.02))
+        if dy < -0.84:
+            c = mix(c, hexc("5a7088"), 0.65)
+        # The rings' shadow: a band just north of the equator, with the Cassini division as a lighter line inside it.
+        if -0.24 < dy < -0.06:
+            depth = 0.28 if not -0.16 < dy < -0.145 else 0.7
+            c = shade(c, depth)
+        # A white storm, Saturn's "great white spot", in the northern belt.
+        if math.hypot((dx - 0.25) / 0.12, (dy + 0.42) / 0.05) < 1:
+            c = mix(c, hexc("fbf6e8"), 0.7)
+        return c
+
+    img = planet(n, n * 0.48, n * 0.44, body, light_dir=(-0.5, -0.1))
+    save(img, "environment/celestial/far/saturn_close")
+
+
+def ring_line(n=128):
+    """The ring plane seen edge-on: a hair-thin bright line with a soft glow, the Cassini gap a dark notch, fading
+    towards the ends of the sprite so several quads join along the horizon."""
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    px = img.load()
+    mid = n // 2
+    for x in range(n):
+        along = x / (n - 1)
+        fade = 0.55 + 0.45 * math.sin(along * math.pi)
+        gap = 0.25 if 0.44 < along < 0.47 else 1.0
+        for y in range(mid - 4, mid + 5):
+            d = abs(y - mid + 0.5)
+            glow = max(0.0, 1 - d / 4.5) ** 2.2
+            px[x, y] = shade(hexc("fff2d0"), glow * fade * gap)
+    save(img, "environment/celestial/far/ring_line")
+
+
 if __name__ == "__main__":
     saturn()
+    saturn_close()
+    ring_line()
     uranus()
     neptune()
     aurora()

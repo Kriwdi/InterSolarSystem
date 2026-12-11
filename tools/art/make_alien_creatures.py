@@ -366,9 +366,9 @@ def items():
         "g": hexc("3a2a24"), "G": hexc("6a4a3a")}, handheld=True)
 
 
-def spawn_eggs():
-    eggs = {"deep_choir": ("8a9aa4", "7ff0e0"), "burrower": ("7a5a40", "ff8a2a"), "brine_eel": ("b8c8cc", "4a6a78"),
-            "cave_glider": ("3a3048", "ffd25a")}
+def spawn_eggs(eggs=None):
+    eggs = eggs or {"deep_choir": ("8a9aa4", "7ff0e0"), "burrower": ("7a5a40", "ff8a2a"),
+                    "brine_eel": ("b8c8cc", "4a6a78"), "cave_glider": ("3a3048", "ffd25a")}
     for name, (a, b) in eggs.items():
         base, spot = hexc(a), hexc(b)
         rnd = random.Random(name)
@@ -474,7 +474,7 @@ def scale_plating():
 
 
 if __name__ == "__main__":
-    choir()
+    # choir(): redrawn in make_giants.py
     burrower()
     eel()
     glider()

@@ -58,6 +58,22 @@ public final class CreatureItems {
 	public static final Item TOOTH_BLADE = register("tooth_blade", Item::new,
 			new Item.Properties().sword(TOOTH, 3.5F, -2.5F).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
 
+	// ---- The Solar System's giants.
+	/** A sky whale's lightning sac: six steps of charge in a sonic deterrent. */
+	public static final Item LIGHTNING_GLAND = register("lightning_gland", Item::new,
+			new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	/** A charged sac milked into a bottle: drunk, a jolt and a minute of speed and haste. */
+	public static final Item BOTTLED_LIGHTNING = register("bottled_lightning", BottledLightning::new,
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	/** The sulphur colossus's core, still hot: four blaze rods' worth of fire. */
+	public static final Item SULFUR_HEART = register("sulfur_heart", Item::new,
+			new Item.Properties().fireResistant().rarity(net.minecraft.world.item.Rarity.RARE));
+	/** An ice medusa's glowing gel: two glow ink sacs. */
+	public static final Item MEDUSA_GEL = register("medusa_gel", Item::new, new Item.Properties());
+	/** A dune trap's mandible: mends a tooth blade like a Burrower's tooth. */
+	public static final Item DUNE_MANDIBLE = register("dune_mandible", Item::new,
+			new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+
 	public static final Item RUSTBACK_BOAR_SPAWN_EGG = egg("rustback_boar_spawn_egg", Creatures.RUSTBACK_BOAR);
 	public static final Item ASH_RAM_SPAWN_EGG = egg("ash_ram_spawn_egg", Creatures.ASH_RAM);
 	public static final Item ACID_TOAD_SPAWN_EGG = egg("acid_toad_spawn_egg", Creatures.ACID_TOAD);
@@ -70,6 +86,11 @@ public final class CreatureItems {
 	public static final Item BURROWER_SPAWN_EGG = egg("burrower_spawn_egg", Creatures.BURROWER);
 	public static final Item BRINE_EEL_SPAWN_EGG = egg("brine_eel_spawn_egg", Creatures.BRINE_EEL);
 	public static final Item CAVE_GLIDER_SPAWN_EGG = egg("cave_glider_spawn_egg", Creatures.CAVE_GLIDER);
+	public static final Item SKY_WHALE_SPAWN_EGG = egg("sky_whale_spawn_egg", Creatures.SKY_WHALE);
+	public static final Item SULFUR_COLOSSUS_SPAWN_EGG = egg("sulfur_colossus_spawn_egg", Creatures.SULFUR_COLOSSUS);
+	public static final Item ICE_MEDUSA_SPAWN_EGG = egg("ice_medusa_spawn_egg", Creatures.ICE_MEDUSA);
+	public static final Item DUNE_TRAP_SPAWN_EGG = egg("dune_trap_spawn_egg", Creatures.DUNE_TRAP);
+	public static final Item ACID_SWARM_SPAWN_EGG = egg("acid_swarm_spawn_egg", Creatures.ACID_SWARM);
 
 	private CreatureItems() {
 	}

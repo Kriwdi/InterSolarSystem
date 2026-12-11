@@ -125,4 +125,4 @@ def kits():
         write(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": NS + "item/" + name}})
 
 
-kits()
+# The kit icons are now drawn by make_clear_icons.py (pictograms instead of letters); kits() is kept for reference.

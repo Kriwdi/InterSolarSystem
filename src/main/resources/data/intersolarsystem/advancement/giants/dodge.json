@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:giants/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:leviathan_scale"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.giants.dodge"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.giants.dodge.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

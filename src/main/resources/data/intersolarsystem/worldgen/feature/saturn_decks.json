@@ -15,17 +15,21 @@
   "weather": {
     "belts": [
       "intersolarsystem:saturn_belt_cloud",
+      "intersolarsystem:saturn_cream_cloud",
       "intersolarsystem:saturn_gold_cloud",
       "intersolarsystem:saturn_pale_cloud",
+      "intersolarsystem:saturn_amber_cloud",
       "intersolarsystem:saturn_gold_cloud"
     ],
-    "high_alt": "intersolarsystem:saturn_pale_cloud",
-    "vortex": "intersolarsystem:saturn_pale_cloud",
-    "vortex_rim": "intersolarsystem:saturn_haze",
-    "vortex_chance": 0.12,
+    "high_alt": "intersolarsystem:saturn_cream_cloud",
+    "vortex": "intersolarsystem:great_white_spot_cloud",
+    "vortex_rim": "intersolarsystem:saturn_pale_cloud",
+    "vortex_chance": 0.25,
     "tower": "intersolarsystem:thunderhead_cloud",
     "lightning": "intersolarsystem:lightning_cloud",
-    "tower_chance": 0.08,
-    "haze": "intersolarsystem:haze_wisp"
+    "tower_chance": 0.15,
+    "haze": "intersolarsystem:haze_wisp",
+    "volume": true,
+    "deep": "intersolarsystem:saturn_deep_haze"
   }
 }

@@ -1,0 +1,115 @@
+{
+  "parent": "intersolarsystem:giants/slayer",
+  "criteria": {
+    "deep_choir": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:deep_choir"
+          }
+        }
+      }
+    },
+    "burrower": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:burrower"
+          }
+        }
+      }
+    },
+    "sky_whale": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:sky_whale"
+          }
+        }
+      }
+    },
+    "sulfur_colossus": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:sulfur_colossus"
+          }
+        }
+      }
+    },
+    "dune_trap": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:dune_trap"
+          }
+        }
+      }
+    },
+    "acid_swarm": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "intersolarsystem:acid_swarm"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:choir_pearl"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.giants.all"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.giants.all.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "deep_choir"
+    ],
+    [
+      "burrower"
+    ],
+    [
+      "sky_whale"
+    ],
+    [
+      "sulfur_colossus"
+    ],
+    [
+      "dune_trap"
+    ],
+    [
+      "acid_swarm"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

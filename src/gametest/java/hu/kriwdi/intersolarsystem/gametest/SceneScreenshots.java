@@ -33,6 +33,22 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("gamerule doDaylightCycle false");
 			game.getServer().runCommand("effect give @a minecraft:night_vision infinite 0 true");
 
+			// ISS_ONLY=giants: only the giants and the ship-life blocks (a quick look at this round's work).
+			// ISS_ONLY=gas: only the gas giants' decks and Saturn from inside its rings. Both may be given, comma-separated.
+			String only = System.getenv("ISS_ONLY");
+			if (only != null) {
+				if (only.contains("giants")) {
+					giants(context, game);
+					shipLife(context, game);
+				}
+				if (only.contains("gas")) {
+					gasWorlds(context, game);
+				}
+				if (only.contains("sky")) {
+					skyViewer(context);
+				}
+				return;
+			}
 			// The played screens (Minigames) and the worlds round the stars; ISS_QUICK=1 stops after them.
 			minigames(context);
 			fresh(context, game);
@@ -1274,6 +1290,119 @@ public class SceneScreenshots implements FabricClientGameTest {
 		context.takeScreenshot("59b_notification_log");
 		context.setScreen(() -> null);
 		context.waitTicks(5);
+	}
+
+	/** The giants on a platform in the sky: the new Deep Choir and the Solar System's five. */
+	private static void giants(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("gamemode spectator @a");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 60 236 -30 facing 60 232 0");
+		context.waitTicks(60);
+		game.getServer().runCommand("fill 20 229 -20 100 229 30 minecraft:polished_deepslate");
+		game.getServer().runCommand("fill 70 229 -4 80 229 6 intersolarsystem:tholin_sand");
+		String frozen = "NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b";
+		game.getServer().runCommand("summon intersolarsystem:deep_choir 36 233 4 {" + frozen + ",Rotation:[90f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:sky_whale 58 236 14 {" + frozen + ",Rotation:[60f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:sulfur_colossus 88 230 6 {" + frozen + ",Rotation:[200f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:dune_trap 75.5 228.4 0.5 {" + frozen + ",Rotation:[180f,0f]}");
+		game.getServer().runCommand("summon intersolarsystem:acid_swarm 52 233 -6 {" + frozen + "}");
+		for (int i = 0; i < 4; i++) {
+			game.getServer().runCommand("summon intersolarsystem:ice_medusa " + (64 + i * 1.6) + " " + (231 + (i % 2))
+					+ " -10 {" + frozen + "}");
+		}
+		context.waitTicks(40);
+		context.takeScreenshot("60_giants");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 44 234 -10 facing 36 232 4");
+		context.waitTicks(20);
+		context.takeScreenshot("60b_deep_choir");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 74 236 -18 facing 64 234 10");
+		context.waitTicks(20);
+		context.takeScreenshot("60c_whale_colossus");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 62 232.5 -16 facing 65 231 -10");
+		context.waitTicks(20);
+		context.takeScreenshot("60d_medusae_swarm");
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 75.5 232 -5 facing 75.5 229 0.5");
+		context.waitTicks(20);
+		context.takeScreenshot("60e_dune_trap");
+		game.getServer().runCommand("kill @e[type=!player,x=15,y=220,z=-30,dx=100,dy=30,dz=70]");
+		game.getServer().runCommand("gamemode creative @a");
+	}
+
+	/** The telescope's sky viewer: wide Orion, Andromeda, Jupiter and its moons, Saturn, Venus's crescent, Umbra. */
+	private static void skyViewer(ClientGameTestContext context) {
+		String[][] views = {
+				{"0", "", "84", "2", "70", "66_sky_orion"},
+				{"0", "andromeda", "", "", "6", "66b_sky_andromeda"},
+				{"0", "jupiter", "", "", "0.25", "66c_sky_jupiter"},
+				{"0", "saturn", "", "", "0.12", "66d_sky_saturn"},
+				{"0", "venus", "", "", "0.12", "66e_sky_venus"},
+				{"0", "pleiades", "", "", "5", "66f_sky_pleiades"},
+				{"0", "", "266", "-29", "50", "66g_sky_milky_way"},
+				{"12", "umbra", "", "", "60", "66h_sky_umbra_from_proxima"}};
+		for (String[] v : views) {
+			context.setScreen(() -> new hu.kriwdi.intersolarsystem.client.game.SkyViewerScreen(
+					new hu.kriwdi.intersolarsystem.core.Minigames.Open("skyview", 0, 1L,
+							java.util.List.of(Integer.parseInt(v[0]), 40, 9))));
+			context.waitTicks(5);
+			context.runOnClient(client -> {
+				if (hu.kriwdi.intersolarsystem.client.game.GameScreen.current instanceof hu.kriwdi.intersolarsystem.client.game.SkyViewerScreen sky) {
+					if (v[1].isEmpty()) {
+						sky.look(Double.parseDouble(v[2]), Double.parseDouble(v[3]), Double.parseDouble(v[4]));
+					} else {
+						sky.lookAt(v[1], Double.parseDouble(v[4]));
+					}
+				}
+			});
+			context.waitTicks(3);
+			context.takeScreenshot(v[5]);
+		}
+		context.setScreen(() -> null);
+	}
+
+	/** The gas giants' decks (Saturn, Uranus, Neptune) and Saturn from inside its rings. */
+	private static void gasWorlds(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("gamemode spectator @a");
+		game.getServer().runCommand("time set 6000");
+		game.getServer().runCommand("execute in intersolarsystem:saturn_rings run tp @a 0 126 0 facing 0 126 100");
+		context.waitTicks(100);
+		context.takeScreenshot("62_saturn_from_rings");
+		game.getServer().runCommand("execute in intersolarsystem:saturn_rings run tp @a 0 126 0 facing 0 160 100");
+		context.waitTicks(20);
+		context.takeScreenshot("62b_saturn_from_rings_up");
+		// Helios: which way the Sun hangs (the star well's axis follows it).
+		String[][] faces = {{"30 121 1000", "south"}, {"1030 121 0", "east"}, {"-970 121 0", "west"}, {"30 121 -1000", "north"}};
+		for (String[] f : faces) {
+			game.getServer().runCommand("execute in intersolarsystem:sun run tp @a 30 121 0 facing " + f[0]);
+			context.waitTicks(f[1].equals("south") ? 100 : 20);
+			context.takeScreenshot("67_helios_" + f[1]);
+		}
+		String[][] decks = {{"saturn", "63"}, {"uranus", "64"}, {"neptune", "65"}};
+		for (String[] d : decks) {
+			game.getServer().runCommand("execute in intersolarsystem:" + d[0] + " run tp @a 300 215 300 facing 380 195 380");
+			context.waitTicks(140);
+			context.takeScreenshot(d[1] + "_" + d[0] + "_decks");
+			game.getServer().runCommand("execute in intersolarsystem:" + d[0] + " run tp @a 300 40 300 facing 380 40 380");
+			context.waitTicks(100);
+			context.takeScreenshot(d[1] + "b_" + d[0] + "_deep");
+		}
+		game.getServer().runCommand("gamemode creative @a");
+	}
+
+	/** This round's ship-life blocks: the status wall, a two-block bunk, the look hint and the storm forecast chip. */
+	private static void shipLife(ClientGameTestContext context, TestSingleplayerContext game) {
+		game.getServer().runCommand("execute in minecraft:overworld run tp @a 200 241 200 facing 200 241 195");
+		context.waitTicks(40);
+		game.getServer().runCommand("fill 195 239 192 205 245 205 minecraft:air");
+		game.getServer().runCommand("fill 195 239 192 205 239 205 intersolarsystem:station_hull");
+		game.getServer().runCommand("fill 195 240 194 205 244 194 intersolarsystem:station_hull");
+		game.getServer().runCommand("setblock 200 241 195 intersolarsystem:status_display[facing=south]");
+		game.getServer().runCommand("setblock 197 240 196 intersolarsystem:locker[facing=east]");
+		game.getServer().runCommand("setblock 203 240 197 intersolarsystem:storm_forecaster");
+		game.getServer().runCommand("item replace entity @a hotbar.0 with intersolarsystem:storm_forecaster");
+		context.waitTicks(60);
+		context.takeScreenshot("61_status_wall_forecast");
+		game.getServer().runCommand("tp @a 199 241 199 facing 197 240.5 196");
+		context.waitTicks(30);
+		context.takeScreenshot("61b_look_hint");
 	}
 
 	private static void stars(ClientGameTestContext context, TestSingleplayerContext game) {

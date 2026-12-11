@@ -72,6 +72,23 @@ public final class Creatures {
 			EntityType.Builder.of(CaveGlider::new, MobCategory.MONSTER).sized(1.4F, 0.5F).eyeHeight(0.3F)
 					.clientTrackingRange(10));
 
+	// ---- The Solar System's giants (creature.SolarGiants).
+	public static final EntityType<SkyWhale> SKY_WHALE = register("sky_whale",
+			EntityType.Builder.of(SkyWhale::new, MobCategory.CREATURE).sized(6.5F, 4.0F).eyeHeight(2.0F)
+					.clientTrackingRange(16).updateInterval(2));
+	public static final EntityType<SulfurColossus> SULFUR_COLOSSUS = register("sulfur_colossus",
+			EntityType.Builder.of(SulfurColossus::new, MobCategory.MONSTER).sized(3.6F, 6.0F).eyeHeight(4.8F)
+					.fireImmune().clientTrackingRange(16).updateInterval(2));
+	public static final EntityType<IceMedusa> ICE_MEDUSA = register("ice_medusa",
+			EntityType.Builder.of(IceMedusa::new, MobCategory.MONSTER).sized(1.1F, 1.2F).eyeHeight(0.6F)
+					.clientTrackingRange(10));
+	public static final EntityType<DuneTrap> DUNE_TRAP = register("dune_trap",
+			EntityType.Builder.of(DuneTrap::new, MobCategory.MONSTER).sized(2.6F, 1.6F).eyeHeight(1.2F)
+					.clientTrackingRange(10));
+	public static final EntityType<AcidSwarm> ACID_SWARM = register("acid_swarm",
+			EntityType.Builder.of(AcidSwarm::new, MobCategory.MONSTER).sized(3.5F, 3.5F).eyeHeight(1.75F)
+					.fireImmune().clientTrackingRange(12).updateInterval(2));
+
 	/** The Vael of Umbra's station (tall: the renderer draws them a fifth taller than a player). */
 	public static final EntityType<Vael> VAEL = register("vael",
 			EntityType.Builder.of(Vael::new, MobCategory.MISC).sized(0.6F, 2.3F).eyeHeight(2.05F)
@@ -101,7 +118,14 @@ public final class Creatures {
 		FabricDefaultAttributeRegistry.register(BURROWER, Burrower.createAttributes());
 		FabricDefaultAttributeRegistry.register(BRINE_EEL, BrineEel.createAttributes());
 		FabricDefaultAttributeRegistry.register(CAVE_GLIDER, CaveGlider.createAttributes());
+		FabricDefaultAttributeRegistry.register(SKY_WHALE, SkyWhale.createAttributes());
+		FabricDefaultAttributeRegistry.register(SULFUR_COLOSSUS, SulfurColossus.createAttributes());
+		FabricDefaultAttributeRegistry.register(ICE_MEDUSA, IceMedusa.createAttributes());
+		FabricDefaultAttributeRegistry.register(DUNE_TRAP, DuneTrap.createAttributes());
+		FabricDefaultAttributeRegistry.register(ACID_SWARM, AcidSwarm.createAttributes());
 		AlienSpawns.register();
+		SolarGiants.register();
+		hu.kriwdi.intersolarsystem.space.StarWell.register();
 
 		Heightmap.Types ground = Heightmap.Types.MOTION_BLOCKING_NO_LEAVES;
 		SpawnPlacements.register(RUSTBACK_BOAR, SpawnPlacementTypes.ON_GROUND, ground, Creatures::daylightGround);

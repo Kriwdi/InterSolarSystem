@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "hurt": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "#intersolarsystem:giants"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:hand_resonator"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.giants.root"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.giants.root.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "intersolarsystem:block/scale_plating"
+  },
+  "requirements": [
+    [
+      "hurt"
+    ]
+  ]
+}

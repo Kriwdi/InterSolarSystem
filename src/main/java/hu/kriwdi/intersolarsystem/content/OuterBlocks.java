@@ -75,6 +75,30 @@ public final class OuterBlocks {
 			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).lightLevel(s -> 12).noOcclusion());
 	public static final Block HAZE_WISP = ModBlocks.registerExternal("haze_wisp", Block::new,
 			BlockBehaviour.Properties.of().strength(0.1F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block SATURN_CREAM_CLOUD = ModBlocks.registerExternal("saturn_cream_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.3F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block SATURN_AMBER_CLOUD = ModBlocks.registerExternal("saturn_amber_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block GREAT_WHITE_SPOT_CLOUD = ModBlocks.registerExternal("great_white_spot_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block SATURN_DEEP_HAZE = ModBlocks.registerExternal("saturn_deep_haze", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block URANUS_CYAN_CLOUD = ModBlocks.registerExternal("uranus_cyan_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.3F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block URANUS_POLAR_HAZE = ModBlocks.registerExternal("uranus_polar_haze", Block::new,
+			BlockBehaviour.Properties.of().strength(0.3F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block URANUS_STORM_CLOUD = ModBlocks.registerExternal("uranus_storm_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block URANUS_DEEP_HAZE = ModBlocks.registerExternal("uranus_deep_haze", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block NEPTUNE_AZURE_CLOUD = ModBlocks.registerExternal("neptune_azure_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.3F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block NEPTUNE_COBALT_CLOUD = ModBlocks.registerExternal("neptune_cobalt_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block SCOOTER_CLOUD = ModBlocks.registerExternal("scooter_cloud", Block::new,
+			BlockBehaviour.Properties.of().strength(0.3F, 3.0F).sound(SoundType.WOOL).noOcclusion());
+	public static final Block NEPTUNE_DEEP_HAZE = ModBlocks.registerExternal("neptune_deep_haze", Block::new,
+			BlockBehaviour.Properties.of().strength(0.4F, 3.0F).sound(SoundType.WOOL).noOcclusion());
 	public static final Block RING_ICE = ModBlocks.registerExternal("ring_ice", Block::new,
 			BlockBehaviour.Properties.of().strength(0.9F, 3.0F).sound(SoundType.GLASS).requiresCorrectToolForDrops());
 	public static final Block DUSTY_RING_ICE = ModBlocks.registerExternal("dusty_ring_ice", Block::new,

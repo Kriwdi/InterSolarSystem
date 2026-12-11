@@ -344,7 +344,18 @@ public abstract class SkyRendererMixin {
 			}
 			case "enceladus" -> intersolarsystem$fixed(renderPass, poseStack, "far/saturn", 34.0F, -30.0F, 6.0F, 1.0F);
 			case "titan" -> intersolarsystem$fixed(renderPass, poseStack, "far/saturn", 9.0F, -55.0F, 4.0F, 0.35F);
-			case "saturn_rings" -> intersolarsystem$fixed(renderPass, poseStack, "far/saturn", 70.0F, -8.0F, 0.0F, 1.0F);
+			// Inside the rings we sit in their plane: Saturn, huge and close, rises half over the southern horizon with
+			// no ring drawn on it, only the rings' thin shadow across its face; the rings themselves are a hair-thin
+			// bright line running along the horizon all the way round.
+			case "saturn_rings" -> {
+				intersolarsystem$fixed(renderPass, poseStack, "far/saturn_close", 150.0F, -84.0F, 0.0F, 1.0F);
+				for (int i = 0; i < 8; i++) {
+					poseStack.pushPose();
+					poseStack.rotateDegrees(Axis.YP, i * 45.0F);
+					intersolarsystem$fixed(renderPass, poseStack, "far/ring_line", 80.0F, -90.0F, 0.0F, 0.9F);
+					poseStack.popPose();
+				}
+			}
 			case "miranda" -> intersolarsystem$fixed(renderPass, poseStack, "far/uranus", 24.0F, -35.0F, -8.0F, 1.0F);
 			case "titania" -> intersolarsystem$fixed(renderPass, poseStack, "far/uranus", 7.0F, -42.0F, -8.0F, 1.0F);
 			case "triton" -> intersolarsystem$fixed(renderPass, poseStack, "far/neptune", 9.0F, -38.0F, 12.0F, 1.0F);
@@ -380,7 +391,14 @@ public abstract class SkyRendererMixin {
 				intersolarsystem$fixed(renderPass, poseStack, "far/alpha_centauri", 5.0F, 48.0F, -40.0F, 1.0F);
 			}
 			// Helios: the Sun itself, a hundred times wider than from Earth, sunspots and all, filling the east.
-			case "sun" -> intersolarsystem$fixed(renderPass, poseStack, "far/sun_disc", 150.0F, 0.0F, -62.0F, 1.0F);
+			// Sunward the disc grows as 1/distance (StarWell): from the observatory a hundred Suns wide, near the
+			// point of no return it fills the sky.
+			case "sun" -> {
+				var me = net.minecraft.client.Minecraft.getInstance().player;
+				float scale = me == null ? 150.0F : hu.kriwdi.intersolarsystem.space.StarWell.scale(
+						hu.kriwdi.intersolarsystem.space.StarWell.distance(me.getX(), me.getZ()));
+				intersolarsystem$fixed(renderPass, poseStack, "far/sun_disc", scale, 0.0F, -62.0F, 1.0F);
+			}
 			// Rime: Toliman, its giant, fixed in the sky; Alpha Centauri A crosses it as the sun, B a bright second star.
 			case "rime" -> {
 				intersolarsystem$fixed(renderPass, poseStack, "far/toliman", 58.0F, -36.0F, 14.0F, 1.0F);

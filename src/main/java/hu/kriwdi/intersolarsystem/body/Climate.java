@@ -97,7 +97,12 @@ public final class Climate {
 			case "proxima_b" -> mix(8.0F, 22.0F, light);
 			case "umbra" -> 21.0F;
 			// Helios: in the sunshield's shadow the station is cold; in the Sun's glare anything melts.
-			case "sun" -> open ? 900.0F : 18.0F;
+			case "sun" -> {
+				// Closer in, the glare climbs with the inverse square, and even shade warms.
+				float k = hu.kriwdi.intersolarsystem.space.StarWell.intensity(
+						hu.kriwdi.intersolarsystem.space.StarWell.distance(pos.getX(), pos.getZ()));
+				yield open ? Math.min(6000.0F, 900.0F * k) : 18.0F + Math.max(0.0F, k - 1.0F) * 30.0F;
+			}
 			case "rime" -> y < 70 ? 2.0F : open ? -210.0F : -50.0F;
 			// Hollow: a thin cold air above, warm and damp in the caverns (the burrowers' heat).
 			case "hollow" -> open ? mix(-40.0F, 5.0F, light) : 14.0F;

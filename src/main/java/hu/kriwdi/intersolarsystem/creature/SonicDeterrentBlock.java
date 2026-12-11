@@ -110,7 +110,7 @@ public class SonicDeterrentBlock extends ShipFacingBlock {
 		if (stack.is(ModItems.RESONATOR_CRYSTAL)) {
 			return 6;
 		}
-		return stack.is(CreatureItems.CHOIR_PEARL) ? 12 : 0;
+		return stack.is(CreatureItems.CHOIR_PEARL) ? 12 : stack.is(CreatureItems.LIGHTNING_GLAND) ? 6 : 0;
 	}
 
 	@Override

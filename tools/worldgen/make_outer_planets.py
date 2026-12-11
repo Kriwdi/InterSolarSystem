@@ -185,6 +185,12 @@ def main():
             biome = json.loads(path.read_text())
             biome["effects"]["water_color"] = w["water"]
             path.write_text(json.dumps(biome, indent=2) + "\n")
+    # The gas giants' weather as it now stands in the feature files (Jupiter's tuned by hand, then Saturn, Uranus and
+    # Neptune brought up to it: six bands each, cumulus between the decks and a deep murk below), so a re-run keeps it.
+    for wid in GAS:
+        stored = json.loads((DATA / f"intersolarsystem/worldgen/feature/{wid}_decks.json").read_text())
+        GAS[wid]["weather"] = {k: (v.replace(NS, "") if isinstance(v, str) else [x.replace(NS, "") for x in v]
+                                   if isinstance(v, list) else v) for k, v in stored["weather"].items()}
     for wid, cfg in GAS.items():
         feature(wid + "_decks", dict(cfg, type="gas_decks"))
         biome = add_to_biome(wid, 0, [wid + "_decks"])

@@ -106,7 +106,8 @@ public final class Exposure {
 			// Thick air or deep cloud decks: nothing gets through.
 			case "venus", "titan", "jupiter", "saturn", "uranus", "neptune" -> Reading.NONE;
 			// Helios, a tenth of an AU from the Sun: the wind is a gale of protons wherever the hull does not stop it.
-			case "sun" -> new Reading(18.0F * wind, Source.SOLAR_WIND);
+			case "sun" -> new Reading(18.0F * wind * hu.kriwdi.intersolarsystem.space.StarWell.intensity(
+					hu.kriwdi.intersolarsystem.space.StarWell.distance(pos.getX(), pos.getZ())), Source.SOLAR_WIND);
 			// Rime orbits inside Toliman's magnetosphere; under the ice the sea shields everything.
 			case "rime" -> pos.getY() < 70 ? Reading.NONE : new Reading(1.2F, Source.BELTS);
 			// Hollow: a thin air and a strong field; the caverns are safe.

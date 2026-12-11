@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:sky/first_photo",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:data_tape"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.sky.andromeda"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.sky.andromeda.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

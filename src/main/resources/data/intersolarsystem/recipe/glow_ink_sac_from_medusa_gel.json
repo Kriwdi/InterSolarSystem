@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "intersolarsystem:medusa_gel"
+  ],
+  "result": {
+    "id": "minecraft:glow_ink_sac",
+    "count": 2
+  }
+}

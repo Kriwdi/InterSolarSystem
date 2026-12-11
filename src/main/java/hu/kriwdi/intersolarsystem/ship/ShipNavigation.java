@@ -144,7 +144,8 @@ public final class ShipNavigation {
 		ShipState state = ShipStateAccess.get(server);
 		ServerPlayNetworking.send(player, new NavigationPayloads.Open(state.travel().engineTier(),
 				server.overworld().getGameTime(), blocker(state), here(state), mothershipAt(server),
-				String.join(",", SolarSystem.discovered())));
+				String.join(",", SolarSystem.discovered()),
+				String.join(",", hu.kriwdi.intersolarsystem.progress.Objectives.get(server).visitedBodies())));
 	}
 
 	/**

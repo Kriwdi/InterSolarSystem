@@ -14,14 +14,21 @@
   "weather": {
     "belts": [
       "intersolarsystem:uranus_methane_cloud",
+      "intersolarsystem:uranus_cyan_cloud",
       "intersolarsystem:uranus_teal_cloud",
+      "intersolarsystem:uranus_polar_haze",
       "intersolarsystem:deep_sulfide_cloud",
-      "intersolarsystem:uranus_teal_cloud"
+      "intersolarsystem:uranus_cyan_cloud"
     ],
     "high_alt": "intersolarsystem:uranus_bright_cloud",
-    "vortex": "intersolarsystem:uranus_bright_cloud",
+    "vortex": "intersolarsystem:uranus_storm_cloud",
     "vortex_rim": "intersolarsystem:uranus_teal_cloud",
-    "vortex_chance": 0.08,
-    "haze": "intersolarsystem:cirrus_cloud"
+    "vortex_chance": 0.18,
+    "tower": "intersolarsystem:uranus_storm_cloud",
+    "lightning": "intersolarsystem:lightning_cloud",
+    "tower_chance": 0.05,
+    "haze": "intersolarsystem:cirrus_cloud",
+    "volume": true,
+    "deep": "intersolarsystem:uranus_deep_haze"
   }
 }

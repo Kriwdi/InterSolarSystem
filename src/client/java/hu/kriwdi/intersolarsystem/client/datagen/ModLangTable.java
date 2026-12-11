@@ -11695,17 +11695,17 @@ public final class ModLangTable {
 				"Licht weg, und er lässt dich in Ruhe. Gibt Seglerhaut.",
 				"Tedd el a fényt, és békén hagy. Vitorlázó-hártyát ad.");
 		add(rows, "bestiary.intersolarsystem.deep_choir.1",
-				"A leviathan of the black sea under Rime's ice: forty metres of pale armour with rows of lights along its flanks.",
-				"Ein Leviathan des schwarzen Meeres unter Rimes Eis: vierzig Meter blasser Panzer mit Lichterreihen an den Flanken.",
-				"Rime jege alatti fekete tenger leviatánja: negyven méter sápadt páncél, oldalán fénysorokkal.");
+				"A leviathan of the black sea under Rime's ice: forty metres of pale armour, a lure of living light before its jaws, lamps along its flanks. It roams the whole sea; an old one keeps to the water under the Ice Well.",
+				"Ein Leviathan des schwarzen Meeres unter Rimes Eis: vierzig Meter blasser Panzer, ein Köder aus lebendem Licht vor dem Maul, Lampen an den Flanken. Er durchstreift das ganze Meer; ein alter lebt im Wasser unter dem Eisbrunnen.",
+				"Rime jege alatti fekete tenger leviatánja: negyven méter sápadt páncél, élő fényből csali az állkapcsa előtt, lámpák az oldalán. Az egész tengert bejárja; egy öreg példány a Jégkút alatti vízben él.");
 		add(rows, "bestiary.intersolarsystem.deep_choir.2",
-				"It circles its stretch of sea, singing; the song leaves a swimmer half-blind and sick. Anything warm it hunts: a pass at speed, a blow that can kill outright, a long turn for the next.",
-				"Er kreist singend in seinem Meeresabschnitt; der Gesang macht Schwimmer halb blind und krank. Alles Warme jagt er: ein schneller Vorbeizug, ein Schlag, der töten kann, eine lange Wende.",
-				"Körözve énekel a saját tengerszakaszán; az ének félvakká és beteggé teszi az úszót. Mindenre vadászik, ami meleg: gyors elhúzás, akár halálos csapás, hosszú forduló a következőhöz.");
+				"Its hunt can be read: it sings (swimmers go half-blind and glow for it), stalks in circles with a growing heartbeat while its eyes flicker red, then charges straight at a point it has fixed. Swim aside at the last moment.",
+				"Seine Jagd ist lesbar: Er singt (Schwimmer werden halb blind und leuchten für ihn), kreist mit lauter werdendem Herzschlag und rot flackernden Augen, dann stürmt er geradeaus auf einen festen Punkt. Im letzten Moment ausweichen.",
+				"A vadászata kiolvasható: énekel (az úszók félvakok lesznek és világítanak neki), egyre hangosabb szívveréssel, vörösen villogó szemmel köröz, aztán egyenesen egy kiszemelt pontra ront. Az utolsó pillanatban úszz félre.");
 		add(rows, "bestiary.intersolarsystem.deep_choir.3",
-				"It will not leave the water, and a resonator's pulse sends it away. Yields leviathan scales and, rarely, a choir pearl.",
-				"Er verlässt das Wasser nie, ein Resonatorimpuls vertreibt ihn. Gibt Leviathanschuppen und selten eine Chorperle.",
-				"Sosem hagyja el a vizet, és a rezonátor impulzusa elűzi. Leviatánpikkelyt és ritkán kórusgyöngyöt ad.");
+				"After a pass it turns slowly: the moment to strike or to swim for the shaft. It will not leave the water; a resonator's pulse sends it away. Yields leviathan scales and, rarely, a choir pearl.",
+				"Nach einem Vorbeizug wendet er langsam: der Moment zum Zuschlagen oder zur Flucht in den Schacht. Er verlässt das Wasser nie; ein Resonatorimpuls vertreibt ihn. Gibt Leviathanschuppen und selten eine Chorperle.",
+				"Egy elhúzás után lassan fordul: ez a pillanat a támadásra vagy a menekülésre az aknába. Sosem hagyja el a vizet; a rezonátor impulzusa elűzi. Leviatánpikkelyt és ritkán kórusgyöngyöt ad.");
 		add(rows, "bestiary.intersolarsystem.dust_moth.1",
 				"A pale moth as wide as a hand, with dark eye-spots on its wings.",
 				"Eine blasse, handbreite Motte mit dunklen Augenflecken auf den Flügeln.",
@@ -11942,6 +11942,619 @@ public final class ModLangTable {
 				"No forecast feed for this world",
 				"Kein Vorhersagefeed für diese Welt",
 				"Ehhez a világhoz nincs előrejelzés");
+		add(rows, "entity.intersolarsystem.sky_whale",
+				"Sky Whale",
+				"Himmelswal",
+				"Égbálna");
+		add(rows, "entity.intersolarsystem.sulfur_colossus",
+				"Sulphur Colossus",
+				"Schwefelkoloss",
+				"Kénkolosszus");
+		add(rows, "entity.intersolarsystem.ice_medusa",
+				"Ice-Light Medusa",
+				"Eislicht-Meduse",
+				"Jégfény-medúza");
+		add(rows, "entity.intersolarsystem.dune_trap",
+				"Dune Trap",
+				"Dünenfalle",
+				"Dűnecsapda");
+		add(rows, "entity.intersolarsystem.acid_swarm",
+				"Acid Mist Swarm",
+				"Säurenebelschwarm",
+				"Savköd-raj");
+		add(rows, "item.intersolarsystem.sky_whale_spawn_egg",
+				"Sky Whale Spawn Egg",
+				"Himmelswal-Spawn-Ei",
+				"Égbálna idézőtojás");
+		add(rows, "item.intersolarsystem.sulfur_colossus_spawn_egg",
+				"Sulphur Colossus Spawn Egg",
+				"Schwefelkoloss-Spawn-Ei",
+				"Kénkolosszus idézőtojás");
+		add(rows, "item.intersolarsystem.ice_medusa_spawn_egg",
+				"Ice-Light Medusa Spawn Egg",
+				"Eislicht-Meduse-Spawn-Ei",
+				"Jégfény-medúza idézőtojás");
+		add(rows, "item.intersolarsystem.dune_trap_spawn_egg",
+				"Dune Trap Spawn Egg",
+				"Dünenfallen-Spawn-Ei",
+				"Dűnecsapda idézőtojás");
+		add(rows, "item.intersolarsystem.acid_swarm_spawn_egg",
+				"Acid Mist Swarm Spawn Egg",
+				"Säurenebelschwarm-Spawn-Ei",
+				"Savköd-raj idézőtojás");
+		add(rows, "item.intersolarsystem.lightning_gland",
+				"Lightning Gland",
+				"Blitzdrüse",
+				"Villámmirigy");
+		add(rows, "item.intersolarsystem.bottled_lightning",
+				"Bottled Lightning",
+				"Flaschenblitz",
+				"Palackozott villám");
+		add(rows, "item.intersolarsystem.sulfur_heart",
+				"Sulphur Heart",
+				"Schwefelherz",
+				"Kénszív");
+		add(rows, "item.intersolarsystem.medusa_gel",
+				"Medusa Gel",
+				"Medusengel",
+				"Medúzazselé");
+		add(rows, "item.intersolarsystem.dune_mandible",
+				"Dune Trap Mandible",
+				"Dünenfallen-Mandibel",
+				"Dűnecsapda-rágó");
+		add(rows, "tooltip.intersolarsystem.lightning_gland",
+				"A sky whale's lightning sac. 6 steps of charge in a sonic deterrent.",
+				"Der Blitzsack eines Himmelswals. 6 Ladestufen im Schallabwehrgerät.",
+				"Egy égbálna villámzsákja. 6 töltésfok a hangriasztóban.");
+		add(rows, "tooltip.intersolarsystem.bottled_lightning",
+				"Milked from a charged sky whale. Drink (helmet off): a jolt, then a minute of speed and haste.",
+				"Von einem geladenen Himmelswal gemolken. Trinken (Helm ab): ein Schlag, dann eine Minute Tempo und Eile.",
+				"Feltöltött égbálnából fejve. Megiszod (sisak nélkül): egy rázás, aztán egy perc gyorsaság és sietség.");
+		add(rows, "tooltip.intersolarsystem.sulfur_heart",
+				"The colossus's core, still hot. Crafts into four blaze rods.",
+				"Der Kern des Kolosses, noch heiß. Ergibt vier Lohenruten.",
+				"A kolosszus magja, még mindig forró. Négy őrlángrudat ad.");
+		add(rows, "tooltip.intersolarsystem.medusa_gel",
+				"Cold, glowing gel. Crafts into two glow ink sacs.",
+				"Kaltes, leuchtendes Gel. Ergibt zwei Leuchttintenbeutel.",
+				"Hideg, világító zselé. Két világító tintazsákot ad.");
+		add(rows, "tooltip.intersolarsystem.dune_mandible",
+				"Hard as tool steel. Mends a tooth blade like a Burrower's tooth.",
+				"Hart wie Werkzeugstahl. Repariert eine Zahnklinge wie ein Bohrwurmzahn.",
+				"Kemény, mint a szerszámacél. A fogpengét úgy javítja, mint a Mélyfúró foga.");
+		add(rows, "creature.intersolarsystem.sky_whale.aboard",
+				"You climb onto the sky whale's back. Sneak to climb off (over the clouds!).",
+				"Du kletterst auf den Rücken des Himmelswals. Schleichen zum Absteigen (über den Wolken!).",
+				"Felmászol az égbálna hátára. Lopakodással szállsz le (a felhők fölött!).");
+		add(rows, "creature.intersolarsystem.sky_whale.flat",
+				"The sacs are nearly empty: nothing to milk yet.",
+				"Die Säcke sind fast leer: noch nichts zu melken.",
+				"A zsákok szinte üresek: még nincs mit lefejni.");
+		add(rows, "creature.intersolarsystem.ice_medusa.stung",
+				"Stung! You can barely move.",
+				"Genesselt! Du kannst dich kaum bewegen.",
+				"Megcsípett! Alig tudsz mozdulni.");
+		add(rows, "creature.intersolarsystem.acid_swarm.corroding",
+				"The acid mist is eating your suit!",
+				"Der Säurenebel frisst deinen Anzug!",
+				"A savköd marja a ruhádat!");
+		add(rows, "creature.intersolarsystem.acid_swarm.hull",
+				"The acid mist is etching the ship's hull: armour %s%%.",
+				"Der Säurenebel ätzt die Schiffshülle: Panzerung %s%%.",
+				"A savköd marja a hajótestet: páncél %s%%.");
+		add(rows, "bestiary.intersolarsystem.sky_whale.1",
+				"A gas-bag the size of a house drifting over the cloud decks of Jupiter and Saturn, feeding tendrils hanging under it and lightning sacs along its flanks.",
+				"Ein hausgroßer Gassack, der über den Wolkendecks von Jupiter und Saturn treibt, Fangfäden darunter und Blitzsäcke an den Flanken.",
+				"Ház méretű gázzsák, amely a Jupiter és a Szaturnusz felhőfedélzetei fölött sodródik; alatta tápláló csápok, oldalán villámzsákok.");
+		add(rows, "bestiary.intersolarsystem.sky_whale.2",
+				"It soaks charge from the storms; as the sacs fill they glow and flicker, and then it lets go a ring of lightning round itself. Anything that hurts it gets the whole charge.",
+				"Es saugt Ladung aus den Stürmen; füllen sich die Säcke, glühen und flackern sie, dann entlädt es einen Blitzring um sich. Wer es verletzt, bekommt die ganze Ladung.",
+				"A viharokból szívja a töltést; ahogy telnek a zsákok, izzanak és vibrálnak, aztán villámgyűrűt ereszt maga köré. Aki megsebzi, a teljes töltést kapja.");
+		add(rows, "bestiary.intersolarsystem.sky_whale.3",
+				"Peaceful. Use it to climb on (up to four ride); with an empty bottle a rider milks bottled lightning. Yields lightning glands and hide.",
+				"Friedlich. Benutzen zum Aufsteigen (bis zu vier); mit leerer Flasche melkt ein Reiter Flaschenblitz. Gibt Blitzdrüsen und Haut.",
+				"Békés. Használattal felmászol rá (legfeljebb négyen); üres palackkal a lovas palackozott villámot fej. Villámmirigyet és bőrt ad.");
+		add(rows, "bestiary.intersolarsystem.sulfur_colossus.1",
+				"A walking volcano of Io: a hill of crusted sulphur on four stumps, a vent on its back that never stops smoking.",
+				"Ein wandelnder Vulkan auf Io: ein Hügel aus verkrustetem Schwefel auf vier Stümpfen, auf dem Rücken ein ewig rauchender Schlot.",
+				"Az Io vándorló vulkánja: kérges kéndomb négy tuskón, a hátán szüntelenül füstölgő kürtő.");
+		add(rows, "bestiary.intersolarsystem.sulfur_colossus.2",
+				"It feeds on heat and tastes it from fifty metres: lit furnaces, campfires, lava, and anyone carrying a torch, lantern or lava. Fires it drinks out; people it stamps on and pelts with molten sulphur.",
+				"Es frisst Wärme und schmeckt sie auf fünfzig Meter: brennende Öfen, Lagerfeuer, Lava und jeden mit Fackel, Laterne oder Lava. Feuer trinkt es aus, Menschen zertrampelt und bewirft es mit flüssigem Schwefel.",
+				"Hővel táplálkozik, ötven méterről érzi: égő kemence, tábortűz, láva, és bárki, aki fáklyát, lámpást vagy lávát visz. A tüzet kiissza, az embereket letapossa és olvadt kénnel dobálja.");
+		add(rows, "bestiary.intersolarsystem.sulfur_colossus.3",
+				"Walk dark and cold and it never notices you. Snowballs crack its crust, water seizes it up, a sonic pulse turns it. Yields a sulphur heart.",
+				"Wer dunkel und kalt geht, bleibt unbemerkt. Schneebälle sprengen die Kruste, Wasser lähmt es, ein Schallimpuls dreht es um. Gibt ein Schwefelherz.",
+				"Sötétben és hidegen járva észre sem vesz. A hógolyó megrepeszti a kérgét, a víz megbénítja, a hangimpulzus elfordítja. Kénszívet ad.");
+		add(rows, "bestiary.intersolarsystem.ice_medusa.1",
+				"Bells of cold blue light the size of a person in Europa's sea, trailing three metres of tentacles, drifting in swarms of half a dozen or more.",
+				"Glocken aus kaltem blauem Licht in Menschengröße in Europas Meer, mit drei Metern Tentakeln, in Schwärmen ab einem halben Dutzend.",
+				"Emberméretű hideg, kék fénybúrák Európé tengerében, háromméteres csápokkal, fél tucatnyi vagy nagyobb rajokban.");
+		add(rows, "bestiary.intersolarsystem.ice_medusa.2",
+				"They pulse in waves round the swarm. Drawn to light: a diver with a lamp is found from twenty-five metres, one in the dark only up close.",
+				"Sie pulsieren in Wellen durch den Schwarm. Licht zieht sie an: Ein Taucher mit Lampe wird auf fünfundzwanzig Meter gefunden, einer im Dunkeln erst aus der Nähe.",
+				"Hullámokban lüktetnek a rajban. A fény vonzza őket: a lámpás búvárt huszonöt méterről megtalálják, a sötétben lévőt csak közelről.");
+		add(rows, "bestiary.intersolarsystem.ice_medusa.3",
+				"A tentacle's touch paralyses for three seconds and stings with cold; a paralysed diver drifts into the next. Put the lights out. Yields medusa gel.",
+				"Eine Tentakelberührung lähmt drei Sekunden und brennt vor Kälte; ein Gelähmter treibt in die nächste. Licht aus. Gibt Medusengel.",
+				"A csáp érintése három másodpercre megbénít és fagyosan csíp; a megbénult búvár a következőbe sodródik. Oltsd le a fényt. Medúzazselét ad.");
+		add(rows, "bestiary.intersolarsystem.dune_trap.1",
+				"An antlion the size of a car under Titan's tholin dunes; only its mandible tips break the sand, with a faint trickle of grains over them.",
+				"Ein autogroßer Ameisenlöwe unter Titans Tholindünen; nur die Mandibelspitzen ragen aus dem Sand, über die ein feines Rieseln läuft.",
+				"Autóméretű hangyaleső a Titán tholindűnéi alatt; csak a rágói hegye látszik ki a homokból, rajta halk homokpergés.");
+		add(rows, "bestiary.intersolarsystem.dune_trap.2",
+				"Walk within seven metres and the dune drains into a funnel round it; everything on the slope slides towards the jaws, which close on whatever reaches the bottom.",
+				"Wer sieben Meter herankommt, dem läuft die Düne zu einem Trichter ab; alles am Hang rutscht zu den Kiefern, die sich am Grund schließen.",
+				"Hét méteren belül a dűne tölcsérré omlik körülötte; minden a lejtőn az állkapcsok felé csúszik, amelyek összezárulnak az alján.");
+		add(rows, "bestiary.intersolarsystem.dune_trap.3",
+				"Sprint and jump up the slope to escape, or hurt it enough and it lets go and sinks; the dune fills in again. Yields mandibles that mend a tooth blade.",
+				"Sprinten und den Hang hochspringen rettet, oder genug verletzen, dann lässt sie los und sinkt; die Düne füllt sich wieder. Gibt Mandibeln, die eine Zahnklinge reparieren.",
+				"Sprintelve, ugrálva menekülhetsz a lejtőn, vagy ha eléggé megsebzed, elenged és lesüllyed; a dűne újra feltöltődik. Rágót ad, amely a fogpengét javítja.");
+		add(rows, "bestiary.intersolarsystem.acid_swarm.1",
+				"Tens of thousands of floating motes in Venus's upper clouds, each a droplet of sulphuric acid in a living skin, moving as one.",
+				"Zehntausende schwebende Teilchen in den oberen Wolken der Venus, jedes ein Tropfen Schwefelsäure in lebender Haut, die sich wie eines bewegen.",
+				"Több tízezer lebegő pötty a Vénusz felső felhőiben, mindegyik egy élő hártyába zárt kénsavcsepp, és egyként mozognak.");
+		add(rows, "bestiary.intersolarsystem.acid_swarm.2",
+				"It takes shapes: a loose sphere as it drifts, a ring round what it has found, a closing spiral, then an arrowhead as it dives through. Inside it suits are eaten fast and skin burns; near a landed ship it etches the hull armour.",
+				"Es bildet Formen: eine lockere Kugel beim Treiben, einen Ring um seine Beute, eine enger werdende Spirale, dann eine Pfeilspitze beim Sturzflug. Darin werden Anzüge schnell zerfressen; nahe einem gelandeten Schiff ätzt es die Hüllenpanzerung.",
+				"Alakokat ölt: laza gömb sodródás közben, gyűrű a zsákmány körül, szűkülő spirál, majd nyílhegy, ahogy átzúdul rajta. Benne a ruha gyorsan kopik, a bőr ég; leszállt hajó közelében a hajótest páncélját marja.");
+		add(rows, "bestiary.intersolarsystem.acid_swarm.3",
+				"Blades and arrows only thin it a little; a sonic pulse breaks it up entirely and it takes a long time to come together. Yields acid glands.",
+				"Klingen und Pfeile dünnen es nur etwas aus; ein Schallimpuls zerstreut es ganz, und es braucht lange, um sich zu sammeln. Gibt Säuredrüsen.",
+				"Penge és nyíl csak kicsit ritkítja; a hangimpulzus teljesen szétveri, és sokáig tart, mire újra összeáll. Savmirigyet ad.");
+
+		add(rows, "advancement.intersolarsystem.giants.root",
+				"Here Be Giants",
+				"Hier sind Riesen",
+				"Itt óriások élnek");
+		add(rows, "advancement.intersolarsystem.giants.root.desc",
+				"Strike one of the giants of the worlds",
+				"Triff einen der Riesen der Welten",
+				"Sebezz meg egyet a világok óriásai közül");
+		add(rows, "advancement.intersolarsystem.giants.slayer",
+				"Giant Slayer",
+				"Riesentöter",
+				"Óriásölő");
+		add(rows, "advancement.intersolarsystem.giants.slayer.desc",
+				"Bring down a giant",
+				"Fälle einen Riesen",
+				"Ejts el egy óriást");
+		add(rows, "advancement.intersolarsystem.giants.all",
+				"Bigger They Come",
+				"Je größer sie sind",
+				"Minél nagyobb");
+		add(rows, "advancement.intersolarsystem.giants.all.desc",
+				"Bring down every kind of giant: the Choir, the Burrower, the sky whale, the colossus, the dune trap and the acid swarm",
+				"Fälle jede Art Riese: Chor, Bohrwurm, Himmelswal, Koloss, Dünenfalle und Säureschwarm",
+				"Ejts el minden óriásfajt: a Kórust, a Mélyfúrót, az égbálnát, a kolosszust, a dűnecsapdát és a savköd-rajt");
+		add(rows, "advancement.intersolarsystem.giants.cold_shoulder",
+				"Cold Shoulder",
+				"Kalte Schulter",
+				"Hidegzuhany");
+		add(rows, "advancement.intersolarsystem.giants.cold_shoulder.desc",
+				"Crack a sulphur colossus's crust with a snowball",
+				"Sprenge die Kruste eines Schwefelkolosses mit einem Schneeball",
+				"Repeszd meg egy kénkolosszus kérgét hógolyóval");
+		add(rows, "advancement.intersolarsystem.giants.whale_rider",
+				"Whale Rider",
+				"Walreiter",
+				"Bálnalovas");
+		add(rows, "advancement.intersolarsystem.giants.whale_rider.desc",
+				"Climb onto a sky whale's back",
+				"Klettere auf den Rücken eines Himmelswals",
+				"Mássz fel egy égbálna hátára");
+		add(rows, "advancement.intersolarsystem.giants.dodge",
+				"Matador",
+				"Matador",
+				"Matador");
+		add(rows, "advancement.intersolarsystem.giants.dodge.desc",
+				"Swim aside from a Deep Choir's charge at the last moment",
+				"Weiche im letzten Moment dem Angriff eines Tiefenchors aus",
+				"Az utolsó pillanatban ússz félre egy Mély Kórus rohama elől");
+		add(rows, "block.intersolarsystem.saturn_cream_cloud",
+				"Saturnian Cream Cloud",
+				"Cremefarbene Saturnwolke",
+				"Krémszínű szaturnuszi felhő");
+		add(rows, "block.intersolarsystem.saturn_amber_cloud",
+				"Saturnian Amber Cloud",
+				"Bernsteinfarbene Saturnwolke",
+				"Borostyán szaturnuszi felhő");
+		add(rows, "block.intersolarsystem.great_white_spot_cloud",
+				"Great White Spot Cloud",
+				"Wolke des Großen Weißen Flecks",
+				"Nagy Fehér Folt felhője");
+		add(rows, "block.intersolarsystem.saturn_deep_haze",
+				"Saturnian Deep Haze",
+				"Saturn-Tiefendunst",
+				"Szaturnuszi mélypára");
+		add(rows, "block.intersolarsystem.uranus_cyan_cloud",
+				"Uranian Cyan Cloud",
+				"Cyanfarbene Uranuswolke",
+				"Ciánkék uránuszi felhő");
+		add(rows, "block.intersolarsystem.uranus_polar_haze",
+				"Uranian Polar Haze",
+				"Uranus-Polardunst",
+				"Uránuszi sarki pára");
+		add(rows, "block.intersolarsystem.uranus_storm_cloud",
+				"Uranian Storm Cloud",
+				"Uranus-Sturmwolke",
+				"Uránuszi viharfelhő");
+		add(rows, "block.intersolarsystem.uranus_deep_haze",
+				"Uranian Deep Haze",
+				"Uranus-Tiefendunst",
+				"Uránuszi mélypára");
+		add(rows, "block.intersolarsystem.neptune_azure_cloud",
+				"Neptunian Azure Cloud",
+				"Azurblaue Neptunwolke",
+				"Azúrkék neptunuszi felhő");
+		add(rows, "block.intersolarsystem.neptune_cobalt_cloud",
+				"Neptunian Cobalt Cloud",
+				"Kobaltblaue Neptunwolke",
+				"Kobaltkék neptunuszi felhő");
+		add(rows, "block.intersolarsystem.scooter_cloud",
+				"Scooter Cloud",
+				"Scooter-Wolke",
+				"Robogó felhő");
+		add(rows, "block.intersolarsystem.neptune_deep_haze",
+				"Neptunian Deep Haze",
+				"Neptun-Tiefendunst",
+				"Neptunuszi mélypára");
+		add(rows, "screen.intersolarsystem.skyview.title",
+				"Sky Viewer",
+				"Himmelsbetrachter",
+				"Égbolt-néző");
+		add(rows, "screen.intersolarsystem.skyview.hint",
+				"The whole sky from here: pan, zoom, photograph",
+				"Der ganze Himmel von hier: schwenken, zoomen, fotografieren",
+				"Az egész égbolt innen: pásztázz, nagyíts, fotózz");
+		add(rows, "screen.intersolarsystem.skyview.status",
+				"RA %s  Dec %s  field %s  · %s · %s plates",
+				"RA %s  Dek %s  Feld %s  · %s · %s Platten",
+				"RA %s  Dek %s  látómező %s  · %s · %s lemez");
+		add(rows, "screen.intersolarsystem.skyview.keys",
+				"Drag/arrows pan · scroll/Q E zoom · Space photograph · L labels · Esc done",
+				"Ziehen/Pfeile schwenken · Rad/Q E zoomen · Leertaste Foto · L Namen · Esc fertig",
+				"Húzás/nyilak: pásztázás · görgő/Q E: nagyítás · Szóköz: fotó · L: feliratok · Esc: kész");
+		add(rows, "screen.intersolarsystem.skyview.zoom_in",
+				"%s is in the crosshair: zoom in for a proper plate.",
+				"%s ist im Fadenkreuz: näher heranzoomen für eine gute Platte.",
+				"%s a célkeresztben: nagyíts rá a jó felvételhez.");
+		add(rows, "screen.intersolarsystem.skyview.nothing",
+				"Nothing in the crosshair worth a plate.",
+				"Nichts im Fadenkreuz, das eine Platte lohnt.",
+				"Semmi a célkeresztben, ami megérne egy lemezt.");
+		add(rows, "screen.intersolarsystem.skyview.new",
+				"New plate: %s!",
+				"Neue Platte: %s!",
+				"Új felvétel: %s!");
+		add(rows, "screen.intersolarsystem.skyview.again",
+				"%s, again (already in the album).",
+				"%s, noch einmal (schon im Album).",
+				"%s, megint (már benne van az albumban).");
+		add(rows, "screen.intersolarsystem.skyview.from.earth",
+				"from Earth",
+				"von der Erde",
+				"a Földről");
+		add(rows, "screen.intersolarsystem.skyview.from.venus",
+				"from Venus",
+				"von der Venus",
+				"a Vénuszról");
+		add(rows, "screen.intersolarsystem.skyview.from.mercury",
+				"from Mercury",
+				"vom Merkur",
+				"a Merkúrról");
+		add(rows, "screen.intersolarsystem.skyview.from.mars",
+				"from Mars",
+				"vom Mars",
+				"a Marsról");
+		add(rows, "screen.intersolarsystem.skyview.from.belt",
+				"from the asteroid belt",
+				"vom Asteroidengürtel",
+				"a kisbolygóövből");
+		add(rows, "screen.intersolarsystem.skyview.from.jupiter",
+				"from Jupiter",
+				"vom Jupiter",
+				"a Jupiterről");
+		add(rows, "screen.intersolarsystem.skyview.from.saturn",
+				"from Saturn",
+				"vom Saturn",
+				"a Szaturnuszról");
+		add(rows, "screen.intersolarsystem.skyview.from.uranus",
+				"from Uranus",
+				"vom Uranus",
+				"az Uránuszról");
+		add(rows, "screen.intersolarsystem.skyview.from.neptune",
+				"from Neptune",
+				"vom Neptun",
+				"a Neptunuszról");
+		add(rows, "screen.intersolarsystem.skyview.from.kuiper",
+				"from the Kuiper belt",
+				"vom Kuipergürtel",
+				"a Kuiper-övből");
+		add(rows, "screen.intersolarsystem.skyview.from.oort",
+				"from the Oort cloud",
+				"von der Oortschen Wolke",
+				"az Oort-felhőből");
+		add(rows, "screen.intersolarsystem.skyview.from.sun",
+				"from Helios",
+				"von Helios",
+				"a Hélioszról");
+		add(rows, "screen.intersolarsystem.skyview.from.proxima",
+				"from Proxima",
+				"von Proxima",
+				"a Proximáról");
+		add(rows, "screen.intersolarsystem.skyview.from.alpha",
+				"from Alpha Centauri",
+				"von Alpha Centauri",
+				"az Alfa Centauriról");
+		add(rows, "space_crane.intersolarsystem.scope.skyview",
+				"Sky viewer",
+				"Himmelsbetrachter",
+				"Égbolt-néző");
+		add(rows, "sky.intersolarsystem.photo_new",
+				"A new plate in the album: %s.",
+				"Eine neue Platte im Album: %s.",
+				"Új felvétel az albumban: %s.");
+		add(rows, "sky.intersolarsystem.photo_known",
+				"Nothing new for the album this time.",
+				"Diesmal nichts Neues fürs Album.",
+				"Ezúttal semmi új az albumba.");
+		add(rows, "log.intersolarsystem.sky_photo",
+				"Photographed with the telescope: %s.",
+				"Mit dem Teleskop fotografiert: %s.",
+				"Lefotózva a távcsővel: %s.");
+		add(rows, "sky.intersolarsystem.figure.orion",
+				"Orion",
+				"Orion",
+				"Orion");
+		add(rows, "sky.intersolarsystem.figure.plough",
+				"The Plough",
+				"Großer Wagen",
+				"Göncölszekér");
+		add(rows, "sky.intersolarsystem.figure.cassiopeia",
+				"Cassiopeia",
+				"Kassiopeia",
+				"Kassziopeia");
+		add(rows, "sky.intersolarsystem.figure.crux",
+				"Southern Cross",
+				"Kreuz des Südens",
+				"Dél Keresztje");
+		add(rows, "sky.intersolarsystem.figure.cygnus",
+				"Cygnus",
+				"Schwan",
+				"Hattyú");
+		add(rows, "sky.intersolarsystem.figure.scorpius",
+				"Scorpius",
+				"Skorpion",
+				"Skorpió");
+		add(rows, "sky.intersolarsystem.target.sirius",
+				"Sirius",
+				"Sirius",
+				"Szíriusz");
+		add(rows, "sky.intersolarsystem.target.betelgeuse",
+				"Betelgeuse",
+				"Beteigeuze",
+				"Betelgeuze");
+		add(rows, "sky.intersolarsystem.target.rigel",
+				"Rigel",
+				"Rigel",
+				"Rigel");
+		add(rows, "sky.intersolarsystem.target.vega",
+				"Vega",
+				"Wega",
+				"Vega");
+		add(rows, "sky.intersolarsystem.target.polaris",
+				"Polaris",
+				"Polarstern",
+				"Sarkcsillag");
+		add(rows, "sky.intersolarsystem.target.antares",
+				"Antares",
+				"Antares",
+				"Antares");
+		add(rows, "sky.intersolarsystem.target.deneb",
+				"Deneb",
+				"Deneb",
+				"Deneb");
+		add(rows, "sky.intersolarsystem.target.alpha_centauri",
+				"Alpha Centauri",
+				"Alpha Centauri",
+				"Alfa Centauri");
+		add(rows, "sky.intersolarsystem.target.proxima_centauri",
+				"Proxima Centauri",
+				"Proxima Centauri",
+				"Proxima Centauri");
+		add(rows, "sky.intersolarsystem.target.andromeda",
+				"Andromeda Galaxy",
+				"Andromedagalaxie",
+				"Androméda-galaxis");
+		add(rows, "sky.intersolarsystem.target.triangulum",
+				"Triangulum Galaxy",
+				"Dreiecksgalaxie",
+				"Triangulum-galaxis");
+		add(rows, "sky.intersolarsystem.target.large_magellanic_cloud",
+				"Large Magellanic Cloud",
+				"Große Magellansche Wolke",
+				"Nagy Magellán-felhő");
+		add(rows, "sky.intersolarsystem.target.small_magellanic_cloud",
+				"Small Magellanic Cloud",
+				"Kleine Magellansche Wolke",
+				"Kis Magellán-felhő");
+		add(rows, "sky.intersolarsystem.target.whirlpool",
+				"Whirlpool Galaxy",
+				"Whirlpool-Galaxie",
+				"Örvény-galaxis");
+		add(rows, "sky.intersolarsystem.target.sombrero",
+				"Sombrero Galaxy",
+				"Sombrerogalaxie",
+				"Sombrero-galaxis");
+		add(rows, "sky.intersolarsystem.target.orion_nebula",
+				"Orion Nebula",
+				"Orionnebel",
+				"Orion-köd");
+		add(rows, "sky.intersolarsystem.target.carina_nebula",
+				"Carina Nebula",
+				"Carinanebel",
+				"Carina-köd");
+		add(rows, "sky.intersolarsystem.target.crab_nebula",
+				"Crab Nebula",
+				"Krebsnebel",
+				"Rák-köd");
+		add(rows, "sky.intersolarsystem.target.ring_nebula",
+				"Ring Nebula",
+				"Ringnebel",
+				"Gyűrű-köd");
+		add(rows, "sky.intersolarsystem.target.pleiades",
+				"The Pleiades",
+				"Plejaden",
+				"Fiastyúk");
+		add(rows, "sky.intersolarsystem.target.omega_centauri",
+				"Omega Centauri",
+				"Omega Centauri",
+				"Omega Centauri");
+		add(rows, "sky.intersolarsystem.target.galactic_centre",
+				"The Galactic Centre",
+				"Das galaktische Zentrum",
+				"A Tejútrendszer középpontja");
+		add(rows, "sky.intersolarsystem.target.umbra",
+				"Umbra's dark lens",
+				"Umbras dunkle Linse",
+				"Umbra sötét lencséje");
+		add(rows, "sky.intersolarsystem.target.sun",
+				"The Sun",
+				"Die Sonne",
+				"A Nap");
+		add(rows, "sky.intersolarsystem.target.mercury",
+				"Mercury",
+				"Merkur",
+				"Merkúr");
+		add(rows, "sky.intersolarsystem.target.venus",
+				"Venus",
+				"Venus",
+				"Vénusz");
+		add(rows, "sky.intersolarsystem.target.earth",
+				"Earth",
+				"Erde",
+				"Föld");
+		add(rows, "sky.intersolarsystem.target.mars",
+				"Mars",
+				"Mars",
+				"Mars");
+		add(rows, "sky.intersolarsystem.target.jupiter",
+				"Jupiter",
+				"Jupiter",
+				"Jupiter");
+		add(rows, "sky.intersolarsystem.target.saturn",
+				"Saturn",
+				"Saturn",
+				"Szaturnusz");
+		add(rows, "sky.intersolarsystem.target.uranus",
+				"Uranus",
+				"Uranus",
+				"Uránusz");
+		add(rows, "sky.intersolarsystem.target.neptune",
+				"Neptune",
+				"Neptun",
+				"Neptunusz");
+		add(rows, "sky.intersolarsystem.target.pluto",
+				"Pluto",
+				"Pluto",
+				"Plútó");
+		add(rows, "sky.intersolarsystem.target.moon",
+				"The Moon",
+				"Der Mond",
+				"A Hold");
+		add(rows, "sky.intersolarsystem.target.io",
+				"Io",
+				"Io",
+				"Io");
+		add(rows, "sky.intersolarsystem.target.europa",
+				"Europa",
+				"Europa",
+				"Európa");
+		add(rows, "sky.intersolarsystem.target.ganymede",
+				"Ganymede",
+				"Ganymed",
+				"Ganümédész");
+		add(rows, "sky.intersolarsystem.target.callisto",
+				"Callisto",
+				"Kallisto",
+				"Kallisztó");
+		add(rows, "sky.intersolarsystem.target.titan",
+				"Titan",
+				"Titan",
+				"Titán");
+		add(rows, "sky.intersolarsystem.target.enceladus",
+				"Enceladus",
+				"Enceladus",
+				"Enceladus");
+		add(rows, "sky.intersolarsystem.target.miranda",
+				"Miranda",
+				"Miranda",
+				"Miranda");
+		add(rows, "sky.intersolarsystem.target.titania",
+				"Titania",
+				"Titania",
+				"Titánia");
+		add(rows, "sky.intersolarsystem.target.triton",
+				"Triton",
+				"Triton",
+				"Triton");
+		add(rows, "sky.intersolarsystem.target.charon",
+				"Charon",
+				"Charon",
+				"Kharón");
+		add(rows, "advancement.intersolarsystem.sky.first_photo",
+				"Plate One",
+				"Platte eins",
+				"Első lemez");
+		add(rows, "advancement.intersolarsystem.sky.first_photo.desc",
+				"Photograph something in the telescope's sky viewer",
+				"Fotografiere etwas im Himmelsbetrachter des Teleskops",
+				"Fotózz le valamit a távcső égbolt-nézőjében");
+		add(rows, "advancement.intersolarsystem.sky.andromeda",
+				"Two and a Half Million Years",
+				"Zweieinhalb Millionen Jahre",
+				"Két és fél millió év");
+		add(rows, "advancement.intersolarsystem.sky.andromeda.desc",
+				"Photograph the Andromeda Galaxy",
+				"Fotografiere die Andromedagalaxie",
+				"Fotózd le az Androméda-galaxist");
+		add(rows, "advancement.intersolarsystem.sky.galaxies",
+				"Island Universes",
+				"Welteninseln",
+				"Világszigetek");
+		add(rows, "advancement.intersolarsystem.sky.galaxies.desc",
+				"Photograph every galaxy in the catalogue",
+				"Fotografiere jede Galaxie des Katalogs",
+				"Fotózd le a katalógus összes galaxisát");
+		add(rows, "advancement.intersolarsystem.sky.dark_lens",
+				"Bent Light",
+				"Gebeugtes Licht",
+				"Elhajlott fény");
+		add(rows, "advancement.intersolarsystem.sky.dark_lens.desc",
+				"Photograph the ring of bent starlight round Umbra",
+				"Fotografiere den Ring gebeugten Sternenlichts um Umbra",
+				"Fotózd le az elhajlott csillagfény gyűrűjét Umbra körül");
+		add(rows, "advancement.intersolarsystem.sky.catalogue",
+				"Star Catalogue",
+				"Sternkatalog",
+				"Csillagkatalógus");
+		add(rows, "advancement.intersolarsystem.sky.catalogue.desc",
+				"Have thirty different targets in the sky album",
+				"Habe dreißig verschiedene Ziele im Himmelsalbum",
+				"Legyen harminc különböző célpont az égbolt-albumban");
+		add(rows, "star_well.intersolarsystem.warning",
+				"Sun's pull rising: %s blocks to the photosphere, %s m/s². Point of no return in %s blocks.",
+				"Sog der Sonne steigt: %s Blöcke bis zur Photosphäre, %s m/s². Punkt ohne Wiederkehr in %s Blöcken.",
+				"Erősödik a Nap vonzása: %s blokk a fotoszféráig, %s m/s². A visszafordíthatatlanság pontja %s blokk múlva.");
+		add(rows, "star_well.intersolarsystem.no_return",
+				"PAST THE POINT OF NO RETURN: %s blocks to the photosphere, %s m/s²; the thrusters cannot hold you.",
+				"JENSEITS DES PUNKTS OHNE WIEDERKEHR: %s Blöcke bis zur Photosphäre, %s m/s²; die Düsen halten dich nicht.",
+				"TÚL A VISSZAFORDÍTHATATLANSÁG PONTJÁN: %s blokk a fotoszféráig, %s m/s²; a hajtóművek nem tartanak meg.");
+		add(rows, "screen.intersolarsystem.nav.beyond",
+				"+%s more beyond your reach",
+				"+%s weitere außer Reichweite",
+				"+%s további elérhetetlen cél");
 		check(rows);
 		return List.copyOf(rows);
 	}

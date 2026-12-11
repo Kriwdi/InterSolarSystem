@@ -20,7 +20,7 @@ import hu.kriwdi.intersolarsystem.space.Worlds;
 
 /**
  * Life round Alpha Centauri, spawned by hand near the players (these worlds have no natural spawning to speak of):
- * under Rime's ice, brine eels round a swimmer and now and then the Deep Choir; in Hollow, cave gliders in the dark
+ * under Rime's ice, brine eels round a swimmer, Deep Choirs anywhere in the sea and an old resident under the Ice Well; in Hollow, cave gliders in the dark
  * caverns and the Burrower under anyone who walks there long enough. Nothing is born near a singing
  * {@link SonicDeterrentBlock}, nor on peaceful.
  */
@@ -56,24 +56,77 @@ public final class AlienSpawns {
 		}
 	}
 
+	/** Where the old Choir lives: the water under the Ice Well (Rime's site at 0, 0). */
+	public static final BlockPos ICE_WELL = new BlockPos(0, 0, 0);
+	/** Players within this of the well (across the ice or under it) bring its resident out. */
+	public static final int WELL_REACH = 160;
+
 	private static void rime(ServerLevel level, ServerPlayer p) {
-		if (!p.isInWater()) {
-			return;
-		}
 		RandomSource r = level.getRandom();
-		if (count(level, p, BrineEel.class, 32) < 5 && r.nextInt(3) == 0) {
+		boolean swimming = p.isInWater();
+		if (swimming && count(level, p, BrineEel.class, 32) < 5 && r.nextInt(3) == 0) {
 			int n = 2 + r.nextInt(2);
 			BlockPos at = water(level, p.blockPosition(), 12, 20, r);
 			for (int i = 0; at != null && i < n; i++) {
 				spawn(level, Creatures.BRINE_EEL, at.offset(r.nextInt(3) - 1, r.nextInt(3) - 1, r.nextInt(3) - 1));
 			}
 		}
-		if (count(level, p, DeepChoir.class, 128) == 0 && r.nextInt(GIANT_CHANCE) == 0) {
-			BlockPos at = water(level, p.blockPosition(), 40, 56, r);
+		// The resident under the Ice Well: always there once anyone comes near the well, whether or not they swim.
+		double wx = p.getX() - ICE_WELL.getX();
+		double wz = p.getZ() - ICE_WELL.getZ();
+		if (wx * wx + wz * wz < WELL_REACH * WELL_REACH && resident(level) == null) {
+			BlockPos at = sea(level, ICE_WELL, 16, 40, r);
+			if (at != null) {
+				DeepChoir choir = spawn(level, Creatures.DEEP_CHOIR, at);
+				if (choir != null) {
+					choir.makeResident(net.minecraft.world.phys.Vec3.atCenterOf(at));
+				}
+			}
+		}
+		// Wanderers: anywhere in the sea, for anyone in the water or below the ice (the sea runs under the whole moon).
+		boolean under = swimming || !level.canSeeSky(p.blockPosition());
+		if (under && count(level, p, DeepChoir.class, 128) == 0 && r.nextInt(GIANT_CHANCE) == 0) {
+			BlockPos at = sea(level, p.blockPosition(), 40, 64, r);
 			if (at != null) {
 				spawn(level, Creatures.DEEP_CHOIR, at);
 			}
 		}
+	}
+
+	/** The Ice Well's resident, if it is loaded. */
+	public static @Nullable DeepChoir resident(ServerLevel level) {
+		for (DeepChoir c : level.getEntitiesOfClass(DeepChoir.class, new AABB(ICE_WELL).inflate(WELL_REACH + 64, 256, WELL_REACH + 64))) {
+			if (c.isResident()) {
+				return c;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Open sea between {@code min} and {@code max} blocks out from {@code from} at any depth: each try picks a column
+	 * and looks down it for three blocks of water in a row (the sea lies under twenty-odd blocks of ice).
+	 */
+	public static @Nullable BlockPos sea(ServerLevel level, BlockPos from, int min, int max, RandomSource r) {
+		for (int i = 0; i < 24; i++) {
+			BlockPos col = around(from, min, max, r);
+			if (!level.isLoaded(col)) {
+				continue;
+			}
+			java.util.List<BlockPos> found = new java.util.ArrayList<>();
+			for (int y = level.getMinY() + 4; y < level.getMinY() + 120; y += 2) {
+				BlockPos at = new BlockPos(col.getX(), y, col.getZ());
+				if (level.getFluidState(at).is(FluidTags.WATER) && level.getFluidState(at.above()).is(FluidTags.WATER)
+						&& level.getFluidState(at.above(2)).is(FluidTags.WATER)
+						&& level.getFluidState(at.below()).is(FluidTags.WATER)) {
+					found.add(at);
+				}
+			}
+			if (!found.isEmpty()) {
+				return found.get(r.nextInt(found.size()));
+			}
+		}
+		return null;
 	}
 
 	private static void hollow(ServerLevel level, ServerPlayer p) {
@@ -129,11 +182,12 @@ public final class AlienSpawns {
 		return from.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
 	}
 
-	private static void spawn(ServerLevel level, EntityType<? extends Mob> type, BlockPos at) {
-		Mob mob = type.create(level, EntitySpawnReason.NATURAL);
+	private static <T extends Mob> @Nullable T spawn(ServerLevel level, EntityType<T> type, BlockPos at) {
+		T mob = type.create(level, EntitySpawnReason.NATURAL);
 		if (mob != null) {
 			mob.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, level.getRandom().nextFloat() * 360, 0);
 			level.addFreshEntity(mob);
 		}
+		return mob;
 	}
 }

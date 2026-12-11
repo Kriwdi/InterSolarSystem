@@ -31,6 +31,18 @@ block.intersolarsystem.cirrus_cloud|Methane Cirrus|Methan-Zirrus|Metán pehelyfe
 block.intersolarsystem.thunderhead_cloud|Thunderhead Cloud|Gewitterturm-Wolke|Zivatartorony-felhő
 block.intersolarsystem.lightning_cloud|Lightning-Lit Cloud|Blitzerhellte Wolke|Villámfényű felhő
 block.intersolarsystem.haze_wisp|Haze Wisp|Dunstschleier|Párafátyol
+block.intersolarsystem.saturn_cream_cloud|Saturnian Cream Cloud|Cremefarbene Saturnwolke|Krémszínű szaturnuszi felhő
+block.intersolarsystem.saturn_amber_cloud|Saturnian Amber Cloud|Bernsteinfarbene Saturnwolke|Borostyán szaturnuszi felhő
+block.intersolarsystem.great_white_spot_cloud|Great White Spot Cloud|Wolke des Großen Weißen Flecks|Nagy Fehér Folt felhője
+block.intersolarsystem.saturn_deep_haze|Saturnian Deep Haze|Saturn-Tiefendunst|Szaturnuszi mélypára
+block.intersolarsystem.uranus_cyan_cloud|Uranian Cyan Cloud|Cyanfarbene Uranuswolke|Ciánkék uránuszi felhő
+block.intersolarsystem.uranus_polar_haze|Uranian Polar Haze|Uranus-Polardunst|Uránuszi sarki pára
+block.intersolarsystem.uranus_storm_cloud|Uranian Storm Cloud|Uranus-Sturmwolke|Uránuszi viharfelhő
+block.intersolarsystem.uranus_deep_haze|Uranian Deep Haze|Uranus-Tiefendunst|Uránuszi mélypára
+block.intersolarsystem.neptune_azure_cloud|Neptunian Azure Cloud|Azurblaue Neptunwolke|Azúrkék neptunuszi felhő
+block.intersolarsystem.neptune_cobalt_cloud|Neptunian Cobalt Cloud|Kobaltblaue Neptunwolke|Kobaltkék neptunuszi felhő
+block.intersolarsystem.scooter_cloud|Scooter Cloud|Scooter-Wolke|Robogó felhő
+block.intersolarsystem.neptune_deep_haze|Neptunian Deep Haze|Neptun-Tiefendunst|Neptunuszi mélypára
 block.intersolarsystem.ring_ice|Ring Ice|Ringeis|Gyűrűjég
 block.intersolarsystem.dusty_ring_ice|Dusty Ring Ice|Staubiges Ringeis|Poros gyűrűjég
 block.intersolarsystem.deuterium_ice|Heavy-Water Ice|Schwerwassereis|Nehézvízjég

@@ -26,6 +26,7 @@ public final class MinigameClient {
 		add("spectrum", SpectrumScreen::new);
 		add("crystal", CrystalScreen::new);
 		add("telescope", TelescopeScreen::new);
+		add("skyview", SkyViewerScreen::new);
 		add("vent_drone", VentDroneScreen::new);
 		add("workout", WorkoutScreen::new);
 		add("arcade_orbit_courier", OrbitCourierScreen::new);

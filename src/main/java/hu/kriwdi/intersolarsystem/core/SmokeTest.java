@@ -763,6 +763,7 @@ public final class SmokeTest {
 		}
 		checkProxima(server);
 		checkUmbra(server);
+		checkGiants(server);
 		int modAdvancements = 0;
 		int vanillaShown = 0;
 		for (var holder : server.getAdvancements().getAllAdvancements()) {
@@ -772,8 +773,8 @@ public final class SmokeTest {
 				vanillaShown++;
 			}
 		}
-		if (modAdvancements != 83 || vanillaShown != 0) {
-			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 83), {} vanilla still shown", modAdvancements,
+		if (modAdvancements != 94 || vanillaShown != 0) {
+			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 94), {} vanilla still shown", modAdvancements,
 					vanillaShown);
 		} else {
 			LOGGER.info("[SMOKETEST] advancements OK: {}", modAdvancements);
@@ -792,6 +793,194 @@ public final class SmokeTest {
 				!= hu.kriwdi.intersolarsystem.space.PlanetHazards.Zone.VENUS_SURFACE) {
 			LOGGER.error("[SMOKETEST-FAIL] Venus surface hazard rule");
 		}
+	}
+
+	/**
+	 * The giants: each can be placed where it lives and survives a few seconds of its own AI there. Rime: there is open
+	 * sea under the Ice Well and its resident Choir comes out into it.
+	 */
+	private static void checkGiants(MinecraftServer server) {
+		ServerLevel rime = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.RIME.dimension());
+		if (rime != null) {
+			var well = hu.kriwdi.intersolarsystem.creature.AlienSpawns.ICE_WELL;
+			for (int cx = -4; cx <= 4; cx++) {
+				for (int cz = -4; cz <= 4; cz++) {
+					rime.getChunk((well.getX() >> 4) + cx, (well.getZ() >> 4) + cz);
+				}
+			}
+			int found = 0;
+			net.minecraft.core.BlockPos at = null;
+			for (int i = 0; i < 10; i++) {
+				var p = hu.kriwdi.intersolarsystem.creature.AlienSpawns.sea(rime, well, 16, 40, rime.getRandom());
+				if (p != null) {
+					found++;
+					at = p;
+				}
+			}
+			LOGGER.info("[SMOKETEST] Rime: open sea under the Ice Well in {} of 10 tries (e.g. {})", found, at);
+			if (found < 8 || at == null) {
+				LOGGER.error("[SMOKETEST-FAIL] Rime has no open sea under the Ice Well");
+			} else {
+				var choir = hu.kriwdi.intersolarsystem.creature.Creatures.DEEP_CHOIR.create(rime,
+						net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				choir.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
+				choir.makeResident(net.minecraft.world.phys.Vec3.atCenterOf(at));
+				rime.addFreshEntity(choir);
+				for (int t = 0; t < 100; t++) {
+					choir.tick();
+				}
+				boolean ok = choir.isAlive() && choir.isInWater()
+						&& hu.kriwdi.intersolarsystem.creature.AlienSpawns.resident(rime) == choir;
+				LOGGER.info("[SMOKETEST] Rime resident Choir after 5 s: alive {}, in water {}, at {}", choir.isAlive(),
+						choir.isInWater(), choir.blockPosition());
+				if (!ok) {
+					LOGGER.error("[SMOKETEST-FAIL] the Ice Well's Choir does not live in its sea");
+				}
+				choir.discard();
+			}
+		}
+		checkSolarGiants(server);
+	}
+
+	/** Each of the Solar System's giants, placed where it lives, survives five seconds of its own AI there. */
+	private static void checkSolarGiants(MinecraftServer server) {
+		// The sky whale over Jupiter's ammonia deck: still aloft after five seconds.
+		ServerLevel jupiter = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.JUPITER.dimension());
+		if (jupiter != null) {
+			int y = hu.kriwdi.intersolarsystem.creature.SolarGiants.WHALE_FLOOR + 12;
+			var whale = tryGiant(jupiter, hu.kriwdi.intersolarsystem.creature.Creatures.SKY_WHALE, 60, y, 60);
+			if (whale != null) {
+				LOGGER.info("[SMOKETEST] sky whale after 5 s: alive {}, y {} (from {})", whale.isAlive(), whale.getY(), y);
+				if (!whale.isAlive() || whale.getY() < y - 8) {
+					LOGGER.error("[SMOKETEST-FAIL] the sky whale does not stay aloft over Jupiter's deck");
+				}
+				whale.discard();
+			}
+		}
+		// The colossus on Io's surface: alive and standing on the ground.
+		ServerLevel io = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.IO.dimension());
+		if (io != null) {
+			var w = hu.kriwdi.intersolarsystem.space.Worlds.IO;
+			var at = MoonSites.surface(io, w.landX() + 40, w.landZ() + 40);
+			var colossus = tryGiant(io, hu.kriwdi.intersolarsystem.creature.Creatures.SULFUR_COLOSSUS, at.getX(),
+					at.getY(), at.getZ());
+			if (colossus != null) {
+				LOGGER.info("[SMOKETEST] sulphur colossus after 5 s: alive {}, at {}", colossus.isAlive(),
+						colossus.blockPosition());
+				if (!colossus.isAlive() || colossus.getY() < at.getY() - 3) {
+					LOGGER.error("[SMOKETEST-FAIL] the sulphur colossus does not stand on Io");
+				}
+				colossus.discard();
+			}
+		}
+		// A medusa in Europa's sea.
+		ServerLevel europa = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.EUROPA.dimension());
+		if (europa != null) {
+			var w = hu.kriwdi.intersolarsystem.space.Worlds.EUROPA;
+			var centre = new net.minecraft.core.BlockPos(w.landX(), 0, w.landZ());
+			for (int cx = -3; cx <= 3; cx++) {
+				for (int cz = -3; cz <= 3; cz++) {
+					europa.getChunk((centre.getX() >> 4) + cx, (centre.getZ() >> 4) + cz);
+				}
+			}
+			var sea = hu.kriwdi.intersolarsystem.creature.AlienSpawns.sea(europa, centre, 8, 40, europa.getRandom());
+			if (sea == null) {
+				LOGGER.error("[SMOKETEST-FAIL] no open sea under Europa's ice for the medusae");
+			} else {
+				var medusa = tryGiant(europa, hu.kriwdi.intersolarsystem.creature.Creatures.ICE_MEDUSA, sea.getX(),
+						sea.getY(), sea.getZ());
+				if (medusa != null) {
+					LOGGER.info("[SMOKETEST] ice medusa after 5 s: alive {}, in water {}", medusa.isAlive(),
+							medusa.isInWater());
+					if (!medusa.isAlive() || !medusa.isInWater()) {
+						LOGGER.error("[SMOKETEST-FAIL] the ice medusa does not live in Europa's sea");
+					}
+					medusa.discard();
+				}
+			}
+		}
+		// A dune trap under Titan's dunes: its pit opens into the sand and fills in again.
+		ServerLevel titan = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.TITAN.dimension());
+		if (titan != null) {
+			var w = hu.kriwdi.intersolarsystem.space.Worlds.TITAN;
+			net.minecraft.core.BlockPos dune = null;
+			for (int r = 0; r < 1600 && dune == null; r += 48) {
+				for (int a = 0; a < 16 && dune == null; a++) {
+					int x = w.landX() + (int) (Math.cos(a * Math.PI / 8) * (r + 60));
+					int z = w.landZ() + (int) (Math.sin(a * Math.PI / 8) * (r + 60));
+					titan.getChunk(x >> 4, z >> 4);
+					var top = hu.kriwdi.intersolarsystem.creature.SolarGiants.surface(titan, new net.minecraft.core.BlockPos(x, 0, z))
+							.below();
+					if (hu.kriwdi.intersolarsystem.creature.DuneTrap.loose(titan.getBlockState(top))
+							&& hu.kriwdi.intersolarsystem.creature.DuneTrap.loose(titan.getBlockState(top.below()))) {
+						dune = top;
+					}
+				}
+			}
+			if (dune == null) {
+				java.util.Map<String, Integer> tops = new java.util.TreeMap<>();
+				for (int a = 0; a < 16; a++) {
+					int x = w.landX() + (int) (Math.cos(a * Math.PI / 8) * 900), z = w.landZ() + (int) (Math.sin(a * Math.PI / 8) * 900);
+					titan.getChunk(x >> 4, z >> 4);
+					var top = titan.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+							new net.minecraft.core.BlockPos(x, 0, z)).below();
+					int scan = 250;
+					while (scan > 0 && titan.getBlockState(new net.minecraft.core.BlockPos(x, scan, z)).isAir()) {
+						scan--;
+					}
+					tops.merge(titan.getBlockState(top).getBlock().toString() + "@" + top.getY() + "/scan "
+							+ titan.getBlockState(new net.minecraft.core.BlockPos(x, scan, z)).getBlock() + "@" + scan, 1, Integer::sum);
+				}
+				LOGGER.error("[SMOKETEST-FAIL] no tholin dunes on Titan for a dune trap; tops {}", tops);
+			} else {
+				var trap = hu.kriwdi.intersolarsystem.creature.Creatures.DUNE_TRAP.create(titan,
+						net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				trap.snapTo(dune.getX() + 0.5, dune.getY() - 0.6, dune.getZ() + 0.5, 0, 0);
+				titan.addFreshEntity(trap);
+				int[] pit = trap.testPit(titan);
+				LOGGER.info("[SMOKETEST] dune trap at {}: pit took {} blocks, {} not given back", dune, pit[0], pit[1]);
+				if (pit[0] < 10 || pit[1] != 0) {
+					LOGGER.error("[SMOKETEST-FAIL] the dune trap's pit does not open and fill in again");
+				}
+				trap.discard();
+			}
+		}
+		// The acid swarm over Venus's cloud city: still aloft.
+		ServerLevel venus = server.getLevel(hu.kriwdi.intersolarsystem.space.Worlds.VENUS.dimension());
+		if (venus != null) {
+			var w = hu.kriwdi.intersolarsystem.space.Worlds.VENUS;
+			var swarm = tryGiant(venus, hu.kriwdi.intersolarsystem.creature.Creatures.ACID_SWARM, w.landX() + 60, 215,
+					w.landZ() + 60);
+			if (swarm != null) {
+				LOGGER.info("[SMOKETEST] acid swarm after 5 s: alive {}, y {}, motes {}", swarm.isAlive(), swarm.getY(),
+						swarm.motes());
+				if (!swarm.isAlive() || swarm.getY() < 190) {
+					LOGGER.error("[SMOKETEST-FAIL] the acid swarm does not keep to Venus's upper clouds");
+				}
+				swarm.discard();
+			}
+		}
+	}
+
+	/** Places a creature at a spot (its chunks loaded) and runs a hundred ticks of it. */
+	private static <T extends net.minecraft.world.entity.Mob> T tryGiant(ServerLevel level,
+			net.minecraft.world.entity.EntityType<T> type, int x, int y, int z) {
+		for (int cx = -2; cx <= 2; cx++) {
+			for (int cz = -2; cz <= 2; cz++) {
+				level.getChunk((x >> 4) + cx, (z >> 4) + cz);
+			}
+		}
+		T mob = type.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+		if (mob == null) {
+			LOGGER.error("[SMOKETEST-FAIL] {} could not be created", type);
+			return null;
+		}
+		mob.snapTo(x + 0.5, y, z + 0.5, 0, 0);
+		level.addFreshEntity(mob);
+		for (int t = 0; t < 100 && mob.isAlive(); t++) {
+			mob.tick();
+		}
+		return mob;
 	}
 
 	/**

@@ -30,7 +30,8 @@ public class InterSolarSystemClient implements ClientModInitializer {
 	/** Items of the long-voyage content with a tooltip under {@code tooltip.intersolarsystem.<id>}. */
 	public static final java.util.Set<String> TOOLTIPS = new java.util.HashSet<>(java.util.List.of(
 			"recycler_membrane", "water_recycler", "power_panel", "corona_sampler", "solar_plasma_crystal", "resonator_crystal", "vent_drone",
-			"sonic_deterrent", "hand_resonator", "choir_pearl", "leviathan_scale", "burrower_tooth", "tooth_blade", "scale_plating"));
+			"sonic_deterrent", "hand_resonator", "choir_pearl", "leviathan_scale", "burrower_tooth", "tooth_blade", "scale_plating",
+			"lightning_gland", "bottled_lightning", "sulfur_heart", "medusa_gel", "dune_mandible"));
 
 	@Override
 	public void onInitializeClient() {
@@ -80,7 +81,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			hu.kriwdi.intersolarsystem.travel.SolarSystem.setDiscovered(payload.discovered());
 			minecraft.execute(() -> minecraft.setScreenAndShow(
 					new NavigationScreen(payload.engineTier(), payload.gameTime(), payload.blocker(),
-							payload.here(), payload.mothershipAt())));
+							payload.here(), payload.mothershipAt(), payload.visited())));
 		});
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.ship.ShipViewPayload.TYPE,
 				(payload, context) -> context.client().execute(() -> hu.kriwdi.intersolarsystem.client.sky.ShipView

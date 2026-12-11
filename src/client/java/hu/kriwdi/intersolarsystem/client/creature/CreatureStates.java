@@ -45,6 +45,7 @@ public final class CreatureStates {
 	/** The Deep Choir: whether it sings (its lights pulse and its throat opens). */
 	public static class Choir extends LivingEntityRenderState {
 		public boolean singing;
+		public int mode;
 	}
 
 	/** The Burrower: roaming in the rock, erupting or diving, and for how long. */
@@ -55,5 +56,25 @@ public final class CreatureStates {
 
 	public static class Small extends LivingEntityRenderState {
 		public boolean inWater = true;
+	}
+
+	/** The sky whale: how full its lightning sacs are (0..100). */
+	public static class SkyWhale extends LivingEntityRenderState {
+		public int charge;
+	}
+
+	/** The sulphur colossus: the heat it holds (0..100). */
+	public static class Colossus extends LivingEntityRenderState {
+		public int heat;
+	}
+
+	/** An ice medusa: its place in the swarm's wave (ticks). */
+	public static class Medusa extends LivingEntityRenderState {
+		public int phase;
+	}
+
+	/** A dune trap: whether the pit is open. */
+	public static class Trap extends LivingEntityRenderState {
+		public boolean open;
 	}
 }

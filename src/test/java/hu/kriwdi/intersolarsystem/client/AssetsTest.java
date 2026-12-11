@@ -194,6 +194,9 @@ class AssetsTest {
 			if (p.toString().replace('\\', '/').contains("/textures/entity/equipment/")) {
 				// Armour layers use the 64x32 player model layout.
 				assertEquals(img.getWidth(), img.getHeight() * 2, p + ": equipment layers are 2:1");
+			} else if (p.toString().replace('\\', '/').contains("/textures/entity/") && img.getWidth() == img.getHeight() * 2) {
+				// Entity skins may use a 2:1 sheet, as the vanilla models do (the giants' 256x128 layouts).
+				assertEquals(0, img.getHeight() % 16, p + ": height must be a multiple of 16");
 			} else if (animated) {
 				assertEquals(0, img.getHeight() % img.getWidth(), p + ": animation frames must be square");
 			} else {

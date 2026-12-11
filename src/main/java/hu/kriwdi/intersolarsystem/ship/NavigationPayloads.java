@@ -22,7 +22,7 @@ public final class NavigationPayloads {
 	 * way or not built).
 	 */
 	public record Open(int engineTier, long gameTime, String blocker, String here, String mothershipAt,
-			String discovered) implements CustomPacketPayload {
+			String discovered, String visited) implements CustomPacketPayload {
 		public static final CustomPacketPayload.Type<Open> TYPE = new CustomPacketPayload.Type<>(ModIds.id("nav_open"));
 		public static final StreamCodec<ByteBuf, Open> CODEC = StreamCodec.of(
 				(buf, p) -> {
@@ -32,6 +32,7 @@ public final class NavigationPayloads {
 					writeString(buf, p.here(), MAX_ID_LENGTH);
 					writeString(buf, p.mothershipAt(), MAX_ID_LENGTH);
 					writeString(buf, p.discovered(), 512);
+					writeString(buf, p.visited(), 1024);
 				},
 				buf -> {
 					int engine = VarInt.read(buf);
@@ -40,8 +41,9 @@ public final class NavigationPayloads {
 					String here = readString(buf, MAX_ID_LENGTH);
 					String mothership = readString(buf, MAX_ID_LENGTH);
 					String discovered = readString(buf, 512);
+					String visited = readString(buf, 1024);
 					buf.skipBytes(buf.readableBytes());
-					return new Open(engine, time, blocker, here, mothership, discovered);
+					return new Open(engine, time, blocker, here, mothership, discovered, visited);
 				});
 
 		public boolean canLaunch() {

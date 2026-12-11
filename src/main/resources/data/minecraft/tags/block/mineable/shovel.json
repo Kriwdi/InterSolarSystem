@@ -81,6 +81,18 @@
     "intersolarsystem:abyssal_ooze",
     "intersolarsystem:cave_moss",
     "intersolarsystem:glowcap",
-    "intersolarsystem:burrow_silt"
+    "intersolarsystem:burrow_silt",
+    "intersolarsystem:saturn_cream_cloud",
+    "intersolarsystem:saturn_amber_cloud",
+    "intersolarsystem:great_white_spot_cloud",
+    "intersolarsystem:saturn_deep_haze",
+    "intersolarsystem:uranus_cyan_cloud",
+    "intersolarsystem:uranus_polar_haze",
+    "intersolarsystem:uranus_storm_cloud",
+    "intersolarsystem:uranus_deep_haze",
+    "intersolarsystem:neptune_azure_cloud",
+    "intersolarsystem:neptune_cobalt_cloud",
+    "intersolarsystem:scooter_cloud",
+    "intersolarsystem:neptune_deep_haze"
   ]
 }

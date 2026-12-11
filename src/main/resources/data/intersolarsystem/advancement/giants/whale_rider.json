@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:giants/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:bottled_lightning"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.giants.whale_rider"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.giants.whale_rider.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

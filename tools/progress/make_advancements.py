@@ -28,7 +28,7 @@ def where(dim):
 
 
 VANILLA_ITEMS = {"bell", "bread", "wheat", "string", "fishing_rod", "red_bed", "wheat_seeds", "emerald", "oak_sapling",
-                 "filled_map", "compass", "lead", "ender_pearl", "spyglass"}
+                 "filled_map", "compass", "lead", "ender_pearl", "spyglass", "snowball"}
 
 
 def item(i):
@@ -342,6 +342,53 @@ def shiplife():
         lang(path, en, de, hu, den, dde, dhu)
 
 
+# ------------------------------------------------------------------------------------------------ giants
+GIANTS = ["deep_choir", "burrower", "sky_whale", "sulfur_colossus", "dune_trap", "acid_swarm"]
+
+
+def is_type(t):
+    return {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:entity_type": t}}
+
+
+def giants():
+    tag = is_type(f"#{NS}:giants")
+    write("giants/root", None, "hand_resonator", {
+        "hurt": {"trigger": "minecraft:player_hurt_entity", "conditions": {"entity": tag}}},
+        frame="goal", background=f"{NS}:block/scale_plating")
+    lang("giants/root", "Here Be Giants", "Hier sind Riesen", "Itt óriások élnek",
+         "Strike one of the giants of the worlds", "Triff einen der Riesen der Welten",
+         "Sebezz meg egyet a világok óriásai közül")
+    write("giants/slayer", "giants/root", "tooth_blade", {
+        "killed": {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": tag}}})
+    lang("giants/slayer", "Giant Slayer", "Riesentöter", "Óriásölő",
+         "Bring down a giant", "Fälle einen Riesen", "Ejts el egy óriást")
+    write("giants/all", "giants/slayer", "choir_pearl", {
+        g: {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": is_type(f"{NS}:{g}")}}
+        for g in GIANTS}, frame="challenge", xp=100)
+    lang("giants/all", "Bigger They Come", "Je größer sie sind", "Minél nagyobb",
+         "Bring down every kind of giant: the Choir, the Burrower, the sky whale, the colossus, the dune trap and the acid swarm",
+         "Fälle jede Art Riese: Chor, Bohrwurm, Himmelswal, Koloss, Dünenfalle und Säureschwarm",
+         "Ejts el minden óriásfajt: a Kórust, a Mélyfúrót, az égbálnát, a kolosszust, a dűnecsapdát és a savköd-rajt")
+    write("giants/cold_shoulder", "giants/root", "snowball", {
+        "cold": {"trigger": "minecraft:player_hurt_entity", "conditions": {
+            "entity": is_type(f"{NS}:sulfur_colossus"),
+            "damage": {"type": {"direct_entity": {"minecraft:entity_type": "minecraft:snowball"}}}}}})
+    lang("giants/cold_shoulder", "Cold Shoulder", "Kalte Schulter", "Hidegzuhany",
+         "Crack a sulphur colossus's crust with a snowball", "Sprenge die Kruste eines Schwefelkolosses mit einem Schneeball",
+         "Repeszd meg egy kénkolosszus kérgét hógolyóval")
+    rows = [
+        ("giants/whale_rider", "giants/root", "bottled_lightning", "task", "Whale Rider", "Walreiter", "Bálnalovas",
+         "Climb onto a sky whale's back", "Klettere auf den Rücken eines Himmelswals", "Mássz fel egy égbálna hátára"),
+        ("giants/dodge", "giants/root", "leviathan_scale", "challenge", "Matador", "Matador", "Matador",
+         "Swim aside from a Deep Choir's charge at the last moment",
+         "Weiche im letzten Moment dem Angriff eines Tiefenchors aus",
+         "Az utolsó pillanatban ússz félre egy Mély Kórus rohama elől"),
+    ]
+    for path, parent, icon, frame, en, de, hu, den, dde, dhu in rows:
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, xp=50 if frame == "challenge" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
 # ------------------------------------------------------------------------------------------------ survey
 def survey():
     write("survey/root", None, "holomap", {
@@ -418,12 +465,41 @@ def hide_vanilla():
     return len(names)
 
 
+# ------------------------------------------------------------------------------------------------ sky
+def sky():
+    write("sky/first_photo", None, "observatory_telescope", dict(IMPOSSIBLE), frame="goal",
+          background=f"{NS}:block/station_glass")
+    lang("sky/first_photo", "Plate One", "Platte eins", "Első lemez",
+         "Photograph something in the telescope's sky viewer", "Fotografiere etwas im Himmelsbetrachter des Teleskops",
+         "Fotózz le valamit a távcső égbolt-nézőjében")
+    rows = [
+        ("sky/andromeda", "sky/first_photo", "data_tape", "task", "Two and a Half Million Years",
+         "Zweieinhalb Millionen Jahre", "Két és fél millió év",
+         "Photograph the Andromeda Galaxy", "Fotografiere die Andromedagalaxie", "Fotózd le az Androméda-galaxist"),
+        ("sky/galaxies", "sky/andromeda", "data_tape", "challenge", "Island Universes", "Welteninseln",
+         "Világszigetek", "Photograph every galaxy in the catalogue", "Fotografiere jede Galaxie des Katalogs",
+         "Fotózd le a katalógus összes galaxisát"),
+        ("sky/dark_lens", "sky/first_photo", "singularity_cell", "challenge", "Bent Light", "Gebeugtes Licht",
+         "Elhajlott fény", "Photograph the ring of bent starlight round Umbra",
+         "Fotografiere den Ring gebeugten Sternenlichts um Umbra",
+         "Fotózd le az elhajlott csillagfény gyűrűjét Umbra körül"),
+        ("sky/catalogue", "sky/first_photo", "observatory_telescope", "goal", "Star Catalogue", "Sternkatalog",
+         "Csillagkatalógus", "Have thirty different targets in the sky album",
+         "Habe dreißig verschiedene Ziele im Himmelsalbum", "Legyen harminc különböző célpont az égbolt-albumban"),
+    ]
+    for path, parent, icon, frame, en, de, hu, den, dde, dhu in rows:
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, xp=60 if frame == "challenge" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
 if __name__ == "__main__":
     story()
     redwell()
     vael()
     survey()
     shiplife()
+    giants()
+    sky()
     n = hide_vanilla()
     (Path(__file__).parent / "rows.txt").write_text("\n".join(ROWS) + "\n", encoding="utf-8")
     print(f"advancements written; {n} vanilla hidden; {len(ROWS)} lang rows in rows.txt")

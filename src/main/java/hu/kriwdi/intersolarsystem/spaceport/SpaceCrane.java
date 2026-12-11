@@ -310,7 +310,12 @@ public final class SpaceCrane extends SavedData {
 		MinecraftServer server = level.getServer();
 		// A telescope on a world (Helios' coronagraph) only observes; the deck's also shows the mothership's routes.
 		if (!level.dimension().equals(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP)) {
-			hu.kriwdi.intersolarsystem.science.Observatory.observe(level, player);
+			ConsolePanel.of(Component.translatable("space_crane.intersolarsystem.scope.title"))
+					.primary(Component.translatable("space_crane.intersolarsystem.scope.observe"),
+							() -> hu.kriwdi.intersolarsystem.science.Observatory.observe(level, player))
+					.button(Component.translatable("space_crane.intersolarsystem.scope.skyview"),
+							() -> hu.kriwdi.intersolarsystem.science.SkyView.open(level, player))
+					.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 			return;
 		}
 		Mothership m = Mothership.get(server);
@@ -353,6 +358,8 @@ public final class SpaceCrane extends SavedData {
 		}
 		panel.primary(Component.translatable("space_crane.intersolarsystem.scope.observe"),
 				() -> hu.kriwdi.intersolarsystem.science.Observatory.observe(level, player));
+		panel.button(Component.translatable("space_crane.intersolarsystem.scope.skyview"),
+				() -> hu.kriwdi.intersolarsystem.science.SkyView.open(level, player));
 		panel.button(Component.translatable("panel.intersolarsystem.close"), () -> {}).open(player);
 	}
 

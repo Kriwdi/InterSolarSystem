@@ -14,17 +14,21 @@
   "weather": {
     "belts": [
       "intersolarsystem:neptune_methane_cloud",
+      "intersolarsystem:neptune_azure_cloud",
       "intersolarsystem:neptune_deep_cloud",
+      "intersolarsystem:neptune_cobalt_cloud",
       "intersolarsystem:neptune_methane_cloud",
       "intersolarsystem:deep_sulfide_cloud"
     ],
-    "high_alt": "intersolarsystem:cirrus_cloud",
+    "high_alt": "intersolarsystem:scooter_cloud",
     "vortex": "intersolarsystem:dark_spot_cloud",
-    "vortex_rim": "intersolarsystem:cirrus_cloud",
-    "vortex_chance": 0.2,
+    "vortex_rim": "intersolarsystem:scooter_cloud",
+    "vortex_chance": 0.3,
     "tower": "intersolarsystem:cirrus_cloud",
     "lightning": "intersolarsystem:lightning_cloud",
-    "tower_chance": 0.06,
-    "haze": "intersolarsystem:cirrus_cloud"
+    "tower_chance": 0.1,
+    "haze": "intersolarsystem:cirrus_cloud",
+    "volume": true,
+    "deep": "intersolarsystem:neptune_deep_haze"
   }
 }

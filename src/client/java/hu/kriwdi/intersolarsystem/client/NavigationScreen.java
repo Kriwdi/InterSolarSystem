@@ -70,8 +70,13 @@ public class NavigationScreen extends Screen {
 	private final boolean canLaunch;
 	private final String here;
 	private final String mothershipAt;
-	/** The catalogue, without the bodies nobody has found yet. */
-	private final List<CelestialBody> bodies = SolarSystem.bodies().stream().filter(SolarSystem::visible).toList();
+	/**
+	 * The catalogue as this crew knows it: no body nobody has found, and only what the ship can reach from here, has
+	 * set foot on, or the mothership is parked at; the rest is counted ({@link #beyond}), not listed.
+	 */
+	private final List<CelestialBody> bodies;
+	/** Known bodies left off the list (out of reach and never visited). */
+	private final int beyond;
 	private final String version = FabricLoader.getInstance().getModContainer(ModIds.MOD_ID)
 			.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
 	private int ticks;
@@ -82,7 +87,17 @@ public class NavigationScreen extends Screen {
 	private int messageColour = ShipPanel.WARN;
 
 	public NavigationScreen(int engineTier, long gameTime, String blocker, String here, String mothershipAt) {
+		this(engineTier, gameTime, blocker, here, mothershipAt, null);
+	}
+
+	/** {@code visited}: comma-separated bodies set foot on; null lists every known body. */
+	public NavigationScreen(int engineTier, long gameTime, String blocker, String here, String mothershipAt,
+			String visited) {
 		super(Component.translatable("screen.intersolarsystem.nav.title"));
+		java.util.Set<String> been = visited == null ? null : java.util.Set.of(visited.split(","));
+		List<CelestialBody> known = SolarSystem.bodies().stream().filter(SolarSystem::visible).toList();
+		bodies = known.stream().filter(b -> been == null || listed(b, been, here, mothershipAt)).toList();
+		beyond = known.size() - bodies.size();
 		this.engineTier = engineTier;
 		this.serverTimeAtOpen = gameTime;
 		this.blocker = blocker;
@@ -101,6 +116,22 @@ public class NavigationScreen extends Screen {
 			message = Component.translatable(blocker);
 			messageColour = ShipPanel.BAD;
 		}
+	}
+
+	/** Whether a known body belongs on the list: reachable now, visited, here, or where the mothership waits. */
+	private static boolean listed(CelestialBody b, java.util.Set<String> been, String here, String mothershipAt) {
+		if (b.id().equals(here) || been.contains(b.id()) || ShipNavigation.reachable(b, here, mothershipAt)) {
+			return true;
+		}
+		if (SolarSystem.hidden(b.id())) {
+			// A hidden body someone found (the console shows it at all only then).
+			return true;
+		}
+		// The Earth-Moon system and the mothership are always on the board.
+		return switch (b.id()) {
+			case "earth", "earth_orbit", "moon", "mothership" -> true;
+			default -> !mothershipAt.isEmpty() && b.station().equals(mothershipAt);
+		};
 	}
 
 	private boolean launchable(CelestialBody b) {
@@ -331,6 +362,11 @@ public class NavigationScreen extends Screen {
 				engineTier, TravelMath.multiplier(engineTier)));
 		drawMap(g, l + 10, mapY(), WIDTH - 20, mapHeight, partialTick);
 		drawList(g, l + 10, listY(), mouseX, mouseY);
+		if (beyond > 0) {
+			// The bodies left off the board, out of reach and never visited.
+			Component more = Component.translatable("screen.intersolarsystem.nav.beyond", beyond);
+			g.text(font, more, l + WIDTH - 14 - font.width(more), mapY() + mapHeight - 11, ShipPanel.HINT);
+		}
 		drawDetails(g, l + 10, listY() + visibleRows * rowHeight + 4 + 6);
 		if (message != null) {
 			// Up to two lines left of the launch button.

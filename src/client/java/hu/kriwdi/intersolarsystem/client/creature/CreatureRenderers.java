@@ -50,6 +50,10 @@ public final class CreatureRenderers {
 	public static final ModelLayerLocation BURROWER = layer("burrower");
 	public static final ModelLayerLocation EEL = layer("brine_eel");
 	public static final ModelLayerLocation GLIDER = layer("cave_glider");
+	public static final ModelLayerLocation SKY_WHALE = layer("sky_whale");
+	public static final ModelLayerLocation COLOSSUS = layer("sulfur_colossus");
+	public static final ModelLayerLocation MEDUSA = layer("ice_medusa");
+	public static final ModelLayerLocation TRAP = layer("dune_trap");
 
 	private CreatureRenderers() {
 	}
@@ -349,13 +353,16 @@ public final class CreatureRenderers {
 		}
 	}
 
-	/** The Deep Choir, two and a half times its model; the flank lights pulse brighter while it sings. */
+	/** The Deep Choir, two and a half times its model; the flank lights pulse while it sings, eyes burn red as it hunts. */
 	public static class Choir extends MobRenderer<hu.kriwdi.intersolarsystem.creature.DeepChoir, CreatureStates.Choir,
 			ChoirModel> {
 		public Choir(EntityRendererProvider.Context context) {
 			super(context, new ChoirModel(context.bakeLayer(CHOIR)), 3.0F);
 			addLayer(new GlowLayer<>(this, "deep_choir_glow", s -> true));
 			addLayer(new GlowLayer<>(this, "deep_choir_song", s -> s.singing && (s.ageInTicks % 20) < 12));
+			// Stalking, its eyes and throat flicker red; charging, they burn steady.
+			addLayer(new GlowLayer<>(this, "deep_choir_hunt", s -> s.mode == hu.kriwdi.intersolarsystem.creature.DeepChoir.CHARGE
+					|| s.mode == hu.kriwdi.intersolarsystem.creature.DeepChoir.STALK && (s.ageInTicks % 16) < 10));
 		}
 
 		@Override
@@ -368,6 +375,7 @@ public final class CreatureRenderers {
 				float partialTicks) {
 			super.extractRenderState(entity, state, partialTicks);
 			state.singing = entity.isSinging();
+			state.mode = entity.mode();
 		}
 
 		@Override
@@ -453,6 +461,130 @@ public final class CreatureRenderers {
 		@Override
 		public Identifier getTextureLocation(CreatureStates.Small state) {
 			return texture("cave_glider");
+		}
+	}
+
+	/** The sky whale at twice its model; its sacs glow, brighter (and flickering) as they fill. */
+	public static class Whale extends MobRenderer<hu.kriwdi.intersolarsystem.creature.SkyWhale, CreatureStates.SkyWhale,
+			SkyWhaleModel> {
+		public Whale(EntityRendererProvider.Context context) {
+			super(context, new SkyWhaleModel(context.bakeLayer(SKY_WHALE)), 4.0F);
+			addLayer(new GlowLayer<>(this, "sky_whale_glow", s -> true));
+			addLayer(new GlowLayer<>(this, "sky_whale_charge", s -> s.charge > 40
+					&& (s.charge > 85 ? (s.ageInTicks % 6) < 4 : (s.ageInTicks % 40) < s.charge / 3)));
+		}
+
+		@Override
+		public CreatureStates.SkyWhale createRenderState() {
+			return new CreatureStates.SkyWhale();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.SkyWhale entity,
+				CreatureStates.SkyWhale state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.charge = entity.charge();
+		}
+
+		@Override
+		protected void scale(CreatureStates.SkyWhale state, PoseStack poseStack) {
+			poseStack.scale(2.0F, 2.0F, 2.0F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.SkyWhale state) {
+			return texture("sky_whale");
+		}
+	}
+
+	/** The sulphur colossus at one and a half times; its slits and vent glow, the vent more as it heats. */
+	public static class Colossus extends MobRenderer<hu.kriwdi.intersolarsystem.creature.SulfurColossus,
+			CreatureStates.Colossus, ColossusModel> {
+		public Colossus(EntityRendererProvider.Context context) {
+			super(context, new ColossusModel(context.bakeLayer(COLOSSUS)), 2.4F);
+			addLayer(new GlowLayer<>(this, "sulfur_colossus_glow", s -> true));
+			addLayer(new GlowLayer<>(this, "sulfur_colossus_hot", s -> s.heat > 40));
+		}
+
+		@Override
+		public CreatureStates.Colossus createRenderState() {
+			return new CreatureStates.Colossus();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.SulfurColossus entity,
+				CreatureStates.Colossus state, float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.heat = entity.heat();
+		}
+
+		@Override
+		protected void scale(CreatureStates.Colossus state, PoseStack poseStack) {
+			poseStack.scale(1.5F, 1.5F, 1.5F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Colossus state) {
+			return texture("sulfur_colossus");
+		}
+	}
+
+	/** An ice medusa, translucent, its light pulsing with its beat. */
+	public static class Medusa extends MobRenderer<hu.kriwdi.intersolarsystem.creature.IceMedusa, CreatureStates.Medusa,
+			MedusaModel> {
+		public Medusa(EntityRendererProvider.Context context) {
+			super(context, new MedusaModel(context.bakeLayer(MEDUSA)), 0.0F);
+			addLayer(new GlowLayer<>(this, "ice_medusa_glow", s -> ((s.ageInTicks + s.phase) % 40.0F) < 16.0F));
+		}
+
+		@Override
+		public CreatureStates.Medusa createRenderState() {
+			return new CreatureStates.Medusa();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.IceMedusa entity, CreatureStates.Medusa state,
+				float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.phase = entity.phase();
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Medusa state) {
+			return texture("ice_medusa");
+		}
+	}
+
+	/** The dune trap at one and a half times: sunk in the sand while hidden, reared up when the pit is open. */
+	public static class Trap extends MobRenderer<hu.kriwdi.intersolarsystem.creature.DuneTrap, CreatureStates.Trap,
+			DuneTrapModel> {
+		public Trap(EntityRendererProvider.Context context) {
+			super(context, new DuneTrapModel(context.bakeLayer(TRAP)), 0.0F);
+			addLayer(new GlowLayer<>(this, "dune_trap_glow", s -> s.open));
+		}
+
+		@Override
+		public CreatureStates.Trap createRenderState() {
+			return new CreatureStates.Trap();
+		}
+
+		@Override
+		public void extractRenderState(hu.kriwdi.intersolarsystem.creature.DuneTrap entity, CreatureStates.Trap state,
+				float partialTicks) {
+			super.extractRenderState(entity, state, partialTicks);
+			state.open = entity.isOpen();
+		}
+
+		@Override
+		protected void scale(CreatureStates.Trap state, PoseStack poseStack) {
+			// Hidden, it lies with its back a hand under the sand and only the mandible tips out.
+			poseStack.translate(0.0F, state.open ? 0.35F : -0.15F, 0.0F);
+			poseStack.scale(1.5F, 1.5F, 1.5F);
+		}
+
+		@Override
+		public Identifier getTextureLocation(CreatureStates.Trap state) {
+			return texture("dune_trap");
 		}
 	}
 }

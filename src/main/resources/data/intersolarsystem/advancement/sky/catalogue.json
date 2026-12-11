@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:sky/first_photo",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:observatory_telescope"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.sky.catalogue"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.sky.catalogue.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

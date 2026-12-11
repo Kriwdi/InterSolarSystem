@@ -40,5 +40,14 @@ public final class CreatureClient {
 		EntityRendererRegistry.register(Creatures.BURROWER, CreatureRenderers.BurrowerRenderer::new);
 		EntityRendererRegistry.register(Creatures.BRINE_EEL, CreatureRenderers.Eel::new);
 		EntityRendererRegistry.register(Creatures.CAVE_GLIDER, CreatureRenderers.Glider::new);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.SKY_WHALE, SkyWhaleModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.COLOSSUS, ColossusModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.MEDUSA, MedusaModel::createBodyLayer);
+		ModelLayerRegistry.registerModelLayer(CreatureRenderers.TRAP, DuneTrapModel::createBodyLayer);
+		EntityRendererRegistry.register(Creatures.SKY_WHALE, CreatureRenderers.Whale::new);
+		EntityRendererRegistry.register(Creatures.SULFUR_COLOSSUS, CreatureRenderers.Colossus::new);
+		EntityRendererRegistry.register(Creatures.ICE_MEDUSA, CreatureRenderers.Medusa::new);
+		EntityRendererRegistry.register(Creatures.DUNE_TRAP, CreatureRenderers.Trap::new);
+		EntityRendererRegistry.register(Creatures.ACID_SWARM, AcidSwarmRenderer::new);
 	}
 }
