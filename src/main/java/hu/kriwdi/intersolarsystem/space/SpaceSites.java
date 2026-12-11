@@ -172,9 +172,14 @@ public final class SpaceSites extends SavedData {
 				// Titan: never below the methane seas (the site's own deep foundation fills the rest).
 				at = new BlockPos(at.getX(), Worlds.siteFloor(w), at.getZ());
 			}
+			if (ProximaCity.CITY.equals(s.template())) {
+				// Redwell is 270 blocks across: set at the median of the land under it, then blended in.
+				at = ProximaCity.groundLevel(level, x, z);
+			}
 			SiteTemplates.place(level, s.template(), at);
 			PLACED_AT.put(s.template(), at);
 			if (ProximaCity.CITY.equals(s.template())) {
+				ProximaCity.blend(level, at);
 				ProximaCity.populate(level, at);
 			}
 			hu.kriwdi.intersolarsystem.vael.UmbraStation.populate(level, s.template(), at);

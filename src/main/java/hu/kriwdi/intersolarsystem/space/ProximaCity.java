@@ -6,7 +6,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -23,7 +25,125 @@ public final class ProximaCity {
 	private static final int GOLEMS = 10;
 	private static final int CATS = 14;
 
+	/** The levelled ground disc round the city in the template (R_GROUND), the air cut over it (CLEAR). */
+	static final int R_GROUND = 136;
+	static final int CLEAR = 20;
+	/** The band beyond the disc over which the ground eases back into the land round it. */
+	static final int SLOPE = 40;
+
 	private ProximaCity() {
+	}
+
+	/**
+	 * The height to set the city at: the median of the land over its whole footprint (a grid every 17 blocks), so
+	 * that as little as possible is cut away or built up.
+	 */
+	public static BlockPos groundLevel(ServerLevel level, int x, int z) {
+		java.util.List<Integer> ys = new java.util.ArrayList<>();
+		for (int dx = -R_GROUND; dx <= R_GROUND; dx += 17) {
+			for (int dz = -R_GROUND; dz <= R_GROUND; dz += 17) {
+				if (dx * dx + dz * dz <= R_GROUND * R_GROUND) {
+					ys.add(natural(level, x + dx, z + dz));
+				}
+			}
+		}
+		java.util.Collections.sort(ys);
+		return new BlockPos(x, ys.get(ys.size() / 2), z);
+	}
+
+	/** The top natural block of a column (trees, plants and water left out). */
+	public static int natural(ServerLevel level, int x, int z) {
+		level.getChunk(x >> 4, z >> 4);
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x,
+				level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), z);
+		for (; pos.getY() > level.getMinY(); pos.move(0, -1, 0)) {
+			BlockState st = level.getBlockState(pos);
+			if (st.is(BlockTags.DIRT) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.SAND)
+					|| st.is(Blocks.GRAVEL) || st.is(BlockTags.TERRACOTTA) || st.is(Blocks.CLAY)) {
+				return pos.getY();
+			}
+		}
+		return level.getMinY();
+	}
+
+	/** Land, trees and plants: what may be cut away or filled round the city (never the city's own blocks). */
+	static boolean wild(BlockState st) {
+		return st.isAir() || st.is(BlockTags.DIRT) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.SAND)
+				|| st.is(Blocks.GRAVEL) || st.is(BlockTags.TERRACOTTA) || st.is(Blocks.CLAY) || st.is(BlockTags.LOGS)
+				|| st.is(BlockTags.LEAVES) || st.is(BlockTags.REPLACEABLE) || st.is(Blocks.SNOW_BLOCK)
+				|| st.is(Blocks.WATER) || st.is(Blocks.ICE) || st.is(BlockTags.FLOWERS) || st.is(Blocks.SUGAR_CANE)
+				|| st.is(Blocks.CACTUS) || st.is(Blocks.PUMPKIN) || st.is(Blocks.MELON) || st.is(Blocks.BAMBOO)
+				|| st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MUD);
+	}
+
+	/**
+	 * Sets the city into the land: under its ground disc the hollows are filled with stone down to the land, over it
+	 * the hills (and trees) above the cut are taken away, and over a band round it the land eases from the city's
+	 * level back to its own (smoothstep), so it sits neither on a plinth nor in a pit. {@code origin} is the
+	 * template's centre at its grass level.
+	 */
+	public static void blend(ServerLevel level, BlockPos origin) {
+		int outer = R_GROUND + SLOPE;
+		int oy = origin.getY();
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		BlockState stone = Blocks.STONE.defaultBlockState();
+		BlockState dirt = Blocks.DIRT.defaultBlockState();
+		BlockState grass = Blocks.GRASS_BLOCK.defaultBlockState();
+		BlockState air = Blocks.AIR.defaultBlockState();
+		int flags = net.minecraft.world.level.block.Block.UPDATE_CLIENTS;
+		for (int dx = -outer; dx <= outer; dx++) {
+			for (int dz = -outer; dz <= outer; dz++) {
+				double r = Math.sqrt(dx * dx + dz * dz);
+				if (r > outer) {
+					continue;
+				}
+				int x = origin.getX() + dx;
+				int z = origin.getZ() + dz;
+				level.getChunk(x >> 4, z >> 4);
+				int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+				if (r <= R_GROUND) {
+					// Over the cut: the land (and trees) still standing above it.
+					for (int y = oy + CLEAR + 1; y <= top; y++) {
+						pos.set(x, y, z);
+						BlockState st = level.getBlockState(pos);
+						if (!st.isAir() && wild(st)) {
+							level.setBlock(pos, air, flags);
+						}
+					}
+					// Under the template's 7 layers: fill hollows down to the land.
+					for (int y = oy - 8; y > oy - 80 && y > level.getMinY(); y--) {
+						pos.set(x, y, z);
+						BlockState st = level.getBlockState(pos);
+						if (!st.isAir() && !st.canBeReplaced() && !st.is(Blocks.WATER)) {
+							break;
+						}
+						level.setBlock(pos, stone, flags);
+					}
+					continue;
+				}
+				// The band: from the city's level at the disc's edge back to the land's own height.
+				int land = natural(level, x, z);
+				double t = (r - R_GROUND) / SLOPE;
+				double ease = t * t * (3 - 2 * t);
+				int target = (int) Math.round(oy + (land - oy) * ease);
+				if (target == land) {
+					continue;
+				}
+				for (int y = Math.max(target + 1, level.getMinY()); y <= Math.max(top, land); y++) {
+					pos.set(x, y, z);
+					if (wild(level.getBlockState(pos))) {
+						level.setBlock(pos, air, flags);
+					}
+				}
+				for (int y = Math.min(land, target - 4); y <= target; y++) {
+					pos.set(x, y, z);
+					BlockState st = level.getBlockState(pos);
+					if (wild(st)) {
+						level.setBlock(pos, y == target ? grass : y >= target - 3 ? dirt : stone, flags);
+					}
+				}
+			}
+		}
 	}
 
 	/** {@code origin}: where the template's centre (the Landing Square) was placed, at ground level. */

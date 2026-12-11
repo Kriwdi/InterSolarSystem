@@ -42,6 +42,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		hu.kriwdi.intersolarsystem.client.vehicle.RoverClient.register();
 		hu.kriwdi.intersolarsystem.client.gear.BackpackLayer.register();
 		hu.kriwdi.intersolarsystem.client.render.DeckSignRenderer.register();
+		hu.kriwdi.intersolarsystem.client.render.StatusDisplayRenderer.register();
 		hu.kriwdi.intersolarsystem.client.render.GraffitiRenderer.register();
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.intersolarsystem.content.Graffiti.Open.TYPE,
 				(payload, context) -> context.client().execute(() -> context.client().setScreenAndShow(
@@ -165,6 +166,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 			ClientObjectives.clear();
 			hu.kriwdi.intersolarsystem.client.hud.Notifications.clear();
 			hu.kriwdi.intersolarsystem.client.hud.Tips.reset();
+			hu.kriwdi.intersolarsystem.client.weather.ForecastHud.clear();
 			// A tape still playing would go on over the title screen.
 			hu.kriwdi.intersolarsystem.client.lore.TapePlayer.stop();
 		});
@@ -172,6 +174,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 		HudLayout.add("ship_status", ModIds.id("ship_status"), new ShipHudElement(),
 				(w, h) -> new HudLayout.Box(4, 4, 150, 104), ShipHudElement::live);
 		HudElementRegistry.addLast(ModIds.id("helmet"), new HelmetHudElement());
+		HudElementRegistry.addLast(ModIds.id("look_hint"), new hu.kriwdi.intersolarsystem.client.hud.LookHint());
 		HudLayout.add("radar", ModIds.id("radar"), new RadarHudElement(),
 				(w, h) -> new HudLayout.Box(w - 104, 8, 96, 132),
 				hu.kriwdi.intersolarsystem.client.sky.ClientManeuver::active);
@@ -189,6 +192,7 @@ public class InterSolarSystemClient implements ClientModInitializer {
 				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::box,
 				hu.kriwdi.intersolarsystem.client.vehicle.RoverHudElement::live);
 		hu.kriwdi.intersolarsystem.client.survey.SurveyClient.hud();
+		hu.kriwdi.intersolarsystem.client.weather.ForecastHud.register();
 		HudLayout.add("notifications", ModIds.id("notifications"),
 				new hu.kriwdi.intersolarsystem.client.hud.Notifications.Popups(),
 				hu.kriwdi.intersolarsystem.client.hud.Notifications::box,

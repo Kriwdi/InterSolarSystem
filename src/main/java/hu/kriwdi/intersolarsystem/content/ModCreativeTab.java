@@ -58,10 +58,10 @@ public final class ModCreativeTab {
 			"safety_tether", "tether_spool", "mmu_pack", "thermal_module", "pressure_module", "radiation_module",
 			"scout_rover", "hauler_rover", "space_helmet", "space_suit", "space_pants", "space_boots", "medkit", "splint",
 			"iodine_tablets", "prussian_blue", "rad_injector", "antibiotics", "heat_pack", "cooling_pack", "exercise_band",
-			"dosimeter", "hospital_bed", "medical_cabinet", "rover_charger", "garage_door", "rover_drill", "rover_winch", "weather_station", "respirator", "field_radio", "camp_board", "habitat_panel", "habitat_window", "habitat_light", "power_port", "airlock_hatch", "oxygen_generator", "hydroponic_tray", "habitat_kit", "greenhouse_kit", "airlock_kit");
+			"dosimeter", "hospital_bed", "medical_cabinet", "rover_charger", "garage_door", "rover_drill", "rover_winch", "weather_station", "storm_forecaster", "respirator", "field_radio", "camp_board", "habitat_panel", "habitat_window", "habitat_light", "power_port", "airlock_hatch", "oxygen_generator", "hydroponic_tray", "habitat_kit", "greenhouse_kit", "airlock_kit");
 	private static final Set<String> SHIP = Set.of("astronaut_seat", "flight_panel", "throttle", "reactor", "rtg",
 			"life_support_unit", "coolant_tank", "battery_bank", "solar_panel", "cable", "pipe", "truss", "recycler",
-			"fabricator", "cryo_pod", "specimen_tank", "lab_bench", "fume_hood", "deck_sign", "repair_station",
+			"fabricator", "cryo_pod", "specimen_tank", "lab_bench", "fume_hood", "deck_sign", "status_display", "repair_station",
 			"survey_scanner", "mining_drone", "dragonfly_flight_computer", "observatory_telescope",
 			"radiation_shielding", "manual_printer", "data_terminal", "ceiling_light", "metal_grating", "blast_door",
 			"lander_engine", "rover_wheel", "antenna_dish", "radio_set", "tank_module", "water_recycler", "power_panel",

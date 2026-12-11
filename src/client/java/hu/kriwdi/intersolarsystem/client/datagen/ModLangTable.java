@@ -11526,6 +11526,422 @@ public final class ModLangTable {
 				"Stay near the Vael and you learn their tongue by ear; the archivist gives lessons.",
 				"Bleib in der Nähe der Vael, dann lernst du ihre Sprache nach Gehör; der Archivar gibt Unterricht.",
 				"A vaelek közelében hallásból is tanulod a nyelvüket; az archivista leckét ad.");
+		add(rows, "hint.intersolarsystem.look.storage",
+				"Right-click: open storage (27 slots)",
+				"Rechtsklick: Ablage öffnen (27 Plätze)",
+				"Jobb klikk: tároló megnyitása (27 hely)");
+		add(rows, "hint.intersolarsystem.look.sit",
+				"Right-click: sit down · Sneak: stand up",
+				"Rechtsklick: hinsetzen · Schleichen: aufstehen",
+				"Jobb klikk: leülés · Lopakodás: felállás");
+		add(rows, "hint.intersolarsystem.look.sleep",
+				"Right-click: sleep (sets your spawn point)",
+				"Rechtsklick: schlafen (setzt den Wiedereinstiegspunkt)",
+				"Jobb klikk: alvás (itt éledsz újra)");
+		add(rows, "hint.intersolarsystem.look.medical",
+				"Right-click: first aid and treatment",
+				"Rechtsklick: Erste Hilfe und Behandlung",
+				"Jobb klikk: elsősegély és kezelés");
+		add(rows, "hint.intersolarsystem.look.vending",
+				"Right-click: get a snack",
+				"Rechtsklick: einen Snack ziehen",
+				"Jobb klikk: egy kis harapnivaló");
+		add(rows, "hint.intersolarsystem.look.status",
+				"Right-click: ship status",
+				"Rechtsklick: Schiffsstatus",
+				"Jobb klikk: a hajó állapota");
+		add(rows, "hint.intersolarsystem.look.info",
+				"Right-click: what is this?",
+				"Rechtsklick: was ist das?",
+				"Jobb klikk: mi ez?");
+		add(rows, "hint.intersolarsystem.look.helm",
+				"Right-click: set course · Sneak: browse destinations",
+				"Rechtsklick: Kurs setzen · Schleichen: Ziele blättern",
+				"Jobb klikk: indulás · Lopakodva: célok lapozása");
+		add(rows, "hint.intersolarsystem.look.repair",
+				"Right-click with a repair kit: repair",
+				"Rechtsklick mit Reparaturset: reparieren",
+				"Jobb klikk javítókészlettel: javítás");
+		add(rows, "hint.intersolarsystem.look.diagnose",
+				"Right-click: diagnose the ship",
+				"Rechtsklick: Schiff diagnostizieren",
+				"Jobb klikk: a hajó diagnosztikája");
+		add(rows, "hint.intersolarsystem.look.radio",
+				"Right-click: radio",
+				"Rechtsklick: Funk",
+				"Jobb klikk: rádió");
+		add(rows, "hint.intersolarsystem.look.read",
+				"Right-click: read",
+				"Rechtsklick: lesen",
+				"Jobb klikk: olvasás");
+		add(rows, "hint.intersolarsystem.look.lift",
+				"Right-click: ride the lift",
+				"Rechtsklick: mit dem Lift fahren",
+				"Jobb klikk: lift");
+		add(rows, "hint.intersolarsystem.look.deterrent",
+				"Right-click: check the charge",
+				"Rechtsklick: Ladung prüfen",
+				"Jobb klikk: a töltöttség");
+		add(rows, "hint.intersolarsystem.look.recycler",
+				"Right-click: water recycler",
+				"Rechtsklick: Wasserrecycler",
+				"Jobb klikk: víz-újrahasznosító");
+		add(rows, "hint.intersolarsystem.look.fault",
+				"Right-click with a repair kit: fix the fault",
+				"Rechtsklick mit Reparaturset: Defekt beheben",
+				"Jobb klikk javítókészlettel: a hiba elhárítása");
+		add(rows, "hint.intersolarsystem.look.hatch",
+				"Right-click: use the hatch",
+				"Rechtsklick: Luke benutzen",
+				"Jobb klikk: a zsilipajtó");
+		add(rows, "hint.intersolarsystem.look.panel",
+				"Right-click: open the panel",
+				"Rechtsklick: Tafel öffnen",
+				"Jobb klikk: a panel megnyitása");
+		add(rows, "hint.intersolarsystem.look.arcade",
+				"Right-click: play · with a cartridge: insert it",
+				"Rechtsklick: spielen · mit Kassette: einlegen",
+				"Jobb klikk: játék · kazettával: behelyezés");
+		add(rows, "block.intersolarsystem.status_display",
+				"Ship Status Wall",
+				"Schiffsstatus-Wand",
+				"Hajóállapot-tábla");
+		add(rows, "status_display.intersolarsystem.title",
+				"SHIP STATUS",
+				"SCHIFFSSTATUS",
+				"HAJÓÁLLAPOT");
+		add(rows, "status_display.intersolarsystem.no_link",
+				"No link: this screen reads the mothership's systems from aboard it.",
+				"Keine Verbindung: dieser Schirm liest die Systeme des Mutterschiffs nur an Bord.",
+				"Nincs kapcsolat: a kijelző csak az anyahajó fedélzetén olvassa a rendszereket.");
+		add(rows, "bestiary.intersolarsystem.heading.1",
+				"Where and what",
+				"Wo und was",
+				"Hol és mi");
+		add(rows, "bestiary.intersolarsystem.heading.2",
+				"Behaviour",
+				"Verhalten",
+				"Viselkedés");
+		add(rows, "bestiary.intersolarsystem.heading.3",
+				"Weak spots and yield",
+				"Schwachstellen und Ausbeute",
+				"Gyenge pont és zsákmány");
+		add(rows, "bestiary.intersolarsystem.locked",
+				"%s: keep it in sight to learn more (%s/%s s)",
+				"%s: im Blick behalten, um mehr zu erfahren (%s/%s s)",
+				"%s: tartsd szemmel, hogy többet tudj meg (%s/%s mp)");
+		add(rows, "bestiary.intersolarsystem.page_opened",
+				"Bestiary: %s, new page \"%s\"",
+				"Bestiarium: %s, neue Seite „%s“",
+				"Bestiárium: %s, új oldal: „%s”");
+		add(rows, "bestiary.intersolarsystem.acid_toad.1",
+				"A fat, warty toad of the acid swamps, with glowing sacs at its throat.",
+				"Eine fette, warzige Kröte der Säuresümpfe mit leuchtenden Kehlsäcken.",
+				"A savas mocsarak kövér, bibircsókos varangya, a torkán világító zsákokkal.");
+		add(rows, "bestiary.intersolarsystem.acid_toad.2",
+				"Keeps its distance in long hops. Within a dozen blocks it puffs its sacs and spits acid; come close and it hops away.",
+				"Hält mit langen Sprüngen Abstand. Unter zwölf Blöcken bläht es die Säcke und spuckt Säure; wer näher kommt, dem hüpft es davon.",
+				"Hosszú ugrásokkal tartja a távolságot. Tucatnyi blokkon belül felfújja a zsákjait és savat köp; ha közel mész, elugrál.");
+		add(rows, "bestiary.intersolarsystem.acid_toad.3",
+				"The spit poisons: close in fast rather than trade shots. Drops its acid gland (and slime).",
+				"Der Speichel vergiftet: lieber schnell heran als Schüsse tauschen. Lässt seine Säuredrüse (und Schleim) fallen.",
+				"A köpése mérgez: inkább gyorsan zárkózz fel, ne lövöldözz vele. Savmirigyet (és nyálkát) ad.");
+		add(rows, "bestiary.intersolarsystem.ash_ram.1",
+				"A wild sheep of the junk mountains and salt flats, grey with ash, heavy-horned.",
+				"Ein Wildschaf der Schrottberge und Salzebenen, grau vor Asche, mit schweren Hörnern.",
+				"A roncshegyek és sósivatagok vadjuha, hamuszürke gyapjúval, nehéz szarvakkal.");
+		add(rows, "bestiary.intersolarsystem.ash_ram.2",
+				"The flock keeps together. Hurt one and it lowers its horns, rams you once, then runs. Sure-footed: climbs a block without jumping, shrugs off long falls.",
+				"Die Herde bleibt beisammen. Verletzt man einen, senkt er die Hörner, rammt einmal und flieht. Trittsicher, steckt tiefe Stürze weg.",
+				"A nyáj együtt marad. Ha megsebzed, leszegi a szarvát, egyszer nekironttat, aztán elfut. Biztos lábú: ugrás nélkül fellép egy blokkot, a nagy esést is bírja.");
+		add(rows, "bestiary.intersolarsystem.ash_ram.3",
+				"Can be shorn (the wool grows back) and bred with wheat. Yields ram meat, grey wool and bone.",
+				"Lässt sich scheren (die Wolle wächst nach) und mit Weizen züchten. Gibt Widderfleisch, graue Wolle und Knochen.",
+				"Nyírható (a gyapjú visszanő), búzával szaporítható. Kosszeletet, szürke gyapjút és csontot ad.");
+		add(rows, "bestiary.intersolarsystem.brine_eel.1",
+				"A pale, glowing-finned eel of Rime's sea, as long as a man.",
+				"Ein blasser Aal mit leuchtenden Flossen aus Rimes Meer, mannslang.",
+				"Rime tengerének sápadt, világító uszonyú angolnája, emberhosszú.");
+		add(rows, "bestiary.intersolarsystem.brine_eel.2",
+				"Comes in small knots to anything that moves in the water: nips, darts off, comes again. They follow the Deep Choir's song.",
+				"Kommt in kleinen Knäueln zu allem, was sich im Wasser bewegt: zwickt, schießt davon, kommt wieder. Folgt dem Gesang des Tiefenchors.",
+				"Kis csapatokban jön mindenhez, ami mozog a vízben: megcsíp, elcikázik, visszajön. A Mély Kórus énekét követik.");
+		add(rows, "bestiary.intersolarsystem.brine_eel.3",
+				"One is a nuisance, four are a danger to a diver short of air. Out of water they die. Yields brine eel meat.",
+				"Einer ist lästig, vier sind gefährlich für einen Taucher mit knapper Luft. An Land sterben sie. Gibt Salzaalfleisch.",
+				"Egy csak bosszantó, négy veszélyes a fogyó levegőjű búvárra. Szárazon elpusztulnak. Sósangolnát ad.");
+		add(rows, "bestiary.intersolarsystem.burrower.1",
+				"The worm whose tunnels riddle Hollow. It swims through rock as through water.",
+				"Der Wurm, dessen Gänge Hollow durchziehen. Er schwimmt durch Fels wie durch Wasser.",
+				"A féreg, amelynek járatai átszövik Hollow-t. Úgy úszik a kőzetben, mint a vízben.");
+		add(rows, "bestiary.intersolarsystem.burrower.2",
+				"It hears footsteps from afar: the ground trembles, louder as it closes, then it bursts up under its prey with a ring of teeth, and sinks back.",
+				"Er hört Schritte von weit her: der Boden bebt, immer stärker, dann bricht er unter der Beute mit einem Zahnring hervor und taucht ab.",
+				"Messziről hallja a lépteket: remeg a talaj, egyre erősebben, aztán fogkoszorúval kitör a zsákmány alól, és visszamerül.");
+		add(rows, "bestiary.intersolarsystem.burrower.3",
+				"Inside the rock nothing reaches it; strike when it breaks out. A resonator's pulse turns it away. Yields a burrower tooth and worm hide.",
+				"Im Fels erreicht ihn nichts; zuschlagen, wenn er hervorbricht. Ein Resonatorimpuls vertreibt ihn. Gibt einen Bohrwurmzahn und Wurmhaut.",
+				"A kőzetben semmi sem éri el; akkor üss, amikor kitör. A rezonátor impulzusa elfordítja. Mélyfúró-fogat és féregbőrt ad.");
+		add(rows, "bestiary.intersolarsystem.cave_glider.1",
+				"Hollow's membrane-winged flier, a ray as wide as a door, hanging from cavern roofs.",
+				"Hollows Flughautflieger, ein türbreiter Rochen, der an Höhlendecken hängt.",
+				"Hollow hártyaszárnyú repülője, ajtószéles rája, a barlangok mennyezetén lóg.");
+		add(rows, "bestiary.intersolarsystem.cave_glider.2",
+				"It glides on the warm air from the deep and hates light: whoever carries a lamp into its cavern gets swooped, raked, and swooped again.",
+				"Er gleitet auf warmer Luft aus der Tiefe und hasst Licht: wer eine Lampe in seine Höhle trägt, wird angeflogen und gekratzt, immer wieder.",
+				"A mélyből jövő meleg levegőn siklik, és gyűlöli a fényt: aki lámpát visz a barlangjába, arra lecsap, megkarmolja, és újra jön.");
+		add(rows, "bestiary.intersolarsystem.cave_glider.3",
+				"Put the light away and it leaves you alone. Yields glider membrane.",
+				"Licht weg, und er lässt dich in Ruhe. Gibt Seglerhaut.",
+				"Tedd el a fényt, és békén hagy. Vitorlázó-hártyát ad.");
+		add(rows, "bestiary.intersolarsystem.deep_choir.1",
+				"A leviathan of the black sea under Rime's ice: forty metres of pale armour with rows of lights along its flanks.",
+				"Ein Leviathan des schwarzen Meeres unter Rimes Eis: vierzig Meter blasser Panzer mit Lichterreihen an den Flanken.",
+				"Rime jege alatti fekete tenger leviatánja: negyven méter sápadt páncél, oldalán fénysorokkal.");
+		add(rows, "bestiary.intersolarsystem.deep_choir.2",
+				"It circles its stretch of sea, singing; the song leaves a swimmer half-blind and sick. Anything warm it hunts: a pass at speed, a blow that can kill outright, a long turn for the next.",
+				"Er kreist singend in seinem Meeresabschnitt; der Gesang macht Schwimmer halb blind und krank. Alles Warme jagt er: ein schneller Vorbeizug, ein Schlag, der töten kann, eine lange Wende.",
+				"Körözve énekel a saját tengerszakaszán; az ének félvakká és beteggé teszi az úszót. Mindenre vadászik, ami meleg: gyors elhúzás, akár halálos csapás, hosszú forduló a következőhöz.");
+		add(rows, "bestiary.intersolarsystem.deep_choir.3",
+				"It will not leave the water, and a resonator's pulse sends it away. Yields leviathan scales and, rarely, a choir pearl.",
+				"Er verlässt das Wasser nie, ein Resonatorimpuls vertreibt ihn. Gibt Leviathanschuppen und selten eine Chorperle.",
+				"Sosem hagyja el a vizet, és a rezonátor impulzusa elűzi. Leviatánpikkelyt és ritkán kórusgyöngyöt ad.");
+		add(rows, "bestiary.intersolarsystem.dust_moth.1",
+				"A pale moth as wide as a hand, with dark eye-spots on its wings.",
+				"Eine blasse, handbreite Motte mit dunklen Augenflecken auf den Flügeln.",
+				"Tenyérnyi sápadt lepke, szárnyán sötét szemfoltokkal.");
+		add(rows, "bestiary.intersolarsystem.dust_moth.2",
+				"By day it rests on the ground with folded wings; at night it flutters to light, and lamps and ship windows gather small clouds of them.",
+				"Tagsüber ruht sie mit gefalteten Flügeln am Boden; nachts flattert sie zum Licht, Lampen und Schiffsfenster sammeln kleine Wolken davon.",
+				"Nappal összecsukott szárnnyal pihen a földön; éjjel a fényhez repül, a lámpák és a hajóablakok körül kis felhőkbe gyűlnek.");
+		add(rows, "bestiary.intersolarsystem.dust_moth.3",
+				"Harmless. A cloud of moths round a light at night tells you where a camp or a lit ruin is.",
+				"Harmlos. Eine Mottenwolke um ein Licht verrät nachts ein Lager oder eine beleuchtete Ruine.",
+				"Ártalmatlan. Éjjel a fény körüli lepkefelhő elárulja, hol van egy tábor vagy kivilágított rom.");
+		add(rows, "bestiary.intersolarsystem.rot_hound.1",
+				"What became of the dogs: mangy, ribs showing, hunting the night in packs.",
+				"Was aus den Hunden wurde: räudig, die Rippen sichtbar, nachts im Rudel auf Jagd.",
+				"Ami a kutyákból lett: rühös, kilógó bordájú, éjjel falkában vadászik.");
+		add(rows, "bestiary.intersolarsystem.rot_hound.2",
+				"A pack circles its prey at a distance, growling, then rushes in one after another and leaps. At night one howls and the pack answers.",
+				"Ein Rudel umkreist die Beute knurrend auf Abstand, dann stürmen sie nacheinander heran und springen. Nachts heult einer, und das Rudel antwortet.",
+				"A falka morogva, távolról köröz a zsákmány körül, aztán egymás után rohamoznak és ugranak. Éjjel az egyik vonyít, és a falka felel.");
+		add(rows, "bestiary.intersolarsystem.rot_hound.3",
+				"Their bite brings wound fever: antibiotics or a hospital bed. Fight with a wall at your back, or behind a palisade. Yields bone and rotten flesh.",
+				"Ihr Biss bringt Wundfieber: Antibiotika oder ein Krankenbett. Mit dem Rücken zur Wand kämpfen oder hinter einer Palisade. Gibt Knochen und verrottetes Fleisch.",
+				"A harapásuk sebláz: antibiotikum vagy kórházi ágy kell. Fal mellett harcolj, vagy palánk mögül. Csontot és rothadt húst ad.");
+		add(rows, "bestiary.intersolarsystem.rustback_boar.1",
+				"A bristly, scarred wild pig of the ash deserts and dead forests.",
+				"Ein borstiges, vernarbtes Wildschwein der Aschewüsten und toten Wälder.",
+				"A hamusivatagok és halott erdők sörtés, sebhelyes vaddisznaja.");
+		add(rows, "bestiary.intersolarsystem.rustback_boar.2",
+				"Herds graze on whatever grows. Walk up to an adult and it gives three warning grunts, then charges. Hurt one and the whole herd turns.",
+				"Herden grasen, was wächst. Wer einem Alttier zu nahe kommt, hört drei Warngrunzer, dann greift es an. Verletzt man eines, wendet sich die Herde.",
+				"A csorda legel, ami nő. Ha közel mész egy felnőtthöz, háromszor figyelmeztetőn röfög, aztán ráront. Ha megsebzel egyet, az egész csorda ellened fordul.");
+		add(rows, "bestiary.intersolarsystem.rustback_boar.3",
+				"Step back at the first grunt. Bred with potatoes, carrots or beetroot. Yields boar meat and leather.",
+				"Beim ersten Grunzen zurücktreten. Mit Kartoffeln, Karotten oder Roter Bete züchtbar. Gibt Keilerfleisch und Leder.",
+				"Az első röfögésre lépj hátra. Krumplival, répával vagy céklával szaporítható. Vaddisznóhúst és bőrt ad.");
+		add(rows, "bestiary.intersolarsystem.scrap_crawler.1",
+				"A six-legged mining robot gone feral, living on junk. Its orange sensor glows in the dark.",
+				"Ein verwilderter sechsbeiniger Bergbauroboter, der von Schrott lebt. Sein orangefarbener Sensor leuchtet im Dunkeln.",
+				"Elvadult, hatlábú bányarobot, ami roncsokon él. Narancs szenzora világít a sötétben.");
+		add(rows, "bestiary.intersolarsystem.scrap_crawler.2",
+				"Walks with a tripod gait and climbs walls. It attacks with its drill, which also grinds at armour.",
+				"Läuft im Dreibeingang und klettert Wände hoch. Greift mit dem Bohrer an, der auch Rüstung abschleift.",
+				"Háromlábas járással megy, falra mászik. Fúrójával támad, ami a páncélt is koptatja.");
+		add(rows, "bestiary.intersolarsystem.scrap_crawler.3",
+				"Heavily plated and fire-proof: fire will not help. It breaks down into scrap, wiring, circuits and battery cells.",
+				"Schwer gepanzert und feuerfest: Feuer hilft nicht. Zerfällt in Schrott, Kabel, Schaltkreise und Akkuzellen.",
+				"Erősen páncélozott és tűzálló: a tűz nem segít. Fémhulladékra, vezetékre, áramkörre és akkucellára esik szét.");
+		add(rows, "bestiary.intersolarsystem.sentry_drone.1",
+				"A four-rotor military drone still guarding the ruin it was posted to.",
+				"Eine vierrotorige Militärdrohne, die noch immer ihre Ruine bewacht.",
+				"Négyrotoros katonai drón, ami még mindig őrzi a romot, ahová vezényelték.");
+		add(rows, "bestiary.intersolarsystem.sentry_drone.2",
+				"Patrols a few blocks up with its turret sweeping. Seeing someone, it beeps twice, locks on (the lens flashes) and fires three-round bursts while circling.",
+				"Patrouilliert ein paar Blöcke hoch, der Turm schwenkt. Sieht sie jemanden, piept sie zweimal, schaltet auf (die Linse blitzt) und feuert kreisend Dreierstöße.",
+				"Néhány blokk magasan járőrözik, a tornya pásztáz. Ha meglát valakit, kétszer sípol, ráközelít (villan a lencse), és körözve hármas sorozatokat lő.");
+		add(rows, "bestiary.intersolarsystem.sentry_drone.3",
+				"The two beeps are your warning: break line of sight. Damaged ones smoke and spark. Falls apart into scrap, wiring and circuits.",
+				"Die zwei Pieptöne sind die Warnung: Sichtlinie brechen. Beschädigte rauchen und sprühen Funken. Zerfällt in Schrott, Kabel und Schaltkreise.",
+				"A két sípolás a figyelmeztetés: szakítsd meg a rálátást. A sérültek füstölnek, szikráznak. Fémhulladékra, vezetékre és áramkörre esik szét.");
+		add(rows, "bestiary.intersolarsystem.survivor.1",
+				"One of the last people on the dead Earth, in a patched coat and a gas mask, carrying a hatchet.",
+				"Einer der letzten Menschen auf der toten Erde, im geflickten Mantel mit Gasmaske und Beil.",
+				"Az utolsó emberek egyike a halott Földön, foltozott kabátban, gázálarcban, baltával.");
+		add(rows, "bestiary.intersolarsystem.survivor.2",
+				"Keeps out of the drones' way, fights off hounds and crawlers, and does not start trouble.",
+				"Geht den Drohnen aus dem Weg, wehrt Hunde und Krabbler ab und fängt keinen Streit an.",
+				"Kitér a drónok útjából, elveri a kutyákat és mászókat, és nem keres bajt.");
+		add(rows, "bestiary.intersolarsystem.survivor.3",
+				"Talk with an empty hand; food or clean water buys something salvaged in return (a few times, then they need a while).",
+				"Mit leerer Hand ansprechen; Essen oder sauberes Wasser bringt etwas Geborgenes (ein paar Mal, dann brauchen sie Zeit).",
+				"Üres kézzel szólítsd meg; ételért vagy tiszta vízért valami mentett holmit ad (néhányszor, aztán idő kell neki).");
+		add(rows, "bestiary.intersolarsystem.vael.1",
+				"One of the old people of the station round Umbra: tall, slender, lilac-grey, with large dark eyes.",
+				"Eines der alten Völker der Station um Umbra: groß, schlank, lilagrau, mit großen dunklen Augen.",
+				"Az Umbra körüli állomás ősi népének egyike: magas, karcsú, lilásszürke, nagy sötét szemekkel.");
+		add(rows, "bestiary.intersolarsystem.vael.2",
+				"They trade in graviton chips, each in one of five roles: provisioner, artificer, archivist, builder, concierge.",
+				"Sie handeln mit Gravitonchips, jede in einer von fünf Rollen: Versorger, Kunsthandwerker, Archivar, Baumeister, Concierge.",
+				"Gravitonzsetonnal kereskednek, öt szerep egyikében: ellátó, mester, archivista, építő, gondnok.");
+		add(rows, "bestiary.intersolarsystem.vael.3",
+				"Never strike, kill or steal: the guards turn on outcasts. Gifts, trade and requests raise your standing, and their words clear with it.",
+				"Nie schlagen, töten oder stehlen: die Wachen gehen auf Ausgestoßene los. Geschenke, Handel und Bitten heben dein Ansehen, und ihre Worte werden klarer.",
+				"Soha ne üss, ölj vagy lopj: az őrök a kitaszítottakra támadnak. Ajándék, kereskedés és kérések emelik a hírnevedet, és vele tisztulnak a szavaik.");
+		add(rows, "advancement.intersolarsystem.shiplife.root",
+				"Ship Life",
+				"Bordleben",
+				"Hajóélet");
+		add(rows, "advancement.intersolarsystem.shiplife.root.desc",
+				"Step aboard the mothership: a home that travels",
+				"Betritt das Mutterschiff: ein Zuhause, das reist",
+				"Lépj az anyahajó fedélzetére: egy otthon, ami utazik");
+		add(rows, "advancement.intersolarsystem.shiplife.sleep_aboard",
+				"Lights Out",
+				"Licht aus",
+				"Villanyoltás");
+		add(rows, "advancement.intersolarsystem.shiplife.sleep_aboard.desc",
+				"Sleep in a bunk aboard the mothership",
+				"Schlafe in einer Koje an Bord des Mutterschiffs",
+				"Aludj egy priccsen az anyahajón");
+		add(rows, "advancement.intersolarsystem.shiplife.sit",
+				"Take a Seat",
+				"Nimm Platz",
+				"Foglalj helyet");
+		add(rows, "advancement.intersolarsystem.shiplife.sit.desc",
+				"Sit down on a chair, bench or seat",
+				"Setz dich auf einen Stuhl, eine Bank oder einen Sitz",
+				"Ülj le egy székre, padra vagy ülésre");
+		add(rows, "advancement.intersolarsystem.shiplife.storage",
+				"A Place for Everything",
+				"Alles an seinem Platz",
+				"Mindennek megvan a helye");
+		add(rows, "advancement.intersolarsystem.shiplife.storage.desc",
+				"Open a locker, cabinet or crate aboard",
+				"Öffne einen Spind, Schrank oder eine Kiste an Bord",
+				"Nyiss ki egy szekrényt, iratszekrényt vagy ládát");
+		add(rows, "advancement.intersolarsystem.shiplife.fix_fault",
+				"Duct Tape and Hope",
+				"Klebeband und Hoffnung",
+				"Szigetelőszalag és remény");
+		add(rows, "advancement.intersolarsystem.shiplife.fix_fault.desc",
+				"Fix a fault aboard the mothership",
+				"Behebe einen Defekt an Bord des Mutterschiffs",
+				"Háríts el egy hibát az anyahajón");
+		add(rows, "advancement.intersolarsystem.shiplife.coop",
+				"Two Hands on the Valve",
+				"Zwei Hände am Ventil",
+				"Két kéz a szelepen");
+		add(rows, "advancement.intersolarsystem.shiplife.coop.desc",
+				"Seal a reactor coolant breach together, at two stations at once",
+				"Dichtet gemeinsam einen Reaktorkühlbruch ab, an zwei Stationen zugleich",
+				"Zárjatok el együtt egy reaktorhűtés-szakadást, két állomáson egyszerre");
+		add(rows, "advancement.intersolarsystem.shiplife.bestiary",
+				"Field Notes",
+				"Feldnotizen",
+				"Terepjegyzetek");
+		add(rows, "advancement.intersolarsystem.shiplife.bestiary.desc",
+				"Watch a creature long enough to fill its whole bestiary entry",
+				"Beobachte ein Wesen lange genug, um seinen ganzen Bestiariumseintrag zu füllen",
+				"Figyelj meg egy lényt elég sokáig, hogy a teljes bestiárium-bejegyzése megteljen");
+		add(rows, "advancement.intersolarsystem.shiplife.bestiary_all",
+				"Naturalist",
+				"Naturforscher",
+				"Természettudós");
+		add(rows, "advancement.intersolarsystem.shiplife.bestiary_all.desc",
+				"Fill the bestiary entry of every creature",
+				"Fülle den Bestiariumseintrag jedes Wesens",
+				"Töltsd ki minden lény bestiárium-bejegyzését");
+		add(rows, "mothership.intersolarsystem.fault.reactor",
+				"Reactor coolant breach",
+				"Reaktorkühlbruch",
+				"Reaktorhűtés-szakadás");
+		add(rows, "mothership.intersolarsystem.diag.fix_reactor",
+				"%s: two crew must seal it, each with a repair kit at a different station (helm, repair station, navigation console), the second within a minute of the first.",
+				"%s: zwei Leute müssen abdichten, jeder mit einem Reparaturset an einer anderen Station (Steuer, Reparaturstation, Navigationskonsole), der zweite binnen einer Minute.",
+				"%s: két embernek kell elzárnia, mindkettőnek javítókészlettel, két külön állomáson (kormány, javítóállomás, navigációs konzol), a másodiknak egy percen belül.");
+		add(rows, "mothership.intersolarsystem.diag.fix_coop",
+				"Takes two: one person cannot seal both sides of the loop.",
+				"Braucht zwei: eine Person kann nicht beide Seiten des Kreislaufs abdichten.",
+				"Két ember kell: egyedül nem lehet a kör mindkét oldalát elzárni.");
+		add(rows, "mothership.intersolarsystem.coop_half",
+				"%s sealed one side of the reactor loop. Someone else: seal the other side at another station within %s seconds!",
+				"%s hat eine Seite des Reaktorkreislaufs abgedichtet. Jemand anderes: die andere Seite an einer anderen Station binnen %s Sekunden!",
+				"%s elzárta a reaktorkör egyik oldalát. Valaki más zárja el a másikat egy másik állomáson %s másodpercen belül!");
+		add(rows, "mothership.intersolarsystem.coop_need_other",
+				"You hold this side. The other side needs a second crew member.",
+				"Du hältst diese Seite. Die andere Seite braucht ein zweites Besatzungsmitglied.",
+				"Te tartod ezt az oldalt. A másikhoz egy második ember kell.");
+		add(rows, "mothership.intersolarsystem.coop_same_spot",
+				"Too close to the first seal: the other side of the loop is at a station at least %s blocks away.",
+				"Zu nah an der ersten Dichtung: die andere Seite liegt an einer Station mindestens %s Blöcke entfernt.",
+				"Túl közel az első záráshoz: a kör másik oldala legalább %s blokkra lévő állomáson van.");
+		add(rows, "mothership.intersolarsystem.coop_expired",
+				"The first seal gave way: the reactor loop is open again. Both sides, together this time.",
+				"Die erste Dichtung hat nachgegeben: der Reaktorkreislauf ist wieder offen. Beide Seiten, diesmal gemeinsam.",
+				"Az első zárás engedett: a reaktorkör újra nyitva. Mindkét oldalt, ezúttal együtt.");
+		add(rows, "block.intersolarsystem.storm_forecaster",
+				"Storm Forecaster",
+				"Sturmvorhersage",
+				"Viharelőrejelző");
+		add(rows, "hud.intersolarsystem.slot.forecast",
+				"Storm countdown",
+				"Sturm-Countdown",
+				"Vihar-visszaszámláló");
+		add(rows, "hint.intersolarsystem.look.forecast",
+				"Right-click: read the forecast",
+				"Rechtsklick: Vorhersage lesen",
+				"Jobb klikk: az előrejelzés");
+		add(rows, "forecast.intersolarsystem.now",
+				"%s: %s left",
+				"%s: noch %s",
+				"%s: még %s");
+		add(rows, "forecast.intersolarsystem.coming",
+				"%s in %s",
+				"%s in %s",
+				"%s %s múlva");
+		add(rows, "forecast.intersolarsystem.here",
+				"Here",
+				"Hier",
+				"Itt");
+		add(rows, "forecast.intersolarsystem.earth_feed",
+				"Earth's satellite feed:",
+				"Erd-Satellitenfeed:",
+				"A földi műholdas adás:");
+		add(rows, "forecast.intersolarsystem.how",
+				"Carry it, or place it within ten blocks: the countdown to this world's next danger shows at the top of the screen.",
+				"Bei dir tragen oder im Umkreis von zehn Blöcken aufstellen: der Countdown zur nächsten Gefahr dieser Welt erscheint oben am Bildschirm.",
+				"Vidd magadnál, vagy tedd le tíz blokkon belül: a képernyő tetején megjelenik a visszaszámlálás a világ következő veszélyéig.");
+		add(rows, "forecast.intersolarsystem.hazard.calm",
+				"Calm: nothing on the way",
+				"Ruhig: nichts im Anzug",
+				"Nyugalom: semmi sem közeleg");
+		add(rows, "forecast.intersolarsystem.hazard.dust_storm",
+				"Dust storm",
+				"Staubsturm",
+				"Porvihar");
+		add(rows, "forecast.intersolarsystem.hazard.solar_flare",
+				"Solar flare",
+				"Sonneneruption",
+				"Napkitörés");
+		add(rows, "forecast.intersolarsystem.hazard.ring_storm",
+				"Ring storm",
+				"Ringsturm",
+				"Gyűrűvihar");
+		add(rows, "forecast.intersolarsystem.hazard.solar_storm",
+				"Solar storm",
+				"Sonnensturm",
+				"Napvihar");
+		add(rows, "forecast.intersolarsystem.hazard.quiet_space",
+				"Space weather quiet",
+				"Weltraumwetter ruhig",
+				"Nyugodt űridőjárás");
+		add(rows, "forecast.intersolarsystem.hazard.no_feed",
+				"No forecast feed for this world",
+				"Kein Vorhersagefeed für diese Welt",
+				"Ehhez a világhoz nincs előrejelzés");
 		check(rows);
 		return List.copyOf(rows);
 	}

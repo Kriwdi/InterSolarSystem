@@ -772,8 +772,8 @@ public final class SmokeTest {
 				vanillaShown++;
 			}
 		}
-		if (modAdvancements != 75 || vanillaShown != 0) {
-			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 75), {} vanilla still shown", modAdvancements,
+		if (modAdvancements != 83 || vanillaShown != 0) {
+			LOGGER.error("[SMOKETEST-FAIL] advancements: {} of ours (want 83), {} vanilla still shown", modAdvancements,
 					vanillaShown);
 		} else {
 			LOGGER.info("[SMOKETEST] advancements OK: {}", modAdvancements);
@@ -829,6 +829,58 @@ public final class SmokeTest {
 		}
 		if (!terminal) {
 			LOGGER.error("[SMOKETEST-FAIL] the bell tower terminal is missing in Redwell");
+		}
+		// On the surface: no hill left standing over the city's cut, nothing hollow under its ground, and the land
+		// round it eased in without a cliff.
+		int hills = 0;
+		int hollow = 0;
+		int columns = 0;
+		for (int dx = -128; dx <= 128; dx += 8) {
+			for (int dz = -128; dz <= 128; dz += 8) {
+				if (dx * dx + dz * dz > 128 * 128) {
+					continue;
+				}
+				columns++;
+				int x = city.getX() + dx;
+				int z = city.getZ() + dz;
+				if (hu.kriwdi.intersolarsystem.space.ProximaCity.natural(level, x, z) > city.getY() + 20) {
+					hills++;
+				}
+				var under = level.getBlockState(new net.minecraft.core.BlockPos(x, city.getY() - 8, z));
+				if (under.isAir() || under.canBeReplaced()) {
+					hollow++;
+				}
+			}
+		}
+		// The edge: just outside the levelled disc the land starts at the city's own level (no cliff, no ditch), and
+		// across the first ten blocks of the band it climbs or falls no more than a block a step.
+		int worst = 0;
+		for (int a = 0; a < 64; a++) {
+			double ang = a * Math.PI / 32;
+			int prev = city.getY();
+			for (int r = 137; r <= 146; r++) {
+				int x = city.getX() + (int) Math.round(Math.cos(ang) * r);
+				int z = city.getZ() + (int) Math.round(Math.sin(ang) * r);
+				if (level.getFluidState(new net.minecraft.core.BlockPos(x,
+						level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1, z))
+						.isSource()) {
+					break;
+				}
+				int y = hu.kriwdi.intersolarsystem.space.ProximaCity.natural(level, x, z);
+				if (Math.abs(y - prev) > worst) {
+					worst = Math.abs(y - prev);
+					LOGGER.info("[SMOKETEST] Redwell edge step {} at r {} angle {}: {} -> {}", worst, r, a, prev, y);
+				}
+				prev = y;
+			}
+		}
+		LOGGER.info("[SMOKETEST] Redwell on the surface: {} of {} columns with hill over the cut, {} hollow below, "
+				+ "steepest edge step {}", hills, columns, hollow, worst);
+		if (hills > 0 || hollow > 0) {
+			LOGGER.error("[SMOKETEST-FAIL] Redwell is not set into the land: {} hill columns, {} hollow", hills, hollow);
+		}
+		if (worst > 3) {
+			LOGGER.error("[SMOKETEST-FAIL] Redwell's edge has a {} block step", worst);
 		}
 		var biome = level.getBiome(city);
 		LOGGER.info("[SMOKETEST] Redwell biome {}", biome.unwrapKey().map(k -> k.identifier().toString()).orElse("?"));

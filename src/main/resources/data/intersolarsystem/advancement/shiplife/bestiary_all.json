@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:shiplife/bestiary",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:codex"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.bestiary_all"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.bestiary_all.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

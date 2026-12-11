@@ -124,7 +124,10 @@ public final class ShipFurniture {
 		String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
 		long now = level.getGameTime();
 		switch (kind) {
-			case STORAGE -> openStore(level, pos, state, player);
+			case STORAGE -> {
+				openStore(level, pos, state, player);
+				hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(player, "shiplife/storage");
+			}
 			case SEAT -> {
 				return sit(level, pos, state, player);
 			}
@@ -221,6 +224,7 @@ public final class ShipFurniture {
 			seat.discard();
 			return false;
 		}
+		hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(player, "shiplife/sit");
 		player.setYRot(yaw);
 		player.setYHeadRot(yaw);
 		return true;

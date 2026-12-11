@@ -298,6 +298,50 @@ def vael():
         lang(f"vael/{name}", en, de, hu, den, dde, dhu)
 
 
+# ------------------------------------------------------------------------------------------------ ship life
+def shiplife():
+    write("shiplife/root", None, "status_display", {
+        "aboard": {"trigger": "minecraft:changed_dimension", "conditions": {"to": f"{NS}:mothership"}}},
+        frame="goal", background=f"{NS}:block/station_hull")
+    lang("shiplife/root", "Ship Life", "Bordleben", "Hajóélet",
+         "Step aboard the mothership: a home that travels", "Betritt das Mutterschiff: ein Zuhause, das reist",
+         "Lépj az anyahajó fedélzetére: egy otthon, ami utazik")
+    write("shiplife/sleep_aboard", "shiplife/root", "bunk_bed", {
+        "slept": {"trigger": "minecraft:slept_in_bed", "conditions": {"player": where("mothership")}}})
+    lang("shiplife/sleep_aboard", "Lights Out", "Licht aus", "Villanyoltás",
+         "Sleep in a bunk aboard the mothership", "Schlafe in einer Koje an Bord des Mutterschiffs",
+         "Aludj egy priccsen az anyahajón")
+    rows = [
+        ("shiplife/sit", "shiplife/root", "office_chair", "task", "Take a Seat", "Nimm Platz", "Foglalj helyet",
+         "Sit down on a chair, bench or seat", "Setz dich auf einen Stuhl, eine Bank oder einen Sitz",
+         "Ülj le egy székre, padra vagy ülésre"),
+        ("shiplife/storage", "shiplife/root", "locker", "task", "A Place for Everything", "Alles an seinem Platz",
+         "Mindennek megvan a helye",
+         "Open a locker, cabinet or crate aboard", "Öffne einen Spind, Schrank oder eine Kiste an Bord",
+         "Nyiss ki egy szekrényt, iratszekrényt vagy ládát"),
+        ("shiplife/fix_fault", "shiplife/root", "repair_kit", "task", "Duct Tape and Hope", "Klebeband und Hoffnung",
+         "Szigetelőszalag és remény",
+         "Fix a fault aboard the mothership", "Behebe einen Defekt an Bord des Mutterschiffs",
+         "Háríts el egy hibát az anyahajón"),
+        ("shiplife/coop", "shiplife/fix_fault", "reactor", "challenge", "Two Hands on the Valve",
+         "Zwei Hände am Ventil", "Két kéz a szelepen",
+         "Seal a reactor coolant breach together, at two stations at once",
+         "Dichtet gemeinsam einen Reaktorkühlbruch ab, an zwei Stationen zugleich",
+         "Zárjatok el együtt egy reaktorhűtés-szakadást, két állomáson egyszerre"),
+        ("shiplife/bestiary", "shiplife/root", "spyglass", "task", "Field Notes", "Feldnotizen", "Terepjegyzetek",
+         "Watch a creature long enough to fill its whole bestiary entry",
+         "Beobachte ein Wesen lange genug, um seinen ganzen Bestiariumseintrag zu füllen",
+         "Figyelj meg egy lényt elég sokáig, hogy a teljes bestiárium-bejegyzése megteljen"),
+        ("shiplife/bestiary_all", "shiplife/bestiary", "codex", "challenge", "Naturalist", "Naturforscher",
+         "Természettudós",
+         "Fill the bestiary entry of every creature", "Fülle den Bestiariumseintrag jedes Wesens",
+         "Töltsd ki minden lény bestiárium-bejegyzését"),
+    ]
+    for path, parent, icon, frame, en, de, hu, den, dde, dhu in rows:
+        write(path, parent, icon, dict(IMPOSSIBLE), frame=frame, xp=50 if frame == "challenge" else 0)
+        lang(path, en, de, hu, den, dde, dhu)
+
+
 # ------------------------------------------------------------------------------------------------ survey
 def survey():
     write("survey/root", None, "holomap", {
@@ -379,6 +423,7 @@ if __name__ == "__main__":
     redwell()
     vael()
     survey()
+    shiplife()
     n = hide_vanilla()
     (Path(__file__).parent / "rows.txt").write_text("\n".join(ROWS) + "\n", encoding="utf-8")
     print(f"advancements written; {n} vanilla hidden; {len(ROWS)} lang rows in rows.txt")

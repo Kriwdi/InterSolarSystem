@@ -447,6 +447,8 @@ def bridge():
     # A block's "facing" is its front (screen, keyboard): every console faces its seat, the seats face the consoles.
     s.place(0, 57, y, st("mothership_helm", facing=s.face(0, -1)))
     s.place(0, 55, y, st("astronaut_seat", facing=s.face(0, 1)))
+    # The status wall over the helm, in the captain's eyeline (three blocks wide, two high: this is its middle).
+    s.place(0, 59, y + 1, st("status_display", facing=s.face(0, -1)))
     for u in (-9, -7, -5, 5, 7, 9):
         s.place(u, 58, y, st("navigation_console" if abs(u) == 7 else "flight_panel", facing=s.face(0, -1)))
         s.place(u, 57, y, st("astronaut_seat", facing=s.face(0, 1)))

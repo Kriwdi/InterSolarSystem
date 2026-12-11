@@ -94,6 +94,7 @@
     "intersolarsystem:garage_door",
     "intersolarsystem:rover_charger",
     "intersolarsystem:weather_station",
+    "intersolarsystem:storm_forecaster",
     "intersolarsystem:habitat_panel",
     "intersolarsystem:habitat_window",
     "intersolarsystem:habitat_light",

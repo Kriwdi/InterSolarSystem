@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.bestiary"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.bestiary.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

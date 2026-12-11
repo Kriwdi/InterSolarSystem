@@ -1,0 +1,28 @@
+{
+  "parent": "intersolarsystem:shiplife/root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:office_chair"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.sit"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.sit.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

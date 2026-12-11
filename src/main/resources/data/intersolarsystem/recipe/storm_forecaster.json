@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "W": "intersolarsystem:weather_station",
+    "C": "intersolarsystem:salvaged_circuit",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " C ",
+    "RWR",
+    "III"
+  ],
+  "result": {
+    "id": "intersolarsystem:storm_forecaster",
+    "count": 1
+  }
+}

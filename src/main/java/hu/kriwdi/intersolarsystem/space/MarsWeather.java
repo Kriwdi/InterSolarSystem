@@ -47,6 +47,15 @@ public final class MarsWeather {
 		return level.dimension().equals(ShipDimensions.MARS) && storming(level.getGameTime()) ? 0.25F : 1.0F;
 	}
 
+	/** The next storm's start (-1 not planned: nobody has been on Mars to watch the sky) and the current one's end. */
+	public static long nextStorm() {
+		return next;
+	}
+
+	public static long stormEnd() {
+		return until;
+	}
+
 	public static boolean storming(long now) {
 		return until > 0 && now < until;
 	}

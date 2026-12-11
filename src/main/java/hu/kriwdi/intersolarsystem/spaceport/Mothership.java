@@ -290,6 +290,11 @@ public final class Mothership extends SavedData {
 				Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.GREEN));
 		fault = "";
 		setDirty();
+		var space = server.getLevel(ShipDimensions.MOTHERSHIP);
+		if (space != null) {
+			space.players().forEach(p -> hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(p,
+					"shiplife/fix_fault"));
+		}
 	}
 
 	/** Breaks something aboard (a fault from {@code coolant}, {@code power}, {@code air}) unless one is already open. */
@@ -602,14 +607,19 @@ public final class Mothership extends SavedData {
 				return true;
 			}
 			hu.kriwdi.intersolarsystem.ship.RepairMinigame board = switch (fault) {
-				case "coolant" -> hu.kriwdi.intersolarsystem.ship.RepairMinigame.VALVE;
+				case "coolant", "reactor" -> hu.kriwdi.intersolarsystem.ship.RepairMinigame.VALVE;
 				case "power" -> hu.kriwdi.intersolarsystem.ship.RepairMinigame.WIRING;
 				default -> hu.kriwdi.intersolarsystem.ship.RepairMinigame.PRESSURE;
 			};
 			MinecraftServer server = level.getServer();
+			if (fault.equals("reactor")) {
+				coopRepair(level, pos, player, board);
+				return true;
+			}
 			hu.kriwdi.intersolarsystem.ship.ShipRepairBoards.openExternal(server, player, board, 5, ok -> {
 				if (ok && !fault.isEmpty()) {
 					player.getMainHandItem().shrink(1);
+					hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(player, "shiplife/fix_fault");
 					broadcast(server, Component.translatable("mothership.intersolarsystem.fault_fixed",
 							Component.translatable("mothership.intersolarsystem.fault." + fault)).withStyle(ChatFormatting.GREEN));
 					fault = "";
@@ -621,10 +631,85 @@ public final class Mothership extends SavedData {
 		return false;
 	}
 
+	// ---------------------------------------------------------------- the two-person reactor repair
+	/** How long the second crew member has after the first half of the reactor repair (ticks). */
+	static final long COOP_WINDOW = 1200;
+	/** How far apart the two halves must be done (blocks): two stations, not one. */
+	static final int COOP_APART = 12;
+	private java.util.UUID coopFirst;
+	private BlockPos coopAt;
+	private long coopUntil;
+
+	/**
+	 * A coolant breach in the reactor takes two: each seals one side of the loop at a different station (the helm,
+	 * a repair station, a navigation console...) at least a dozen blocks apart, the second within a minute of the
+	 * first. It only happens with two or more aboard (VoyageEvents).
+	 */
+	private void coopRepair(ServerLevel level, BlockPos pos, ServerPlayer player,
+			hu.kriwdi.intersolarsystem.ship.RepairMinigame board) {
+		MinecraftServer server = level.getServer();
+		long now = server.overworld().getGameTime();
+		if (coopFirst != null && now > coopUntil) {
+			coopFirst = null;
+			broadcast(server, Component.translatable("mothership.intersolarsystem.coop_expired")
+					.withStyle(ChatFormatting.RED));
+		}
+		if (coopFirst != null) {
+			if (coopFirst.equals(player.getUUID())) {
+				player.sendSystemMessage(Component.translatable("mothership.intersolarsystem.coop_need_other")
+						.withStyle(ChatFormatting.GOLD));
+				return;
+			}
+			if (coopAt != null && coopAt.closerThan(pos, COOP_APART)) {
+				player.sendSystemMessage(Component.translatable("mothership.intersolarsystem.coop_same_spot", COOP_APART)
+						.withStyle(ChatFormatting.GOLD));
+				return;
+			}
+		}
+		hu.kriwdi.intersolarsystem.ship.ShipRepairBoards.openExternal(server, player, board, 6, ok -> {
+			if (!ok || !fault.equals("reactor")) {
+				return;
+			}
+			long t = server.overworld().getGameTime();
+			player.getMainHandItem().shrink(1);
+			if (coopFirst == null || t > coopUntil) {
+				coopFirst = player.getUUID();
+				coopAt = pos.immutable();
+				coopUntil = t + COOP_WINDOW;
+				broadcast(server, Component.translatable("mothership.intersolarsystem.coop_half", player.getDisplayName(),
+						COOP_WINDOW / 20).withStyle(ChatFormatting.GOLD));
+				return;
+			}
+			if (coopFirst.equals(player.getUUID())) {
+				return;
+			}
+			coopFirst = null;
+			coopAt = null;
+			broadcast(server, Component.translatable("mothership.intersolarsystem.fault_fixed",
+					Component.translatable("mothership.intersolarsystem.fault.reactor")).withStyle(ChatFormatting.GREEN));
+			fault = "";
+			setDirty();
+			hu.kriwdi.intersolarsystem.progress.ModAdvancements.coopRepair(server);
+		});
+	}
+
 	/**
 	 * The diagnostic consoles aboard: every system's state, the open fault and how to clear it, the drive, where the
 	 * ship is or how far along its leg, the modules, and who is asleep.
 	 */
+	/** What the bridge's status wall shows: {location, target, fault} and {minutes left, progress %, drive tier}. */
+	public String[] statusText() {
+		return new String[] {location, target, fault};
+	}
+
+	public int[] statusNumbers(MinecraftServer server) {
+		long now = server.overworld().getGameTime();
+		int left = target.isEmpty() ? 0 : (int) Math.max(0, (arrival - now) / 1200);
+		int pct = target.isEmpty() ? 0 : (int) Math.round(Math.max(0, Math.min(1, progress(now))) * 100);
+		return new int[] {left, pct, driveTier, SpaceCrane.get(server).built().size(), SpaceCrane.Module.values().length,
+				VoyageEvents.storming(now) || VoyageEvents.stormWarning(now) ? 1 : 0};
+	}
+
 	public void diagnose(ServerLevel level, ServerPlayer player) {
 		MinecraftServer server = level.getServer();
 		long now = server.overworld().getGameTime();
@@ -648,12 +733,19 @@ public final class Mothership extends SavedData {
 		boolean ventsBad = fault.equals("vents");
 		panel.check(!ventsBad, Component.translatable("mothership.intersolarsystem.diag.system",
 				Component.translatable("mothership.intersolarsystem.fault.vents")));
+		panel.check(!fault.equals("reactor"), Component.translatable("mothership.intersolarsystem.diag.system",
+				Component.translatable("mothership.intersolarsystem.fault.reactor")));
+		if (fault.equals("reactor")) {
+			panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.BAD,
+					Component.translatable("mothership.intersolarsystem.diag.fix_coop"));
+		}
 		if (fault.isEmpty()) {
 			panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.GOOD,
 					Component.translatable("mothership.intersolarsystem.diag.nominal"));
 		} else {
 			panel.line(hu.kriwdi.intersolarsystem.core.ConsolePanel.Tone.BAD,
 					Component.translatable(ventsBad ? "mothership.intersolarsystem.diag.fix_vents"
+							: fault.equals("reactor") ? "mothership.intersolarsystem.diag.fix_reactor"
 							: "mothership.intersolarsystem.diag.fix_kit",
 							Component.translatable("mothership.intersolarsystem.fault." + fault)));
 		}

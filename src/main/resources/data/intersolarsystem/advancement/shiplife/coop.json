@@ -1,0 +1,31 @@
+{
+  "parent": "intersolarsystem:shiplife/fix_fault",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:reactor"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.coop"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.coop.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

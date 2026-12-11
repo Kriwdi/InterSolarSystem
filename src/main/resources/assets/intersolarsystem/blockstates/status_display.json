@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "intersolarsystem:block/status_display"
+    },
+    "facing=east": {
+      "model": "intersolarsystem:block/status_display",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "intersolarsystem:block/status_display",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "intersolarsystem:block/status_display",
+      "y": 270
+    }
+  }
+}

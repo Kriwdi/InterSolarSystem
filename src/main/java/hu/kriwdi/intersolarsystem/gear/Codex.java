@@ -100,6 +100,9 @@ public final class Codex {
 		boolean fresh = d.discovered.add(key) | d.researched.add(key);
 		if (fresh) {
 			player.setAttached(DATA, d);
+			if (key.startsWith("creature:")) {
+				bestiaryAdvancements(player, d);
+			}
 		}
 		return fresh;
 	}
@@ -121,13 +124,80 @@ public final class Codex {
 			player.sendOverlayMessage(Component.translatable("codex.intersolarsystem.new_entry", name("world:" + body))
 					.withStyle(ChatFormatting.AQUA));
 		}
+		Set<String> seen = new LinkedHashSet<>();
 		for (var e : player.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
 				player.getBoundingBox().inflate(20), m -> !m.isInvisible())) {
 			Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
 			if (id.getNamespace().equals(ModIds.MOD_ID) && player.hasLineOfSight(e)) {
 				discover(player, "creature:" + id);
+				seen.add("creature:" + id);
 			}
 		}
+		// The bestiary: every second a creature stays in sight adds to what is known of it.
+		if (!seen.isEmpty()) {
+			CodexData d = of(player);
+			for (String key : seen) {
+				int before = d.watched(key);
+				int after = before + 1;
+				d.watched.put(key, after);
+				for (int page = 2; page <= PAGES; page++) {
+					if (before < WATCH[page - 1] && after >= WATCH[page - 1] && !d.researched(key)) {
+						player.sendSystemMessage(Component.translatable("bestiary.intersolarsystem.page_opened", name(key),
+								Component.translatable("bestiary.intersolarsystem.heading." + page)));
+					}
+				}
+				if (before < WATCH[PAGES - 1] && after >= WATCH[PAGES - 1]) {
+					bestiaryAdvancements(player, d);
+				}
+			}
+			player.setAttached(DATA, d);
+		}
+	}
+
+	/** A full bestiary entry (watched long enough, or studied by a kill), and all of them. */
+	static void bestiaryAdvancements(ServerPlayer player, CodexData d) {
+		int full = 0;
+		int all = 0;
+		for (String key : allKeys()) {
+			if (key.startsWith("creature:")) {
+				all++;
+				if (d.researched(key) || d.watched(key) >= WATCH[PAGES - 1]) {
+					full++;
+				}
+			}
+		}
+		if (full > 0) {
+			hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(player, "shiplife/bestiary");
+		}
+		if (full == all) {
+			hu.kriwdi.intersolarsystem.progress.ModAdvancements.award(player, "shiplife/bestiary_all");
+		}
+	}
+
+	/** The bestiary's pages per creature, and how many seconds of watching open each (the last also by a kill). */
+	public static final int PAGES = 3;
+	static final int[] WATCH = {0, 20, 60};
+
+	/** The pages of a creature's bestiary entry the player has opened, each headed. */
+	static List<Component> bestiary(CodexData d, String key) {
+		List<Component> out = new ArrayList<>();
+		String id = key.substring(key.indexOf(':') + 1);
+		String path = Identifier.parse(id).getPath();
+		int watched = d.watched(key);
+		boolean all = d.researched(key);
+		for (int page = 1; page <= PAGES; page++) {
+			if (all || watched >= WATCH[page - 1]) {
+				out.add(Component.translatable("bestiary.intersolarsystem.heading." + page)
+						.withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+				out.add(Component.translatable("bestiary.intersolarsystem." + path + "." + page));
+			} else {
+				out.add(Component.translatable("bestiary.intersolarsystem.locked",
+						Component.translatable("bestiary.intersolarsystem.heading." + page), watched, WATCH[page - 1])
+						.withStyle(ChatFormatting.DARK_GRAY));
+				break;
+			}
+		}
+		return out;
 	}
 
 	static String bodyOf(ServerPlayer player) {
@@ -168,6 +238,10 @@ public final class Codex {
 		List<GearPayloads.Entry> out = new ArrayList<>();
 		for (String key : allKeys()) {
 			int state = d.researched(key) ? 2 : d.discovered(key) ? 1 : 0;
+			if (state == 1 && key.startsWith("creature:")) {
+				out.add(new GearPayloads.Entry(key, 1, List.of(), List.of(), "", bestiary(d, key)));
+				continue;
+			}
 			if (state < 2) {
 				out.add(new GearPayloads.Entry(key, state, List.of(), List.of(), "", List.of()));
 				continue;
@@ -179,7 +253,9 @@ public final class Codex {
 			} else if (key.startsWith("world:")) {
 				out.add(new GearPayloads.Entry(key, 2, List.of(), List.of(), "", worldFacts(id)));
 			} else {
-				out.add(new GearPayloads.Entry(key, 2, List.of(), List.of(), "", creatureFacts(id)));
+				List<Component> facts = new ArrayList<>(creatureFacts(id));
+				facts.addAll(bestiary(d, key));
+				out.add(new GearPayloads.Entry(key, 2, List.of(), List.of(), "", facts));
 			}
 		}
 		// The ship's log, newest first: one entry per line written.

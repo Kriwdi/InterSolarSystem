@@ -302,6 +302,16 @@ public final class UrbanBlocks {
 			BlockBehaviour.Properties.of().strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion().noCollision()
 					.lightLevel(state -> 6));
 
+	public static final Block STATUS_DISPLAY = register("status_display", StatusDisplayBlock::new,
+			BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion()
+					.lightLevel(state -> 8));
+
+	public static final net.minecraft.world.level.block.entity.BlockEntityType<StatusDisplayBlockEntity> STATUS_DISPLAY_ENTITY =
+			net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE,
+					hu.kriwdi.intersolarsystem.core.ModIds.id("status_display"),
+					new net.minecraft.world.level.block.entity.BlockEntityType<>(StatusDisplayBlockEntity::new,
+							java.util.Set.of(STATUS_DISPLAY)));
+
 	public static final net.minecraft.world.level.block.entity.BlockEntityType<DeckSignBlockEntity> DECK_SIGN_ENTITY =
 			net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE,
 					hu.kriwdi.intersolarsystem.core.ModIds.id("deck_sign"),

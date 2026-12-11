@@ -168,7 +168,10 @@ public final class VoyageEvents {
 		if (!event.equals("drift") && !shielded && space.getRandom().nextFloat() < 0.5F) {
 			List<String> faults = SpaceCrane.has(server, SpaceCrane.Module.WING) ? List.of("coolant", "air")
 					: List.of("coolant", "power", "air");
-			m.breakDown(server, faults.get(space.getRandom().nextInt(faults.size())));
+			// With a crew of two or more, now and then the worst: a reactor coolant breach that takes two to seal.
+			boolean crew = space.players().size() >= 2;
+			m.breakDown(server, crew && space.getRandom().nextFloat() < 0.3F ? "reactor"
+					: faults.get(space.getRandom().nextInt(faults.size())));
 			alarm(space);
 		}
 	}
@@ -192,6 +195,15 @@ public final class VoyageEvents {
 	/** Whether a boarded derelict is still clamped alongside (until the ship arrives). */
 	public static boolean cabinAlongside() {
 		return cabinBuilt;
+	}
+
+	/** Ticks until the storm breaks (during the warning) or blows over (during the storm); 0 when there is none. */
+	public static long stormLeft(long now) {
+		if (stormStart < 0) {
+			return 0;
+		}
+		long breaks = stormStart + STORM_WARNING;
+		return now < breaks ? breaks - now : Math.max(0, breaks + STORM_LENGTH - now);
 	}
 
 	public static boolean storming(long now) {

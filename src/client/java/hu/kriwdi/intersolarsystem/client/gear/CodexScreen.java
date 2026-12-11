@@ -273,9 +273,20 @@ public class CodexScreen extends Screen {
 		if (e.state() < 2) {
 			cy = wrapped(g, Component.translatable("codex.intersolarsystem.hint."
 					+ e.key().substring(0, e.key().indexOf(':'))), dx, cy, dw, LOCKED);
+			// A creature seen but not yet studied: the bestiary pages watching it has opened.
+			if (!e.facts().isEmpty()) {
+				cy += 4;
+				for (Component page : e.facts()) {
+					cy = wrapped(g, page, dx, cy, dw, TEXT);
+				}
+			}
 		} else {
 			for (Component fact : e.facts()) {
-				cy = wrapped(g, Component.literal("• ").append(fact), dx, cy, dw, TEXT);
+				boolean plain = fact.getStyle().isBold() || fact.getStyle().getColor() != null
+						|| e.key().startsWith("creature:") && fact.getContents() instanceof
+								net.minecraft.network.chat.contents.TranslatableContents t
+								&& t.getKey().startsWith("bestiary.");
+				cy = wrapped(g, plain ? fact : Component.literal("• ").append(fact), dx, cy, dw, TEXT);
 			}
 			// What it is for beyond the recipes (kits, fuels, machines), where the codex has a note.
 			String use = "codex.intersolarsystem.use." + e.key().substring(e.key().lastIndexOf(':') + 1);

@@ -39,6 +39,17 @@ public final class ModAdvancements {
 		}
 	}
 
+	/** The reactor breach sealed by two: everyone aboard the mothership shares it. */
+	public static void coopRepair(net.minecraft.server.MinecraftServer server) {
+		var space = server.getLevel(hu.kriwdi.intersolarsystem.ship.ShipDimensions.MOTHERSHIP);
+		if (space != null) {
+			for (ServerPlayer p : space.players()) {
+				award(p, "shiplife/fix_fault");
+				award(p, "shiplife/coop");
+			}
+		}
+	}
+
 	public static boolean done(ServerPlayer player, String path) {
 		AdvancementHolder holder = holder(player, path);
 		return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();

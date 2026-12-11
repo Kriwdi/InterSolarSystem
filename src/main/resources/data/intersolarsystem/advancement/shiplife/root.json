@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "aboard": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "intersolarsystem:mothership"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "intersolarsystem:status_display"
+    },
+    "title": {
+      "translate": "advancement.intersolarsystem.shiplife.root"
+    },
+    "description": {
+      "translate": "advancement.intersolarsystem.shiplife.root.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "intersolarsystem:block/station_hull"
+  },
+  "requirements": [
+    [
+      "aboard"
+    ]
+  ]
+}

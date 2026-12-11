@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "intersolarsystem:salvaged_circuit",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "GGG",
+    "CRC",
+    "III"
+  ],
+  "result": {
+    "id": "intersolarsystem:status_display",
+    "count": 1
+  }
+}
