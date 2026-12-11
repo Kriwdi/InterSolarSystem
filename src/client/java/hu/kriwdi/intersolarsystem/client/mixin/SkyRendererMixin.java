@@ -474,11 +474,11 @@ public abstract class SkyRendererMixin {
 				intersolarsystem$drawSpace(renderPass, poseStack, 1.0F, t * 360.0F * 6.0F);
 				for (int i = 0; i < 6; i++) {
 					// The photon ring: light circling the hole, crossing in front of it again and again.
-					intersolarsystem$fixed(renderPass, poseStack, "far/ring_line", 900.0F, -76.0F,
+					intersolarsystem$fixed(renderPass, poseStack, "far/ring_line", 420.0F, -74.0F,
 							i * 30.0F + t * 360.0F * 40.0F, 0.45F);
 				}
 				// Close enough that the hole fills a good part of the northern sky, just above the deck's rim.
-				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 700.0F, -76.0F, 0.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 170.0F, -74.0F, 0.0F, 1.0F);
 			}
 			case LENS -> {
 				for (int i = 0; i < 4; i++) {
@@ -488,10 +488,10 @@ public abstract class SkyRendererMixin {
 					intersolarsystem$drawSpace(renderPass, poseStack, 1.0F - i * 0.2F, t * 360.0F * 60.0F + i * 45.0F);
 					poseStack.popPose();
 				}
-				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 900.0F, -74.0F, 0.0F, 1.0F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 230.0F, -70.0F, 0.0F, 1.0F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 90.0F, 70.0F, 180.0F, 0.6F);
 				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 40.0F, 20.0F, 120.0F, 0.4F);
-				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_1", 820.0F, -74.0F, t * 360.0F * 120.0F, 0.8F);
+				intersolarsystem$fixed(renderPass, poseStack, "far/dyson_ring_1", 300.0F, -70.0F, t * 360.0F * 120.0F, 0.8F);
 			}
 			case EDGE -> {
 				intersolarsystem$fixed(renderPass, poseStack, "far/black_hole", 900.0F, -90.0F, 0.0F, 1.0F);
