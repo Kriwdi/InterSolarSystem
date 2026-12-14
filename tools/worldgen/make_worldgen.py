@@ -161,7 +161,11 @@ def placed(name, feat, placement):
     write(f"intersolarsystem/worldgen/placed_feature/{name}.json", {"feature": ns(feat), "placement": placement})
 
 
-def surface_scatter(count=None, rarity=None, heightmap="WORLD_SURFACE_WG", air=True):
+def surface_scatter(count=None, rarity=None, heightmap="WORLD_SURFACE", air=True):
+    """Scattered surface objects. WORLD_SURFACE (not _WG): the worldgen heightmaps are no longer updated once features
+    run, so after a ruin cut a hill away or blended the land round it, a _WG height would leave the object hanging
+    where the old surface was. With air=True the spot must be air over natural ground (#scatter_ground), so nothing
+    lands on a ruin's roof or a wreck's bonnet either."""
     p = []
     if rarity:
         p.append({"type": "minecraft:rarity_filter", "chance": rarity})
@@ -171,7 +175,10 @@ def surface_scatter(count=None, rarity=None, heightmap="WORLD_SURFACE_WG", air=T
           {"type": "minecraft:biome"}]
     if air:
         p.append({"type": "minecraft:block_predicate_filter",
-                  "predicate": {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"}})
+                  "predicate": {"type": "minecraft:all_of", "predicates": [
+                      {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"},
+                      {"type": "minecraft:matching_block_tag", "offset": [0, -1, 0],
+                       "tag": "intersolarsystem:scatter_ground"}]}})
     return p
 
 
@@ -305,7 +312,7 @@ def features():
 
     # Fallout craters, canyon strata.
     feature("fallout_crater", {"type": NS + "fallout_crater", "min_radius": 4, "max_radius": 9})
-    placed("fallout_crater", "fallout_crater", surface_scatter(rarity=3, air=False))
+    placed("fallout_crater", "fallout_crater", surface_scatter(rarity=3, air=False, heightmap="WORLD_SURFACE_WG"))
     feature("canyon_strata", {"type": NS + "strata"})
     placed("canyon_strata", "canyon_strata", [{"type": "minecraft:biome"}])
 
@@ -319,8 +326,8 @@ def features():
             "can_replace_with_barrier": {"type": "minecraft:not", "predicate": {
                 "type": "minecraft:matching_block_tag", "tag": "minecraft:lava_pool_stone_cannot_replace"}},
             "fluid": {"id": "minecraft:water", "properties": {"level": "0"}}})
-    placed("acid_pool", "acid_pool", surface_scatter(count=1, air=False))
-    placed("oasis_pond", "oasis_pond", surface_scatter(count=1, air=False))
+    placed("acid_pool", "acid_pool", surface_scatter(count=1, air=False, heightmap="WORLD_SURFACE_WG"))
+    placed("oasis_pond", "oasis_pond", surface_scatter(count=1, air=False, heightmap="WORLD_SURFACE_WG"))
 
 
 # ---------------------------------------------------------------- biomes

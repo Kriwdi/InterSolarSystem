@@ -28,8 +28,13 @@ public final class ProximaCity {
 	/** The levelled ground disc round the city in the template (R_GROUND), the air cut over it (CLEAR). */
 	static final int R_GROUND = 136;
 	static final int CLEAR = 20;
-	/** The band beyond the disc over which the ground eases back into the land round it. */
+	/**
+	 * The band beyond the disc over which the ground eases back into the land round it: at least this wide, and as
+	 * wide as the land rises or falls round the city (up to {@link #SLOPE_MAX}), so a city set into a mountain sits in
+	 * a broad bowl instead of a shaft.
+	 */
 	static final int SLOPE = 40;
+	static final int SLOPE_MAX = 110;
 
 	private ProximaCity() {
 	}
@@ -59,7 +64,9 @@ public final class ProximaCity {
 		for (; pos.getY() > level.getMinY(); pos.move(0, -1, 0)) {
 			BlockState st = level.getBlockState(pos);
 			if (st.is(BlockTags.DIRT) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.SAND)
-					|| st.is(Blocks.GRAVEL) || st.is(BlockTags.TERRACOTTA) || st.is(Blocks.CLAY)) {
+					|| st.is(Blocks.GRAVEL) || st.is(BlockTags.TERRACOTTA) || st.is(Blocks.CLAY)
+					|| st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.POWDER_SNOW) || st.is(Blocks.PACKED_ICE)
+					|| st.is(Blocks.BLUE_ICE) || st.is(Blocks.CALCITE) || ore(st)) {
 				return pos.getY();
 			}
 		}
@@ -73,8 +80,33 @@ public final class ProximaCity {
 				|| st.is(BlockTags.LEAVES) || st.is(BlockTags.REPLACEABLE) || st.is(Blocks.SNOW_BLOCK)
 				|| st.is(Blocks.WATER) || st.is(Blocks.ICE) || st.is(BlockTags.FLOWERS) || st.is(Blocks.SUGAR_CANE)
 				|| st.is(Blocks.CACTUS) || st.is(Blocks.PUMPKIN) || st.is(Blocks.MELON) || st.is(Blocks.BAMBOO)
-				|| st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MUD);
+				|| st.is(Blocks.MOSS_BLOCK) || st.is(Blocks.MUD) || mountain(st);
 	}
+
+	/** Ore of any kind (the mountains are full of it: left behind, it hangs in the air after the cut). */
+	public static boolean ore(BlockState st) {
+		String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+		return path.endsWith("_ore") || path.startsWith("infested_");
+	}
+
+	/** What else the land is made of in high and wild country: peaks, caves opened by the cut, their plants. */
+	static boolean mountain(BlockState st) {
+		if (ore(st)) {
+			return true;
+		}
+		net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock());
+		return id.getNamespace().equals("minecraft") && MOUNTAIN.contains(id.getPath());
+	}
+
+	private static final java.util.Set<String> MOUNTAIN = java.util.Set.of("calcite", "powder_snow", "packed_ice",
+			"blue_ice", "snow", "dripstone_block", "pointed_dripstone", "amethyst_block", "budding_amethyst",
+			"small_amethyst_bud", "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster", "smooth_basalt",
+			"raw_iron_block", "raw_copper_block", "moss_carpet", "azalea", "flowering_azalea", "cave_vines",
+			"cave_vines_plant", "big_dripleaf", "big_dripleaf_stem", "small_dripleaf", "hanging_roots", "spore_blossom",
+			"glow_lichen", "cobweb", "sweet_berry_bush", "bee_nest", "brown_mushroom_block", "red_mushroom_block",
+			"mushroom_stem", "lava", "rooted_dirt", "sculk", "sculk_vein", "pale_moss_block", "pale_moss_carpet",
+			"pale_hanging_moss", "firefly_bush", "bush", "leaf_litter", "cactus_flower", "short_dry_grass",
+			"tall_dry_grass", "wildflowers", "pink_petals");
 
 	/**
 	 * Sets the city into the land: under its ground disc the hollows are filled with stone down to the land, over it
@@ -83,8 +115,27 @@ public final class ProximaCity {
 	 * template's centre at its grass level.
 	 */
 	public static void blend(ServerLevel level, BlockPos origin) {
-		int outer = R_GROUND + SLOPE;
 		int oy = origin.getY();
+		// How far the land round the city strays from its level: the band is that wide (at least SLOPE).
+		int stray = 0;
+		for (int i = 0; i < 32; i++) {
+			double a = i * Math.PI / 16;
+			for (int k = 1; k <= 3; k++) {
+				int rr = R_GROUND + k * SLOPE_MAX / 3;
+				int lx = origin.getX() + (int) Math.round(Math.cos(a) * rr);
+				int lz = origin.getZ() + (int) Math.round(Math.sin(a) * rr);
+				stray = Math.max(stray, Math.abs(natural(level, lx, lz) - oy));
+			}
+		}
+		int slope = Math.max(SLOPE, Math.min(SLOPE_MAX, stray));
+		int outer = R_GROUND + slope;
+		// Every chunk round the work fully generated first: a neighbour still to decorate would later plant its trees
+		// (with the dirt under them) on the land as it stood before the cut, left hanging in the air.
+		for (int cx = (origin.getX() - outer - 32) >> 4; cx <= (origin.getX() + outer + 32) >> 4; cx++) {
+			for (int cz = (origin.getZ() - outer - 32) >> 4; cz <= (origin.getZ() + outer + 32) >> 4; cz++) {
+				level.getChunk(cx, cz);
+			}
+		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		BlockState stone = Blocks.STONE.defaultBlockState();
 		BlockState dirt = Blocks.DIRT.defaultBlockState();
@@ -123,7 +174,7 @@ public final class ProximaCity {
 				}
 				// The band: from the city's level at the disc's edge back to the land's own height.
 				int land = natural(level, x, z);
-				double t = (r - R_GROUND) / SLOPE;
+				double t = (r - R_GROUND) / slope;
 				double ease = t * t * (3 - 2 * t);
 				int target = (int) Math.round(oy + (land - oy) * ease);
 				if (target == land) {

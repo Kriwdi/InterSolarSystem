@@ -95,6 +95,9 @@ public class IceMedusa extends Monster {
 		return super.hurtServer(level, source, amount);
 	}
 
+	/** Ticks spent out of the water. */
+	private int dry;
+
 	@Override
 	public boolean canBreatheUnderwater() {
 		return true;
@@ -120,11 +123,13 @@ public class IceMedusa extends Monster {
 		super.customServerAiStep(level);
 		if (!isInWater()) {
 			setNoGravity(false);
-			if (tickCount % 20 == 0) {
+			// Its own count (tickCount is the level's to advance): one sting of the dry air a second.
+			if (++dry % 20 == 0) {
 				hurtServer(level, damageSources().dryOut(), 2.0F);
 			}
 			return;
 		}
+		dry = 0;
 		setNoGravity(true);
 		if (sting > 0) {
 			sting--;

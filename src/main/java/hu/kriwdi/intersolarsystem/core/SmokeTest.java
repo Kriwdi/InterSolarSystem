@@ -45,6 +45,7 @@ public final class SmokeTest {
 			checkMars(server);
 			checkFarWorlds(server);
 			checkEarth(server);
+			checkFloatingDebris(server);
 			checkWheel(server);
 			checkResearchShip(server);
 			checkSpaceportGuide(server);
@@ -1261,10 +1262,126 @@ public final class SmokeTest {
 		if (worst > 3) {
 			LOGGER.error("[SMOKETEST-FAIL] Redwell's edge has a {} block step", worst);
 		}
+		int hanging = hangingLand(level, city, 200).size();
+		LOGGER.info("[SMOKETEST] Redwell: {} sampled columns with land hanging in the air", hanging);
+		if (hanging > 0) {
+			LOGGER.error("[SMOKETEST-FAIL] Redwell's cut left {} pieces of land hanging", hanging);
+		}
+		checkCityInMountains(level, city);
 		var biome = level.getBiome(city);
 		LOGGER.info("[SMOKETEST] Redwell biome {}", biome.unwrapKey().map(k -> k.identifier().toString()).orElse("?"));
 		if (!hu.kriwdi.intersolarsystem.space.Worlds.breathable(w)) {
 			LOGGER.error("[SMOKETEST-FAIL] Proxima b is not breathable");
+		}
+	}
+
+	/**
+	 * Over a city's disc and its band (radius {@code reach}), the topmost land block of a sampled column (stone, snow,
+	 * ice, ore) always rests on something: nothing of the cut-away land is left hanging.
+	 */
+	private static java.util.Set<Long> hangingLand(ServerLevel level, BlockPos city, int reach) {
+		int hanging = 0;
+		java.util.Set<Long> columns = new java.util.HashSet<>();
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int dx = -reach; dx <= reach; dx += 4) {
+			for (int dz = -reach; dz <= reach; dz += 4) {
+				if (dx * dx + dz * dz > reach * reach) {
+					continue;
+				}
+				int x = city.getX() + dx;
+				int z = city.getZ() + dz;
+				int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+				for (int y = top; y > city.getY() - 8; y--) {
+					var st = level.getBlockState(p.set(x, y, z));
+					if (st.isAir() || st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(net.minecraft.tags.BlockTags.LOGS)
+							|| st.canBeReplaced() || !st.getFluidState().isEmpty()) {
+						continue;
+					}
+					boolean land = st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD) || st.is(net.minecraft.tags.BlockTags.DIRT)
+							|| st.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK)
+							|| st.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)
+							|| st.is(net.minecraft.world.level.block.Blocks.PACKED_ICE)
+							|| st.is(net.minecraft.world.level.block.Blocks.CALCITE)
+							|| hu.kriwdi.intersolarsystem.space.ProximaCity.ore(st);
+					if (land && level.getBlockState(p.set(x, y - 1, z)).isAir()) {
+						hanging++;
+						columns.add(BlockPos.asLong(x, 0, z));
+						if (hanging <= 5) {
+							StringBuilder col = new StringBuilder();
+							for (int k = -3; k <= 6; k++) {
+								col.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+										level.getBlockState(new BlockPos(x, y - k, z)).getBlock()).getPath()).append(',');
+							}
+							LOGGER.info("[SMOKETEST] Redwell: land hanging at {} {} {} (r {}): [{}]", x, y, z,
+									(int) Math.hypot(dx, dz), col);
+						}
+					}
+					break;
+				}
+			}
+		}
+		return columns;
+	}
+
+	/**
+	 * Redwell set into the most mountainous country found on Proxima b (a trial copy, far from the real one): the cut
+	 * leaves no hill over the disc and no land hanging round it.
+	 */
+	private static void checkCityInMountains(ServerLevel level, BlockPos real) {
+		var gen = level.getChunkSource().getGenerator();
+		var rs = level.getChunkSource().randomState();
+		int bestX = 0;
+		int bestZ = 0;
+		int bestRange = -1;
+		for (int a = 0; a < 24; a++) {
+			for (int ring = 2500; ring <= 4500; ring += 1000) {
+				int x = real.getX() + (int) Math.round(Math.cos(a * Math.PI / 12) * ring);
+				int z = real.getZ() + (int) Math.round(Math.sin(a * Math.PI / 12) * ring);
+				int lo = Integer.MAX_VALUE;
+				int hi = Integer.MIN_VALUE;
+				for (int dx = -136; dx <= 136; dx += 68) {
+					for (int dz = -136; dz <= 136; dz += 68) {
+						int y = gen.getBaseHeight(x + dx, z + dz,
+								net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+						lo = Math.min(lo, y);
+						hi = Math.max(hi, y);
+					}
+				}
+				if (hi - lo > bestRange) {
+					bestRange = hi - lo;
+					bestX = x;
+					bestZ = z;
+				}
+			}
+		}
+		BlockPos at = hu.kriwdi.intersolarsystem.space.ProximaCity.groundLevel(level, bestX, bestZ);
+		// The land's own overhangs and thin cave roofs are not the cut's doing: only what hangs after it and did not before.
+		// All the country round it generated first (its neighbours' trees planted), so only the cut's doing counts.
+		for (int cx = (at.getX() - 300) >> 4; cx <= (at.getX() + 300) >> 4; cx++) {
+			for (int cz = (at.getZ() - 300) >> 4; cz <= (at.getZ() + 300) >> 4; cz++) {
+				level.getChunk(cx, cz);
+			}
+		}
+		hu.kriwdi.intersolarsystem.space.SiteTemplates.place(level, hu.kriwdi.intersolarsystem.space.ProximaCity.CITY, at);
+		java.util.Set<Long> before = hangingLand(level, at, 240);
+		hu.kriwdi.intersolarsystem.space.ProximaCity.blend(level, at);
+		int hills = 0;
+		for (int dx = -128; dx <= 128; dx += 8) {
+			for (int dz = -128; dz <= 128; dz += 8) {
+				if (dx * dx + dz * dz <= 128 * 128 && hu.kriwdi.intersolarsystem.space.ProximaCity.natural(level,
+						at.getX() + dx, at.getZ() + dz) > at.getY() + 20) {
+					hills++;
+				}
+			}
+		}
+		java.util.Set<Long> after = hangingLand(level, at, 240);
+		after.removeAll(before);
+		int hanging = after.size();
+		LOGGER.info("[SMOKETEST] Redwell trial in the mountains at {} (land spread {} blocks): {} hill columns over the "
+				+ "cut, {} pieces of land hanging", at.toShortString(), bestRange, hills, hanging);
+		if (hills > 0 || hanging > 0) {
+			LOGGER.error("[SMOKETEST-FAIL] Redwell set into mountains leaves {} hill columns and {} hanging pieces", hills,
+					hanging);
 		}
 	}
 
@@ -1433,6 +1550,67 @@ public final class SmokeTest {
 	}
 
 	/** The dead Earth: only the Overworld exists, every biome is ours and generates, and no vanilla ore is left. */
+	/**
+	 * Nothing scattered on the dead Earth hangs in the air: the scrap, rubble, barrels, wrecks and bones round spawn
+	 * (ruins included, which cut and blend the land before the scatter runs) all rest on something.
+	 */
+	private static void checkFloatingDebris(MinecraftServer server) {
+		ServerLevel earth = server.overworld();
+		BlockPos spawn = earth.getRespawnData().pos();
+		java.util.Set<String> debris = java.util.Set.of("scrap_pile", "rubble", "toxic_barrel", "tar_puddle",
+				"car_wreck_red", "car_wreck_blue", "car_wreck_white", "taxi_wreck", "police_car_wreck", "skeleton_lying",
+				"skeleton_curled", "shipping_crate", "mining_drone");
+		int seen = 0;
+		int floating = 0;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int cx = -10; cx <= 10; cx++) {
+			for (int cz = -10; cz <= 10; cz++) {
+				var chunk = earth.getChunk((spawn.getX() >> 4) + cx, (spawn.getZ() >> 4) + cz);
+				int x0 = chunk.getPos().getMinBlockX();
+				int z0 = chunk.getPos().getMinBlockZ();
+				for (int x = x0; x < x0 + 16; x++) {
+					for (int z = z0; z < z0 + 16; z++) {
+						int top = earth.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+						for (int y = top; y > top - 4; y--) {
+							var st = earth.getBlockState(pos.set(x, y, z));
+							var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock());
+							if (!id.getNamespace().equals("intersolarsystem") || !debris.contains(id.getPath())) {
+								continue;
+							}
+							seen++;
+							// Hanging: nothing under it and nothing beside it (a crate built into a wreck's hull wall
+							// over a crater is held by the hull).
+							boolean held = !earth.getBlockState(pos.set(x, y - 1, z)).isAir();
+							for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+								var side = earth.getBlockState(pos.set(x + dir.getStepX(), y, z + dir.getStepZ()));
+								held |= side.isSolidRender();
+							}
+							if (!held) {
+								floating++;
+								if (floating <= 12) {
+									StringBuilder col = new StringBuilder();
+									for (int k = 1; k <= 8; k++) {
+										col.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+												earth.getBlockState(new BlockPos(x, y - k, z)).getBlock()).getPath()).append(',');
+									}
+									var here = earth.structureManager().getAllStructuresAt(new BlockPos(x, y, z)).keySet().stream()
+											.map(sx -> earth.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+													.getKey(sx).toString()).toList();
+									LOGGER.info("[SMOKETEST] floating {} at {} {} {} over [{}] in {}", id.getPath(), x, y, z, col,
+											here);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		LOGGER.info("[SMOKETEST] Earth debris round spawn: {} pieces, {} hanging in the air", seen, floating);
+		if (floating > 0) {
+			LOGGER.error("[SMOKETEST-FAIL] {} debris blocks hang in the air round spawn", floating);
+		}
+	}
+
 	private static void checkEarth(MinecraftServer server) {
 		if (server.getLevel(net.minecraft.world.level.Level.NETHER) != null
 				|| server.getLevel(net.minecraft.world.level.Level.END) != null) {

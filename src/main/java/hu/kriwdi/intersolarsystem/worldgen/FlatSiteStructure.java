@@ -36,12 +36,15 @@ import hu.kriwdi.intersolarsystem.core.ModIds;
  * <ul>
  * <li><b>Site choice</b> (optional, {@code max_variation} &gt; 0): the flattest spot within 8 chunks is used; a site too
  * hilly everywhere is skipped unless the structure is {@code guaranteed}.</li>
- * <li><b>Clearing:</b> natural terrain left above the ruin's ground level inside its pieces is removed (up to
- * {@code clear_height}), so nothing is buried by a hill the terrain adaptation could not shave off.</li>
+ * <li><b>Clearing:</b> natural terrain left above the ruin's ground level inside its pieces is removed, all the way
+ * up to the column's top (at least {@code clear_height}), so no hill is left hanging over the ruin as a floating
+ * cap.</li>
  * <li><b>Foundations:</b> wherever a piece's ground layer hangs over a dip, its own ground block is continued down to
  * the terrain, so no ruin floats.</li>
- * <li><b>Blending:</b> within {@code blend} blocks of the ruin the terrain slopes up or down to its ground level with
- * the column's own natural blocks, instead of ending in a cliff or a trench.</li>
+ * <li><b>Blending:</b> round the ruin the terrain slopes up or down to its ground level with the column's own natural
+ * blocks, instead of ending in a cliff or a trench: over {@code blend} blocks, or as far as the height difference
+ * (up to {@link #BLEND_MAX}), so a cut into a hillside is a slope and not a wall. The structure's box is widened by
+ * that much, so the chunks round it get their slope too.</li>
  * </ul>
  */
 public final class FlatSiteStructure extends Structure {
@@ -65,6 +68,8 @@ public final class FlatSiteStructure extends Structure {
 	private static final int SEARCH_GRID = OFFSETS.length;
 	/** How deep a foundation may reach before it gives up (a ruin over a canyon keeps its overhang). */
 	private static final int MAX_FOUNDATION = 40;
+	/** The farthest the slope round a ruin reaches (a steep cut eases over as many blocks as it is high, up to this). */
+	static final int BLEND_MAX = 24;
 
 	private final Holder<Structure> layout;
 	private final int checkRadius;
@@ -171,6 +176,13 @@ public final class FlatSiteStructure extends Structure {
 	}
 
 	@Override
+	public BoundingBox adjustBoundingBox(BoundingBox box) {
+		// Every chunk the slope reaches must run afterPlace, not only those the ruin's pieces touch.
+		BoundingBox b = super.adjustBoundingBox(box);
+		return blend > 0 ? b.inflatedBy(BLEND_MAX, 0, BLEND_MAX) : b;
+	}
+
+	@Override
 	public void afterPlace(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator,
 			RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, PiecesContainer pieces) {
 		BoundingBox all = pieces.calculateBoundingBox();
@@ -188,8 +200,11 @@ public final class FlatSiteStructure extends Structure {
 					}
 				}
 				if (inside) {
-					// Clear leftover terrain above the ground, then underpin the ground layer.
-					int top = Math.min(ground + clearHeight, level.getMaxY());
+					// Clear leftover terrain above the ground (the whole hill, not a slice of it: a slice would leave its
+					// top floating), then underpin the ground layer.
+					int top = clearHeight <= 0 ? ground : Math.min(Math.max(ground + clearHeight, level.getHeight(
+								Heightmap.Types.WORLD_SURFACE, x, z)),
+							level.getMaxY());
 					for (int y = ground + 1; y <= top; y++) {
 						pos.set(x, y, z);
 						if (natural(level.getBlockState(pos))) {
@@ -201,7 +216,7 @@ public final class FlatSiteStructure extends Structure {
 					}
 				} else if (blend > 0) {
 					int d = distanceOutside(all, x, z);
-					if (d > 0 && d <= blend) {
+					if (d > 0 && d <= BLEND_MAX) {
 						blendColumn(level, pos, x, z, ground, d);
 					}
 				}
@@ -224,7 +239,13 @@ public final class FlatSiteStructure extends Structure {
 	private static void underpin(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int ground, int z) {
 		pos.set(x, ground, z);
 		BlockState top = level.getBlockState(pos);
-		if (top.isAir() || !top.isSolidRender()) {
+		if (top.isAir() || top.canBeReplaced()) {
+			// No ground layer of the ruin's own here (its scrap, crates and bones lie straight on the land): bring the
+			// land up to the ruin's level, so nothing it left lies over a dip.
+			raise(level, pos, x, ground, z);
+			return;
+		}
+		if (!top.isSolidRender()) {
 			return;
 		}
 		BlockState fill = top;
@@ -238,10 +259,43 @@ public final class FlatSiteStructure extends Structure {
 		}
 	}
 
+	/**
+	 * Fills a dip under the ruin's ground level with the land's own top block, when the first solid block below is
+	 * natural land (a pit the ruin itself has, floored with its own blocks, stays open).
+	 */
+	private static void raise(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int ground, int z) {
+		int y = ground - 1;
+		BlockState land = null;
+		for (; y > ground - MAX_FOUNDATION && y > level.getMinY(); y--) {
+			pos.set(x, y, z);
+			BlockState below = level.getBlockState(pos);
+			if (!below.isAir() && !below.canBeReplaced()) {
+				land = below;
+				break;
+			}
+		}
+		if (land == null || !natural(land) || !land.getFluidState().isEmpty()) {
+			return;
+		}
+		for (int k = y + 1; k <= ground; k++) {
+			pos.set(x, k, z);
+			BlockState here = level.getBlockState(pos);
+			if (here.isAir() || here.canBeReplaced()) {
+				level.setBlock(pos, land, 2);
+			}
+		}
+	}
+
 	/** Slopes the natural terrain of one column towards the ruin's ground level ({@code d} blocks away from it). */
 	private void blendColumn(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int ground, int d) {
-		int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
-		double t = (double) d / (blend + 1);
+		// WORLD_SURFACE, not _WG: the worldgen heightmaps stop following the blocks once features run.
+		int surface = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+		// A high cut eases over as many blocks as it is high (about 45 degrees), a low one over the structure's blend.
+		int reach = Math.max(blend, Math.min(BLEND_MAX, Math.abs(surface - ground)));
+		if (d > reach) {
+			return;
+		}
+		double t = (double) d / (reach + 1);
 		t = t * t * (3 - 2 * t);
 		int target = (int) Math.round(ground + (surface - ground) * t);
 		if (surface > target) {
@@ -282,7 +336,9 @@ public final class FlatSiteStructure extends Structure {
 		if (state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.DIRT) || state.is(BlockTags.SAND)
 				|| state.is(Blocks.GRAVEL) || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.ICE)
 				|| state.is(Blocks.PACKED_ICE) || state.is(Blocks.CALCITE) || state.is(Blocks.TUFF)
-				|| state.is(Blocks.DEAD_BUSH) || state.is(Blocks.SHORT_GRASS)) {
+				|| state.is(Blocks.DEAD_BUSH) || state.is(Blocks.SHORT_GRASS) || state.is(Blocks.POWDER_SNOW)
+				|| state.is(Blocks.BLUE_ICE) || state.is(Blocks.CLAY) || state.is(BlockTags.TERRACOTTA)
+				|| state.is(Blocks.DRIPSTONE_BLOCK) || state.is(Blocks.SMOOTH_BASALT) || state.is(Blocks.MOSS_BLOCK)) {
 			return true;
 		}
 		Block block = state.getBlock();

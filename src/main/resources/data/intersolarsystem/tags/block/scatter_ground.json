@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:terracotta",
+    "minecraft:gravel",
+    "minecraft:coarse_dirt",
+    "minecraft:mud",
+    "minecraft:clay",
+    "minecraft:snow_block",
+    "minecraft:packed_ice",
+    "minecraft:ice",
+    "intersolarsystem:ash",
+    "intersolarsystem:cinder_rock",
+    "intersolarsystem:acidic_mud",
+    "intersolarsystem:compacted_junk",
+    "intersolarsystem:dried_silt",
+    "intersolarsystem:irradiated_soil",
+    "intersolarsystem:lithium_brine_crust",
+    "intersolarsystem:living_soil",
+    "intersolarsystem:oasis_grass",
+    "intersolarsystem:oil_shale",
+    "intersolarsystem:salt_block",
+    "intersolarsystem:salt_crust",
+    "intersolarsystem:silica_sand",
+    "intersolarsystem:tar_sand",
+    "intersolarsystem:trinitite"
+  ]
+}
