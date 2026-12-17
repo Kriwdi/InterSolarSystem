@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.ship.ShipStatusPayloadTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:25:28.095Z" hostname="runnervm5g69j" time="0.091">
+  <properties/>
+  <testcase name="extraSubsystemsFromANewerServerAreSkipped()" classname="hu.kriwdi.intersolarsystem.ship.ShipStatusPayloadTest" time="0.088"/>
+  <testcase name="roundTripKeepsEverything()" classname="hu.kriwdi.intersolarsystem.ship.ShipStatusPayloadTest" time="0.001"/>
+  <testcase name="unknownFormatGivesNeutralStatusAndConsumesThePacket()" classname="hu.kriwdi.intersolarsystem.ship.ShipStatusPayloadTest" time="0.001"/>
+  <testcase name="missingSubsystemsFromAnOlderServerShowAsFull()" classname="hu.kriwdi.intersolarsystem.ship.ShipStatusPayloadTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.ship.TravelMathTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:25:28.205Z" hostname="runnervm5g69j" time="0.014">
+  <properties/>
+  <testcase name="reachabilityDependsOnWhereTheShipIs()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.004"/>
+  <testcase name="flybyIsARoundTrip()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.0"/>
+  <testcase name="moonAndMarsMatchTheAgreedTimesAtTheBestWindow()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.001"/>
+  <testcase name="launchWindowCostsUpToHalfMore()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.0"/>
+  <testcase name="catalogueLoadsWithEarthAndMoon()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.001"/>
+  <testcase name="durationsReadNaturally()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.003"/>
+  <testcase name="enginesDivideTheTime()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.0"/>
+  <testcase name="legsFollowTheDistanceBetweenPlaces()" classname="hu.kriwdi.intersolarsystem.ship.TravelMathTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

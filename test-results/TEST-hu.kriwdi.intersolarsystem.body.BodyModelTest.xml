@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.body.BodyModelTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:25:26.103Z" hostname="runnervm5g69j" time="0.164">
+  <properties/>
+  <testcase name="mercuryDayCooksASuitWithoutHeatShield()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.067"/>
+  <testcase name="middaySunOnTheSaltFlatsOverheats()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.004"/>
+  <testcase name="solarWindStaysInItsRangeAndVaries()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.007"/>
+  <testcase name="comfortBand()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.004"/>
+  <testcase name="moonNightInASuitIsAThreatOnlyOverTime()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.001"/>
+  <testcase name="roomTemperatureChangesNothing()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.001"/>
+  <testcase name="leatherKeepsTheFrozenCityBearable()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.001"/>
+  <testcase name="doseStages()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.038"/>
+  <testcase name="shadeOnTheSaltFlatsIsSurvivable()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.002"/>
+  <testcase name="temperatureStaysInItsRange()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.001"/>
+  <testcase name="frozenCityNightChillsTheUnclothedInMinutes()" classname="hu.kriwdi.intersolarsystem.body.BodyModelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

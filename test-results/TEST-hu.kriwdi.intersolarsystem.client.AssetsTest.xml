@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hu.kriwdi.intersolarsystem.client.AssetsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T22:25:26.271Z" hostname="runnervm5g69j" time="1.035">
+  <properties/>
+  <testcase name="modelsAreValid()" classname="hu.kriwdi.intersolarsystem.client.AssetsTest" time="0.289"/>
+  <testcase name="itemDefinitionsPointAtExistingModels()" classname="hu.kriwdi.intersolarsystem.client.AssetsTest" time="0.063"/>
+  <testcase name="blockstatesPointAtExistingModels()" classname="hu.kriwdi.intersolarsystem.client.AssetsTest" time="0.085"/>
+  <testcase name="equipmentAssetsPointAtExistingLayers()" classname="hu.kriwdi.intersolarsystem.client.AssetsTest" time="0.002"/>
+  <testcase name="texturesHaveValidSizes()" classname="hu.kriwdi.intersolarsystem.client.AssetsTest" time="0.588"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
