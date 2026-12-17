@@ -849,7 +849,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 				int wy = game.getServer().computeOnServer(server -> MoonSites.surface(server.getLevel(w.dimension()),
 						w.landX(), w.landZ()).getY());
 				String dim = w.dimension().identifier().toString();
-				char tag = (char) ('a' + shot++);
+				String tag = String.format("%02d", shot++); // ASCII: past z a char name breaks on a non-UTF-8 file system
 				game.getServer().runCommand("execute in " + dim + " run tp @a " + (w.landX() + 38) + " " + (wy + 26)
 						+ " " + (w.landZ() + 38) + " 135 28");
 				context.waitTicks(160);
