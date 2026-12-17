@@ -32,6 +32,7 @@ public class SceneScreenshots implements FabricClientGameTest {
 			game.getServer().runCommand("gamemode creative @a");
 			game.getServer().runCommand("gamerule doDaylightCycle false");
 			game.getServer().runCommand("effect give @a minecraft:night_vision infinite 0 true");
+			gallery(context);
 
 			// ISS_ONLY=giants: only the giants and the ship-life blocks (a quick look at this round's work).
 			// ISS_ONLY=gas: only the gas giants' decks and Saturn from inside its rings. Both may be given, comma-separated.
@@ -1283,6 +1284,22 @@ public class SceneScreenshots implements FabricClientGameTest {
 
 	/** Helios, Rime and Hollow: their sites from outside, and Hollow's caverns. */
 	/** This round's new screens: popups instead of chat lines, and the notification log. */
+	/**
+	 * ISS_GALLERY=1: clean shots for the mod's page, at 1920 x 1080 with the HUD hidden (F1); screens still draw.
+	 * Run under an X screen at least that big.
+	 */
+	static void gallery(ClientGameTestContext context) {
+		if (System.getenv("ISS_GALLERY") != null) {
+			context.getInput().resizeWindow(1920, 1080);
+			context.runOnClient(client -> {
+				if (!client.gui.hud.isHidden()) {
+					client.gui.hud.toggle();
+				}
+			});
+			context.waitTicks(5);
+		}
+	}
+
 	private static void fresh(ClientGameTestContext context, TestSingleplayerContext game) {
 		game.getServer().runCommand("execute in minecraft:overworld run tp @a 0 120 0 facing 30 110 30");
 		context.waitTicks(20);

@@ -46,6 +46,7 @@ public class ShipJourney implements FabricClientGameTest {
 			game.getServer().runCommand("time set 6000");
 			context.runOnClient(client -> client.options.renderDistance().set(8));
 			context.getInput().resizeWindow(1280, 720);
+			SceneScreenshots.gallery(context);
 			BlockPos hatch = game.getServer().computeOnServer(server -> ShipStateAccess.get(server).landingSite()
 					.map(s -> new BlockPos(s.x(), s.y(), s.z())).orElse(null));
 			if (hatch == null) {
